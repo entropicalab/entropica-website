@@ -185,7 +185,8 @@ body .eyebrow.proof {
     grid-column: 1 / -1;
     grid-row: 2;
     justify-content: flex-start;
-    gap: 20px;
+    /* six items since 2026-11-30: two tight rows on a phone, all visible */
+    gap: 2px 18px;
     flex-wrap: wrap;
   }
 }

@@ -76,11 +76,9 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // on hold until launch: keep the specification studies page out of the sitemap
       // english only (rev 2, B4). the panamá tools stay live but are noindex and out.
       filter: (page) =>
         new URL(page).pathname.startsWith('/en/') &&
-        !page.includes('/en/specification-studies') &&
         !page.includes('/en/modeling-support/') &&
         !page.includes('/en/manufacturers') &&
         !page.includes('/tools/cost-calculator') &&

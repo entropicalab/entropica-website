@@ -16,8 +16,13 @@
 // numbers only from src/data/studies.ts. never "engineering" or "signed off"
 // for our own work (claim rules). models never leave entrópica.
 //
-// manufacturers: after saint-gobain gives written clearance, add a section
-// "for building-product manufacturers" here (jose, 2026-11-24: same pitch).
+// manufacturers: the second door links to /en/specification-studies/ (jose, 2026-11-30). the service is sold without naming any past manufacturer client; that needs written clearance.
+// hard rules (#tasks/261130 two doors): never saint-gobain, certainteed,
+// sageglass, "a global glazing manufacturer", medford, john wayne, orange
+// county, nevada, collin college, or any project done for a manufacturer.
+// no payback figures. no "engineering" for our own work. no "our team", "our
+// modelers" or a headcount. lowercase, short, no em dashes; acronyms in
+// capitals. numbers only from src/data/studies.ts and the study exports.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClientBand from '../../components/ClientBand.astro';
 import TowerSheet from '../../components/TowerSheet.astro';
@@ -77,14 +82,14 @@ const checks = [
   { b: 'one person reviews every study.', t: 'josé barría checks every model and its results before delivery. if a number doesn’t hold up, it doesn’t go out.' },
 ];
 
-// USD 800 for a one-question study (jose, 2026-11-21). the overflow block has
-// no public price yet.
+// from USD 1,000 for every study, both doors (jose, 2026-11-30). quotes per job; never publish an hourly rate.
+// the overflow block has no public price yet.
 const datasheet = [
   { k: 'you send', v: ['drawings or a massing model · the question · the deadline · your template, if any', 'a list of projects and deadlines for the month'] },
   { k: 'you receive', v: ['results spreadsheet · charts at final size · method note · the result in one sentence', 'the same, per project, in your format'] },
   { k: 'turnaround', v: ['typically 5 business days', 'agreed per project'] },
   { k: 'scope', v: ['one building · one question · up to three options against one baseline', 'agreed per project'] },
-  { k: 'price', v: ['from USD 800 for a one-question study · fixed-fee quote', 'fixed fee per block'] },
+  { k: 'price', v: ['from USD 1,000 for a one-question study · fixed-fee quote', 'fixed fee per block'] },
   { k: 'white-label', v: ['yes, on request', 'yes, on request'] },
   { k: 'confidentiality', v: ['NDA on request · models stay with entrópica and are never reused', 'the same'] },
   { k: 'reviewed by', v: ['josé barría, founder and lead modeler', 'josé barría, founder and lead modeler'] },
@@ -102,8 +107,8 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
 ---
 
 <BaseLayout
-  title="outsourced energy, daylight and comfort modeling · entrópica"
-  description="simulation capacity for consultancies, facade consultants and architects. energyplus and radiance studies, built and checked by a person, in your format. fixed quote in one business day."
+  title="energy simulation studies for design teams and manufacturers · entrópica"
+  description="energy, daylight and comfort studies on your actual building, for consultancies, architects and building-product manufacturers. built and checked by a person. fixed quote in one business day, from USD 1,000."
   locale={locale}
   ogImage="/og-modeling-support.jpg"
 >
@@ -113,7 +118,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <section class="hero" id="hero">
     <div class="site-wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker">simulation capacity for consultancies and design teams</p>
+        <p class="kicker">energy simulation studies for design teams and product manufacturers</p>
         <h1>an unchecked number is a liability.</h1>
         <p class="lede">
           entrópica runs the energy, daylight, comfort and facade studies your team has
@@ -146,6 +151,29 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <!-- 2 · clients -->
   <section class="clients-band" aria-label="clients">
     <div class="site-wrap"><ClientBand /></div>
+  </section>
+
+  <!-- 2a · two doors (#tasks/261130): equal weight, one study, two clients -->
+  <section class="band">
+    <div class="site-wrap">
+      <p class="kicker">two ways to work with us</p>
+      <h2>one kind of study. two kinds of client.</h2>
+      <div class="doors">
+        <article class="door">
+          <span class="three-n">design teams and consultancies</span>
+          <h3 class="h3">a question about your building.</h3>
+          <p>which glass, which shading, which system uses less energy. answered on your actual project, in your report format, under your name if you want it.</p>
+          <a class="door-link" href="#start">send a project →</a>
+        </article>
+        <article class="door">
+          <span class="three-n">building-product manufacturers</span>
+          <h3 class="h3">what your product saves in a real building.</h3>
+          <p>your product against the usual alternative, on your client’s actual project, in its local climate. numbers your sales team can use on a live bid.</p>
+          <a class="door-link" href="/en/specification-studies/">see specification studies →</a>
+        </article>
+      </div>
+      <p class="doors-note">both: from <span class="caps-in">USD</span> 1,000 · fixed quote in one business day · typically 5 business days</p>
+    </div>
   </section>
 
   <!-- 3 · the problem -->
@@ -190,6 +218,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
     <div class="site-wrap">
       <p class="kicker">what a study can model</p>
       <h2>the simulations and metrics we deliver.</h2>
+      <p class="lede">every study starts with energy, on your actual building. comfort, daylight and airflow are added when the question needs them, quoted per job.</p>
       <dl class="scope">
         {scope.map((s) => (
           <div>
@@ -315,6 +344,16 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
 </script>
 
 <style>
+  .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .door { background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 26px; display: flex; flex-direction: column; }
+  .door .h3 { font-size: clamp(19px, 1.7vw, 23px); margin: 0 0 14px; }
+  .door p { font-size: 15px; line-height: 1.6; color: var(--mute-on-paper); margin: 0 0 22px; }
+  .door-link { margin-top: auto; align-self: flex-start; font-size: 15px; color: var(--ink-on-paper); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .door-link:hover { color: var(--amber); }
+  .doors-note { margin: 24px 0 0; font-size: 14px; color: var(--mute-on-paper); }
+  .doors-note :global(.caps-in) { text-transform: none; }
+  @media (max-width: 760px) { .doors { grid-template-columns: minmax(0, 1fr); } }
+
   .ask-first { margin: -8px 0 28px; font-size: 14px; }
   .ask-first a { color: var(--ink-on-paper); border-bottom: 1px solid var(--line-on-paper-2); padding-bottom: 1px; }
   .ask-first a:hover { color: var(--amber); border-bottom-color: var(--amber); }

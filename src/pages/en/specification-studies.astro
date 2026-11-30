@@ -1,8 +1,12 @@
 ---
 // specification studies page (was /en/manufacturers, which now redirects here).
-// ON HOLD (rev 3): noindex and out of the sitemap until saint-gobain clears
-// publication. at launch: remove `noindex` below and the sitemap filter in
-// astro.config.mjs.
+// LIVE since 2026-11-30 (jose): the service is sold without naming any past manufacturer client. never name or hint at one ("trusted by", sector plus product, airport projects). a client credential goes in only after written clearance.
+// hard rules (#tasks/261130 two doors): never saint-gobain, certainteed,
+// sageglass, "a global glazing manufacturer", medford, john wayne, orange
+// county, nevada, collin college, or any project done for a manufacturer.
+// no payback figures. no "engineering" for our own work. no "our team", "our
+// modelers" or a headcount. lowercase, short, no em dashes; acronyms in
+// capitals. numbers only from src/data/studies.ts and the study exports.
 // manufacturer landing page. built from "261115 entrópica, manufacturer
 // landing page · build spec" and reworked per "261115 website rework, design
 // direction + fixes". english only, no spanish mirror, no site nav: the
@@ -66,7 +70,7 @@ const datasheet = [
   { k: 'you send', v: 'project drawings or a massing sketch · product cut sheet · the baseline or metric to beat' },
   { k: 'you receive', v: 'client-ready PDF report · slide-ready, high-resolution charts · full results spreadsheet · one-sentence sales takeaway' },
   { k: 'turnaround', v: '5 business days, standard' },
-  { k: 'price', v: 'from USD 2,500 · fixed-fee quote within 1 business day' },
+  { k: 'price', v: 'from USD 1,000 · fixed-fee quote within 1 business day' },
   { k: 'confidentiality', v: 'NDA on request · anonymized, unbranded reporting if you prefer · geometry and data never reused' },
   { k: 'reviewed by', v: 'josé barría, founder and lead modeler' },
 ];
@@ -79,7 +83,6 @@ const tools = ['rhino / grasshopper', 'ladybug tools', 'energyplus', 'radiance',
   description="building-performance studies for product manufacturers. we model your client’s actual building in its local climate and deliver project-specific performance data, checked by a human modeler."
   locale={locale}
   bare
-  noindex
   ogImage="/og-specification-studies.jpg"
 >
   <!-- 1 · hero: what it is, for whom, and a real result -->
@@ -98,8 +101,8 @@ const tools = ['rhino / grasshopper', 'ladybug tools', 'energyplus', 'radiance',
           <a class="btn ghost" href="#results">see sample results</a>
         </div>
         <p class="proof">
-          trusted by a global glazing manufacturer. led by an architect licensed in panamá, who has
-          modeled buildings in nine cities on five continents.
+          led by josé barría, architect licensed in panamá, master’s in environmental building
+          design, university of pennsylvania. modeling buildings in nine cities on five continents.
         </p>
         <ul class="strip" aria-label="in short">
           <li>built and checked by a human modeler</li>
