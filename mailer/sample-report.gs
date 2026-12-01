@@ -13,21 +13,21 @@
 
 // the PDF in Google Drive: the id from its share link
 // (https://drive.google.com/file/d/<FILE_ID>/view). keep the file private.
-const FILE_ID = 'PASTE_THE_DRIVE_FILE_ID_HERE';
+const FILE_ID = '1gUUWV1DkBInsjIda0h9qJZlRfmfeGbpH';
 const FILE_NAME = 'entropica sample report - white roof coating.pdf';
 
 const NOTIFY = 'info@entropica-lab.com'; // who hears about each send
 const REPLY_TO = 'info@entropica-lab.com';
 // optional: send from this address. it must be a "send mail as" alias in
 // the gmail account that owns the script. leave '' to send from the account.
-const FROM = '';
+const FROM = 'info@entropica-lab.com';
 const DAILY_CAP = 50;
 
 const SUBJECT = 'the entrópica sample report: white roof coating';
 const BODY = [
   'here is the sample report you asked for: a white roof coating on an existing bank branch, compared with four alternatives. 15 pages, attached.',
   '',
-  'if you have a project or a product question, reply to this email. from USD 1,000. fixed quote in one business day. typically 5 business days.',
+  'if you have a live project or product question, reply to this email with whatever drawings you have and your deadline. we model the building, check the physics, and send back client-ready results in your format or white-label. from USD 1,000. typically 5 business days to deliver.',
   '',
   'entrópica',
   'energy simulation studies',
