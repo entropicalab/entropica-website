@@ -8,12 +8,16 @@
 // PDF. the preview leaves out the pages with costs and payback (2, 11, 13, 15):
 // no payback figures on the site; they stay in the PDF.
 //
-// the gate is soft: the PDF has a plain URL that the page shows only after
-// formspree accepts the email. robots.txt keeps /reports/ out of search.
-// when the report changes, render the pages again and replace the PDF.
+// the PDF is never on the website (jose, 2026-11-30: people must not be able
+// to fool the form). the form posts the email to a google apps script web app
+// (mailer/sample-report.gs, setup in mailer/README.md), which emails the PDF
+// as an attachment and tells info@. until REPORT_ENDPOINT is filled in, the
+// form goes to formspree and jose sends the PDF by hand within one business
+// day. when the report changes, render the preview pages again.
+const REPORT_ENDPOINT = ''; // the apps script web app url, ends in /exec
+const direct = REPORT_ENDPOINT !== '';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkoerobb';
 const EMAIL = 'info@entropica-lab.com';
-const PDF = '/reports/entropica-sample-report-white-roof-coating.pdf';
 const DIR = '/reports/white-roof-coating';
 
 const pages = [
@@ -61,14 +65,15 @@ const total = pages.length + 1;
   <div class="rv-get" id="report-get">
     <div class="rv-get-copy">
       <h3>get the full report.</h3>
-      <p>15 pages, <span class="caps-in">PDF</span>, 0.7 <span class="caps-in">MB</span>. leave a work email and the download opens here.</p>
+      <p>15 pages, <span class="caps-in">PDF</span>, 0.7 <span class="caps-in">MB</span>. leave a work email and we send it to your inbox.</p>
     </div>
     <div class="rv-get-form">
       <div class="rv-sent" id="report-sent" hidden tabindex="-1">
-        <p>thanks. here is the report.</p>
-        <a class="btn amber" href={PDF} download>download the <span class="caps-in">PDF</span> <span class="arrow-tail" aria-hidden="true"></span></a>
+        {direct
+          ? <p>sent. the report is in your inbox in a minute. if it isn’t, check the spam folder.</p>
+          : <p>thanks. we’ll email you the report within one business day.</p>}
       </div>
-      <form action={FORMSPREE_ENDPOINT} method="POST" data-ajax data-sent="report-sent" data-lead-type="sample_report">
+      <form action={direct ? REPORT_ENDPOINT : FORMSPREE_ENDPOINT} method="POST" data-sent="report-sent" data-lead-type="sample_report" data-ajax={direct ? undefined : ''} data-report={direct ? '' : undefined}>
         <label class="rv-f">work email<input type="email" name="email" required autocomplete="email" /></label>
         <input type="hidden" name="need" value="sample report: white roof coating" />
         <input type="hidden" name="page" value="home" />
@@ -79,7 +84,7 @@ const total = pages.length + 1;
         </div>
         <button type="submit" class="btn amber">get the report <span class="arrow-tail" aria-hidden="true"></span></button>
         <p class="rv-err" data-form-error hidden role="alert">
-          that didn't go through. write to <a href={`mailto:${EMAIL}?subject=sample%20report`}>{EMAIL}</a> and we send it.
+          that didn't go through. check the email, or write to <a href={`mailto:${EMAIL}?subject=sample%20report`}>{EMAIL}</a> and we send it.
         </p>
       </form>
     </div>
@@ -88,6 +93,30 @@ const total = pages.length + 1;
 
 <script>
   import '../scripts/ajax-form';
+
+  // the apps script mailer: a simple urlencoded post (no CORS preflight), and
+  // the reply says whether the email went out ({ ok, why }).
+  document.querySelectorAll<HTMLFormElement>('form[data-report]').forEach((form) => {
+    const sent = document.getElementById(form.dataset.sent!);
+    const error = form.querySelector<HTMLElement>('[data-form-error]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      error.hidden = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form) as any) });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.why);
+        form.hidden = true;
+        if (sent) { sent.hidden = false; sent.focus(); }
+        window.gtag?.('event', 'generate_lead', { lead_type: form.dataset.leadType ?? 'general' });
+      } catch {
+        error.hidden = false;
+        button.disabled = false;
+      }
+    });
+  });
 
   document.querySelectorAll<HTMLElement>('[data-rv]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]')!;

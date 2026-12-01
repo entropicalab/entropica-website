@@ -67,7 +67,7 @@ const lanes: { who: string; h: string; p: string; href?: string }[] = [
   {
     who: 'building-product manufacturers',
     h: 'what your product saves in a real building.',
-    p: 'your product against the usual alternative, on your client’s actual project, in its local climate.',
+    p: 'your product against the usual alternative, on a project your client is designing now.',
     href: '#manufacturers',
   },
 ];
@@ -75,8 +75,8 @@ const lanes: { who: string; h: string; p: string; href?: string }[] = [
 // the judgment section (from the retired specification studies page).
 const why = [
   { n: 'what it is', h: 'a performance study on your actual building.', p: 'we model the real geometry, the local climate and the exact properties of each option, then isolate the metric the decision turns on.' },
-  { n: 'why it helps', h: 'generic numbers are easy to cut. project numbers are not.', p: 'a rule of thumb or a catalog value loses in value engineering. a number from your own building, against a fair baseline, gives the design team a reason to keep what it designed.' },
-  { n: 'why us', h: 'judgment on every model.', p: 'a simulation is only as credible as its assumptions. we build a fair baseline, isolate the real effect of each option, and check the numbers before a skeptical reviewer sees them. every study is reviewed by the lead modeler and written in plain language.' },
+  { n: 'why it helps', h: 'generic numbers are easy to cut. project numbers are not.', p: 'a rule of thumb or a catalog value loses in value engineering. a number from your own building, in its own climate, gives the design team a reason to keep what it designed.' },
+  { n: 'why us', h: 'judgment on every model.', p: 'a simulation is only as credible as its assumptions. we build a fair baseline, isolate the real effect of each option, and check the numbers before a skeptical reviewer sees them. the report is written in plain language.' },
 ];
 
 // the same glass, two metrics (tor_cases.csv G3 / G6; was on the
@@ -100,7 +100,7 @@ const scope = [
   { k: 'daylight', v: 'annual illuminance, useful daylight hours, sDA and ASE.', tool: 'radiance' },
   { k: 'comfort', v: 'indoor PMV (ASHRAE 55) and outdoor UTCI.', tool: 'energyplus, ladybug tools' },
   { k: 'airflow', v: 'wind around the building and air movement inside it, with CFD.', tool: 'butterfly, openfoam' },
-  { k: 'facade options', v: 'glass types, louvers, screens and overhangs, compared against one fair baseline.', tool: '' },
+  { k: 'facade options', v: 'glass types, louvers, screens and overhangs, compared on the same building.', tool: '' },
   { k: 'LEED and code compliance', v: 'energy models to ASHRAE 90.1 Appendix G, and LEED daylight models (sDA and ASE). entrópica has not delivered one for a client yet, so we agree the rules and your review steps with you before we quote.', tool: '' },
 ];
 
@@ -112,10 +112,10 @@ const steps = [
 ];
 
 const checks = [
-  { b: 'one fair baseline.', t: 'every result names what it is compared with.' },
+  { b: 'a named starting point.', t: 'every result says what it is compared with.' },
   { b: 'inputs written down.', t: 'weather file, schedules, set points and materials go in the method note.' },
   { b: 'physics checks.', t: 'loads, temperatures and hours are checked against what the building can physically do before any chart is made.' },
-  { b: 'the lead modeler reviews every study.', t: 'josé barría checks every model and its results before delivery. if a number doesn’t hold up, it doesn’t go out.' },
+  { b: 'a last review before delivery.', t: 'the lead modeler checks every model and its results. if a number doesn’t hold up, it doesn’t go out.' },
 ];
 
 // from USD 1,000 for every study, both doors (jose, 2026-11-30). quotes per job; never publish an hourly rate.
@@ -242,7 +242,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
     <div class="site-wrap">
       <p class="kicker">what a study can model</p>
       <h2>the simulations and metrics we deliver.</h2>
-      <p class="lede">every study starts with energy, on your actual building. comfort, daylight and airflow are added when the question needs them, quoted per job.</p>
+      <p class="lede">every study starts with energy. comfort, daylight and airflow are added when the question needs them, quoted per job.</p>
       <dl class="scope">
         {scope.map((s) => (
           <div>
@@ -351,7 +351,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
         </li>
       </ResultCards>
       <p class="more"><a href="/en/projects/">more studies, and how each was set up → work</a></p>
-      <p class="fine-note">simulated by entrópica against clear baselines. glass is named by generic type, never by brand. office tower: {SCALING}</p>
+      <p class="fine-note">simulated by entrópica. glass is named by generic type, never by brand. office tower: {SCALING}</p>
     </div>
   </section>
 
@@ -386,7 +386,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
           <div><dt>{r.k}</dt><dd set:html={r.v.replace(/\bPDF\b/, '<span class="caps-in">PDF</span>')} /></div>
         ))}
       </dl>
-      <PriceLine class="mfr-price" />
+      <p class="mfr-price">the same price and turnaround as every study. <a href="#offer">see the offer ↓</a></p>
       <div class="mfr-cta">
         <a class="btn amber" href="#start" data-intake-need="product">start a product study <span class="arrow-tail" aria-hidden="true"></span></a>
         <p>supporting several active bids each quarter? ask about a quarterly retainer scoped to your pipeline.</p>
@@ -404,7 +404,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   </section>
 
   <!-- 9 · the offer -->
-  <section class="band">
+  <section class="band" id="offer">
     <div class="site-wrap">
       <p class="kicker">the offer</p>
       <h2>one study, or a block of them.</h2>
@@ -428,7 +428,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
           </ol>
           <div class="replier">
             <img src="/jose.jpg" alt="josé barría" width="1500" height="1500" loading="lazy" />
-            <p>every inquiry is reviewed by the lead modeler.<br /><span>no obligation · fixed-fee quotes</span></p>
+            <p>josé barría reads every inquiry.<br /><span>no obligation · fixed-fee quotes</span></p>
           </div>
           <ul class="direct">
             <li><a href="/en/faq/">common questions</a></li>
@@ -469,7 +469,8 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   .mfr-list dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); padding-top: 3px; }
   .mfr-list dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text); }
   .mfr-list :global(.caps-in) { text-transform: none; }
-  .mfr :global(.mfr-price) { margin: 24px 0 0; font-size: 15px; color: var(--amber); }
+  .mfr-price { margin: 24px 0 0; font-size: 15px; color: var(--mute); }
+  .mfr-price a { color: var(--amber); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
   .mfr-cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
   .mfr-cta p { margin: 0; font-size: 14px; color: var(--mute); max-width: 48ch; }
 
