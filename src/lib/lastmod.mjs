@@ -49,7 +49,6 @@ export function pathToFile(pathname) {
 
   if (p === 'projects') return `src/pages/${dir}projects/index.astro`;
   if (p === 'blog') return `src/pages/${dir}blog/index.astro`;
-  if (p === 'tools/cost-calculator') return `src/pages/${dir}tools/cost-calculator.astro`;
 
   // about, services, faq, contact, privacy
   return `src/pages/${dir}${p}.astro`;

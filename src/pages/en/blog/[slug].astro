@@ -38,6 +38,7 @@ const articleSchema = {
   description={data.summary}
   locale={locale}
   ogImage={data.heroImage}
+  noindex={data.noindex}
 >
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <article class="post">

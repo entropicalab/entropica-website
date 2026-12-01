@@ -9,6 +9,8 @@ eyebrow: '// archive 2020 · carbon policy'
 heroImage: /blog/aec-o2-creditos-de-carbono/aeco2-fase-construccion.jpg
 summary: a public-policy proposal to give carbon credits to design and construction teams when their projects emit less than the average. a building's carbon is decided in the design and on site.
 date: 2020-06-15
+# out of search (jose, 2026-12-01): it names a melbourne client while melbourne is out for now
+noindex: true
 author: josé barría
 draft: false
 ---

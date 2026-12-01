@@ -11,6 +11,11 @@ const designOnly = readdirSync('./src/content/projects/en')
   .filter((f) => f.endsWith('.md') && !/^study:/m.test(readFileSync(`./src/content/projects/en/${f}`, 'utf8')))
   .map((f) => `/en/projects/${f.replace(/\.md$/, '')}/`);
 
+// blog posts marked `noindex: true` stay live but leave the sitemap.
+const noindexPosts = readdirSync('./src/content/blog/en')
+  .filter((f) => /\.mdx?$/.test(f) && /^noindex:\s*true/m.test(readFileSync(`./src/content/blog/en/${f}`, 'utf8')))
+  .map((f) => `/en/blog/${f.replace(/\.mdx?$/, '')}/`);
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://entropica-lab.com',
@@ -70,6 +75,12 @@ export default defineConfig({
     '/resources/los-cerros': '/en/blog/',
     '/living-facade-elements': '/en/blog/living-facade-elements/',
     '/projects/ministerio-pblico': '/en/projects/ministerio-publico/',
+    // the panamá tools (cost calculator, permits) are archived (jose,
+    // 2026-12-01): archive/panama-tools/. their urls go to resources.
+    '/tools/cost-calculator': '/en/blog/',
+    '/en/tools/cost-calculator': '/en/blog/',
+    '/recursos/permisos-panama': '/en/blog/',
+    '/en/recursos/permisos-panama': '/en/blog/',
     // the manufacturer page was renamed, then retired into the home page
     // (2026-11-30); outbound emails may carry the old links.
     // /en/specification-studies/ is a hand-made forward (keeps #fragments).
@@ -84,10 +95,9 @@ export default defineConfig({
         !page.includes('/en/modeling-support/') &&
         !page.includes('/en/manufacturers') &&
         !page.includes('/en/specification-studies/') &&
-        !page.includes('/tools/cost-calculator') &&
-        !page.includes('/recursos/permisos-panama') &&
         !page.includes('/en/architecture/') &&
-        !designOnly.includes(new URL(page).pathname),
+        !designOnly.includes(new URL(page).pathname) &&
+        !noindexPosts.includes(new URL(page).pathname),
       // stamp each url with its source file's last git-commit date
       serialize(item) {
         try {

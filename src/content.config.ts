@@ -165,6 +165,8 @@ const blog = defineCollection({
     tags: z.array(z.string()).optional(),
     keywords: z.array(z.string()).optional(),
     draft: z.boolean().default(false),
+    // live but out of search: noindex, and out of the sitemap (astro.config.mjs)
+    noindex: z.boolean().default(false),
   }),
 });
 

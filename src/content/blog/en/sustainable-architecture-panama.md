@@ -3,8 +3,8 @@ title: 'sustainable architecture in panamá.'
 slug: sustainable-architecture-panama
 locale: en
 categories: ['guide']
-tags: ['tropical architecture', 'climate', 'panamá']
-keywords: ['sustainable architecture panama', 'tropical architecture panama', 'bioclimatic architecture panama']
+tags: ['facades', 'climate', 'panamá']
+keywords: ['sustainable architecture panama', 'glass facade energy panama', 'building energy simulation panama']
 eyebrow: '// the guide'
 heroImage: /blog/sustainable-architecture-panama/sust-arch-panama.jpg
 summary: why an unshaded glass building costs more in panamá, and which tropical design moves fix it.
@@ -62,6 +62,6 @@ less heat coming in allows smaller equipment, which lowers both the cost to inst
 
 ## in short
 
-glass can be part of tropical architecture if it's shaded and placed where it's needed. every square meter of facade is a decision you pay for over the life of the building.
+glass works in the tropics if it's shaded and placed where it's needed. every square meter of facade is a decision you pay for over the life of the building.
 
 if you're designing or developing in panamá, we can simulate your project before it's built. [write to us.](/en/contact/)
