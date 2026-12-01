@@ -1,4 +1,5 @@
 user-agent: *
 allow: /
+disallow: /reports/
 
 sitemap: https://entropica-lab.com/sitemap-index.xml

@@ -1,0 +1,13 @@
+---
+// the one price line, word for word from the sample report's last page
+// (jose, 2026-11-30): use it wherever the site states the price in a sentence.
+// the text version for meta descriptions and the faq is PRICE_LINE in
+// src/data/business.ts. ask jose before changing the floor.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<p class:list={['price-line', cls]}>from <span class="price-usd">USD</span> 1,000. fixed quote in one business day. typically 5 business days.</p>
+
+<style is:global>
+  .price-line .price-usd { text-transform: none; }
+</style>

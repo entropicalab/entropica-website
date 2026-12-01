@@ -12,9 +12,12 @@
 // speaks as entrópica or "we"; josé is named only with his credentials; never
 // "our team", "our modelers" or a headcount.
 interface Props {
-  page: 'home' | 'contact';
+  page: 'home' | 'contact' | 'specification-studies';
+  // a need key ('project', 'capacity', 'product', 'other') to answer step 1
+  // in advance: the flow opens on step 2, and "back" can still change it.
+  preset?: string;
 }
-const { page } = Astro.props;
+const { page, preset } = Astro.props;
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkoerobb';
 const EMAIL = 'info@entropica-lab.com';
 const id = `intake-${page}`;
@@ -39,7 +42,7 @@ const caps = (t: string) => t.replace(/\b(LEED|NDA)\b/g, '<span class="caps-in">
     <p class="in-q">thanks. we reply within one business day, monday to friday.</p>
   </div>
 
-  <form class="in-form" action={FORMSPREE_ENDPOINT} method="POST" data-ajax data-sent={`${id}-sent`} data-lead-type="intake">
+  <form class="in-form" action={FORMSPREE_ENDPOINT} method="POST" data-ajax data-sent={`${id}-sent`} data-lead-type={preset === 'product' ? 'manufacturer' : 'intake'}>
     <div class="in-top" data-js hidden>
       <span data-count>1 / 4</span>
       <span class="in-bar" aria-hidden="true"><i data-bar></i></span>
@@ -50,7 +53,7 @@ const caps = (t: string) => t.replace(/\b(LEED|NDA)\b/g, '<span class="caps-in">
       <div class="in-opts">
         {needs.map((n, i) => (
           <label class="in-opt">
-            <input type="radio" name="need" value={n.label} data-key={n.k} data-short={n.short} required={i === 0} />
+            <input type="radio" name="need" value={n.label} data-key={n.k} data-short={n.short} required={i === 0} checked={n.k === preset} />
             <span>{n.label}</span>
             <small>{n.small}</small>
           </label>
@@ -148,8 +151,9 @@ const caps = (t: string) => t.replace(/\b(LEED|NDA)\b/g, '<span class="caps-in">
     form.noValidate = true;
     form.querySelectorAll<HTMLElement>('[data-js]').forEach((el) => { el.hidden = false; });
 
-    let n = 1; // step number, 1 to 4
     const need = () => form.querySelector<HTMLInputElement>('input[name="need"]:checked');
+    // a preset answer (the preset prop) opens the flow on step 2
+    let n = need() ? 2 : 1; // step number, 1 to 4
     const current = () =>
       n === 2 ? steps.find((s) => s.dataset.step === '2' && s.dataset.for === need()?.dataset.key)! : steps.find((s) => s.dataset.step === String(n))!;
 
@@ -188,7 +192,7 @@ const caps = (t: string) => t.replace(/\b(LEED|NDA)\b/g, '<span class="caps-in">
       input.tabIndex = -1;
       label.tabIndex = 0;
       label.setAttribute('role', 'button');
-      label.setAttribute('aria-pressed', 'false');
+      label.setAttribute('aria-pressed', String(input.checked));
       label.addEventListener('click', (e) => { e.preventDefault(); choose(input); });
       label.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(input); }

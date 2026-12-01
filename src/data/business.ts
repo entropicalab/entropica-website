@@ -49,3 +49,7 @@ export function business(url: string) {
     sameAs: [LINKEDIN_COMPANY],
   };
 }
+
+// the one price line, word for word from the sample report (jose, 2026-11-30).
+// components/PriceLine.astro renders it with USD in capitals.
+export const PRICE_LINE = 'from USD 1,000. fixed quote in one business day. typically 5 business days.';

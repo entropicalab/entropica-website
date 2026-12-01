@@ -27,21 +27,17 @@ import ResultCards from '../../components/ResultCards.astro';
 import StudyDatasheet from '../../components/StudyDatasheet.astro';
 import WhoDoesTheWork from '../../components/WhoDoesTheWork.astro';
 import StudyFooter from '../../components/StudyFooter.astro';
+import PriceLine from '../../components/PriceLine.astro';
+import IntakeFlow from '../../components/IntakeFlow.astro';
+import SampleReport from '../../components/SampleReport.astro';
 import { COMFORT, SCALING } from '../../data/studies';
 import '../../styles/study-page.css';
 
 const locale = 'en' as const;
 
-// formspree form id for info@entropica-lab.com (same endpoint as /contact).
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkoerobb';
 const EMAIL = 'info@entropica-lab.com';
 
-// fill when the anonymized sample report exists. while empty, the page
-// offers it by email.
-// the line under the report pages offers the full sample report by email.
-// it must exist before launch (jose, 2026-11-17: page is under construction).
-const SAMPLE_REPORT_URL = ''; // e.g. '/manufacturers/sample-report.pdf'
-const hasSample = SAMPLE_REPORT_URL !== '';
+// the sample report section: components/SampleReport.astro.
 
 
 // ---- judgment: same glass, two metrics (tor_cases.csv G3 / G6) ----------
@@ -69,8 +65,8 @@ const weDo = [
 const datasheet = [
   { k: 'you send', v: 'project drawings or a massing sketch · product cut sheet · the baseline or metric to beat' },
   { k: 'you receive', v: 'client-ready PDF report · slide-ready, high-resolution charts · full results spreadsheet · one-sentence sales takeaway' },
-  { k: 'turnaround', v: '5 business days, standard' },
-  { k: 'price', v: 'from USD 1,000 · fixed-fee quote within 1 business day' },
+  { k: 'turnaround', v: 'typically 5 business days' },
+  { k: 'price', v: 'from USD 1,000 · fixed quote in one business day' },
   { k: 'confidentiality', v: 'NDA on request · anonymized, unbranded reporting if you prefer · geometry and data never reused' },
   { k: 'reviewed by', v: 'josé barría, founder and lead modeler' },
 ];
@@ -80,7 +76,7 @@ const tools = ['rhino / grasshopper', 'ladybug tools', 'energyplus', 'radiance',
 
 <BaseLayout
   title="specification studies for building-product manufacturers · entrópica"
-  description="building-performance studies for product manufacturers. we model your client’s actual building in its local climate and deliver project-specific performance data, checked by a human modeler."
+  description="building-performance studies for product manufacturers. we model your client’s actual building in its local climate and deliver project-specific performance data, checked by a human modeler. from USD 1,000. fixed quote in one business day."
   locale={locale}
   bare
   ogImage="/og-specification-studies.jpg"
@@ -283,40 +279,13 @@ const tools = ['rhino / grasshopper', 'ladybug tools', 'energyplus', 'radiance',
     </div>
   </section>
 
-  <!-- 6 · deliverables: the report pages, then the study datasheet -->
-  <section class="band">
+  <!-- 6 · the sample report (swipe, then email for the PDF), then the study datasheet -->
+  <section class="band" id="sample-report">
     <div class="site-wrap">
-      <p class="kicker">deliverables</p>
+      <p class="kicker">sample report</p>
       <h2>a client-ready report your rep can forward the same day.</h2>
-      <div class="pages">
-        <figure class="pg pg-cover">
-          <div class="cv-top">
-            <span>entrópica</span>
-            <span>performance study</span>
-          </div>
-          <div class="cv-title">a 30-floor office tower, six glass types and a designed facade</div>
-          <div class="cv-meta">
-            <span>hot-humid climate</span>
-            <span>energyplus · 8,760 hours</span>
-            <span>reviewed by josé barría</span>
-          </div>
-          <figcaption>the cover</figcaption>
-        </figure>
-        <figure class="pg">
-          <img src="/studies/office-tower/desk.webp" alt="a report page from the office tower study: overheated working hours at a desk, by distance from the facade, for four glass and facade options" width="1080" height="1100" loading="lazy" />
-          <figcaption>slide-ready charts</figcaption>
-        </figure>
-        <figure class="pg">
-          <img src="/studies/office-tower/chiller.webp" alt="a report page from the office tower study: cooling load for every hour of the year and the chiller size for four glass and facade options" width="1080" height="1100" loading="lazy" />
-          <figcaption>hourly load and sizing data</figcaption>
-        </figure>
-        <figure class="pg sentence">
-          <div class="st-k">the executive summary, in one line</div>
-          <p>“a designed facade with 40% glass needs a chiller 91 refrigeration tons smaller than the glass tower as built.”</p>
-          <figcaption>the pitch takeaway</figcaption>
-        </figure>
-      </div>
-      <p class="fine-note">excerpts from our 30-floor office tower study. {hasSample ? <a href={SAMPLE_REPORT_URL} download>download the full anonymized sample report</a> : <a href={`mailto:${EMAIL}?subject=sample%20report`}>email us for the full anonymized sample report</a>}.</p>
+      <p class="lede">the full study behind the cutaway above: a white roof coating on an existing bank branch, against four alternatives. swipe through eight of its 15 pages.</p>
+      <SampleReport />
 
       <StudyDatasheet caption="project study · datasheet" rows={datasheet} />
       <p class="program">supporting several active bids each quarter? ask about a quarterly retainer scoped to your pipeline.</p>
@@ -329,9 +298,10 @@ const tools = ['rhino / grasshopper', 'ladybug tools', 'energyplus', 'radiance',
       <div class="close-grid">
         <div>
           <p class="kicker">start a study</p>
-          <h2>send the project. get a fixed quote in one business day.</h2>
+          <h2>send the project. get a fixed quote.</h2>
+          <PriceLine class="close-sub" />
           <ol class="next">
-            <li><span>01</span><span>send the drawings you have, your product data and the performance question.</span></li>
+            <li><span>01</span><span>tell us the product and the timing, then send the drawings you have and your product data.</span></li>
             <li><span>02</span><span>we review the scope and reply within one business day with a fixed price and a schedule. <span class="caps-in">NDA</span> first, on request.</span></li>
             <li><span>03</span><span>your checked, client-ready report arrives, typically in 5 business days.</span></li>
           </ol>
@@ -344,47 +314,7 @@ const tools = ['rhino / grasshopper', 'ladybug tools', 'energyplus', 'radiance',
           </ul>
         </div>
 
-        <div class="form-col">
-          <div class="sent" id="study-sent" hidden tabindex="-1">
-            <p class="kicker">received</p>
-            <h3>thanks. we will review your project and reply within one business day.</h3>
-          </div>
-
-          <form class="study-form" action={FORMSPREE_ENDPOINT} method="POST" data-ajax data-sent="study-sent" data-lead-type="manufacturer">
-            <div class="field">
-              <label for="m-name">name</label>
-              <input id="m-name" name="name" type="text" required autocomplete="name" />
-            </div>
-            <div class="field">
-              <label for="m-company">company</label>
-              <input id="m-company" name="company" type="text" required autocomplete="organization" />
-            </div>
-            <div class="field full">
-              <label for="m-email">work email</label>
-              <input id="m-email" name="email" type="email" required autocomplete="email" />
-            </div>
-            <div class="field full">
-              <label for="m-project">project and performance question</label>
-              <textarea id="m-project" name="project" rows="4" required placeholder="city or climate, product specs, and what the design team or owner needs to see"></textarea>
-            </div>
-            <div class="field full">
-              <label for="m-files">link to drawings <span class="opt">(optional)</span></label>
-              <input id="m-files" name="files" type="url" placeholder="https://" />
-            </div>
-
-            <input type="hidden" name="_subject" value="entropica-lab.com · manufacturer study request" />
-            <div class="honeypot" aria-hidden="true">
-              <label>do not fill this field</label>
-              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <p class="form-error" data-form-error hidden role="alert">
-              the message didn't go through. write to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-            </p>
-
-            <button type="submit" class="btn amber">send for quote <span class="arrow-tail" aria-hidden="true"></span></button>
-          </form>
-        </div>
+        <IntakeFlow page="specification-studies" preset="product" />
       </div>
     </div>
   </section>
@@ -395,8 +325,6 @@ const tools = ['rhino / grasshopper', 'ladybug tools', 'energyplus', 'radiance',
 </BaseLayout>
 
 <script>
-  import '../../scripts/ajax-form';
-
   // the sticky button shows once the hero is gone, and hides at the form.
   const sticky = document.querySelector<HTMLElement>('[data-sticky]');
   const hero = document.getElementById('hero');

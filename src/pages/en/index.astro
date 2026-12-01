@@ -30,6 +30,7 @@ import ResultCards from '../../components/ResultCards.astro';
 import StudyDatasheet from '../../components/StudyDatasheet.astro';
 import WhoDoesTheWork from '../../components/WhoDoesTheWork.astro';
 import IntakeFlow from '../../components/IntakeFlow.astro';
+import PriceLine from '../../components/PriceLine.astro';
 import { results, SCALING } from '../../data/studies';
 import { business } from '../../data/business';
 import '../../styles/study-page.css';
@@ -89,7 +90,7 @@ const datasheet = [
   { k: 'you receive', v: ['results spreadsheet · charts at final size · method note · the result in one sentence', 'the same, per project, in your format'] },
   { k: 'turnaround', v: ['typically 5 business days', 'agreed per project'] },
   { k: 'scope', v: ['one building · one question · up to three options against one baseline', 'agreed per project'] },
-  { k: 'price', v: ['from USD 1,000 for a one-question study · fixed-fee quote', 'fixed fee per block'] },
+  { k: 'price', v: ['from USD 1,000 · fixed quote in one business day', 'fixed fee per block'] },
   { k: 'white-label', v: ['yes, on request', 'yes, on request'] },
   { k: 'confidentiality', v: ['NDA on request · models stay with entrópica and are never reused', 'the same'] },
   { k: 'reviewed by', v: ['josé barría, founder and lead modeler', 'josé barría, founder and lead modeler'] },
@@ -108,7 +109,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
 
 <BaseLayout
   title="energy simulation studies for design teams and manufacturers · entrópica"
-  description="energy, daylight and comfort studies on your actual building, for consultancies, architects and building-product manufacturers. built and checked by a person. fixed quote in one business day, from USD 1,000."
+  description="energy, daylight and comfort studies on your actual building, for consultancies, architects and building-product manufacturers. built and checked by a person. from USD 1,000. fixed quote in one business day."
   locale={locale}
   ogImage="/og-modeling-support.jpg"
 >
@@ -141,7 +142,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
           <li>modeled and checked by a person</li>
           <li>white-label on request</li>
           <li><span><span class="caps">NDA</span> before you send files</span></li>
-          <li>fixed fee, typically 5 business days</li>
+          <li><span>from <span class="caps">USD</span> 1,000 · typically 5 business days</span></li>
         </ul>
       </div>
       <TowerSheet />
@@ -172,7 +173,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
           <a class="door-link" href="/en/specification-studies/">see specification studies →</a>
         </article>
       </div>
-      <p class="doors-note">both: from <span class="caps-in">USD</span> 1,000 · fixed quote in one business day · typically 5 business days</p>
+      <PriceLine class="doors-note" />
     </div>
   </section>
 
@@ -306,7 +307,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
         <div>
           <p class="kicker">start a project</p>
           <h2>send the project, or just the question.</h2>
-          <p class="close-sub">for a project, a fixed quote in one business day.</p>
+          <PriceLine class="close-sub" />
           <ol class="next">
             <li><span>01</span><span>send the drawings you have, the question and the deadline.</span></li>
             <li><span>02</span><span>we review the scope and send a fixed price and a schedule. <span class="caps-in">NDA</span> first, if needed.</span></li>
@@ -350,8 +351,6 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   .door p { font-size: 15px; line-height: 1.6; color: var(--mute-on-paper); margin: 0 0 22px; }
   .door-link { margin-top: auto; align-self: flex-start; font-size: 15px; color: var(--ink-on-paper); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
   .door-link:hover { color: var(--amber); }
-  .doors-note { margin: 24px 0 0; font-size: 14px; color: var(--mute-on-paper); }
-  .doors-note :global(.caps-in) { text-transform: none; }
   @media (max-width: 760px) { .doors { grid-template-columns: minmax(0, 1fr); } }
 
   .ask-first { margin: -8px 0 28px; font-size: 14px; }
@@ -384,7 +383,6 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   .more a { color: var(--ink-on-paper); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
   .more a:hover { color: var(--amber); }
 
-  .close-sub { margin: -8px 0 24px; font-size: 16px; color: var(--mute-on-paper); }
 
   @media (max-width: 900px) {
     .job { grid-template-columns: 1fr; gap: 48px; }
