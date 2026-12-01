@@ -124,23 +124,56 @@ body .eyebrow.proof {
   height: 14px;
   width: auto;
 }
-.site-header nav.primary {
-  display: flex;
-  justify-content: center;
-  gap: 28px;
-  font-size: 13px;
-  font-weight: 400;
-}
-.site-header nav.primary a {
+.site-header nav.primary { font-size: 13px; font-weight: 400; }
+.site-header .nav-list { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 28px; }
+.site-header .nav-item { position: relative; display: flex; align-items: center; gap: 2px; }
+.site-header .nav-item > a {
   color: var(--ink-on-paper);
-  position: relative;
   padding: 4px 0;
   border-bottom: 1px solid transparent;
   transition: border-color 0.15s;
 }
-.site-header nav.primary a:hover,
-.site-header nav.primary a[aria-current='page'] {
-  border-bottom-color: var(--amber);
+.site-header .nav-item > a:hover,
+.site-header .nav-item > a[aria-current='page'] { border-bottom-color: var(--amber); }
+.site-header .nav-toggle {
+  width: 22px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; color: var(--mute-on-paper);
+}
+.site-header .nav-chev {
+  width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform 0.15s;
+}
+.site-header .nav-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+/* the panel: hover on a mouse, focus from the keyboard, .open from a tap */
+.site-header .nav-panel {
+  position: absolute; top: 100%; left: -18px; z-index: 60; min-width: 260px;
+  padding-top: 14px;
+  visibility: hidden; opacity: 0; transform: translateY(-4px);
+  transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s;
+}
+.site-header .nav-panel ul {
+  list-style: none; margin: 0; padding: 10px 0;
+  background: var(--paper); border: 1px solid var(--line-on-paper);
+  box-shadow: 0 18px 40px -24px rgba(28, 28, 28, 0.35);
+}
+.site-header .nav-panel a {
+  display: block; padding: 8px 18px; color: var(--ink-on-paper); text-transform: lowercase; white-space: nowrap;
+}
+.site-header .nav-panel a:hover, .site-header .nav-panel a:focus-visible { background: var(--sand, #e3ddd0); outline: none; }
+.site-header .nav-panel .nav-all a { color: var(--mute-on-paper); border-top: 1px solid var(--line-on-paper); margin-top: 6px; padding-top: 12px; }
+@media (hover: hover) {
+  .site-header .nav-item.has-panel:hover .nav-panel { visibility: visible; opacity: 1; transform: none; transition: opacity 0.15s, transform 0.15s; }
+  .site-header .nav-item.has-panel:hover .nav-chev { transform: translateY(1px) rotate(225deg); }
+}
+.site-header .nav-item.has-panel:focus-within .nav-panel,
+.site-header .nav-item.open .nav-panel { visibility: visible; opacity: 1; transform: none; transition: opacity 0.15s, transform 0.15s; }
+.site-header .nav-item.open .nav-chev { transform: translateY(1px) rotate(225deg); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .nav-panel { transition: none !important; transform: none; }
 }
 .site-header .lang-toggle {
   display: flex;
@@ -184,11 +217,16 @@ body .eyebrow.proof {
   .site-header nav.primary {
     grid-column: 1 / -1;
     grid-row: 2;
-    justify-content: flex-start;
-    /* six items since 2026-11-30: two tight rows on a phone, all visible */
-    gap: 2px 18px;
-    flex-wrap: wrap;
   }
+  /* six items: two tight rows on a phone, all visible. a panel opens full
+     width under the header (the items are not positioned here). */
+  .site-header .inner { position: relative; }
+  .site-header .nav-list { justify-content: flex-start; gap: 2px 14px; flex-wrap: wrap; }
+  .site-header .nav-item { position: static; }
+  .site-header .nav-toggle { width: 30px; height: 36px; }
+  .site-header .nav-panel { left: 0; right: 0; min-width: 0; padding-top: 0; }
+  .site-header .nav-panel ul { border-left: 0; border-right: 0; max-height: 60vh; overflow-y: auto; }
+  .site-header .nav-panel a { white-space: normal; padding: 10px var(--site-pad-x); }
 }
 
 /* ------------------------------------------------------------

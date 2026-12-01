@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import { tr, localized } from '../i18n/utils';
 import type { Locale } from '../i18n/strings';
 
@@ -7,28 +8,46 @@ interface Props {
   pathname: string;
 }
 const { locale, pathname } = Astro.props;
-// english-only site: chrome links and labels are always english, also on the
-// two spanish panamá tools that stay live.
+// english-only site: chrome links and labels are always english.
 const t = tr('en');
 
-// 2026-11-24: modeling support became the home page, so it left the menu
-// (the logo goes home) and the faq came back.
-const navItems = [
-  { key: 'nav.work' as const, path: '/projects' },
-  // manufacturers: a band on the home page since the specification studies
-  // page was retired (jose, 2026-11-30).
-  { key: 'nav.manufacturers' as const, path: '/#manufacturers', href: '/en/#manufacturers' },
-  { key: 'nav.journal' as const, path: '/blog' },
-  { key: 'nav.about' as const, path: '/about' },
-  { key: 'nav.faq' as const, path: '/faq' },
-  { key: 'nav.contact' as const, path: '/contact' },
+// 2026-12-01 (jose): no manufacturers tab. hovering, focusing or tapping a
+// menu item opens a panel with what is inside it: "studies" lists the home
+// page sections, "work" the studies, "resources" the posts. the panels are
+// built from the collections, so a new study or post shows up on its own.
+const studies = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !!data.study))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .map((p) => ({ label: p.data.title, href: `/en/projects/${p.data.slug}/` }));
+const posts = (await getCollection('blog', ({ data }) => data.locale === 'en' && !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((p) => ({ label: p.data.title.replace(/\.$/, ''), href: `/en/blog/${p.data.slug}/` }));
+
+type Item = { label: string; href: string };
+const homeSections: Item[] = [
+  { label: 'the same glass, two ways', href: '/en/#judgment' },
+  { label: 'one building, four answers', href: '/en/#cutaway' },
+  { label: 'sample report', href: '/en/#sample-report' },
+  { label: 'who it’s for', href: '/en/#who' },
+  { label: 'for manufacturers', href: '/en/#manufacturers' },
+  { label: 'how it works', href: '/en/#how' },
+  { label: 'who leads the work', href: '/en/#lead' },
+  { label: 'the offer', href: '/en/#start' },
+];
+
+const navItems: { key: Parameters<typeof t>[0]; path: string; panel?: Item[]; all?: string }[] = [
+  { key: 'nav.studies', path: '/', panel: homeSections },
+  { key: 'nav.work', path: '/projects', panel: studies, all: 'all studies' },
+  { key: 'nav.journal', path: '/blog', panel: posts, all: 'all posts' },
+  { key: 'nav.about', path: '/about' },
+  { key: 'nav.faq', path: '/faq' },
+  { key: 'nav.contact', path: '/contact' },
 ];
 
 const isActive = (path: string): boolean => {
   const here = pathname.endsWith('/') && pathname !== '/' ? pathname.slice(0, -1) : pathname;
   const target = localized(path, 'en').replace(/\/$/, '');
-  if (target === '/' || target === `/${locale}`) {
-    return here === target;
+  if (target === '' || target === '/' || target === `/${locale}`) {
+    return here === '/en' || here === '';
   }
   return here === target || here.startsWith(`${target}/`);
 };
@@ -40,11 +59,51 @@ const isActive = (path: string): boolean => {
       <img src="/entropica-dark.png" alt="entrópica" width="200" height="56" />
     </a>
     <nav class="primary" aria-label="primary">
-      {navItems.map((item) => (
-        <a href={item.href ?? localized(item.path, 'en')} aria-current={isActive(item.path) ? 'page' : undefined}>
-          {t(item.key)}
-        </a>
-      ))}
+      <ul class="nav-list">
+        {navItems.map((item, i) => (
+          <li class:list={['nav-item', { 'has-panel': !!item.panel }]} data-nav-item>
+            <a href={localized(item.path, 'en')} aria-current={isActive(item.path) ? 'page' : undefined}>{t(item.key)}</a>
+            {item.panel && (
+              <>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls={`nav-panel-${i}`} data-nav-toggle>
+                  <span class="visually-hidden">{t(item.key)}: show the list</span>
+                  <span aria-hidden="true" class="nav-chev"></span>
+                </button>
+                <div class="nav-panel" id={`nav-panel-${i}`}>
+                  <ul>
+                    {item.panel.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+                    {item.all && <li class="nav-all"><a href={localized(item.path, 'en')}>{item.all} →</a></li>}
+                  </ul>
+                </div>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
     </nav>
   </div>
 </header>
+
+<script>
+  // tap or keyboard: the chevron opens one panel at a time. hover opens it on
+  // a mouse (css). escape or a click outside closes it; so does picking a link.
+  const items = [...document.querySelectorAll<HTMLElement>('[data-nav-item]')];
+  const closeAll = (except?: HTMLElement) => items.forEach((it) => {
+    if (it === except) return;
+    it.classList.remove('open');
+    it.querySelector('[data-nav-toggle]')?.setAttribute('aria-expanded', 'false');
+  });
+  items.forEach((it) => {
+    const btn = it.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const open = !it.classList.contains('open');
+      closeAll(it);
+      it.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    it.querySelectorAll('.nav-panel a').forEach((a) => a.addEventListener('click', () => closeAll()));
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('[data-nav-item]')) closeAll(); });
+</script>

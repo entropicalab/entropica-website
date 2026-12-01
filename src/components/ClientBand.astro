@@ -5,7 +5,7 @@
 // `logo: '/clients/<file>.svg'` and it replaces the name. list from jose,
 // 2026-11-18. saint-gobain goes in only after their legal team clears it.
 
-interface Client { name: string; place: string; logo?: string }
+interface Client { name: string; place: string; logo?: string; lang?: string }
 
 const clients: Client[] = [
   { name: 'labhaus studio', place: 'panamá' },
@@ -13,7 +13,7 @@ const clients: Client[] = [
   { name: 'george moreno & partners', place: 'panamá' },
   { name: 'rancho grande', place: 'méxico' },
   { name: 'sousa design architects', place: 'USA' },
-  { name: 'wirtschaftsuniversität wien', place: 'austria' },
+  { name: 'wirtschaftsuniversität wien', place: 'austria', lang: 'de' },
   { name: 'SoBa design', place: 'china' },
 ];
 
@@ -25,7 +25,7 @@ const { label = 'building simulations for' } = Astro.props;
   <ul class="cl-row">
     {clients.map((c) => (
       <li>
-        {c.logo ? <img src={c.logo} alt={c.name} /> : <span class="cl-name">{c.name}</span>}
+        {c.logo ? <img src={c.logo} alt={c.name} /> : <span class="cl-name" lang={c.lang}>{c.name}</span>}
         <span class="cl-place">{c.place}</span>
       </li>
     ))}
@@ -33,16 +33,15 @@ const { label = 'building simulations for' } = Astro.props;
 </div>
 
 <style>
-  .clients { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 32px; }
-  .cl-k { margin: 0; padding-top: 4px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute-on-paper); white-space: nowrap; }
+  .clients { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cl-k { margin: 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute-on-paper); white-space: nowrap; }
   .cl-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 18px 24px; }
   .cl-row li { display: flex; flex-direction: column; gap: 3px; }
-  .cl-name { font-size: 15px; line-height: 1.3; color: var(--ink-on-paper); text-transform: none; letter-spacing: -0.005em; }
+  .cl-name { display: block; overflow-wrap: break-word; hyphens: auto; font-size: 15px; line-height: 1.3; color: var(--ink-on-paper); text-transform: none; letter-spacing: -0.005em; }
   .cl-place { text-transform: none; font-size: 11px; color: var(--mute-on-paper-2); }
   .cl-row img { height: 24px; width: auto; max-width: 100%; display: block; filter: grayscale(1) brightness(0); }
   @media (max-width: 1180px) { .cl-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    .clients { grid-template-columns: 1fr; gap: 14px; }
     .cl-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
