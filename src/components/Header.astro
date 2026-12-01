@@ -15,8 +15,9 @@ const t = tr('en');
 // (the logo goes home) and the faq came back.
 const navItems = [
   { key: 'nav.work' as const, path: '/projects' },
-  // the second door (#tasks/261130): the specification studies page.
-  { key: 'nav.manufacturers' as const, path: '/specification-studies', href: '/en/specification-studies/' },
+  // manufacturers: a band on the home page since the specification studies
+  // page was retired (jose, 2026-11-30).
+  { key: 'nav.manufacturers' as const, path: '/#manufacturers', href: '/en/#manufacturers' },
   { key: 'nav.journal' as const, path: '/blog' },
   { key: 'nav.about' as const, path: '/about' },
   { key: 'nav.faq' as const, path: '/faq' },

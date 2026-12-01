@@ -16,7 +16,13 @@
 // numbers only from src/data/studies.ts. never "engineering" or "signed off"
 // for our own work (claim rules). models never leave entrópica.
 //
-// manufacturers: the second door links to /en/specification-studies/ (jose, 2026-11-30). the service is sold without naming any past manufacturer client; that needs written clearance.
+// 2026-11-30 (jose): /en/specification-studies/ is retired and this page
+// absorbs its tone and proof: the judgment section, the cutaway, the same
+// glass measured two ways, the sample report and a manufacturers band
+// (#manufacturers). the old url forwards there. the capacity pitch ("takes
+// the peak", "while you hire") is dropped. rep, live-bid and or-equal
+// language lives in the manufacturers band only. the service is sold without
+// naming any past manufacturer client; that needs written clearance.
 // hard rules (#tasks/261130 two doors): never saint-gobain, certainteed,
 // sageglass, "a global glazing manufacturer", medford, john wayne, orange
 // county, nevada, collin college, or any project done for a manufacturer.
@@ -27,19 +33,22 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ClientBand from '../../components/ClientBand.astro';
 import TowerSheet from '../../components/TowerSheet.astro';
 import ResultCards from '../../components/ResultCards.astro';
+import ProductCutaway from '../../components/ProductCutaway.astro';
+import SampleReport from '../../components/SampleReport.astro';
 import StudyDatasheet from '../../components/StudyDatasheet.astro';
 import WhoDoesTheWork from '../../components/WhoDoesTheWork.astro';
 import IntakeFlow from '../../components/IntakeFlow.astro';
 import PriceLine from '../../components/PriceLine.astro';
-import { results, SCALING } from '../../data/studies';
+import { results, SCALING, COMFORT } from '../../data/studies';
 import { business } from '../../data/business';
 import '../../styles/study-page.css';
 
 const locale = 'en' as const;
 const EMAIL = 'info@entropica-lab.com';
 
-// three buyers, in the spec's order: consultancies lead.
-const lanes = [
+// four kinds of client: consultancies lead, manufacturers last (their
+// band is #manufacturers, lower on the page).
+const lanes: { who: string; h: string; p: string; href?: string }[] = [
   {
     who: 'energy and sustainability consultancies',
     h: 'overflow and white-label modeling.',
@@ -55,6 +64,32 @@ const lanes = [
     h: 'answers while the design can still change.',
     p: 'we run massing, window-to-wall ratio, shading, daylight analysis and thermal comfort studies during concept and schematic design, so you have numbers while the options are still open.',
   },
+  {
+    who: 'building-product manufacturers',
+    h: 'what your product saves in a real building.',
+    p: 'your product against the usual alternative, on your client’s actual project, in its local climate.',
+    href: '#manufacturers',
+  },
+];
+
+// the judgment section (from the retired specification studies page).
+const why = [
+  { n: 'what it is', h: 'a performance study on your actual building.', p: 'we model the real geometry, the local climate and the exact properties of each option, then isolate the metric the decision turns on.' },
+  { n: 'why it helps', h: 'generic numbers are easy to cut. project numbers are not.', p: 'a rule of thumb or a catalog value loses in value engineering. a number from your own building, against a fair baseline, gives the design team a reason to keep what it designed.' },
+  { n: 'why us', h: 'judgment on every model.', p: 'a simulation is only as credible as its assumptions. we build a fair baseline, isolate the real effect of each option, and check the numbers before a skeptical reviewer sees them. every study is reviewed by the lead modeler and written in plain language.' },
+];
+
+// the same glass, two metrics (tor_cases.csv G3 / G6; was on the
+// specification studies page). check the export before changing a value.
+const metrics = [
+  { k: 'cooling electricity', unit: 'kWh/m² of floor a year', u: ' kWh/m²', a: 71.4, b: 66.8, change: '−6.5%' },
+  { k: 'overheated working hours, 1 m from the glass', unit: 'share of working hours', u: '%', a: 29.4, b: 17.5, change: '−40%' },
+];
+
+// manufacturers band: what they send and get (the old page's datasheet, short).
+const mfr = [
+  { k: 'you send', v: 'a plan set, an elevation or an early massing sketch · your product cut sheet · the baseline or metric to beat' },
+  { k: 'you receive', v: 'a client-ready PDF report · slide-ready charts · the results spreadsheet · a one-sentence sales takeaway' },
 ];
 
 // what a study can model. the dd text is not lowercased (study-page.css),
@@ -128,7 +163,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
         </p>
         <div class="ctas">
           <a class="btn amber" href="#start">send a project <span class="arrow-tail" aria-hidden="true"></span></a>
-          <a class="btn ghost" href="#results">see sample results</a>
+          <a class="btn ghost" href="#sample-report">see a sample report</a>
         </div>
         <p class="ask-first"><a href="#start">not ready to send files? ask a question first →</a></p>
         <!-- credential line. a client credential goes in front of this
@@ -154,56 +189,44 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
     <div class="site-wrap"><ClientBand /></div>
   </section>
 
-  <!-- 2a · two doors (#tasks/261130): equal weight, one study, two clients -->
-  <section class="band">
-    <div class="site-wrap">
-      <p class="kicker">two ways to work with us</p>
-      <h2>one kind of study. two kinds of client.</h2>
-      <div class="doors">
-        <article class="door">
-          <span class="three-n">design teams and consultancies</span>
-          <h3 class="h3">a question about your building.</h3>
-          <p>which glass, which shading, which system uses less energy. answered on your actual project, in your report format, under your name if you want it.</p>
-          <a class="door-link" href="#start">send a project →</a>
-        </article>
-        <article class="door">
-          <span class="three-n">building-product manufacturers</span>
-          <h3 class="h3">what your product saves in a real building.</h3>
-          <p>your product against the usual alternative, on your client’s actual project, in its local climate. numbers your sales team can use on a live bid.</p>
-          <a class="door-link" href="/en/specification-studies/">see specification studies →</a>
-        </article>
-      </div>
-      <PriceLine class="doors-note" />
-    </div>
-  </section>
-
-  <!-- 3 · the problem -->
+  <!-- 3 · why it matters: judgment, not capacity -->
   <section class="core">
     <div class="site-wrap">
       <p class="core-p">
-        a good modeler is hard to hire and hard to keep busy. when three projects
-        land in the same month, the models wait or the checks get skipped.
-      </p>
-      <p class="core-p core-2">
-        entrópica <b>takes the peak</b>. you pay per study, not for a modeler between projects.
-      </p>
-      <p class="core-hook">
-        hiring an energy modeler? <a href="#start">entrópica covers your projects</a> while you hire.
+        software still leaves your team doing the modeling. entrópica is a
+        <b>done-for-you simulation service</b>: you send the drawings and the
+        question, and an experienced modeler builds, runs, checks and explains
+        the simulation.
       </p>
     </div>
   </section>
 
-  <!-- 4 · three kinds of practice -->
   <section class="band">
     <div class="site-wrap">
-      <p class="kicker">who we work with</p>
-      <h2>simulation studies for three kinds of practice.</h2>
       <ol class="three">
+        {why.map((w) => (
+          <li>
+            <span class="three-n">{w.n}</span>
+            <h2 class="h3">{w.h}</h2>
+            <p>{w.p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 · four kinds of client -->
+  <section class="band tint">
+    <div class="site-wrap">
+      <p class="kicker">who we work with</p>
+      <h2>simulation studies for four kinds of client.</h2>
+      <ol class="three four">
         {lanes.map((l) => (
           <li>
             <span class="three-n">for {l.who}</span>
             <h3 class="h3">{l.h}</h3>
             <p set:html={caps(l.p)} />
+            {l.href && <a class="lane-link" href={l.href}>for manufacturers →</a>}
           </li>
         ))}
       </ol>
@@ -215,7 +238,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   </section>
 
   <!-- 5 · what a study can model -->
-  <section class="band tint">
+  <section class="band">
     <div class="site-wrap">
       <p class="kicker">what a study can model</p>
       <h2>the simulations and metrics we deliver.</h2>
@@ -235,7 +258,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   </section>
 
   <!-- 6 · how a job works, and how every study is checked -->
-  <section class="band">
+  <section class="band tint">
     <div class="site-wrap">
       <div class="job">
         <div>
@@ -246,6 +269,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
               <li><span>0{i + 1}</span><span><b>{s.b}</b> <span set:html={caps(s.t)} /></span></li>
             ))}
           </ol>
+          <p class="no-problem">you don’t need an energyplus file, a <span class="caps">BIM</span> model or a long questionnaire. send whatever is already in your inbox.</p>
           <div class="tz">
             <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
             <p>
@@ -261,6 +285,56 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- 6a · one study, up close: the bank branch cutaway -->
+  <section class="band cutaway">
+    <div class="site-wrap">
+      <p class="kicker">one study, up close</p>
+      <h2>one building. four envelope decisions. four answers.</h2>
+      <p class="lede">for each one: the question the design team asks, the number, and when the number holds.</p>
+      <ProductCutaway />
+    </div>
+  </section>
+
+  <!-- 6b · why human judgment matters: the same glass, measured two ways -->
+  <section class="band dark">
+    <div class="site-wrap">
+      <p class="kicker">why human judgment matters</p>
+      <h2>the same glass, measured two ways.</h2>
+      <div class="why-grid">
+        <p class="why-p">
+          automated tools and <span class="caps">AI</span> wrappers produce energy numbers in seconds.
+          the real risk is a model that looks plausible on paper and falls apart under
+          review: an unfair baseline, sloppy zoning assumptions, or a metric that
+          misses the point.
+        </p>
+        <p class="why-p">
+          half the job is finding the metric that shows what a design choice is
+          worth. here is one glazing comparison from our sample tower:
+        </p>
+      </div>
+      <div class="metrics">
+        {metrics.map((m) => (
+          <div class="metric">
+            <div class="m-change">{m.change}</div>
+            <div class="m-k">{m.k}</div>
+            <div class="pair">
+              <div class="brow calor"><span class="bl">double reflective</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">{m.a}{m.u}</span></div>
+              <div class="brow calor b"><span class="bl">electrochromic</span><span class="btrack"><i style={`width:${(m.b / m.a) * 100}%`}></i></span><span class="bv">{m.b}{m.u}</span></div>
+            </div>
+            <div class="m-unit">{m.unit}</div>
+          </div>
+        ))}
+      </div>
+      <p class="dark-p">
+        whole-building energy alone would undersell this glass. comfort at the
+        perimeter tells the real story, and gives the design team a concrete
+        reason to keep it.
+      </p>
+      <p class="dark-fine">sample study: a 30-floor office tower in a hot-humid climate, energyplus, 8,760 hours. {SCALING}</p>
+      <p class="dark-fine">{COMFORT}</p>
     </div>
   </section>
 
@@ -281,8 +355,47 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
     </div>
   </section>
 
+  <!-- 7a · the sample report: swipe, then email for the PDF -->
+  <section class="band" id="sample-report">
+    <div class="site-wrap">
+      <p class="kicker">sample report</p>
+      <h2>a report your team can put its name on.</h2>
+      <p class="lede">the full study behind the cutaway above: a white roof coating on an existing bank branch, against four alternatives. swipe through eight of its 15 pages.</p>
+      <SampleReport />
+    </div>
+  </section>
+
+  <!-- 7b · for building-product manufacturers (was /en/specification-studies/) -->
+  <section class="band dark mfr" id="manufacturers">
+    <div class="site-wrap">
+      <p class="kicker">for building-product manufacturers</p>
+      <h2>numbers that win the specification.</h2>
+      <div class="why-grid">
+        <p class="why-p">
+          generic catalog specs are easy to substitute. project-specific physics are
+          not. we model your product on your client’s actual building, in its local
+          climate, against the usual alternative.
+        </p>
+        <p class="why-p">
+          your rep gets numbers for a live bid, and the architects and engineers get
+          a reason to push back on cheaper “or-equal” swaps in value engineering.
+        </p>
+      </div>
+      <dl class="mfr-list">
+        {mfr.map((r) => (
+          <div><dt>{r.k}</dt><dd set:html={r.v.replace(/\bPDF\b/, '<span class="caps-in">PDF</span>')} /></div>
+        ))}
+      </dl>
+      <PriceLine class="mfr-price" />
+      <div class="mfr-cta">
+        <a class="btn amber" href="#start" data-intake-need="product">start a product study <span class="arrow-tail" aria-hidden="true"></span></a>
+        <p>supporting several active bids each quarter? ask about a quarterly retainer scoped to your pipeline.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 8 · who does the work -->
-  <section class="band">
+  <section class="band tint">
     <div class="site-wrap">
       <p class="kicker">who leads the work</p>
       <h2>the lead modeler is on every call.</h2>
@@ -291,7 +404,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   </section>
 
   <!-- 9 · the offer -->
-  <section class="band tint">
+  <section class="band">
     <div class="site-wrap">
       <p class="kicker">the offer</p>
       <h2>one study, or a block of them.</h2>
@@ -345,22 +458,25 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
 </script>
 
 <style>
-  .doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .door { background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 26px; display: flex; flex-direction: column; }
-  .door .h3 { font-size: clamp(19px, 1.7vw, 23px); margin: 0 0 14px; }
-  .door p { font-size: 15px; line-height: 1.6; color: var(--mute-on-paper); margin: 0 0 22px; }
-  .door-link { margin-top: auto; align-self: flex-start; font-size: 15px; color: var(--ink-on-paper); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-  .door-link:hover { color: var(--amber); }
-  @media (max-width: 760px) { .doors { grid-template-columns: minmax(0, 1fr); } }
+  .three.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+  .three.four li { display: flex; flex-direction: column; }
+  .lane-link { margin-top: 16px; align-self: flex-start; font-size: 15px; color: var(--ink-on-paper); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .lane-link:hover { color: var(--amber); }
+
+  .mfr { scroll-margin-top: 80px; }
+  .mfr-list { margin: 36px 0 0; max-width: 960px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .mfr-list > div { display: grid; grid-template-columns: 11em 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .mfr-list dt { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); padding-top: 3px; }
+  .mfr-list dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text); }
+  .mfr-list :global(.caps-in) { text-transform: none; }
+  .mfr :global(.mfr-price) { margin: 24px 0 0; font-size: 15px; color: var(--amber); }
+  .mfr-cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .mfr-cta p { margin: 0; font-size: 14px; color: var(--mute); max-width: 48ch; }
 
   .ask-first { margin: -8px 0 28px; font-size: 14px; }
   .ask-first a { color: var(--ink-on-paper); border-bottom: 1px solid var(--line-on-paper-2); padding-bottom: 1px; }
   .ask-first a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 
-  .core-2 { margin-top: 18px; }
-  .core-hook { margin: 28px 0 0; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; color: var(--text); }
-  .core-hook a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
-  .core-hook a:hover { text-decoration-thickness: 2px; }
   .lbt { margin: 40px 0 0; padding: 16px 20px; border: 1px dashed var(--line-on-paper-2); font-size: 15px; line-height: 1.55; color: var(--ink-on-paper); max-width: 80ch; }
   .three :global(.caps-in), .scope :global(.caps-in), .steps4 :global(.caps-in) { text-transform: none; }
 
@@ -372,6 +488,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
 
   .job { display: grid; grid-template-columns: 1.3fr 1fr; gap: 72px; align-items: start; }
   .steps4 { max-width: 56ch; }
+  .job .no-problem { margin: 22px 0 0; max-width: 56ch; }
   .steps4 b { font-weight: 500; }
   .qa { background: var(--ink); color: var(--text); padding: 32px; }
   .qa .kicker { color: var(--amber); }
@@ -384,7 +501,9 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   .more a:hover { color: var(--amber); }
 
 
+  @media (max-width: 1100px) { .three.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } }
   @media (max-width: 900px) {
+    .mfr-list > div { grid-template-columns: 1fr; gap: 4px; }
     .job { grid-template-columns: 1fr; gap: 48px; }
     .scope > div { grid-template-columns: 1fr; gap: 4px; }
   }

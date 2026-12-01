@@ -70,8 +70,10 @@ export default defineConfig({
     '/resources/los-cerros': '/en/blog/',
     '/living-facade-elements': '/en/blog/living-facade-elements/',
     '/projects/ministerio-pblico': '/en/projects/ministerio-publico/',
-    // the manufacturer page was renamed; outbound emails may carry the old link
-    '/en/manufacturers': '/en/specification-studies/',
+    // the manufacturer page was renamed, then retired into the home page
+    // (2026-11-30); outbound emails may carry the old links.
+    // /en/specification-studies/ is a hand-made forward (keeps #fragments).
+    '/en/manufacturers': '/en/#manufacturers',
   },
   integrations: [
     mdx(),
@@ -81,6 +83,7 @@ export default defineConfig({
         new URL(page).pathname.startsWith('/en/') &&
         !page.includes('/en/modeling-support/') &&
         !page.includes('/en/manufacturers') &&
+        !page.includes('/en/specification-studies/') &&
         !page.includes('/tools/cost-calculator') &&
         !page.includes('/recursos/permisos-panama') &&
         !page.includes('/en/architecture/') &&

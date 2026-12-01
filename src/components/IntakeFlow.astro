@@ -12,7 +12,7 @@
 // speaks as entrópica or "we"; josé is named only with his credentials; never
 // "our team", "our modelers" or a headcount.
 interface Props {
-  page: 'home' | 'contact' | 'specification-studies';
+  page: 'home' | 'contact';
   // a need key ('project', 'capacity', 'product', 'other') to answer step 1
   // in advance: the flow opens on step 2, and "back" can still change it.
   preset?: string;
@@ -222,6 +222,17 @@ const caps = (t: string) => t.replace(/\b(LEED|NDA)\b/g, '<span class="caps-in">
     });
 
     show(false);
+
+    // a link elsewhere on the page with data-intake-need="<key>" answers
+    // step 1 for the visitor (e.g. "start a product study" on home).
+    document.querySelectorAll<HTMLAnchorElement>('[data-intake-need]').forEach((a) => {
+      a.addEventListener('click', () => {
+        const input = form.querySelector<HTMLInputElement>(`input[name="need"][data-key="${a.dataset.intakeNeed}"]`);
+        if (!input) return;
+        n = 1;
+        choose(input);
+      });
+    });
   });
 </script>
 

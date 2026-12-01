@@ -1,9 +1,10 @@
 /* ============================================================
-   study pages: /en/specification-studies and /en/modeling-support
+   the home page (/en/), the former modeling support page; the
+   specification studies page was retired into it (2026-11-30).
    ------------------------------------------------------------
-   shared by both landing pages and the components they share
-   (TowerSheet, ResultCards, StudyDatasheet, WhoDoesTheWork,
-   StudyFooter). imported only by those two pages, so these
+   shared with its components (TowerSheet, ResultCards,
+   StudyDatasheet, WhoDoesTheWork, ProductCutaway, SampleReport).
+   imported only by the home page, so these
    class names never reach the rest of the site. avoid names
    that clash with entropica.css (row, bar, tile, cover, ...).
    ============================================================ */
@@ -216,8 +217,8 @@ main h3, main .h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; 
 .doors-note { margin: 24px 0 0; font-size: 14px; color: var(--mute-on-paper); }
 .body-p { font-size: 17px; line-height: 1.6; color: var(--mute-on-paper); max-width: 44ch; margin: 0; }
 .direct { list-style: none; padding: 0; margin: 28px 0 0; font-size: 14px; }
-.direct a, .form-error a, .bare-footer a { border-bottom: 1px solid var(--line-on-paper-2); }
-.direct a:hover, .bare-footer a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+.direct a, .form-error a { border-bottom: 1px solid var(--line-on-paper-2); }
+.direct a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 .study-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field.full { grid-column: 1 / -1; }
@@ -245,9 +246,6 @@ main h3, main .h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; 
 .sticky-cta:hover { background: var(--ink-on-paper); color: var(--paper); }
 .sticky-cta[hidden] { display: none; }
 
-.bare-footer { padding: 40px 0 48px; border-top: 1px solid var(--line-on-paper); }
-.bare-footer p { margin: 0 0 10px; font-size: 13px; color: var(--mute-on-paper); }
-.bare-footer .fine { font-size: 11px; color: var(--mute-on-paper-2); margin: 0; }
 
 @media (max-width: 1000px) {
   .results { grid-template-columns: 1fr 1fr; }
