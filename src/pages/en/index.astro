@@ -80,7 +80,7 @@ const checks = [
   { b: 'one fair baseline.', t: 'every result names what it is compared with.' },
   { b: 'inputs written down.', t: 'weather file, schedules, set points and materials go in the method note.' },
   { b: 'physics checks.', t: 'loads, temperatures and hours are checked against what the building can physically do before any chart is made.' },
-  { b: 'one person reviews every study.', t: 'josé barría checks every model and its results before delivery. if a number doesn’t hold up, it doesn’t go out.' },
+  { b: 'the lead modeler reviews every study.', t: 'josé barría checks every model and its results before delivery. if a number doesn’t hold up, it doesn’t go out.' },
 ];
 
 // from USD 1,000 for every study, both doors (jose, 2026-11-30). quotes per job; never publish an hourly rate.
@@ -111,7 +111,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   title="energy simulation studies for design teams and manufacturers · entrópica"
   description="energy, daylight and comfort studies on your actual building, for consultancies, architects and building-product manufacturers. built and checked by a person. from USD 1,000. fixed quote in one business day."
   locale={locale}
-  ogImage="/og-modeling-support.jpg"
+  ogImage="/og-home.jpg"
 >
   <script type="application/ld+json" set:html={JSON.stringify(business('https://entropica-lab.com/en/'))} />
 
@@ -284,8 +284,8 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <!-- 8 · who does the work -->
   <section class="band">
     <div class="site-wrap">
-      <p class="kicker">who does the work</p>
-      <h2>you talk directly to the person behind the numbers.</h2>
+      <p class="kicker">who leads the work</p>
+      <h2>the lead modeler is on every call.</h2>
       <WhoDoesTheWork />
     </div>
   </section>
