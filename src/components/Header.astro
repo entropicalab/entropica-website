@@ -11,11 +11,11 @@ const { locale, pathname } = Astro.props;
 // english-only site: chrome links and labels are always english.
 const t = tr('en');
 
-// 2026-12-01 (jose): no manufacturers tab. hovering, focusing or tapping a
-// menu item opens a panel with what is inside it: "studies" lists the home
-// page sections, "work" the studies, "resources" the posts. the panels are
-// built from the collections, so a new study or post shows up on its own.
-const studies = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !!data.study))
+// 2026-12-02 (jose): the logo is the way home (no "studies" item, no home
+// panel); "work" is called "projects". hovering, focusing or tapping
+// "projects" or "resources" opens a panel with what is inside: the projects
+// and the posts, built from the collections, so new ones show up on their own.
+const projects = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !!data.study))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   .map((p) => ({ label: p.data.title, href: `/en/projects/${p.data.slug}/` }));
 const posts = (await getCollection('blog', ({ data }) => data.locale === 'en' && !data.draft))
@@ -23,20 +23,9 @@ const posts = (await getCollection('blog', ({ data }) => data.locale === 'en' &&
   .map((p) => ({ label: p.data.title.replace(/\.$/, ''), href: `/en/blog/${p.data.slug}/` }));
 
 type Item = { label: string; href: string };
-const homeSections: Item[] = [
-  { label: 'the same glass, two ways', href: '/en/#judgment' },
-  { label: 'one building, four answers', href: '/en/#cutaway' },
-  { label: 'sample report', href: '/en/#sample-report' },
-  { label: 'who it’s for', href: '/en/#who' },
-  { label: 'for manufacturers', href: '/en/#manufacturers' },
-  { label: 'how it works', href: '/en/#how' },
-  { label: 'who leads the work', href: '/en/#lead' },
-  { label: 'the offer', href: '/en/#start' },
-];
 
 const navItems: { key: Parameters<typeof t>[0]; path: string; panel?: Item[]; all?: string }[] = [
-  { key: 'nav.studies', path: '/', panel: homeSections },
-  { key: 'nav.work', path: '/projects', panel: studies, all: 'all studies' },
+  { key: 'nav.work', path: '/projects', panel: projects, all: 'all projects' },
   { key: 'nav.journal', path: '/blog', panel: posts, all: 'all posts' },
   { key: 'nav.about', path: '/about' },
   { key: 'nav.faq', path: '/faq' },

@@ -1,5 +1,5 @@
 ---
-// /en/projects/ · "work". rev 2 pivot (2026-11-23): simulation studies only.
+// /en/projects/ · "projects" (was "work" until 2026-12-02). rev 2 pivot (2026-11-23): simulation studies only.
 // a project is a study when its entry has a `study` block (the data panels
 // ProjectStudy.astro renders). when lotus hall, l34 or okinawa get their
 // reruns, they move here on their own. design-only projects live in the
@@ -14,14 +14,14 @@ const studies = (await getCollection('projects', ({ data }) => data.locale === l
 ---
 
 <BaseLayout
-  title="work · entrópica · building-performance simulation studies"
-  description="simulation studies by entrópica: glass, shading, roofs and comfort, each one checked against one fair baseline."
+  title="projects · entrópica · building-performance simulation"
+  description="projects by entrópica: simulations of glass, shading, roofs and comfort, each one checked against one fair baseline."
   locale={locale}
 >
   <section class="hero">
     <div class="site-wrap">
-      <div class="eyebrow">// the work</div>
-      <h1 class="hero-h">simulation studies.</h1>
+      <div class="eyebrow">// projects</div>
+      <h1 class="hero-h">projects.</h1>
       <p class="hero-lede">
         each one answered a design question with a model, against one fair baseline.
       </p>

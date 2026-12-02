@@ -11,8 +11,7 @@ export const t = {
   en: {
     // nav
     'nav.modeling': 'modeling support',
-    'nav.work': 'work',
-    'nav.studies': 'studies',
+    'nav.work': 'projects',
     'nav.services': 'services',
     'nav.about': 'about',
     'nav.journal': 'resources',
@@ -86,7 +85,6 @@ export const t = {
     // nav
     'nav.modeling': 'modeling support',
     'nav.work': 'proyectos',
-    'nav.studies': 'estudios',
     'nav.services': 'servicios',
     'nav.about': 'nosotros',
     'nav.journal': 'recursos',
