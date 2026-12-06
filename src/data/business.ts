@@ -15,7 +15,7 @@ export function business(url: string) {
     name: 'entrópica',
     legalName: 'Watts And Matter Consulting, S.EP.',
     description:
-      'building-performance modeling for consultancies and design teams: energy, daylight, thermal comfort, facade solar and airflow simulations.',
+      'energy, daylight, thermal comfort, facade and airflow simulation studies for consultancies, architecture firms and building-product manufacturers. built and checked by a person.',
     url,
     email: 'info@entropica-lab.com',
     telephone: '+507 6200-6909',

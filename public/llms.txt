@@ -1,40 +1,66 @@
 # entrópica
 
-entrópica is an energy-led tropical architecture studio based in panamá, central america. founded in 2020 by josé barría, a registered architect with a master of environmental building design from the university of pennsylvania.
+> entrópica runs energy, daylight, thermal comfort, facade and airflow simulation studies on real buildings, for energy and sustainability consultancies, facade consultants, architecture firms and building-product manufacturers. every model is built and checked by a person. from USD 1,000. fixed quote in one business day. typically 5 business days.
 
-## what we do
+entrópica works remotely from panamá city, on UTC−5 all year (new york time in winter, chicago time in summer), for clients in the united states, canada and latin america. the work is led by josé barría, founder and lead modeler: architect licensed in panamá, master’s in environmental building design (university of pennsylvania), modeling building performance since 2020, in nine cities on five continents.
 
-we design buildings and spaces in hot, humid tropical climates using climate science and energy modelling as primary design tools. shade, ventilation, thermal mass, and envelope performance are not afterthoughts here — they are the first design move.
+## what a study can model
 
-services: conceptual design, full architectural documentation, building permits (panamá), energy and daylight consulting, leed/edge support, interior fit-outs.
+- energy: annual energy use, peak cooling load and chiller size (energyplus, openstudio).
+- comfort: indoor PMV (ASHRAE 55) and outdoor UTCI (energyplus, ladybug tools).
+- sun: solar radiation on facades and roofs (radiance).
+- daylight: useful daylight hours, sDA and ASE (radiance, climatestudio).
+- airflow: wind around the building and air movement inside it, with CFD (butterfly, openfoam).
+- facade options: glass, louvers, screens and overhangs, compared on the same building (rhino, grasshopper).
+- LEED and code compliance: energy models to ASHRAE 90.1 Appendix G and LEED daylight models. entrópica has not delivered one for a client yet, so the rules and review steps are agreed before the quote.
 
-## location and contact
+## who it is for
 
-office: ph plaza mar, paitilla, ciudad de panamá, panamá
-email: info@entropica-lab.com
-phone: +507 6200-6909
-coordinates: 8.974904602770444, -79.51278964689152
+- energy and sustainability consultancies: overflow and white-label modeling, in the client’s templates and under their QA rules.
+- facade and enclosure consultants: glass, shading and solar studies, traced to peak cooling and comfort at the desk.
+- architecture firms: massing, window-to-wall ratio, daylight and comfort studies while the design can still change.
+- building-product manufacturers: the product against the usual alternative, on a client’s actual building, in its local climate, with a client-ready report for the sales team.
 
-## the work
+## how a job works
 
-selected projects across residential, commercial, and institutional typologies in panamá and internationally. notable work includes:
+1. the client sends the drawings they have, the question and the deadline. no energyplus file, BIM model or long questionnaire is needed.
+2. entrópica replies with a fixed quote in one business day. NDA first, on request.
+3. entrópica builds the geometry, zones and schedules, runs the simulations and checks every output against the physics.
+4. the client receives results in their format (results spreadsheet, charts, method note, the result in one sentence), typically in 5 business days. the models stay with entrópica; the client reviews them on a call.
 
-- l34: mixed-use building, ciudad de panamá
-- lotus hall: institutional, panamá
-- private bank offices: commercial fit-out, panamá
-- casa tn: 280 m² family residence, chumico, panamá
-- current technologies: daylight-led office fit-out, clayton, panamá
-- eurostone showroom: interior concept, ciudad de panamá
-- atlantic research: residential, panamá
+every study names its starting point, writes its inputs down, checks loads and temperatures against what the building can physically do, and gets a last review by the lead modeler before delivery.
 
-## resources
+## the offer
 
-open guides, case studies, and insights on bioclimatic architecture, tropical building physics, and climate-responsive design. key resource: /blog/sustainable-architecture-panama — a plain-language guide to sustainable architecture in panamá.
+- one study: one building, one question, up to three options. from USD 1,000. typically 5 business days.
+- a block of studies: several projects scoped together, for a fixed fee per block.
+- white-label and NDA on request.
 
-## languages
+## example results
 
-spanish (default) and english. the site is bilingual: / (es) and /en/ (en).
+- [the same glass, measured two ways](https://entropica-lab.com/en/#judgment): in a 30-floor office tower in a hot-humid climate, electrochromic glass cuts cooling electricity by 6.5% against double reflective glass, but cuts overheated working hours 1 m from the glass by 40%.
+- [private bank offices](https://entropica-lab.com/en/projects/private-bank-offices/), chitré, panamá: a large roof and a perforated block skin take 94% of the sun off the new glass. a white roof coating cuts the branch’s a/c electricity by 8.6%.
+- [l12 ocean reef](https://entropica-lab.com/en/projects/l12-ocean-reef/), panamá: double glass lets in half the heat and cuts a/c electricity by 10%.
+- [manzil basit](https://entropica-lab.com/en/projects/manzil-basit/), abu dhabi: six passive strategies tested on one room; without air-conditioning it went from comfortable 20% of the year to 67%.
+- [casa castillo](https://entropica-lab.com/en/projects/casa-castillo/), los santos, panamá: a second roof over the house gains 450 cool hours a year, with no air-conditioning.
+- [new chautauqua institute](https://entropica-lab.com/en/projects/new-chautauqua-institute/), singapore: louvers that tighten as the building rises cut the sun on the glass by 71%.
 
-## legal
+## key pages
 
-watts & matter consulting, s. e. p. · est. 2020
+- [home](https://entropica-lab.com/en/): the service, the proof, the offer and the intake form.
+- [projects](https://entropica-lab.com/en/projects/): each study, with its setup and results.
+- [faq](https://entropica-lab.com/en/faq/): price, turnaround, tools, white-label, confidentiality, LEED.
+- [about](https://entropica-lab.com/en/about/)
+- [contact](https://entropica-lab.com/en/contact/)
+- [why the simulation comes first](https://entropica-lab.com/en/blog/why-the-model-comes-first/)
+- [the glass delusion](https://entropica-lab.com/en/blog/glass-delusion/)
+
+## contact
+
+- email: info@entropica-lab.com
+- phone: +507 6200-6909
+- hours: monday to friday, 09:00 to 17:00 (UTC−5)
+- linkedin: https://www.linkedin.com/company/entropica-lab/
+- legal name: Watts And Matter Consulting, S.EP. · panamá city, panamá
+
+the site is in english.
