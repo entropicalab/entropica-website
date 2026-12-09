@@ -146,7 +146,7 @@ body .eyebrow.proof {
 .site-header .nav-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 /* the panel: hover on a mouse, focus from the keyboard, .open from a tap */
 .site-header .nav-panel {
-  position: absolute; top: 100%; left: -18px; z-index: 60; min-width: 260px;
+  position: absolute; top: 100%; left: -18px; z-index: 60; min-width: 260px; width: max-content; max-width: min(380px, calc(100vw - 32px));
   padding-top: 14px;
   visibility: hidden; opacity: 0; transform: translateY(-4px);
   transition: opacity 0.15s, transform 0.15s, visibility 0s 0.15s;
@@ -157,7 +157,7 @@ body .eyebrow.proof {
   box-shadow: 0 18px 40px -24px rgba(28, 28, 28, 0.35);
 }
 .site-header .nav-panel a {
-  display: block; padding: 8px 18px; color: var(--ink-on-paper); text-transform: lowercase; white-space: nowrap;
+  display: block; padding: 8px 18px; color: var(--ink-on-paper); text-transform: lowercase;
 }
 .site-header .nav-panel a:hover, .site-header .nav-panel a:focus-visible { background: var(--sand, #e3ddd0); outline: none; }
 .site-header .nav-panel .nav-all a { color: var(--mute-on-paper); border-top: 1px solid var(--line-on-paper); margin-top: 6px; padding-top: 12px; }
@@ -567,8 +567,10 @@ form.contact-form .honeypot {
   padding: 12px 14px; background: var(--ink); color: var(--text);
   font-size: 13px; line-height: 1.5; font-weight: 300; letter-spacing: 0; text-align: left; text-transform: none;
   white-space: normal; box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.5);
-  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  display: none; pointer-events: none;
 }
+/* display: none while closed, so a closed tip never widens the page */
+@keyframes term-in { from { opacity: 0; transform: translate(calc(-50% + var(--dx, 0px)), 4px); } }
 .term-tip b { font-weight: 400; color: var(--amber); text-transform: none; }
-.term:hover .term-tip, .term:focus .term-tip { opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--dx, 0px)), 0); }
-@media (prefers-reduced-motion: reduce) { .term-tip { transition: none; } }
+.term:hover .term-tip, .term:focus .term-tip { display: block; transform: translate(calc(-50% + var(--dx, 0px)), 0); animation: term-in 0.15s ease-out; }
+@media (prefers-reduced-motion: reduce) { .term-tip { animation: none !important; } }

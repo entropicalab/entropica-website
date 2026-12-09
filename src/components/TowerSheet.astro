@@ -1,81 +1,328 @@
 ---
-// markup only: styles live in src/styles/study-page.css, which both study
-// pages import. shared by /en/specification-studies and /en/modeling-support.
-// the hero result sheet: the sample-study tower drawn from its real geometry.
-// ---- hero: the sample-study tower, drawn from its real geometry ----------
-// 30 typical floors, plate 26.94 m square, 4.04 m floor to floor, 8.18° twist
-// per floor, counterclockwise going up. floors 10, 14 and 17 were simulated.
+// the hero result sheet: the sample-report tower, drawn from its real
+// geometry and coloured by the sun on its glass (jose, 2026-12-09).
+//
+// geometry: 30 floors, plate 26.94 m square, 4.04 m floor to floor, each floor
+// turned 8.18° counterclockwise from the one below. drawn from the south-west.
+//
+// data: src/data/tower-lens/ (claudia, 2026-12-09; README and sources in
+// C:\Entropica\#marketing\sample report\tower-lens\). tower_face_sun.csv: the
+// annual sun on the glass of each face of every floor (radiance, typical year,
+// crown and 3 neighbours as context; two neighbours placed from satellite
+// images, so their shade is approximate). tower_floor_results.csv: a/c and desk
+// comfort by zone on the simulated floors 10, 14 and 17. two cases, as in the
+// sample report: G3 as built (glass box, double reflective) and T2 (40% glass,
+// 1 m overhangs, selective glass). faces A–D: A faces 22.35° on floor 10, then
+// clockwise; a face's azimuth drops 8.18° a floor. peak cooling stays off the
+// site (zone peaks don't add up to the report's peak).
+//
+// interaction: point at (or tap, or arrow-key to) a floor and the right column
+// shows its four sides. the switch under the drawing changes the case.
+import faceCsv from '../data/tower-lens/tower_face_sun.csv?raw';
+import floorCsv from '../data/tower-lens/tower_floor_results.csv?raw';
+
+const parse = (t: string) => {
+  const [head, ...rows] = t.trim().split(/\r?\n/);
+  const keys = head.split(',');
+  return rows.map((r) => Object.fromEntries(r.split(',').map((v, i) => [keys[i], v])));
+};
+const faceRows = parse(faceCsv);
+const floorRows = parse(floorCsv);
+
 const FLOORS = 30;
 const HALF = 26.94 / 2;
 const STEP = 4.04;
-const TWIST = (8.18 * Math.PI) / 180;
 const SIMULATED = [10, 14, 17];
 const C30 = Math.cos(Math.PI / 6);
 const S30 = Math.sin(Math.PI / 6);
-// each floor is drawn as a solid: the two side faces that face the viewer,
-// then the roof plate. drawn bottom to top, so upper floors cover lower ones.
+const FACES = ['A', 'B', 'C', 'D'] as const;
+
+// sol ramp (brand 03b), 300–950 kWh/m² a year: the data runs 301–915
+const RAMP = ['#f5ead7', '#f7e0ba', '#f8d59d', '#f9ca7d', '#fabf58', '#fab31e'];
+const MIN = 300, MAX = 950;
+const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const color = (v: number) => {
+  const t = Math.max(0, Math.min(1, (v - MIN) / (MAX - MIN))) * (RAMP.length - 1);
+  const i = Math.min(RAMP.length - 2, Math.floor(t));
+  const a = hex(RAMP[i]), b = hex(RAMP[i + 1]);
+  return '#' + a.map((x, k) => Math.round(x + (b[k] - x) * (t - i)).toString(16).padStart(2, '0')).join('');
+};
+
+// one azimuth per face (the G3 row; T2 rounds 0.1° differently on a few)
+const sun = (f: number, face: string, c: string) => Number(faceRows.find((r) => +r.floor === f && r.face === face && r.case === c)!.sun_kwh_m2_yr);
+const az = (f: number, face: string) => Number(faceRows.find((r) => +r.floor === f && r.face === face && r.case === 'G3')!.azimuth_deg);
+
+// world: x east, y north. seen from the south-west: east goes right and up.
+const proj = (x: number, y: number, z: number) => [(x - y) * C30, -(x + y) * S30 - z];
 const fmt = (pts: number[][]) => pts.map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`).join(' ');
-const plates = Array.from({ length: FLOORS }, (_, i) => {
-  const a = i * TWIST;
-  const z0 = i * STEP;
-  const z1 = z0 + STEP;
-  const corners = [
-    [-HALF, -HALF],
-    [HALF, -HALF],
-    [HALF, HALF],
-    [-HALF, HALF],
-  ].map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
-  const proj = (rx: number, ry: number, z: number) => [(rx - ry) * C30, (rx + ry) * S30 - z];
-  // depth: larger rx + ry sits nearer the viewer. keep the two nearest faces.
-  const faces = corners
-    .map((c, k) => {
-      const d = corners[(k + 1) % 4];
-      return { depth: c[0] + c[1] + d[0] + d[1], pts: [proj(c[0], c[1], z0), proj(d[0], d[1], z0), proj(d[0], d[1], z1), proj(c[0], c[1], z1)] };
-    })
-    .sort((p, q) => p.depth - q.depth)
-    .slice(2)
-    .map((f, k) => ({ points: fmt(f.pts), shade: k }));
-  return {
-    i,
-    sim: SIMULATED.includes(i + 1),
-    faces,
-    roof: fmt(corners.map(([rx, ry]) => proj(rx, ry, z1))),
-  };
+const rad = (d: number) => (d * Math.PI) / 180;
+
+const floors = Array.from({ length: FLOORS }, (_, i) => {
+  const f = i + 1;
+  const z0 = i * STEP, z1 = z0 + STEP;
+  const sides = FACES.map((face) => {
+    const a = rad(az(f, face));
+    const n = [Math.sin(a), Math.cos(a)];
+    const t = [n[1], -n[0]]; // along the face
+    const c = [n[0] * HALF, n[1] * HALF];
+    const p = [c[0] + t[0] * HALF, c[1] + t[1] * HALF];
+    const q = [c[0] - t[0] * HALF, c[1] - t[1] * HALF];
+    return {
+      face, n, p,
+      pts: fmt([proj(p[0], p[1], z0), proj(q[0], q[1], z0), proj(q[0], q[1], z1), proj(p[0], p[1], z1)]),
+      g3: color(sun(f, face, 'G3')), t2: color(sun(f, face, 'T2')),
+      // faces turned to the left of the view sit a little in shadow
+      lit: n[0] - n[1] > 0,
+    };
+  });
+  // visible: the outward normal points toward the viewer in the south-west
+  const visible = sides.filter((s) => -s.n[0] - s.n[1] > 0.001);
+  const roof = fmt(sides.map((s) => proj(s.p[0], s.p[1], z1)));
+  const labelAt = proj(-HALF * 1.08, HALF * 1.08, z0 + STEP / 2);
+  return { f, sim: SIMULATED.includes(f), visible, roof, labelAt };
 });
+
+// the data the panel needs, per floor: [face, azimuth, sun G3, sun T2, a/c G3, a/c T2, warm G3, warm T2]
+const zone = (f: number, face: string, c: string) => floorRows.find((r) => +r.floor === f && r.face === face && r.case === c);
+const data = floors.map(({ f }) => ({
+  f,
+  sides: FACES.map((face) => {
+    const g = zone(f, face, 'G3'), t = zone(f, face, 'T2');
+    return [face, az(f, face), sun(f, face, 'G3'), sun(f, face, 'T2'),
+      g ? +g.ac_kwh_m2_yr : null, t ? +t.ac_kwh_m2_yr : null, g ? +g.too_warm_1m_pct : null, t ? +t.too_warm_1m_pct : null];
+  }),
+  interior: SIMULATED.includes(f) ? [+floorRows.find((r) => +r.floor === f && r.zone === 'interior' && r.case === 'G3')!.ac_kwh_m2_yr, +floorRows.find((r) => +r.floor === f && r.zone === 'interior' && r.case === 'T2')!.ac_kwh_m2_yr] : null,
+}));
+
+const top = -(FLOORS * STEP) - HALF * 1.0;
 const W = HALF * 1.5;
-const towerTop = -(FLOORS - 1) * STEP - HALF * 1.45;
-const towerBox = `${(-W).toFixed(1)} ${towerTop.toFixed(1)} ${(W * 2).toFixed(1)} ${(-towerTop + HALF * 1.6).toFixed(1)}`;
-const groundY = (HALF * 1.5).toFixed(1);
+const box = `${(-W).toFixed(1)} ${top.toFixed(1)} ${(W * 2).toFixed(1)} ${(-top + HALF * 1.05).toFixed(1)}`;
+const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
 ---
 
-<figure class="sheet" aria-label="a result from the sample study">
+<figure class="sheet tw" aria-label="a result from the sample study" data-tower data-floors={JSON.stringify(data)}>
   <div class="sheet-head">
     <span>sample study</span>
     <span>hot-humid climate</span>
   </div>
   <div class="sheet-body">
-    <svg class="tower" viewBox={towerBox} role="img" aria-label="a 30-floor office tower, each floor turned 8.18° from the one below. the three simulated floors are highlighted.">
-      <line class="ground" x1={(-W).toFixed(1)} x2={W.toFixed(1)} y1={groundY} y2={groundY} />
-      {plates.map((p) => (
-        <g class={p.sim ? 'floor sim' : 'floor'} style={`--d:${p.i * 40}ms`}>
-          {p.faces.map((f) => <polygon class={`face f${f.shade}`} points={f.points} />)}
-          <polygon class="roof" points={p.roof} />
-        </g>
-      ))}
-    </svg>
-    <div class="sheet-result" data-reveal data-bars>
-      <div class="sheet-label">30-floor office tower</div>
-      <div class="sheet-num" data-count data-count-delay="300">−232</div>
-      <p class="sheet-numunit">refrigeration tons of chiller capacity (816 kW) saved with double reflective glass, against single clear</p>
-      <div class="pair">
-        <div class="brow calor"><span class="bl">single clear</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">852 tons</span></div>
-        <div class="brow calor b"><span class="bl">double reflective</span><span class="btrack"><i style={`width:${(620 / 852) * 100}%`}></i></span><span class="bv">620 tons</span></div>
+    <div class="tw-left">
+      <svg class="tower" viewBox={box} tabindex="0" role="img"
+        aria-label="a 30-floor office tower, each floor turned 8.18° from the one below, coloured by the yearly sun on its glass. use the up and down arrow keys to pick a floor.">
+        {floors.map((p) => (
+          <g class={p.sim ? 'floor sim' : 'floor'} data-f={p.f} style={`--d:${(p.f - 1) * 40}ms`}>
+            {p.visible.map((s) => (
+              <polygon class={s.lit ? 'face' : 'face dim'} points={s.pts} style={`--g3:${s.g3};--t2:${s.t2}`} />
+            ))}
+            <polygon class="roof" points={p.roof} />
+            {p.sim && <text class="flabel" text-anchor="end" x={p.labelAt[0].toFixed(1)} y={p.labelAt[1].toFixed(1)}>{p.f}</text>}
+          </g>
+        ))}
+      </svg>
+    </div>
+
+    <div class="tw-right">
+      <div class="sheet-result" data-reveal data-bars>
+        <div class="sheet-label">30-floor office tower</div>
+        <div class="sheet-num" data-count data-count-delay="300">−232</div>
+        <p class="sheet-numunit">refrigeration tons of chiller capacity (816 kW) saved with double reflective glass, against single clear</p>
+        <div class="pair">
+          <div class="brow calor"><span class="bl">single clear</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">852 tons</span></div>
+          <div class="brow calor b"><span class="bl">double reflective</span><span class="btrack"><i style={`width:${(620 / 852) * 100}%`}></i></span><span class="bv">620 tons</span></div>
+        </div>
+        <div class="sheet-unit">chiller capacity, refrigeration tons</div>
+        <p class="tw-hint" data-js hidden><span class="tw-hint-m">point at a floor to see its four sides.</span><span class="tw-hint-t">tap a floor to see its four sides.</span></p>
       </div>
-      <div class="sheet-unit">chiller capacity, refrigeration tons</div>
+      <div class="tw-floor" data-panel hidden aria-live="polite">
+        <div class="tw-fhead">
+          <span class="tw-fname" data-fname></span>
+          <button type="button" class="tw-x" data-close aria-label="back to the result">×</button>
+        </div>
+        <table class="tw-t">
+          <thead><tr><th>side</th><th>sun on the glass</th><th data-simcol>desk too warm</th><th data-simcol>a/c</th></tr></thead>
+          <tbody data-rows></tbody>
+        </table>
+        <p class="tw-fnote" data-fnote></p>
+      </div>
+    </div>
+    <div class="tw-controls">
+        <div class="tw-case" role="group" aria-label="facade" data-js hidden>
+          <button type="button" data-case="g3" aria-pressed="true">as built</button>
+          <button type="button" data-case="t2" aria-pressed="false">overhangs</button>
+        </div>
+        <div class="tw-legend">
+          <span class="tw-ramp" style={`background:${gradient}`}></span>
+          <span class="tw-scale"><span>300</span><span>sun on the glass, kWh/m² a year</span><span>950</span></span>
+        </div>
     </div>
   </div>
   <figcaption class="sheet-foot">
-    <span>energyplus · 8,760 hours</span>
-    <span><span class="dot" aria-hidden="true"></span>3 floors simulated, scaled to 30</span>
+    <span>radiance · energyplus · 8,760 hours</span>
+    <span><span class="dot" aria-hidden="true"></span>sun on all 30 floors · a/c on 10, 14 and 17</span>
   </figcaption>
 </figure>
+
+<script>
+  type Side = [string, number, number, number, number | null, number | null, number | null, number | null];
+  type Floor = { f: number; sides: Side[]; interior: [number, number] | null };
+  const COMPASS = ['n', 'nne', 'ne', 'ene', 'e', 'ese', 'se', 'sse', 's', 'ssw', 'sw', 'wsw', 'w', 'wnw', 'nw', 'nnw'];
+  const dir = (a: number) => COMPASS[Math.round((((a % 360) + 360) % 360) / 22.5) % 16];
+
+  document.querySelectorAll<HTMLElement>('[data-tower]').forEach((fig) => {
+    const data: Floor[] = JSON.parse(fig.dataset.floors!);
+    const svg = fig.querySelector<SVGSVGElement>('svg')!;
+    const groups = [...svg.querySelectorAll<SVGGElement>('g[data-f]')];
+    const panel = fig.querySelector<HTMLElement>('[data-panel]')!;
+    const result = fig.querySelector<HTMLElement>('.sheet-result')!;
+    const rows = fig.querySelector<HTMLElement>('[data-rows]')!;
+    const fname = fig.querySelector<HTMLElement>('[data-fname]')!;
+    const fnote = fig.querySelector<HTMLElement>('[data-fnote]')!;
+    const simcols = [...fig.querySelectorAll<HTMLElement>('[data-simcol]')];
+    const caseBtns = [...fig.querySelectorAll<HTMLButtonElement>('[data-case]')];
+    fig.querySelectorAll<HTMLElement>('[data-js]').forEach((el) => { el.hidden = false; });
+
+    let kase: 'g3' | 't2' = 'g3';
+    let current = 0; // 0 = none
+    let pinned = false;
+    let leaveT = 0;
+
+    const render = () => {
+      if (!current) return;
+      const d = data[current - 1];
+      const k = kase === 'g3' ? 0 : 1;
+      const sim = !!d.interior;
+      fname.textContent = `floor ${d.f} · ${kase === 'g3' ? 'as built' : 'overhangs + selective glass'}`;
+      simcols.forEach((c) => { c.hidden = !sim; });
+      const sorted = [...d.sides].sort((a, b) => b[2 + k] - a[2 + k]);
+      rows.innerHTML = sorted.map((s) => {
+        const v = s[2 + k];
+        const w = Math.max(4, ((v - 250) / (950 - 250)) * 100);
+        return `<tr><th scope="row">${dir(s[1])} <span>${Math.round(((s[1] % 360) + 360) % 360)}°</span></th>`
+          + `<td><span class="tw-bar"><i style="width:${w.toFixed(0)}%"></i></span>${Math.round(v)}</td>`
+          + (sim ? `<td>${s[6 + k]!.toFixed(1)}%</td><td>${s[4 + k]!.toFixed(1)}</td>` : '')
+          + '</tr>';
+      }).join('');
+      fnote.textContent = sim
+        ? `sun and a/c in kWh/m² a year. desk too warm: working hours, 1 m from the glass. a/c of the zone behind each side; inner zone ${d.interior![k].toFixed(1)}. shade from the neighbouring towers is approximate.`
+        : 'sun in kWh/m² a year. a/c and desk comfort: floors 10, 14 and 17. shade from the neighbouring towers is approximate.';
+    };
+
+    const show = (f: number) => {
+      window.clearTimeout(leaveT);
+      current = f;
+      groups.forEach((g) => g.classList.toggle('on', +g.dataset.f! === f));
+      fig.classList.add('picking');
+      result.hidden = true;
+      panel.hidden = false;
+      render();
+    };
+    const hide = () => {
+      current = 0; pinned = false;
+      groups.forEach((g) => g.classList.remove('on'));
+      fig.classList.remove('picking');
+      panel.hidden = true;
+      result.hidden = false;
+    };
+
+    // mouse: follow the pointer; leaving the drawing goes back after a moment
+    svg.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const g = (e.target as Element).closest<SVGGElement>('g[data-f]');
+      if (g) show(+g.dataset.f!);
+    });
+    svg.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse' || pinned) return;
+      leaveT = window.setTimeout(hide, 700);
+    });
+    panel.addEventListener('pointerenter', () => window.clearTimeout(leaveT));
+    panel.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pinned) leaveT = window.setTimeout(hide, 700); });
+    // touch and click: pick a floor and keep it
+    svg.addEventListener('click', (e) => {
+      const g = (e.target as Element).closest<SVGGElement>('g[data-f]');
+      if (!g) return;
+      pinned = true;
+      show(+g.dataset.f!);
+    });
+    fig.querySelector('[data-close]')!.addEventListener('click', () => { hide(); svg.focus(); });
+    // keyboard: up and down move a floor, escape goes back
+    svg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        pinned = true;
+        const start = current || (e.key === 'ArrowUp' ? 0 : 31);
+        show(Math.max(1, Math.min(30, start + (e.key === 'ArrowUp' ? 1 : -1))));
+      }
+      if (e.key === 'Escape') hide();
+    });
+
+    caseBtns.forEach((b) => b.addEventListener('click', () => {
+      kase = b.dataset.case as 'g3' | 't2';
+      caseBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      svg.classList.toggle('t2', kase === 't2');
+      render();
+    }));
+  });
+</script>
+
+<style>
+  .tw .sheet-body { align-items: start; }
+  .tw-left { min-width: 0; }
+  .tw-controls { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .tw-right { min-width: 0; align-self: end; }
+  .tower { width: 100%; height: auto; max-height: 400px; overflow: visible; outline: none; cursor: pointer; touch-action: manipulation; }
+  .tower:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+  .floor { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d); transition: opacity 0.2s; }
+  .floor polygon { stroke: var(--ink-on-paper); stroke-width: 0.16; stroke-linejoin: round; }
+  .face { fill: var(--g3); transition: fill 0.45s; }
+  .tower.t2 .face { fill: var(--t2); }
+  /* a light shadow on the faces turned away from the light: keeps the solid
+     readable without changing the hue much */
+  .face.dim { filter: brightness(0.93); }
+  .roof { fill: #fbfaf6; }
+  .floor.sim polygon { stroke-width: 0.5; }
+  .flabel { font-size: 5px; fill: var(--mute-on-paper); font-feature-settings: 'tnum' 1; }
+  .picking .floor:not(.on) { opacity: 0.4; }
+  .floor.on polygon { stroke-width: 0.7; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .floor { animation: none; } .face { transition: none; } }
+
+  .tw-case { display: flex; flex: none; border: 1px solid var(--line-on-paper-2); }
+  .tw-case[hidden] { display: none; }
+  .tw-case button {
+    font: inherit; font-size: 12px; padding: 7px 11px; min-height: 34px; background: transparent; color: var(--ink-on-paper);
+    border: 0; cursor: pointer; text-transform: lowercase;
+  }
+  .tw-case button + button { border-left: 1px solid var(--line-on-paper-2); }
+  .tw-case button[aria-pressed="true"] { background: var(--ink); color: var(--text); cursor: default; }
+  .tw-case button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .tw-legend { display: flex; flex-direction: column; gap: 4px; flex: 1 1 180px; min-width: 0; }
+  .tw-ramp { display: block; height: 6px; }
+  .tw-scale { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: var(--mute-on-paper); text-transform: none; }
+  .tw-scale span:nth-child(2) { text-align: center; }
+
+  .tw-hint { margin: 14px 0 0; font-size: 12px; color: var(--mute-on-paper); }
+  .tw-hint[hidden] { display: none; }
+  .tw-hint-t { display: none; }
+  @media (hover: none) { .tw-hint-m { display: none; } .tw-hint-t { display: inline; } }
+
+  .tw-floor[hidden], .tw-right .sheet-result[hidden] { display: none; }
+  .tw-floor { animation: tw-in 0.2s ease-out; }
+  @keyframes tw-in { from { opacity: 0; } to { opacity: 1; } }
+  .tw-fhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .tw-fname { font-size: 13px; color: var(--ink-on-paper); }
+  .tw-x { width: 32px; height: 32px; border: 1px solid var(--line-on-paper-2); background: transparent; font: inherit; font-size: 16px; color: var(--ink-on-paper); cursor: pointer; flex: none; }
+  .tw-x:hover { border-color: var(--ink-on-paper); }
+  .tw-x:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .tw-t { width: 100%; border-collapse: collapse; font-size: 12px; font-feature-settings: 'tnum' 1; text-transform: none; }
+  .tw-t :global(th), .tw-t :global(td) { text-align: left; padding: 6px 6px 6px 0; border-top: 1px solid var(--line-on-paper); font-weight: 400; white-space: nowrap; }
+  .tw-t thead th { font-size: 10px; letter-spacing: 0.06em; color: var(--mute-on-paper); border-top: 0; white-space: normal; vertical-align: bottom; text-transform: lowercase; }
+  .tw-t th[hidden] { display: none; }
+  .tw-t :global(tbody th span) { color: var(--mute-on-paper); font-size: 11px; }
+  .tw-t :global(.tw-bar) { display: inline-block; width: 44px; height: 6px; background: #ece6da; margin-right: 6px; vertical-align: 1px; }
+  .tw-t :global(.tw-bar i) { display: block; height: 100%; background: #fabf58; }
+  .tw-fnote { margin: 10px 0 0; font-size: 11px; line-height: 1.45; color: var(--mute-on-paper); text-transform: none; }
+
+  @media (max-width: 600px) {
+    .tower { max-height: 300px; }
+  }
+</style>

@@ -43,7 +43,8 @@ main h3, main .h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; 
 .strip li { display: flex; gap: 10px; align-items: baseline; }
 .strip li::before { content: ''; flex: none; width: 8px; height: 8px; background: var(--amber); transform: translateY(-1px); }
 
-/* the result sheet: reads as a page from a report */
+/* the result sheet: reads as a page from a report. the tower drawing and its
+   floor panel are styled in TowerSheet.astro. */
 .sheet {
   margin: 0; background: #fbfaf6; border: 1px solid var(--line-on-paper-2);
   box-shadow: 0 30px 60px -30px rgba(28, 28, 28, 0.3);
@@ -55,17 +56,6 @@ main h3, main .h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; 
 .sheet-head { border-bottom: 1px solid var(--line-on-paper); }
 .sheet-foot { border-top: 1px solid var(--line-on-paper); letter-spacing: 0.02em; }
 .sheet-body { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 20px; padding: 26px 22px; align-items: end; }
-.tower { width: 100%; height: auto; max-height: 380px; overflow: visible; }
-.ground { stroke: var(--ink-on-paper); stroke-width: 0.5; }
-.floor { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d); }
-.floor polygon { stroke: var(--ink-on-paper); stroke-width: 0.18; stroke-linejoin: round; }
-.face.f0 { fill: #d3cdc2; }
-.face.f1 { fill: #e3ddd0; }
-.roof { fill: #fbfaf6; }
-.floor.sim .face.f0 { fill: #d6871f; }
-.floor.sim .face.f1, .floor.sim .roof { fill: var(--amber); }
-@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .floor { animation: none; } }
 .sheet-label { font-size: 12px; color: var(--mute-on-paper); margin-bottom: 10px; }
 .sheet-num { font-size: clamp(52px, 5.4vw, 80px); font-weight: 300; letter-spacing: -0.05em; line-height: 0.95; color: var(--ink-on-paper); }
 .sheet-say { font-size: 14px; color: var(--ink-on-paper); margin: 8px 0 22px; }
@@ -272,7 +262,6 @@ main h3, main .h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; 
   .results, .study-form, .strip, .who-facts { grid-template-columns: 1fr; }
   .who-img { width: 120px; }
   .sheet-body { grid-template-columns: 1fr; }
-  .tower { max-height: 220px; }
   .side, .metric, .result { padding: 22px; }
   .brow { grid-template-columns: 7.5em 1fr 6.5em; }
   .sticky-cta { left: 16px; right: 16px; bottom: 16px; text-align: center; }
