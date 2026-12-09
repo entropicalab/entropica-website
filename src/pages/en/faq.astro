@@ -100,7 +100,7 @@ const termsSchema = {
   '@type': 'DefinedTermSet',
   name: 'terms in entrópica’s simulation studies',
   url: 'https://entropica-lab.com/en/faq/#terms',
-  hasDefinedTerm: glossary.map((t) => ({ '@type': 'DefinedTerm', name: t.term, alternateName: t.name, description: t.def })),
+  hasDefinedTerm: glossary.map((t) => ({ '@type': 'DefinedTerm', name: t.term, alternateName: t.name, description: t.def, ...(t.sources.find((x) => x.url) ? { subjectOf: t.sources.filter((x) => x.url).map((x) => ({ '@type': 'CreativeWork', name: x.label, url: x.url })) } : {}) })),
 };
 ---
 
@@ -147,6 +147,9 @@ const termsSchema = {
           <div class="terms-row">
             <dt><span class="terms-t">{t.term}</span><span class="terms-n">{t.name}</span></dt>
             <dd>{t.def}</dd>
+            <dd class="terms-src">source{t.sources.length > 1 ? 's' : ''}: {t.sources.map((x, i) => (
+              <>{i > 0 && ' · '}{x.url ? <a href={x.url} rel="noopener" target="_blank">{x.label}</a> : x.label}</>
+            ))}</dd>
           </div>
         ))}
       </dl>
@@ -196,6 +199,10 @@ const termsSchema = {
   .terms-t { font-size: 19px; font-weight: 300; text-transform: none; }
   .terms-n { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute-on-paper); }
   .terms-row dd { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mute-on-paper); font-weight: 300; text-transform: none; }
+  .terms-row dd.terms-src { margin-top: 8px; font-size: 12px; line-height: 1.5; }
+  .terms-src a { text-transform: none; }
+  .terms-src a { color: inherit; border-bottom: 1px solid var(--line-on-paper-2); }
+  .terms-src a:hover { color: #a56d00; }
   @media (max-width: 900px) { .terms-list { grid-template-columns: minmax(0, 1fr); } }
 
   .closing-cta { padding: 96px 0; border-top: 1px solid var(--line-on-paper); }
