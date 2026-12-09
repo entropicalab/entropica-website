@@ -75,8 +75,7 @@ function doPost(e) {
   const pdf = DriveApp.getFileById(r.fileId).getBlob().setName(r.fileName);
   const options = { attachments: [pdf], name: 'entrópica', replyTo: REPLY_TO };
   if (FROM) options.from = FROM;
-  GmailApp.sendEmail(email, r.subject, [r.intro].concat(BODY_END).join('
-'), options);
+  GmailApp.sendEmail(email, r.subject, [r.intro].concat(BODY_END).join('\n'), options);
   cache.put('sent:' + key + ':' + email, '1', 6 * 60 * 60);
 
   MailApp.sendEmail(NOTIFY, 'entropica-lab.com · sample report sent', [
