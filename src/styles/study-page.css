@@ -78,6 +78,11 @@ main h3, main .h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; 
 .bl { color: var(--mute-on-paper); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .btrack { height: 12px; }
 .btrack i { display: block; height: 100%; background: var(--a); }
+/* motion (home page, html.motion): bars draw from the left when their
+   [data-bars] container is revealed; --bd delays a group */
+.motion [data-bars] .btrack i { transform-origin: left; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--bd, 0s) + 0.15s); }
+.motion [data-bars] .brow.b .btrack i { transition-delay: calc(var(--bd, 0s) + 0.35s); }
+.motion [data-bars]:not(.in) .btrack i { transform: scaleX(0); }
 .brow.b .btrack i { background: var(--b); }
 .bv { text-align: right; font-feature-settings: 'tnum' 1; white-space: nowrap; text-transform: none; }
 
@@ -245,6 +250,9 @@ main h3, main .h3 { font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; 
 }
 .sticky-cta:hover { background: var(--ink-on-paper); color: var(--paper); }
 .sticky-cta[hidden] { display: none; }
+.sticky-cta:not([hidden]) { animation: cta-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes cta-in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .sticky-cta:not([hidden]) { animation: none; } }
 
 
 @media (max-width: 1000px) {

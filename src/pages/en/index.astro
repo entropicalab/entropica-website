@@ -101,6 +101,14 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   ogImage="/og-home.jpg"
 >
   <script type="application/ld+json" set:html={JSON.stringify(business('https://entropica-lab.com/en/'))} />
+  <!-- motion: set before paint, only without reduced motion. if the motion
+       script never runs, the class comes off after 3 s so nothing stays hidden. -->
+  <script is:inline>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('motion'); }, 3000);
+    }
+  </script>
 
   <!-- 1 · hero, with the clients under it -->
   <section class="hero" id="hero">
@@ -140,8 +148,8 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <!-- 2 · why human judgment matters: the same glass, measured two ways -->
   <section class="band dark" id="judgment">
     <div class="site-wrap">
-      <p class="kicker">why human judgment matters</p>
-      <h2>the same glass, measured two ways.</h2>
+      <p class="kicker" data-reveal>why human judgment matters</p>
+      <h2 data-reveal>the same glass, measured two ways.</h2>
       <div class="why-grid">
         <p class="why-p">
           automated tools and <span class="caps">AI</span> wrappers produce energy numbers in seconds.
@@ -154,10 +162,10 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
           worth. here is one glazing comparison from our sample tower:
         </p>
       </div>
-      <div class="metrics">
-        {metrics.map((m) => (
-          <div class="metric">
-            <div class="m-change">{m.change}</div>
+      <div class="metrics" data-reveal data-bars>
+        {metrics.map((m, i) => (
+          <div class="metric" style={`--bd:${i * 0.8}s`}>
+            <div class="m-change" data-count data-count-delay={i * 800}>{m.change}</div>
             <div class="m-k">{m.k}</div>
             <div class="pair">
               <div class="brow calor"><span class="bl">double reflective</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">{m.a}{m.u}</span></div>
@@ -180,8 +188,8 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <!-- 3 · one study, up close: the bank branch cutaway -->
   <section class="band" id="cutaway">
     <div class="site-wrap">
-      <p class="kicker">one study, up close</p>
-      <h2>one building. four envelope decisions. four answers.</h2>
+      <p class="kicker" data-reveal>one study, up close</p>
+      <h2 data-reveal>one building. four envelope decisions. four answers.</h2>
       <p class="lede">for each one: the question the design team asks, the number, and when the number holds.</p>
       <ProductCutaway />
     </div>
@@ -190,8 +198,8 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <!-- 4 · the sample report: swipe, then the PDF by email -->
   <section class="band tint" id="sample-report">
     <div class="site-wrap">
-      <p class="kicker">sample report</p>
-      <h2>a report your team can put its name on.</h2>
+      <p class="kicker" data-reveal>sample report</p>
+      <h2 data-reveal>a report your team can put its name on.</h2>
       <p class="lede">the full study behind the cutaway above: a white roof coating on an existing bank branch, against four alternatives. swipe through eight of its 15 pages.</p>
       <SampleReport />
       <p class="more"><a href="/en/projects/">more projects, and how each was set up →</a></p>
@@ -201,9 +209,9 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <!-- 5 · who it's for; manufacturers in the wide card -->
   <section class="band" id="who">
     <div class="site-wrap">
-      <p class="kicker">who it’s for</p>
-      <h2>simulation studies for four kinds of client.</h2>
-      <ul class="lanes">
+      <p class="kicker" data-reveal>who it’s for</p>
+      <h2 data-reveal>simulation studies for four kinds of client.</h2>
+      <ul class="lanes" data-reveal>
         {lanes.map((l) => (
           <li>
             <span class="material-symbols-outlined lane-i" aria-hidden="true">{l.icon}</span>
@@ -227,9 +235,9 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
             <span>several bids a quarter? ask about a quarterly retainer.</span>
           </div>
         </div>
-        <figure class="mfr-fig">
+        <figure class="mfr-fig" data-reveal data-bars>
           <figcaption>white roof coating, bank branch · a/c electricity</figcaption>
-          <div class="mfr-big">{coating.change}</div>
+          <div class="mfr-big" data-count>{coating.change}</div>
           <div class="pair">
             <div class="brow calor"><span class="bl">old roof</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">{coating.a} kWh/m²</span></div>
             <div class="brow calor b"><span class="bl">white coating</span><span class="btrack"><i style={`width:${(coating.b / coating.a) * 100}%`}></i></span><span class="bv">{coating.b.toFixed(1)} kWh/m²</span></div>
@@ -243,12 +251,12 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <!-- 6 · how it works: what we model, the four steps, the checks -->
   <section class="band tint" id="how">
     <div class="site-wrap">
-      <p class="kicker">how it works</p>
-      <h2>from your files to checked results.</h2>
+      <p class="kicker" data-reveal>how it works</p>
+      <h2 data-reveal>from your files to checked results.</h2>
 
       <h3 class="sub">what a study can model</h3>
       <p class="sub-lede">every study starts with energy. the rest is added when the question needs it.</p>
-      <ul class="tiles">
+      <ul class="tiles" data-reveal>
         {scope.map((s) => (
           <li style={`--hue:${s.hue}`}>
             <span class="material-symbols-outlined tile-i" aria-hidden="true">{s.icon}</span>
@@ -266,7 +274,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
       </p>
 
       <h3 class="sub">the four steps</h3>
-      <ol class="flow">
+      <ol class="flow" data-reveal>
         {steps.map((s, i) => (
           <li>
             <span class="flow-top"><span class="material-symbols-outlined" aria-hidden="true">{s.icon}</span><span class="flow-n">0{i + 1}</span></span>
@@ -282,7 +290,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
       </p>
 
       <h3 class="sub">how every study is checked</h3>
-      <ul class="checks">
+      <ul class="checks" data-reveal>
         {checks.map((c) => (
           <li>
             <span class="material-symbols-outlined" aria-hidden="true">check</span>
@@ -297,8 +305,8 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   <!-- 7 · who leads the work -->
   <section class="band" id="lead">
     <div class="site-wrap">
-      <p class="kicker">who leads the work</p>
-      <h2>the lead modeler is on every call.</h2>
+      <p class="kicker" data-reveal>who leads the work</p>
+      <h2 data-reveal>the lead modeler is on every call.</h2>
       <WhoDoesTheWork />
     </div>
   </section>
@@ -308,8 +316,8 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
     <div class="site-wrap">
       <div class="close-grid">
         <div id="offer">
-          <p class="kicker">start a project</p>
-          <h2>send the project, or just the question.</h2>
+          <p class="kicker" data-reveal>start a project</p>
+          <h2 data-reveal>send the project, or just the question.</h2>
           <PriceLine class="close-sub" />
           <div class="offer" aria-label="the offer">
             {offer.map((o) => (
@@ -335,6 +343,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
 </BaseLayout>
 
 <script>
+  import '../../scripts/home-motion';
   const sticky = document.querySelector<HTMLElement>('[data-sticky]');
   const hero = document.getElementById('hero');
   const start = document.getElementById('start');
@@ -416,6 +425,34 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
   .offer-card li:last-child { color: var(--ink-on-paper); }
   .offer-terms { margin: 14px 0 0; font-size: 13px; color: var(--mute-on-paper); }
   #start .direct { margin-top: 20px; }
+
+  /* ---- motion (only with html.motion: see src/scripts/home-motion.ts) ---- */
+  :global(.motion) [data-reveal] { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  :global(.motion) h2[data-reveal]:not(.in), :global(.motion) .kicker[data-reveal]:not(.in) { opacity: 0; transform: translateY(8px); }
+  :global(.motion) .kicker[data-reveal] + h2[data-reveal] { transition-delay: 0.08s; }
+  /* bars: study-page.css ([data-bars]). the second metric of the same glass waits */
+  :global(.motion) .metrics:not(.in) .metric:last-child { opacity: 0.35; }
+  .metric { transition: opacity 0.5s ease 0.8s; }
+  /* lists arrive in order */
+  :global(.motion) .lanes > li, :global(.motion) .tiles > li, :global(.motion) .checks > li, :global(.motion) .flow > li { transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  :global(.motion) .lanes:not(.in) > li, :global(.motion) .tiles:not(.in) > li, :global(.motion) .checks:not(.in) > li, :global(.motion) .flow:not(.in) > li { opacity: 0; transform: translateY(10px); }
+  :global(.motion) [data-reveal] > li:nth-child(2) { transition-delay: 0.08s; }
+  :global(.motion) [data-reveal] > li:nth-child(3) { transition-delay: 0.16s; }
+  :global(.motion) [data-reveal] > li:nth-child(4) { transition-delay: 0.24s; }
+  :global(.motion) [data-reveal] > li:nth-child(5) { transition-delay: 0.32s; }
+  :global(.motion) [data-reveal] > li:nth-child(6) { transition-delay: 0.4s; }
+  /* the four steps: the line draws from one step to the next */
+  :global(.motion) .flow > li:nth-child(2) { transition-delay: 0.35s; }
+  :global(.motion) .flow > li:nth-child(3) { transition-delay: 0.7s; }
+  :global(.motion) .flow > li:nth-child(4) { transition-delay: 1.05s; }
+  :global(.motion) .flow-n::after { transform-origin: left; transition: transform 0.35s linear; }
+  :global(.motion) .flow:not(.in) .flow-n::after { transform: scaleX(0); }
+  :global(.motion) .flow > li:nth-child(1) .flow-n::after { transition-delay: 0.3s; }
+  :global(.motion) .flow > li:nth-child(2) .flow-n::after { transition-delay: 0.65s; }
+  :global(.motion) .flow > li:nth-child(3) .flow-n::after { transition-delay: 1s; }
+  /* the ticks check in */
+  :global(.motion) .checks .material-symbols-outlined { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); transition-delay: inherit; }
+  :global(.motion) .checks:not(.in) .material-symbols-outlined { transform: scale(0); }
 
   @media (max-width: 1000px) {
     .lanes, .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }

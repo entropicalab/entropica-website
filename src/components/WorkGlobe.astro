@@ -141,34 +141,56 @@ const countries = [...new Set(places.map((p) => p.country))];
       draw();
     };
 
+    // idle: the globe turns slowly and the city facing you lights up.
+    // pointing at a city in the list stops the turn and brings that city to
+    // the front (jose, 2026-12-09); it starts again a moment after.
+    let idleAt = 0;
+    const point = (i: number) => { hovering = true; setActive(i); };
+    const release = () => { hovering = false; idleAt = performance.now() + 1200; target = null; };
     buttons.forEach((b) => {
       const i = Number(b.dataset.city);
-      b.addEventListener('mouseenter', () => { hovering = true; setActive(i); });
-      b.addEventListener('focus', () => { hovering = true; setActive(i); });
-      b.addEventListener('click', () => { hovering = true; setActive(i); });
-      b.addEventListener('mouseleave', () => { hovering = false; });
-      b.addEventListener('blur', () => { hovering = false; });
+      b.addEventListener('mouseenter', () => point(i));
+      b.addEventListener('focus', () => point(i));
+      b.addEventListener('click', () => point(i));
+      b.addEventListener('mouseleave', release);
+      b.addEventListener('blur', release);
     });
 
-    // auto tour: visit each city in turn while nobody is pointing at the list
-    let tour = 0;
-    let lastHop = 0;
     let visibleOnScreen = false;
     new IntersectionObserver(([e]) => { visibleOnScreen = e.isIntersecting; }).observe(svg);
 
+    // the city nearest the centre of the visible face
+    const facing = () => {
+      const toRad = Math.PI / 180;
+      let best = -1;
+      let bestCos = 0.6;
+      coords.forEach(([lon, lat], i) => {
+        const l = (lon + rot[0]) * toRad;
+        const c = Math.sin(-rot[1] * toRad) * Math.sin(lat * toRad) + Math.cos(-rot[1] * toRad) * Math.cos(lat * toRad) * Math.cos(l);
+        if (c > bestCos) { bestCos = c; best = i; }
+      });
+      return best;
+    };
+
+    let last = 0;
     const tick = (t: number) => {
+      const dt = last ? Math.min(64, t - last) : 16;
+      last = t;
       if (visibleOnScreen) {
-        if (!hovering && !reduce && t - lastHop > 2600) {
-          setActive(tour);
-          tour = (tour + 1) % coords.length;
-          lastHop = t;
-        }
         if (target) {
           let dx = target[0] - rot[0];
           dx = ((dx + 540) % 360) - 180;
           const dy = target[1] - rot[1];
           if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) { rot = target; target = null; }
           else rot = [rot[0] + dx * 0.07, rot[1] + dy * 0.07];
+          draw();
+        } else if (!hovering && !reduce && t > idleAt) {
+          rot = [rot[0] + dt * 0.006, rot[1] + (-15 - rot[1]) * 0.02];
+          const f = facing();
+          if (f !== active) {
+            active = f;
+            buttons.forEach((b) => b.classList.toggle('on', Number(b.dataset.city) === f));
+          }
           draw();
         }
       }

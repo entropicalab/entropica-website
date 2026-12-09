@@ -10,8 +10,24 @@
 // products by type only, keep each condition line, no costs.
 // all four cards are in the html; the script only switches which one shows.
 // hotspot 01 is open by default, so a phone visitor sees a number first.
+//
+// the lens (jose, 2026-12-09): moving over the drawing shows the simulation
+// painted on the surfaces, with the value under its centre. layers by claudia
+// (posters/web-interactive/heatmaps/, README.md and heatmaps.json there):
+// A annual sun, kWh/m² a year, 0–1,800, sol ramp; B UTCI on the plaza and
+// sidewalk, 11 january 14:00–15:00, °C, 28–36, calor ramp; each with and
+// without the shade roof. public/studies/bank-branch/heat/: the colour layers
+// as webp, and the values as 600 × 375 png (every second value pixel of
+// claudia's 1200 × 750 grid), value = min + (256 × R + G − 1) / 65534 ×
+// (max − min), 0 = no surface. the lens shows the visible part of each
+// surface, so its readings differ a little from the published averages.
 
 const BASE = '/studies/bank-branch';
+
+const layers = {
+  sun: { label: 'annual sun', unit: 'kWh/m² a year', min: 0, max: 1800, ramp: ['#f5ead7', '#f7e0ba', '#f8d59d', '#f9ca7d', '#fabf58', '#fab31e'], note: 'every surface, a typical year' },
+  heat: { label: 'street heat (UTCI)', unit: '°C', min: 28, max: 36, ramp: ['#fde4d4', '#f6c0a8', '#ea957a', '#d36b56', '#b1483c', '#892a29', '#5b161a'], note: 'plaza and sidewalk, 11 january, 14:00' },
+};
 
 const hotspots = [
   {
@@ -82,6 +98,29 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
         {h.n}
       </button>
     ))}
+    <img class="heat" data-heat alt="" aria-hidden="true" width="2400" height="1500" hidden />
+    <div class="lens" data-lens aria-hidden="true" hidden><span class="lens-read" data-read></span></div>
+  </div>
+
+  <div class="lens-bar" data-lensbar>
+    <div class="lb-row">
+      <div class="lb-seg" role="group" aria-label="what the lens shows">
+        <button type="button" data-layer="sun" aria-pressed="true">annual sun</button>
+        <button type="button" data-layer="heat" aria-pressed="false">street heat</button>
+      </div>
+      <div class="lb-seg" role="group" aria-label="which design">
+        <button type="button" data-roof="roof" aria-pressed="true">with the shade roof</button>
+        <button type="button" data-roof="noroof" aria-pressed="false">without it</button>
+      </div>
+      <button type="button" class="lb-all" data-all aria-pressed="false">whole map</button>
+    </div>
+    <div class="lb-legend">
+      <span data-lmin>0</span>
+      <span class="lb-ramp" data-lramp style={`background:linear-gradient(90deg, ${layers.sun.ramp.join(', ')})`}></span>
+      <span data-lmax>1,800</span>
+      <span class="lb-unit" data-lunit>kWh/m² a year · every surface, a typical year</span>
+    </div>
+    <p class="lb-hint"><span class="lb-mouse">move over the drawing to see the simulation on every surface.</span><span class="lb-touch">drag on the drawing to move the lens.</span></p>
   </div>
 
   <div class="cut-panel" aria-live="polite">
@@ -119,6 +158,131 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
       d.addEventListener('focus', () => set(id));
       d.addEventListener('click', () => set(id));
     });
+
+    // the hotspots pulse once, the first time the drawing comes into view
+    const fig = root.querySelector<HTMLElement>('.cut-fig')!;
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { fig.classList.add('pulse'); io.disconnect(); }
+      }, { threshold: 0.4 });
+      io.observe(fig);
+    }
+
+    // ---- the lens ------------------------------------------------------
+    const LAYERS = {
+      sun: { unit: 'kWh/m² a year', min: 0, max: 1800, ramp: ['#f5ead7', '#f7e0ba', '#f8d59d', '#f9ca7d', '#fabf58', '#fab31e'], note: 'every surface, a typical year', fmt: (v: number) => `${Math.round(v).toLocaleString('en-US')} kWh/m²` },
+      heat: { unit: '°C', min: 28, max: 36, ramp: ['#fde4d4', '#f6c0a8', '#ea957a', '#d36b56', '#b1483c', '#892a29', '#5b161a'], note: 'UTCI on the plaza and sidewalk, 11 january, 14:00', fmt: (v: number) => `UTCI ${v.toFixed(1)} °C` },
+    } as const;
+    type LayerKey = keyof typeof LAYERS;
+    const file = (k: LayerKey, roof: string) => `/studies/bank-branch/heat/${k === 'sun' ? 'A_sun' : 'B_utci'}_${roof}`;
+
+    const heat = root.querySelector<HTMLImageElement>('[data-heat]')!;
+    const lens = root.querySelector<HTMLElement>('[data-lens]')!;
+    const read = root.querySelector<HTMLElement>('[data-read]')!;
+    const bar = root.querySelector<HTMLElement>('[data-lensbar]')!;
+    let layer: LayerKey = 'sun';
+    let roof = 'roof';
+    let whole = false;
+    let pos: { x: number; y: number } | null = null;
+    const values = new Map<string, Uint8ClampedArray>();
+
+    const loadValues = (name: string) => {
+      if (values.has(name)) return;
+      values.set(name, new Uint8ClampedArray(0));
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 600; c.height = 375;
+        const ctx = c.getContext('2d', { willReadFrequently: true })!;
+        ctx.drawImage(img, 0, 0);
+        values.set(name, ctx.getImageData(0, 0, 600, 375).data);
+        if (pos) place(pos.x, pos.y);
+      };
+      img.src = `${name}_values.png`;
+    };
+    const preload = () => {
+      (['sun', 'heat'] as LayerKey[]).forEach((k) => ['roof', 'noroof'].forEach((r) => {
+        new Image().src = `${file(k, r)}.webp`;
+        loadValues(file(k, r));
+      }));
+    };
+
+    const valueAt = (x: number, y: number) => {
+      const name = file(layer, roof);
+      const d = values.get(name);
+      if (!d || !d.length) return null;
+      const i = Math.min(599, Math.max(0, Math.floor((x / fig.clientWidth) * 600)));
+      const j = Math.min(374, Math.max(0, Math.floor((y / fig.clientHeight) * 375)));
+      const k = (j * 600 + i) * 4;
+      const v = d[k] * 256 + d[k + 1];
+      if (!v) return null;
+      const L = LAYERS[layer];
+      // the top of the scale is clipped: say so instead of showing the cap as a value
+      return { v: L.min + ((v - 1) / 65534) * (L.max - L.min), over: v >= 65535 };
+    };
+
+    const radius = () => Math.max(56, Math.min(110, fig.clientWidth * 0.1));
+    const place = (x: number, y: number) => {
+      pos = { x, y };
+      const r = radius();
+      lens.hidden = false;
+      heat.hidden = false;
+      lens.style.width = lens.style.height = `${r * 2}px`;
+      lens.style.transform = `translate(${x - r}px, ${y - r}px)`;
+      if (!whole) {
+        const m = `radial-gradient(circle ${r}px at ${x}px ${y}px, #000 98%, transparent 100%)`;
+        heat.style.maskImage = m;
+        heat.style.webkitMaskImage = m;
+      }
+      fig.classList.add('lensing');
+      read.classList.toggle('left', x > fig.clientWidth * 0.62);
+      const v = valueAt(x, y);
+      read.textContent = v === null ? '' : (v.over ? '≥ ' : '') + LAYERS[layer].fmt(v.v);
+      read.hidden = v === null;
+    };
+    const hide = () => {
+      pos = null;
+      fig.classList.remove('lensing');
+      lens.hidden = true;
+      if (!whole) heat.hidden = true;
+    };
+
+    const refresh = () => {
+      heat.src = `${file(layer, roof)}.webp`;
+      const L = LAYERS[layer];
+      bar.querySelector<HTMLElement>('[data-lmin]')!.textContent = L.min.toLocaleString('en-US');
+      bar.querySelector<HTMLElement>('[data-lmax]')!.textContent = L.max.toLocaleString('en-US');
+      bar.querySelector<HTMLElement>('[data-lunit]')!.textContent = `${L.unit} · ${L.note}`;
+      bar.querySelector<HTMLElement>('[data-lramp]')!.style.background = `linear-gradient(90deg, ${L.ramp.join(', ')})`;
+      bar.querySelectorAll<HTMLButtonElement>('[data-layer]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.layer === layer)));
+      bar.querySelectorAll<HTMLButtonElement>('[data-roof]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.roof === roof)));
+      bar.querySelector('[data-all]')!.setAttribute('aria-pressed', String(whole));
+      if (whole) {
+        heat.style.maskImage = 'none';
+        heat.style.webkitMaskImage = 'none';
+        heat.hidden = false;
+      }
+      if (pos) place(pos.x, pos.y);
+      else if (!whole) heat.hidden = true;
+    };
+
+    bar.querySelectorAll<HTMLButtonElement>('[data-layer]').forEach((b) => b.addEventListener('click', () => { layer = b.dataset.layer as LayerKey; preload(); refresh(); }));
+    bar.querySelectorAll<HTMLButtonElement>('[data-roof]').forEach((b) => b.addEventListener('click', () => { roof = b.dataset.roof!; preload(); refresh(); }));
+    bar.querySelector('[data-all]')!.addEventListener('click', () => { whole = !whole; preload(); refresh(); });
+
+    const local = (e: PointerEvent) => {
+      const r = fig.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top] as const;
+    };
+    fig.addEventListener('pointerenter', preload, { once: true });
+    fig.addEventListener('pointermove', (e) => { const [x, y] = local(e); place(x, y); });
+    fig.addEventListener('pointerdown', (e) => { preload(); const [x, y] = local(e); place(x, y); });
+    fig.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { preload(); near.disconnect(); } }, { rootMargin: '400px' });
+      near.observe(fig);
+    }
+    refresh();
   }
 </script>
 
@@ -141,9 +305,62 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
   .cut-dot:hover, .cut-dot.on { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 6px rgba(250, 179, 30, 0.55); }
   .cut-dot:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
 
-  .cut-panel { display: grid; padding-top: 4%; }
-  .cut-card { grid-area: 1 / 1; align-self: start; visibility: hidden; opacity: 0; transition: opacity 0.15s; background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 26px; }
-  .cut-card.on { visibility: visible; opacity: 1; }
+  .cut-fig { grid-column: 1; grid-row: 1; }
+  .lens-bar { grid-column: 1; grid-row: 2; }
+  .cut-panel { display: grid; padding-top: 4%; grid-column: 2; grid-row: 1 / span 2; }
+  .cut-foot { grid-row: 3; }
+  .cut-card {
+    grid-area: 1 / 1; align-self: start; visibility: hidden; opacity: 0; transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
+    background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 26px;
+  }
+  .cut-card.on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.3s ease, transform 0.3s ease; }
+
+  /* hotspots pulse once when the drawing comes into view */
+  .cut-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(250, 179, 30, 0.7); pointer-events: none; }
+  .cut-fig.pulse .cut-dot::after { animation: cut-pulse 1.4s ease-out 2; }
+  .cut-fig.pulse .cut-dot:nth-of-type(2)::after { animation-delay: 0.15s; }
+  .cut-fig.pulse .cut-dot:nth-of-type(3)::after { animation-delay: 0.3s; }
+  .cut-fig.pulse .cut-dot:nth-of-type(4)::after { animation-delay: 0.45s; }
+  @keyframes cut-pulse { to { box-shadow: 0 0 0 18px rgba(250, 179, 30, 0); } }
+
+  /* the lens */
+  .cut-fig { touch-action: pan-y; cursor: none; }
+  .cut-fig.lensing .cut-hl { opacity: 0; }
+  .cut-fig .cut-dot { cursor: pointer; }
+  .heat { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cut-fig .heat[hidden], .cut-fig .lens[hidden] { display: none; }
+  .lens {
+    position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none;
+    border: 1.5px solid var(--ink-on-paper); box-shadow: 0 0 0 4px rgba(244, 241, 234, 0.7), 0 14px 30px -12px rgba(28, 28, 28, 0.45);
+  }
+  .lens::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink-on-paper); }
+  .lens-read {
+    position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+    background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 5px 9px; font-size: 12px; color: var(--ink-on-paper);
+    font-feature-settings: 'tnum' 1;
+  }
+  .lens-read[hidden] { display: none; }
+  .lens-read.left { left: auto; right: calc(100% + 8px); }
+
+  .lens-bar { display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: var(--mute-on-paper); }
+  .lb-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .lb-seg { display: inline-flex; border: 1px solid var(--line-on-paper-2); }
+  .lb-seg button, .lb-all { font: inherit; font-size: 12px; background: transparent; color: var(--ink-on-paper); border: 0; padding: 7px 11px; cursor: pointer; }
+  .lb-seg button + button { border-left: 1px solid var(--line-on-paper-2); }
+  .lb-seg button[aria-pressed='true'], .lb-all[aria-pressed='true'] { background: var(--ink-on-paper); color: #f4f1ea; }
+  .lb-all { border: 1px solid var(--line-on-paper-2); }
+  .lb-seg button:focus-visible, .lb-all:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .lb-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-feature-settings: 'tnum' 1; }
+  .lb-ramp { width: 140px; height: 8px; }
+  .lb-unit { margin-left: 6px; }
+  .lb-hint { margin: 0; color: var(--mute-on-paper-2); }
+  .lb-touch { display: none; }
+  @media (hover: none) { .lb-mouse { display: none; } .lb-touch { display: inline; } .cut-fig { cursor: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    .cut-fig.pulse .cut-dot::after { animation: none; }
+    .cut-card, .cut-card.on { transition: none; transform: none; }
+  }
   .cc-k { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute-on-paper); }
   .cc-q { font-size: 17px; line-height: 1.4; margin: 14px 0 22px; color: var(--ink-on-paper); }
   .cc-big { font-size: clamp(40px, 3.8vw, 54px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--ink-on-paper); }
@@ -156,6 +373,7 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
 
   @media (max-width: 960px) {
     .cut { grid-template-columns: 1fr; }
+    .cut-fig, .lens-bar, .cut-panel, .cut-foot { grid-column: 1; grid-row: auto; }
     .cut-dot { width: 34px; height: 34px; font-size: 12px; }
   }
 </style>

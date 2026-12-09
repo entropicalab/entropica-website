@@ -435,6 +435,9 @@ body .eyebrow.proof {
   background: currentColor;
   position: relative;
 }
+.btn .arrow-tail { transition: transform 0.2s ease; }
+.btn:hover .arrow-tail, .btn:focus-visible .arrow-tail { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .btn .arrow-tail { transition: none; } }
 .btn .arrow-tail::after {
   content: '';
   position: absolute;
