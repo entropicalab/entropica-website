@@ -9,6 +9,12 @@
  * Abuse limits: a hidden honeypot field, one send per address every 6 hours,
  * and DAILY_CAP sends a day in total (then the form shows an error that
  * offers info@ instead).
+ *
+ * Follow-up (2026-12-09): FOLLOW_UP_DAYS business days after a send, one short
+ * reply in the same thread, in working hours, panamá time. Skipped if that
+ * address has written to us since, or if it is one of our own addresses.
+ * Only one follow-up per address, ever. Turn it on once with
+ * installFollowUps (see mailer/README.md).
  */
 
 // the PDFs in Google Drive: the id from each share link
@@ -47,6 +53,19 @@ const BODY_END = [
   'https://entropica-lab.com/en/',
 ];
 
+// the follow-up: a reply in the thread of the report email
+const FOLLOW_UP_DAYS = 3; // business days after the report
+const FOLLOW_UP = [
+  'a short follow-up on the sample report we sent you.',
+  '',
+  'if there is a project behind the question, reply with the drawings you have (CAD, Revit or SketchUp) and your deadline. we send a fixed quote in one business day, and an NDA first if you need one.',
+  '',
+  'if not, no reply needed. this is the only follow-up.',
+  '',
+  'entrópica',
+];
+const SKIP_DOMAINS = ['entropica-lab.com']; // our own tests get no follow-up
+
 function doPost(e) {
   const p = (e && e.parameter) || {};
   const email = String(p.email || '').trim().toLowerCase();
@@ -77,6 +96,7 @@ function doPost(e) {
   if (FROM) options.from = FROM;
   GmailApp.sendEmail(email, r.subject, [r.intro].concat(BODY_END).join('\n'), options);
   cache.put('sent:' + key + ':' + email, '1', 6 * 60 * 60);
+  queueFollowUp_(email, key);
 
   MailApp.sendEmail(NOTIFY, 'entropica-lab.com · sample report sent', [
     'the sample report went to: ' + email,
@@ -100,6 +120,97 @@ function testSendBank() {
 }
 function testSendTower() {
   Logger.log(doPost({ parameter: { email: NOTIFY, report: 'tower', page: 'test' } }).getContent());
+}
+
+// ---- follow-up ---------------------------------------------------------
+
+// run once from the editor: checks the queue every hour from then on.
+function installFollowUps() {
+  ScriptApp.getProjectTriggers()
+    .filter((t) => t.getHandlerFunction() === 'followUpTick')
+    .forEach((t) => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('followUpTick').timeBased().everyHours(1).create();
+  Logger.log('follow-ups on: checked every hour');
+}
+
+// run from the editor to stop them. the queue stays; install again to resume.
+function removeFollowUps() {
+  ScriptApp.getProjectTriggers()
+    .filter((t) => t.getHandlerFunction() === 'followUpTick')
+    .forEach((t) => ScriptApp.deleteTrigger(t));
+  Logger.log('follow-ups off');
+}
+
+// one script property per pending follow-up: fu:<email> -> { key, sent, due }
+function queueFollowUp_(email, key) {
+  const domain = email.split('@')[1];
+  if (SKIP_DOMAINS.indexOf(domain) >= 0) return;
+  const props = PropertiesService.getScriptProperties();
+  if (props.getProperty('fu:' + email) || props.getProperty('fudone:' + email)) return; // one follow-up per address
+  props.setProperty('fu:' + email, JSON.stringify({ key: key, sent: Date.now(), due: addBusinessDays_(new Date(), FOLLOW_UP_DAYS).getTime() }));
+}
+
+function addBusinessDays_(d, n) {
+  const out = new Date(d.getTime());
+  while (n > 0) {
+    out.setDate(out.getDate() + 1);
+    const wd = Number(Utilities.formatDate(out, 'America/Panama', 'u')); // 1 = monday … 7 = sunday
+    if (wd <= 5) n--;
+  }
+  return out;
+}
+
+// the hourly trigger. sends only on weekdays, 9:00–16:59 panamá time.
+function followUpTick() {
+  const now = new Date();
+  const wd = Number(Utilities.formatDate(now, 'America/Panama', 'u'));
+  const hour = Number(Utilities.formatDate(now, 'America/Panama', 'H'));
+  if (wd > 5 || hour < 9 || hour >= 17) return;
+
+  const props = PropertiesService.getScriptProperties();
+  const all = props.getProperties();
+  Object.keys(all).filter((k) => k.indexOf('fu:') === 0).forEach((k) => {
+    const email = k.slice(3);
+    const item = JSON.parse(all[k]);
+    if (item.due > now.getTime()) return;
+    props.deleteProperty(k);
+    props.setProperty('fudone:' + email, String(now.getTime()));
+    try { sendFollowUp_(email, item); } catch (err) { Logger.log('follow-up failed for ' + email + ': ' + err); }
+  });
+}
+
+function sendFollowUp_(email, item, test) {
+  const r = REPORTS[item.key] || REPORTS.bank;
+  const after = Utilities.formatDate(new Date(item.sent), 'America/Panama', 'yyyy/MM/dd');
+  // they wrote to us since the report: a person is already on it
+  if (!test && GmailApp.search('from:' + email + ' after:' + after, 0, 1).length) return;
+
+  const body = FOLLOW_UP.join('\n');
+  const options = { name: 'entrópica', replyTo: REPLY_TO };
+  if (FROM) options.from = FROM;
+  const threads = GmailApp.search('in:sent to:' + email + ' subject:"' + r.subject + '"', 0, 1);
+  if (threads.length) threads[0].reply(body, options);
+  else GmailApp.sendEmail(email, 're: ' + r.subject, body, options);
+
+  MailApp.sendEmail(NOTIFY, 'entropica-lab.com · sample report follow-up sent', [
+    'the follow-up went to: ' + email,
+    'report: ' + item.key,
+  ].join('\n'));
+}
+
+// run from the editor: sends the tower follow-up to NOTIFY now, as a reply in
+// the thread of the last tower report sent there, so you see what it looks like.
+function testFollowUp() {
+  sendFollowUp_(NOTIFY, { key: 'tower', sent: Date.now() }, true);
+}
+
+// run from the editor to see what is waiting: one line per address and its due date.
+function listFollowUps() {
+  const all = PropertiesService.getScriptProperties().getProperties();
+  Object.keys(all).filter((k) => k.indexOf('fu:') === 0).forEach((k) => {
+    const item = JSON.parse(all[k]);
+    Logger.log(k.slice(3) + ' · ' + item.key + ' · due ' + Utilities.formatDate(new Date(item.due), 'America/Panama', 'yyyy-MM-dd HH:mm'));
+  });
 }
 
 function reply_(ok, why) {

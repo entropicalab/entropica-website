@@ -554,3 +554,21 @@ form.contact-form .honeypot {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* glossary tooltips (src/data/glossary.ts, src/scripts/terms.ts): a dotted
+   underline on the first use of a term; the plain-words meaning on hover,
+   focus or tap. */
+.term { position: relative; border-bottom: 1px dotted currentColor; cursor: help; outline: none; }
+.term:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.term-tip {
+  position: absolute; z-index: 30; bottom: calc(100% + 10px); left: 50%;
+  transform: translate(calc(-50% + var(--dx, 0px)), 4px);
+  width: max-content; max-width: min(300px, calc(100vw - 32px));
+  padding: 12px 14px; background: var(--ink); color: var(--text);
+  font-size: 13px; line-height: 1.5; font-weight: 300; letter-spacing: 0; text-align: left; text-transform: none;
+  white-space: normal; box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+}
+.term-tip b { font-weight: 400; color: var(--amber); text-transform: none; }
+.term:hover .term-tip, .term:focus .term-tip { opacity: 1; visibility: visible; transform: translate(calc(-50% + var(--dx, 0px)), 0); }
+@media (prefers-reduced-motion: reduce) { .term-tip { transition: none; } }

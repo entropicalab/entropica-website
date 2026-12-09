@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { glossary } from '../../data/glossary';
 
 const locale = 'en' as const;
 
@@ -91,6 +92,16 @@ const faqSchema = {
     acceptedAnswer: { '@type': 'Answer', text: f.a },
   })),
 };
+
+// the terms in our studies (jose, 2026-12-09): the same definitions as the
+// tooltips on the home page and the sample report summaries.
+const termsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  name: 'terms in entrópica’s simulation studies',
+  url: 'https://entropica-lab.com/en/faq/#terms',
+  hasDefinedTerm: glossary.map((t) => ({ '@type': 'DefinedTerm', name: t.term, alternateName: t.name, description: t.def })),
+};
 ---
 
 <BaseLayout
@@ -99,6 +110,7 @@ const faqSchema = {
   locale={locale}
 >
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(termsSchema)} />
 
   <section class="hero">
     <div class="site-wrap">
@@ -123,6 +135,21 @@ const faqSchema = {
           </article>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="terms-section" id="terms">
+    <div class="site-wrap">
+      <div class="eyebrow">// terms</div>
+      <h2 class="terms-h">the terms in our studies.</h2>
+      <dl class="terms-list">
+        {glossary.map((t) => (
+          <div class="terms-row">
+            <dt><span class="terms-t">{t.term}</span><span class="terms-n">{t.name}</span></dt>
+            <dd>{t.def}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
@@ -159,6 +186,17 @@ const faqSchema = {
   .faq-q :global(.caps-in), .faq-a :global(.caps-in) { text-transform: none; }
   .faq-a { font-size: 15px; line-height: 1.65; color: var(--mute-on-paper); font-weight: 300; margin: 0; }
   @media (max-width: 900px) { .faq-row { grid-template-columns: 1fr; gap: 12px; } }
+
+  .terms-section { padding: 24px 0 88px; scroll-margin-top: 64px; }
+  .terms-section .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; font-weight: 400; }
+  .terms-h { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 32px; font-weight: 300; }
+  .terms-list { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .terms-row { padding: 20px 0; border-top: 1px solid var(--line-on-paper); }
+  .terms-row dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
+  .terms-t { font-size: 19px; font-weight: 300; text-transform: none; }
+  .terms-n { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute-on-paper); }
+  .terms-row dd { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mute-on-paper); font-weight: 300; text-transform: none; }
+  @media (max-width: 900px) { .terms-list { grid-template-columns: minmax(0, 1fr); } }
 
   .closing-cta { padding: 96px 0; border-top: 1px solid var(--line-on-paper); }
   .closing-inner { max-width: 800px; }

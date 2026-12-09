@@ -19,58 +19,24 @@ const direct = REPORT_ENDPOINT !== '';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkoerobb';
 const EMAIL = 'info@entropica-lab.com';
 
-// key: must match REPORTS in mailer/sample-report.gs
-const reports = [
-  {
-    key: 'bank',
-    tab: 'bank branch',
-    sub: 'white roof coating',
-    dir: '/reports/white-roof-coating',
-    total: 15, size: '0.7',
-    more: 'the answer in one page, costs with local prices, the findings, and the method and its limits.',
-    pages: [
-      { n: 1, cap: 'the cover', alt: 'sample report cover: white roof coating on an existing bank branch' },
-      { n: 3, cap: 'location and climate', alt: 'report page: the building, its location in chitré, panamá, and the climate data' },
-      { n: 5, cap: 'roof constructions', alt: 'report page: a table of the five roof constructions compared, with solar absorptance, emittance and insulation' },
-      { n: 7, cap: 'model and context', alt: 'report page: an axonometric of the model, with the old roof marked in amber' },
-      { n: 8, cap: 'a/c electricity by roof option', alt: 'report page: a bar chart of a/c electricity for each roof option, from 75.5 to 69.0 kWh per m² a year' },
-      { n: 9, cap: 'when the coating saves', alt: 'report page: a heatmap of the hourly a/c saving by month and hour, largest at 16:00 in the dry season' },
-      { n: 10, cap: 'insulation under a white roof', alt: 'report page: a slope chart showing that insulation helps the grey roof but makes the white roof worse' },
-      { n: 12, cap: 'three other products', alt: 'report page: a table of results for a shade roof, a concrete breezeblock and low-e glass on the same building' },
-    ],
-  },
-  {
-    key: 'tower',
-    tab: 'office tower',
-    sub: 'glass and facade',
-    dir: '/reports/glass-facade-tower',
-    total: 17, size: '1.4',
-    more: 'the answer in one page, the chiller and what it costs, where each product wins, the findings, and the method and its limits.',
-    pages: [
-      { n: 1, cap: 'the cover', alt: 'sample report cover: glass and facade options on a 30-floor office tower' },
-      { n: 3, cap: 'location and climate', alt: 'report page: panamá city climate, with the air temperature for every hour of the year and the sun on each facade direction' },
-      { n: 5, cap: 'the tower', alt: 'report page: the twisting 30-floor tower, with the three simulated floors marked in amber' },
-      { n: 6, cap: 'glass and facade options', alt: 'report page: a table of six glass types and two facades with overhangs, with U-value, SHGC and glass share' },
-      { n: 8, cap: 'a/c electricity by glass', alt: 'report page: a bar chart of a/c electricity for each option, from 113.5 to 59.4 kWh per m² a year' },
-      { n: 9, cap: 'where the cooling comes from', alt: 'report page: a donut chart showing that less than a third of the cooling comes through the glass' },
-      { n: 11, cap: 'when the overhangs save', alt: 'report page: a heatmap of the hourly cooling the overhangs save, largest on dry-season afternoons' },
-      { n: 12, cap: 'window or glass wall', alt: 'report page: a chart showing that an overhang works on a window band, not on a full glass wall' },
-      { n: 13, cap: 'the desk by the glass', alt: 'report page: curves of the working hours too warm at a desk, by distance from the glass, for four options' },
-    ],
-  },
-];
+// the reports, their preview pages and summaries: src/data/sampleReports.ts.
+// `only` shows one report without the toggle (the summary pages).
+import { sampleReports } from '../data/sampleReports';
+interface Props { only?: string; page?: string }
+const { only, page = 'home' } = Astro.props;
+const reports = only ? sampleReports.filter((r) => r.key === only) : sampleReports;
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 <div class="rv" data-rv-set>
-  <div class="rv-pick" role="group" aria-label="pick a sample report" data-js hidden>
+  {reports.length > 1 && <div class="rv-pick" role="group" aria-label="pick a sample report" data-js hidden>
     {reports.map((r, i) => (
       <button type="button" class="rv-tab" data-pick={r.key} aria-pressed={i === 0 ? 'true' : 'false'}>
         <span class="rv-tab-k">{r.tab}</span>
         <span class="rv-tab-s">{r.sub}</span>
       </button>
     ))}
-  </div>
+  </div>}
 
   {reports.map((r, ri) => (
     <div class="rv-one" data-rv data-key={r.key} data-total={r.total} data-size={r.size} hidden={ri > 0}>
@@ -96,10 +62,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
       </div>
 
-      <div class="rv-nav" data-js hidden>
-        <button class="rv-btn" type="button" data-prev aria-label="previous page">←</button>
-        <span class="rv-count" data-count aria-live="polite">1 / {r.pages.length + 1}</span>
-        <button class="rv-btn" type="button" data-next aria-label="next page">→</button>
+      <div class="rv-nav">
+        <div class="rv-nav-btns" data-js hidden>
+          <button class="rv-btn" type="button" data-prev aria-label="previous page">←</button>
+          <span class="rv-count" data-count aria-live="polite">1 / {r.pages.length + 1}</span>
+          <button class="rv-btn" type="button" data-next aria-label="next page">→</button>
+        </div>
+        {!only && <a class="rv-sum" href={`/en/sample-reports/${r.slug}/`}>the findings in one page →</a>}
       </div>
     </div>
   ))}
@@ -119,7 +88,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <label class="rv-f">work email<input type="email" name="email" required autocomplete="email" /></label>
         <input type="hidden" name="report" value={reports[0].key} data-report-key />
         <input type="hidden" name="need" value={`sample report: ${reports[0].tab}, ${reports[0].sub}`} data-report-need />
-        <input type="hidden" name="page" value="home" />
+        <input type="hidden" name="page" value={page} />
         <input type="hidden" name="_subject" value="entropica-lab.com · sample report download" />
         <div class="honeypot" aria-hidden="true">
           <label>do not fill this field</label>
@@ -153,7 +122,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         if (!out.ok) throw new Error(out.why);
         form.hidden = true;
         if (sent) { sent.hidden = false; sent.focus(); }
-        window.gtag?.('event', 'generate_lead', { lead_type: form.dataset.leadType ?? 'general' });
+        window.gtag?.('event', 'generate_lead', { lead_type: form.dataset.leadType ?? 'general', report: form.querySelector<HTMLInputElement>('[data-report-key]')?.value });
       } catch {
         error.hidden = false;
         button.disabled = false;
@@ -319,8 +288,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .rv-more-k { margin: 0; color: var(--amber); font-size: clamp(22px, 2.6vw, 32px); font-weight: 300; line-height: 1.1; }
   .rv-more-t { margin: 0; max-width: 40ch; font-size: clamp(14px, 1.4vw, 17px); line-height: 1.5; color: var(--mute); }
   .rv-more-card .btn { align-self: flex-start; }
-  .rv-nav { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
-  .rv-nav[hidden] { display: none; }
+  .rv-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-top: 4px; }
+  .rv-nav-btns { display: flex; align-items: center; gap: 16px; }
+  .rv-nav-btns[hidden] { display: none; }
+  .rv-sum { font-size: 14px; color: var(--ink-on-paper); border-bottom: 1px solid var(--line-on-paper-2); padding: 4px 0; }
+  .rv-sum:hover { color: #a56d00; border-bottom-color: currentColor; }
   .rv-btn {
     width: 44px; height: 44px; border: 1px solid var(--line-on-paper-2); background: transparent; color: var(--ink-on-paper);
     font: inherit; font-size: 18px; cursor: pointer; transition: border-color 0.15s;

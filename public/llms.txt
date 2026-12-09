@@ -38,6 +38,8 @@ every study names its starting point, writes its inputs down, checks loads and t
 
 ## example results
 
+- [sample report: glass and facade options on a 30-floor office tower](https://entropica-lab.com/en/sample-reports/glass-and-facade-office-tower/), panamá city: 40% glass with 1 m overhangs and selective glass cuts the a/c electricity by 16.9% against the tower as built (double reflective glass) and the chiller by 91 t. better glass alone cuts it by 6.5% at best. less than a third of the cooling comes through the glass.
+- [sample report: white roof coating on a bank branch](https://entropica-lab.com/en/sample-reports/white-roof-coating/), chitré, panamá: the coating cuts the a/c electricity of the whole branch by 8.6%, 88% of what a new roof would save. insulation under the white coating makes it worse when the a/c runs in the day only.
 - [the same glass, measured two ways](https://entropica-lab.com/en/#judgment): in a 30-floor office tower in a hot-humid climate, electrochromic glass cuts cooling electricity by 6.5% against double reflective glass, but cuts overheated working hours 1 m from the glass by 40%.
 - [private bank offices](https://entropica-lab.com/en/projects/private-bank-offices/), chitré, panamá: a large roof and a perforated block skin take 94% of the sun off the new glass. a white roof coating cuts the branch’s a/c electricity by 8.6%.
 - [l12 ocean reef](https://entropica-lab.com/en/projects/l12-ocean-reef/), panamá: double glass lets in half the heat and cuts a/c electricity by 10%.
@@ -49,7 +51,8 @@ every study names its starting point, writes its inputs down, checks loads and t
 
 - [home](https://entropica-lab.com/en/): the service, the proof, the offer and the intake form.
 - [projects](https://entropica-lab.com/en/projects/): each study, with its setup and results.
-- [faq](https://entropica-lab.com/en/faq/): price, turnaround, tools, white-label, confidentiality, LEED.
+- [sample reports](https://entropica-lab.com/en/#sample-report): two full studies to page through; the PDF goes to a work email.
+- [faq](https://entropica-lab.com/en/faq/): price, turnaround, tools, white-label, confidentiality, LEED, and the terms used in our studies.
 - [about](https://entropica-lab.com/en/about/)
 - [contact](https://entropica-lab.com/en/contact/)
 - [why the simulation comes first](https://entropica-lab.com/en/blog/why-the-model-comes-first/)

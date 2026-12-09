@@ -32,6 +32,7 @@ import IntakeFlow from '../../components/IntakeFlow.astro';
 import PriceLine from '../../components/PriceLine.astro';
 import { SCALING, COMFORT } from '../../data/studies';
 import { business } from '../../data/business';
+import { withTerms } from '../../data/glossary';
 import '../../styles/study-page.css';
 
 const locale = 'en' as const;
@@ -92,6 +93,9 @@ const offer = [
 
 const ACR = /\b(LEED|QA|NDA|PMV|ASHRAE|UTCI|CFD|sDA|ASE)\b/g;
 const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
+// glossary tooltips on the first use of each term (src/data/glossary.ts)
+const seen = new Set<string>();
+const capsT = (t: string) => withTerms(caps(t), seen);
 ---
 
 <BaseLayout
@@ -261,7 +265,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
           <li style={`--hue:${s.hue}`}>
             <span class="material-symbols-outlined tile-i" aria-hidden="true">{s.icon}</span>
             <b>{s.k}</b>
-            <span class="tile-v" set:html={caps(s.v)} />
+            <span class="tile-v" set:html={capsT(s.v)} />
             <span class="tile-tool">{s.tool}</span>
           </li>
         ))}
@@ -344,6 +348,7 @@ const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
 
 <script>
   import '../../scripts/home-motion';
+  import '../../scripts/terms';
   const sticky = document.querySelector<HTMLElement>('[data-sticky]');
   const hero = document.getElementById('hero');
   const start = document.getElementById('start');

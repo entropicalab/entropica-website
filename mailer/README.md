@@ -19,6 +19,15 @@ Until the web app exists (`REPORT_ENDPOINT` in `SampleReport.astro` is empty), t
 
 The form sends `report` (`bank` or `tower`) with the email. The script keeps one Drive file per key in `REPORTS`. To add or replace the code: paste the whole of `sample-report.gs` over the old code, run `testSendTower`, then **Deploy → Manage deployments → edit → New version**. The URL stays the same. Until that redeploy, every request gets the old bank PDF.
 
+## Follow-up email (2026-12-09)
+
+Three business days after a report goes out, the script replies once in the same thread: a short note that asks for the drawings and the deadline if there is a project behind the question. It sends on weekdays between 9:00 and 17:00 Panamá time. It skips an address that has written to us since the report, and our own addresses. One follow-up per address, ever. The text is `FOLLOW_UP` in the script.
+
+1. Paste the new script and save.
+2. Run `testFollowUp`. A reply in the thread of your last tower test arrives at info@.
+3. Run `installFollowUps` once and allow the new permission (it runs the script every hour). `removeFollowUps` stops it. `listFollowUps` shows what is waiting, in the log.
+4. Deploy a new version (below), so the website's requests queue the follow-ups.
+
 ## When the report changes
 
 Replace the file in Drive. **Manage versions → Upload new version** keeps the same id, so nothing else changes. Then render the preview pages again (see the comment in `SampleReport.astro`).
