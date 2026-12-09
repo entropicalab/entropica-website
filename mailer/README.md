@@ -8,12 +8,16 @@ Until the web app exists (`REPORT_ENDPOINT` in `SampleReport.astro` is empty), t
 
 1. Upload `C:\Entropica\#marketing\sample report\261130 entrópica sample report - white roof coating.pdf` to Google Drive, in the account that sends from info@ (or your own). Keep it private. Copy its id: the part between `/d/` and `/view` in the share link.
 2. Go to https://script.google.com and click **New project**. Name it "sample report mailer".
-3. Delete the starter code. Paste the full contents of `sample-report.gs`. Put the file id in `FILE_ID`.
+3. Delete the starter code. Paste the full contents of `sample-report.gs`. Put the file ids in `REPORTS`.
 4. Optional: to send from info@entropica-lab.com, set `FROM` to it. It must be a "send mail as" address in that Gmail account.
-5. Select `testSend` in the function menu and click **Run**. Allow the permissions (Gmail, Drive). Check that the email arrives at info@ with the PDF attached.
+5. Select `testSendBank` in the function menu and click **Run**. Allow the permissions (Gmail, Drive). Check that the email arrives at info@ with the PDF attached.
 6. Click **Deploy → New deployment → Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Deploy and copy the web app URL (it ends in `/exec`).
 7. Give the URL to Claude, or paste it into `REPORT_ENDPOINT` in `src/components/SampleReport.astro`. Then build and push.
 8. On the live site, request the report with your own email. Check that it arrives, then check the "sample report sent" notice at info@.
+
+## Two reports (2026-12-09)
+
+The form sends `report` (`bank` or `tower`) with the email. The script keeps one Drive file per key in `REPORTS`. To add or replace the code: paste the whole of `sample-report.gs` over the old code, run `testSendTower`, then **Deploy → Manage deployments → edit → New version**. The URL stays the same. Until that redeploy, every request gets the old bank PDF.
 
 ## When the report changes
 

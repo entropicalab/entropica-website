@@ -2,7 +2,7 @@
  * entrópica · sample report mailer (Google Apps Script web app)
  *
  * The website's "get the full report" form posts a work email here. This
- * script emails the PDF as an attachment to that address, so only a real
+ * script emails the PDF the visitor picked as an attachment to that address, so only a real
  * inbox gets the report, and it tells info@ who asked. The PDF is never on
  * the website. Setup: see mailer/README.md.
  *
@@ -11,10 +11,24 @@
  * offers info@ instead).
  */
 
-// the PDF in Google Drive: the id from its share link
-// (https://drive.google.com/file/d/<FILE_ID>/view). keep the file private.
-const FILE_ID = '1gUUWV1DkBInsjIda0h9qJZlRfmfeGbpH';
-const FILE_NAME = 'entropica sample report - white roof coating.pdf';
+// the PDFs in Google Drive: the id from each share link
+// (https://drive.google.com/file/d/<FILE_ID>/view). keep the files private.
+// the keys match `reports` in src/components/SampleReport.astro; the form
+// sends one of them as `report`. an unknown or missing key gets the bank one.
+const REPORTS = {
+  bank: {
+    fileId: '13pSqcLSRRJxEb3ZEtg6gp7yrIVkvuK8a',
+    fileName: 'entropica sample report - bank offices, white roof coating.pdf',
+    subject: 'the entrópica sample report: white roof coating',
+    intro: 'here is the sample report you asked for: a white roof coating on an existing bank branch, compared with four alternatives. 15 pages, attached.',
+  },
+  tower: {
+    fileId: '1Yq-Au4mW7LxER8epEqu8K0UL0Epj05zX',
+    fileName: 'entropica sample report - office tower, glass and facade.pdf',
+    subject: 'the entrópica sample report: glass and facade',
+    intro: 'here is the sample report you asked for: six glass types and a facade with overhangs, tested on a 30-floor office tower. 17 pages, attached.',
+  },
+};
 
 const NOTIFY = 'info@entropica-lab.com'; // who hears about each send
 const REPLY_TO = 'info@entropica-lab.com';
@@ -23,26 +37,27 @@ const REPLY_TO = 'info@entropica-lab.com';
 const FROM = 'info@entropica-lab.com';
 const DAILY_CAP = 50;
 
-const SUBJECT = 'the entrópica sample report: white roof coating';
-const BODY = [
-  'here is the sample report you asked for: a white roof coating on an existing bank branch, compared with four alternatives. 15 pages, attached.',
+// the rest of the email, the same for both reports
+const BODY_END = [
   '',
   'if you have a live project or product question, reply to this email with whatever drawings you have and your deadline. we model the building, check the physics, and send back client-ready results in your format or white-label. from USD 1,000. typically 5 business days to deliver.',
   '',
   'entrópica',
   'energy simulation studies',
   'https://entropica-lab.com/en/',
-].join('\n');
+];
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
   const email = String(p.email || '').trim().toLowerCase();
+  const key = REPORTS[p.report] ? p.report : 'bank';
+  const r = REPORTS[key];
 
   if (p._gotcha) return reply_(true); // a bot filled the hidden field
   if (email.length > 200 || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email)) return reply_(false, 'email');
 
   const cache = CacheService.getScriptCache();
-  if (cache.get('sent:' + email)) return reply_(true); // already sent in the last 6 hours
+  if (cache.get('sent:' + key + ':' + email)) return reply_(true); // this report already went to this address in the last 6 hours
 
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -57,14 +72,16 @@ function doPost(e) {
     lock.releaseLock();
   }
 
-  const pdf = DriveApp.getFileById(FILE_ID).getBlob().setName(FILE_NAME);
+  const pdf = DriveApp.getFileById(r.fileId).getBlob().setName(r.fileName);
   const options = { attachments: [pdf], name: 'entrópica', replyTo: REPLY_TO };
   if (FROM) options.from = FROM;
-  GmailApp.sendEmail(email, SUBJECT, BODY, options);
-  cache.put('sent:' + email, '1', 6 * 60 * 60);
+  GmailApp.sendEmail(email, r.subject, [r.intro].concat(BODY_END).join('
+'), options);
+  cache.put('sent:' + key + ':' + email, '1', 6 * 60 * 60);
 
   MailApp.sendEmail(NOTIFY, 'entropica-lab.com · sample report sent', [
     'the sample report went to: ' + email,
+    'report: ' + key,
     'page: ' + (p.page || ''),
     'time: ' + new Date().toISOString(),
   ].join('\n'));
@@ -77,11 +94,13 @@ function doGet() {
   return reply_(true, 'live');
 }
 
-// run this once from the editor: it asks for permissions and sends the
-// report to NOTIFY, so you see exactly what a visitor gets.
-function testSend() {
-  const res = doPost({ parameter: { email: NOTIFY, page: 'test' } });
-  Logger.log(res.getContent());
+// run these from the editor: each sends one report to NOTIFY, so you see
+// exactly what a visitor gets. (the 6-hour limit applies to NOTIFY too.)
+function testSendBank() {
+  Logger.log(doPost({ parameter: { email: NOTIFY, report: 'bank', page: 'test' } }).getContent());
+}
+function testSendTower() {
+  Logger.log(doPost({ parameter: { email: NOTIFY, report: 'tower', page: 'test' } }).getContent());
 }
 
 function reply_(ok, why) {

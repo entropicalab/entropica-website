@@ -1,71 +1,113 @@
 ---
-// the sample report: swipe through eight of its 15 pages, then get the whole
-// PDF by leaving a work email (jose, 2026-11-30).
+// the sample reports: pick one of two studies, swipe through its pages, then
+// get the whole PDF by leaving a work email (jose, 2026-11-30; the second
+// report and the toggle, 2026-12-09).
 //
-// source: C:\Entropica\#marketing\sample report\ (the PDF, build.py and
-// sources.md, which lists the file behind every number). the preview pages
-// are public/reports/white-roof-coating/pNN-{800,1600}.webp, rendered from the
-// PDF. the preview leaves out the pages with costs and payback (2, 11, 13, 15):
-// no payback figures on the site; they stay in the PDF.
+// source: C:\Entropica\#marketing\sample report\ (the PDFs, and sources.md /
+// sources-tower.md, which list the file behind every number). the preview
+// pages are public/reports/<dir>/pNN-{800,1600}.webp, rendered from the PDFs.
+// the previews leave out the pages with payback, chiller costs and the price
+// close: no payback figures on the site; they stay in the PDFs.
 //
-// the PDF is never on the website (jose, 2026-11-30: people must not be able
-// to fool the form). the form posts the email to a google apps script web app
-// (mailer/sample-report.gs, setup in mailer/README.md), which emails the PDF
-// as an attachment and tells info@. until REPORT_ENDPOINT is filled in, the
-// form goes to formspree and jose sends the PDF by hand within one business
-// day. when the report changes, render the preview pages again.
+// the PDFs are never on the website (jose, 2026-11-30: people must not be able
+// to fool the form). the form posts the email and the report key to a google
+// apps script web app (mailer/sample-report.gs, setup in mailer/README.md),
+// which emails that PDF as an attachment and tells info@. when a report
+// changes, render its preview pages again.
 const REPORT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz3_yP90pQlauBA1N9D1n8dAZBuvN-oRLRtX9_vAzk52Uu4QKidhMK5gLRMU-Nlpb7i/exec'; // the apps script web app url, ends in /exec
 const direct = REPORT_ENDPOINT !== '';
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkoerobb';
 const EMAIL = 'info@entropica-lab.com';
-const DIR = '/reports/white-roof-coating';
 
-const pages = [
-  { n: 1, cap: 'the cover', alt: 'sample report cover: white roof coating on an existing bank branch' },
-  { n: 3, cap: 'location and climate', alt: 'report page: the building, its location in chitré, panamá, and the climate data' },
-  { n: 5, cap: 'roof constructions', alt: 'report page: a table of the five roof constructions compared, with solar absorptance, emittance and insulation' },
-  { n: 7, cap: 'model and context', alt: 'report page: an axonometric of the model, with the old roof marked in amber' },
-  { n: 8, cap: 'a/c electricity by roof option', alt: 'report page: a bar chart of a/c electricity for each roof option, from 75.5 to 69.0 kWh per m² a year' },
-  { n: 9, cap: 'when the coating saves', alt: 'report page: a heatmap of the hourly a/c saving by month and hour, largest at 16:00 in the dry season' },
-  { n: 10, cap: 'insulation under a white roof', alt: 'report page: a slope chart showing that insulation helps the grey roof but makes the white roof worse' },
-  { n: 12, cap: 'three other products', alt: 'report page: a table of results for a shade roof, a concrete breezeblock and low-e glass on the same building' },
+// key: must match REPORTS in mailer/sample-report.gs
+const reports = [
+  {
+    key: 'bank',
+    tab: 'bank branch',
+    sub: 'white roof coating',
+    dir: '/reports/white-roof-coating',
+    total: 15, size: '0.7',
+    more: 'the answer in one page, costs with local prices, the findings, and the method and its limits.',
+    pages: [
+      { n: 1, cap: 'the cover', alt: 'sample report cover: white roof coating on an existing bank branch' },
+      { n: 3, cap: 'location and climate', alt: 'report page: the building, its location in chitré, panamá, and the climate data' },
+      { n: 5, cap: 'roof constructions', alt: 'report page: a table of the five roof constructions compared, with solar absorptance, emittance and insulation' },
+      { n: 7, cap: 'model and context', alt: 'report page: an axonometric of the model, with the old roof marked in amber' },
+      { n: 8, cap: 'a/c electricity by roof option', alt: 'report page: a bar chart of a/c electricity for each roof option, from 75.5 to 69.0 kWh per m² a year' },
+      { n: 9, cap: 'when the coating saves', alt: 'report page: a heatmap of the hourly a/c saving by month and hour, largest at 16:00 in the dry season' },
+      { n: 10, cap: 'insulation under a white roof', alt: 'report page: a slope chart showing that insulation helps the grey roof but makes the white roof worse' },
+      { n: 12, cap: 'three other products', alt: 'report page: a table of results for a shade roof, a concrete breezeblock and low-e glass on the same building' },
+    ],
+  },
+  {
+    key: 'tower',
+    tab: 'office tower',
+    sub: 'glass and facade',
+    dir: '/reports/glass-facade-tower',
+    total: 17, size: '1.4',
+    more: 'the answer in one page, the chiller and what it costs, where each product wins, the findings, and the method and its limits.',
+    pages: [
+      { n: 1, cap: 'the cover', alt: 'sample report cover: glass and facade options on a 30-floor office tower' },
+      { n: 3, cap: 'location and climate', alt: 'report page: panamá city climate, with the air temperature for every hour of the year and the sun on each facade direction' },
+      { n: 5, cap: 'the tower', alt: 'report page: the twisting 30-floor tower, with the three simulated floors marked in amber' },
+      { n: 6, cap: 'glass and facade options', alt: 'report page: a table of six glass types and two facades with overhangs, with U-value, SHGC and glass share' },
+      { n: 8, cap: 'a/c electricity by glass', alt: 'report page: a bar chart of a/c electricity for each option, from 113.5 to 59.4 kWh per m² a year' },
+      { n: 9, cap: 'where the cooling comes from', alt: 'report page: a donut chart showing that less than a third of the cooling comes through the glass' },
+      { n: 11, cap: 'when the overhangs save', alt: 'report page: a heatmap of the hourly cooling the overhangs save, largest on dry-season afternoons' },
+      { n: 12, cap: 'window or glass wall', alt: 'report page: a chart showing that an overhang works on a window band, not on a full glass wall' },
+      { n: 13, cap: 'the desk by the glass', alt: 'report page: curves of the working hours too warm at a desk, by distance from the glass, for four options' },
+    ],
+  },
 ];
-const total = pages.length + 1;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
-<div class="rv" data-rv>
-  <div class="rv-track" data-track tabindex="0" role="region" aria-label="sample report pages. swipe, scroll or use the arrow keys.">
-    {pages.map((p, i) => (
-      <figure class="rv-page">
-        <img
-          src={`${DIR}/p${String(p.n).padStart(2, '0')}-1600.webp`}
-          srcset={`${DIR}/p${String(p.n).padStart(2, '0')}-800.webp 800w, ${DIR}/p${String(p.n).padStart(2, '0')}-1600.webp 1600w`}
-          sizes="(max-width: 760px) 86vw, 860px"
-          width="1600" height="900" alt={p.alt}
-          loading={i < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false"
-        />
-        <figcaption><span class="rv-n">{String(p.n).padStart(2, '0')}</span> {p.cap}</figcaption>
-      </figure>
+<div class="rv" data-rv-set>
+  <div class="rv-pick" role="group" aria-label="pick a sample report" data-js hidden>
+    {reports.map((r, i) => (
+      <button type="button" class="rv-tab" data-pick={r.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+        <span class="rv-tab-k">{r.tab}</span>
+        <span class="rv-tab-s">{r.sub}</span>
+      </button>
     ))}
-    <div class="rv-page rv-more">
-      <div class="rv-more-card">
-        <p class="rv-more-k">7 more pages</p>
-        <p class="rv-more-t">the answer in one page, costs with local prices, the findings, and the method and its limits.</p>
-        <a class="btn amber" href="#report-get">get the full report <span class="arrow-tail" aria-hidden="true"></span></a>
-      </div>
-    </div>
   </div>
 
-  <div class="rv-nav" data-js hidden>
-    <button class="rv-btn" type="button" data-prev aria-label="previous page">←</button>
-    <span class="rv-count" data-count aria-live="polite">1 / {total}</span>
-    <button class="rv-btn" type="button" data-next aria-label="next page">→</button>
-  </div>
+  {reports.map((r, ri) => (
+    <div class="rv-one" data-rv data-key={r.key} data-total={r.total} data-size={r.size} hidden={ri > 0}>
+      <div class="rv-track" data-track tabindex="0" role="region" aria-label={`sample report pages, ${r.tab}, ${r.sub}. swipe, scroll or use the arrow keys.`}>
+        {r.pages.map((p, i) => (
+          <figure class="rv-page">
+            <img
+              src={`${r.dir}/p${pad(p.n)}-1600.webp`}
+              srcset={`${r.dir}/p${pad(p.n)}-800.webp 800w, ${r.dir}/p${pad(p.n)}-1600.webp 1600w`}
+              sizes="(max-width: 760px) 86vw, 860px"
+              width="1600" height="900" alt={p.alt}
+              loading={ri === 0 && i < 2 ? 'eager' : 'lazy'} decoding="async" draggable="false"
+            />
+            <figcaption><span class="rv-n">{pad(p.n)}</span> {p.cap}</figcaption>
+          </figure>
+        ))}
+        <div class="rv-page rv-more">
+          <div class="rv-more-card">
+            <p class="rv-more-k">{r.total - r.pages.length} more pages</p>
+            <p class="rv-more-t">{r.more}</p>
+            <a class="btn amber" href="#report-get">get the full report <span class="arrow-tail" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv-nav" data-js hidden>
+        <button class="rv-btn" type="button" data-prev aria-label="previous page">←</button>
+        <span class="rv-count" data-count aria-live="polite">1 / {r.pages.length + 1}</span>
+        <button class="rv-btn" type="button" data-next aria-label="next page">→</button>
+      </div>
+    </div>
+  ))}
 
   <div class="rv-get" id="report-get">
     <div class="rv-get-copy">
       <h3>get the full report.</h3>
-      <p>15 pages, <span class="caps-in">PDF</span>, 0.7 <span class="caps-in">MB</span>. leave a work email and we send it to your inbox.</p>
+      <p><span data-get-total>{reports[0].total}</span> pages, <span class="caps-in">PDF</span>, <span data-get-size>{reports[0].size}</span> <span class="caps-in">MB</span>. leave a work email and we send it to your inbox.</p>
     </div>
     <div class="rv-get-form">
       <div class="rv-sent" id="report-sent" hidden tabindex="-1">
@@ -75,7 +117,8 @@ const total = pages.length + 1;
       </div>
       <form action={direct ? REPORT_ENDPOINT : FORMSPREE_ENDPOINT} method="POST" data-sent="report-sent" data-lead-type="sample_report" data-ajax={direct ? undefined : ''} data-report={direct ? '' : undefined}>
         <label class="rv-f">work email<input type="email" name="email" required autocomplete="email" /></label>
-        <input type="hidden" name="need" value="sample report: white roof coating" />
+        <input type="hidden" name="report" value={reports[0].key} data-report-key />
+        <input type="hidden" name="need" value={`sample report: ${reports[0].tab}, ${reports[0].sub}`} data-report-need />
         <input type="hidden" name="page" value="home" />
         <input type="hidden" name="_subject" value="entropica-lab.com · sample report download" />
         <div class="honeypot" aria-hidden="true">
@@ -118,6 +161,36 @@ const total = pages.length + 1;
     });
   });
 
+  // the report toggle: one viewer shows at a time; the form asks for that
+  // report. after a send, switching back opens the form again.
+  document.querySelectorAll<HTMLElement>('[data-rv-set]').forEach((set) => {
+    set.querySelectorAll<HTMLElement>(':scope > [data-js]').forEach((el) => { el.hidden = false; });
+    const tabs = [...set.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const views = [...set.querySelectorAll<HTMLElement>('[data-rv]')];
+    const key = set.querySelector<HTMLInputElement>('[data-report-key]')!;
+    const need = set.querySelector<HTMLInputElement>('[data-report-need]')!;
+    const total = set.querySelector<HTMLElement>('[data-get-total]')!;
+    const size = set.querySelector<HTMLElement>('[data-get-size]')!;
+    const form = set.querySelector<HTMLFormElement>('form')!;
+    const sent = set.querySelector<HTMLElement>('.rv-sent')!;
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      const k = tab.dataset.pick!;
+      if (key.value === k) return;
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      views.forEach((v) => { v.hidden = v.dataset.key !== k; });
+      const v = views.find((x) => x.dataset.key === k)!;
+      key.value = k;
+      need.value = `sample report: ${tab.querySelector('.rv-tab-k')!.textContent}, ${tab.querySelector('.rv-tab-s')!.textContent}`;
+      total.textContent = v.dataset.total!;
+      size.textContent = v.dataset.size!;
+      if (!form.hidden || !sent.hidden) {
+        form.hidden = false; sent.hidden = true;
+        form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
+      }
+      v.dispatchEvent(new Event('rv:show'));
+    }));
+  });
+
   document.querySelectorAll<HTMLElement>('[data-rv]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]')!;
     const items = [...track.children] as HTMLElement[];
@@ -125,6 +198,8 @@ const total = pages.length + 1;
     const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
     const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
     root.querySelectorAll<HTMLElement>('[data-js]').forEach((el) => { el.hidden = false; });
+    // a viewer shown by the toggle starts at its first page
+    root.addEventListener('rv:show', () => { track.scrollLeft = 0; update(); });
 
     // the page whose left edge is nearest the track's left edge
     const index = () => {
@@ -206,6 +281,21 @@ const total = pages.length + 1;
 
 <style is:global>
   .rv { margin-top: 32px; }
+  .rv-one[hidden] { display: none; }
+  .rv-pick { display: inline-flex; flex-wrap: wrap; gap: 0; margin-bottom: 20px; border: 1px solid var(--line-on-paper-2); }
+  .rv-pick[hidden] { display: none; }
+  .rv-tab {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 11px 18px; min-height: 44px;
+    font: inherit; text-align: left; background: transparent; color: var(--ink-on-paper); border: 0; cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  .rv-tab + .rv-tab { border-left: 1px solid var(--line-on-paper-2); }
+  .rv-tab-k { font-size: 15px; }
+  .rv-tab-s { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute-on-paper); transition: color 0.2s; }
+  .rv-tab:hover:not([aria-pressed="true"]) { background: rgba(28, 28, 28, 0.04); }
+  .rv-tab[aria-pressed="true"] { background: var(--ink); color: var(--text); cursor: default; }
+  .rv-tab[aria-pressed="true"] .rv-tab-s { color: var(--amber); }
+  .rv-tab:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .rv-track {
     display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
     padding: 4px 4px 28px; margin: 0 -4px; scrollbar-width: thin;
@@ -265,5 +355,8 @@ const total = pages.length + 1;
     /* keep the last card inside a page's 16:9 so the track doesn't grow */
     .rv-more-t { display: none; }
     .rv-more-card { gap: 10px; }
+    .rv-pick { display: flex; }
+    .rv-pick[hidden] { display: none; }
+    .rv-tab { flex: 1 1 0; padding: 10px 14px; }
   }
 </style>
