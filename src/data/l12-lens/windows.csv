@@ -1,0 +1,30 @@
+window,room,floor,facade,glass_set_mix,glass_area_m2,heat_single_kwh_m2_yr,heat_mix_kwh_m2_yr,heat_single_kbtu_ft2_yr,heat_mix_kbtu_ft2_yr,px_front,px_back
+w01,"guest room, ground floor",ground,east,set2,1.92,931.7,430.3,295.3,136.4,0,0
+w02,atrium / stair,ground,east,set1,13.36,697.2,319.8,221.0,101.4,3529,0
+w03,living / dining,ground,south,set1,2.62,217.1,108.5,68.8,34.4,0,0
+w04,living / dining,ground,south,set1,3.69,160.4,83.5,50.8,26.5,0,0
+w05,living / dining,ground,south,set1,2.60,132.7,71.0,42.1,22.5,0,0
+w06,service room,ground,east,set3,1.25,798.0,798.0,253.0,253.0,0,0
+w07,guest wc,ground,east,set3,2.68,668.8,674.2,212.0,213.7,356,0
+w08,living / dining,ground,west,set1,12.15,478.7,224.0,151.7,71.0,0,3420
+w09,laundry,ground,west,set3,2.14,496.7,496.8,157.5,157.5,0,0
+w10,service room,ground,west,set3,1.47,509.3,509.3,161.4,161.4,0,0
+w11,laundry,ground,west,set3,1.05,438.0,438.1,138.8,138.9,0,0
+w12,kitchen,ground,west,set3,3.11,572.1,573.2,181.4,181.7,0,0
+w13,bedroom 2,first,north,set2,5.39,258.0,124.9,81.8,39.6,0,1213
+w14,bedroom 3,first,north,set2,5.39,258.2,124.8,81.8,39.6,0,1225
+w15,bedroom 1,first,north,set2,5.39,222.6,111.8,70.6,35.4,0,869
+w16,bedroom 1,first,north,set2,2.80,248.1,123.3,78.6,39.1,0,0
+w17,master bathroom,first,south,set1,7.75,309.2,150.6,98.0,47.7,0,0
+w18,master closet,first,south,set1,5.74,330.4,158.3,104.7,50.2,462,0
+w19,master bedroom,first,south,set1,11.63,327.9,158.3,103.9,50.2,929,0
+w20,atrium / stair,first,east,set1,14.53,711.8,326.2,225.6,103.4,5512,0
+w21,bathroom 1,first,east,set2,1.66,903.1,425.4,286.3,134.9,0,0
+w22,bathroom 3,first,west,set2,1.50,517.9,243.4,164.2,77.2,0,624
+w23,gym,top,south,set2,12.97,175.8,104.2,55.7,33.0,1713,0
+w24,gym,top,east,set2,5.70,661.3,324.6,209.6,102.9,1523,0
+w25,den / office,top,south,set2,21.66,264.0,130.6,83.7,41.4,2993,0
+w26,"guest room, top floor",top,north,set2,6.24,391.3,194.5,124.0,61.7,0,9933
+w27,condenser room,top,west,set3,7.25,266.0,268.9,84.3,85.2,0,6120
+w28,gym bathroom,top,east,set2,2.28,859.0,417.2,272.3,132.3,3608,28
+w29,gym,top,east,set2,6.89,635.3,313.0,201.4,99.2,2980,0

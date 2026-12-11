@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import { localized, tr } from '../../../i18n/utils';
 import ProjectStudy from '../../../components/ProjectStudy.astro';
 import ProductCutaway from '../../../components/ProductCutaway.astro';
+import HouseLens from '../../../components/HouseLens.astro';
 
 const locale = 'en' as const;
 const t = tr(locale);
@@ -170,6 +171,17 @@ const projectSchema = {
           <div class="cut-eb">one study, up close</div>
           <h2 class="cut-h">four envelope questions tested on a single building.</h2>
           <ProductCutaway />
+        </div>
+      </section>
+    )}
+
+    <!-- l12: the lens over the house (claudia's lens pack, 2026-12-11) -->
+    {data.slug === 'l12-ocean-reef' && (
+      <section class="cs-cutaway">
+        <div class="site-wrap">
+          <div class="cut-eb">the house, up close</div>
+          <h2 class="cut-h">where the sun lands, and where the heat gets in.</h2>
+          <HouseLens />
         </div>
       </section>
     )}

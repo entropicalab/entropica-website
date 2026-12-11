@@ -1,0 +1,311 @@
+---
+// l12 ocean reef: the lens over the house (jose, 2026-12-11). same idea as the
+// bank lens (ProductCutaway): a line drawing of the house, and under the lens
+// the simulation painted on it, with the value under the lens centre.
+// source: C:\Entropica\00-Inactivos\034-CasaValencia\posters\web\lens (claudia,
+// README.md and lens.json there). drawing: the approved 2023 model, furniture,
+// plants and neighbour lots left out. assets made by
+// posters\web-data\lens_site.py: per view, outline.webp, <layer>.webp (paper +
+// layer + lines) and <layer>_values.png (600 × 375, every second value pixel),
+// value = min + (256 × R + G − 1) / 65534 × (max − min), 0 = no value.
+// the window under the lens is found from its two heat values (single and mix),
+// which are unique per window. text rules from the pack: no old project name,
+// room names from windows.csv, glass by type and set number, no brands.
+// the 3D model (model/l12_model.glb) is not used yet: 5 MB plus three.js.
+import windowsCsv from '../data/l12-lens/windows.csv?raw';
+
+const rows = windowsCsv.trim().split(/\r?\n/).slice(1).map((line) => {
+  const cells = line.match(/("[^"]*"|[^,]+)/g)!.map((c) => c.replace(/^"|"$/g, ''));
+  const [id, room, floor, facade, set, area, hs, hm] = cells;
+  return { id, room, floor, facade, set: Number(set.replace('set', '')), area: Number(area), hs: Number(hs), hm: Number(hm) };
+});
+const BASE = '/studies/l12-ocean-reef/lens';
+---
+
+<div class="hl" data-hl data-base={BASE} data-windows={JSON.stringify(rows)}>
+  <div class="hl-fig" data-fig>
+    <img class="hl-base" data-base-img src={`${BASE}/front/outline.webp`} width="2400" height="1500" loading="lazy" decoding="async"
+      alt="isometric line drawing of the house, a three-level house with a long upper volume with folding screens, a glass atrium and a stair, on a sloping lot." />
+    <img class="hl-layer" data-layer-img alt="" aria-hidden="true" width="2400" height="1500" hidden />
+    <div class="hl-lens" data-lens aria-hidden="true" hidden><span class="hl-read" data-read></span></div>
+  </div>
+
+  <aside class="hl-panel" aria-live="polite">
+    <div class="hl-k" data-pk>under the lens</div>
+    <div class="hl-big" data-pbig>—</div>
+    <div class="hl-unit" data-punit></div>
+    <div class="hl-what" data-pwhat>move over the drawing.</div>
+    <p class="hl-cap" data-pcap>front: the south and east sides, seen from the south-east.</p>
+  </aside>
+
+  <div class="hl-bar">
+    <div class="hl-row">
+      <div class="hl-seg" role="group" aria-label="side of the house">
+        <button type="button" data-view="front" aria-pressed="true">front</button>
+        <button type="button" data-view="back" aria-pressed="false">back</button>
+      </div>
+      <div class="hl-seg" role="group" aria-label="what the lens shows">
+        <button type="button" data-show="sun" aria-pressed="true">annual sun</button>
+        <button type="button" data-show="heat_single" aria-pressed="false">heat, single glass</button>
+        <button type="button" data-show="heat_mix" aria-pressed="false">heat, the mix</button>
+      </div>
+      <button type="button" class="hl-all" data-all aria-pressed="false">whole drawing</button>
+    </div>
+    <div class="hl-legend">
+      <span data-lmin>0</span>
+      <span class="hl-ramp" data-lramp></span>
+      <span data-lmax>1,800</span>
+      <span class="hl-lunit" data-lunit></span>
+    </div>
+    <p class="hl-hint"><span class="hl-mouse">move over the drawing.</span><span class="hl-touch">drag on the drawing to move the lens.</span></p>
+  </div>
+
+  <p class="hl-foot">
+    the approved 2023 model, drawn without furniture, plants or neighbours. sun: radiance, 145 sky patches, tocumen typical year; an open roof gets 1,541 kWh/m² a year. heat through the glass: energyplus 24.2, per window, solar and conducted, per m² of glass. the drawing has more glass than the energy model: each pane shows the model window on the same side and floor, and glass with no model window stays blank (4% of the glass in front, 28% at the back).
+  </p>
+</div>
+
+<script>
+  type Show = 'sun' | 'heat_single' | 'heat_mix';
+  type Win = { id: string; room: string; floor: string; facade: string; set: number; area: number; hs: number; hm: number };
+  const root = document.querySelector<HTMLElement>('[data-hl]');
+  if (root) {
+    const BASE = root.dataset.base!;
+    const WINS: Win[] = JSON.parse(root.dataset.windows!);
+    const SUN = ['#f5ead7', '#f7e0ba', '#f8d59d', '#f9ca7d', '#fabf58', '#fab31e'];
+    const CALOR = ['#fde4d4', '#f6c0a8', '#ea957a', '#d36b56', '#b1483c', '#892a29', '#5b161a'];
+    const SHOW = {
+      sun: { max: 1800, ramp: SUN, unit: 'kWh/m² a year · sun on every surface, a typical year' },
+      heat_single: { max: 1000, ramp: CALOR, unit: 'kWh/m² of glass a year · single glass everywhere' },
+      heat_mix: { max: 1000, ramp: CALOR, unit: 'kWh/m² of glass a year · the optimized mix, as designed' },
+    } as const;
+    const CAP = {
+      front: 'front: the south and east sides, seen from the south-east.',
+      back: 'back: the north and west sides, seen from the north-west.',
+    } as const;
+    const GLASS = ['', 'acoustic glass, set 1', 'double glass, set 2', 'single glass, set 3'];
+
+    const fig = root.querySelector<HTMLElement>('[data-fig]')!;
+    const baseImg = root.querySelector<HTMLImageElement>('[data-base-img]')!;
+    const layerImg = root.querySelector<HTMLImageElement>('[data-layer-img]')!;
+    const lens = root.querySelector<HTMLElement>('[data-lens]')!;
+    const read = root.querySelector<HTMLElement>('[data-read]')!;
+    const P = (k: string) => root.querySelector<HTMLElement>(`[data-${k}]`)!;
+
+    let view: 'front' | 'back' = 'front';
+    let show: Show = 'sun';
+    let whole = false;
+    let pos: { x: number; y: number } | null = null;
+    let drift = 0;
+    const values = new Map<string, Uint8ClampedArray>();
+    const name = (v = view, s: Show = show) => `${BASE}/${v}/${s}`;
+
+    const loadValues = (n: string) => {
+      if (values.has(n)) return;
+      values.set(n, new Uint8ClampedArray(0));
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = 600; c.height = 375;
+        const ctx = c.getContext('2d', { willReadFrequently: true })!;
+        ctx.drawImage(img, 0, 0);
+        values.set(n, ctx.getImageData(0, 0, 600, 375).data);
+        if (pos) place(pos.x, pos.y);
+      };
+      img.src = `${n}_values.png`;
+    };
+    let preloaded = false;
+    const preload = () => {
+      if (preloaded) return;
+      preloaded = true;
+      (['front', 'back'] as const).forEach((v) => (['sun', 'heat_single', 'heat_mix'] as Show[]).forEach((s) => {
+        new Image().src = `${name(v, s)}.webp`;
+        loadValues(name(v, s));
+      }));
+      new Image().src = `${BASE}/back/outline.webp`;
+    };
+
+    const raw = (n: string, x: number, y: number) => {
+      const d = values.get(n);
+      if (!d || !d.length) return null;
+      const i = Math.min(599, Math.max(0, Math.floor((x / fig.clientWidth) * 600)));
+      const j = Math.min(374, Math.max(0, Math.floor((y / fig.clientHeight) * 375)));
+      const k = (j * 600 + i) * 4;
+      const v = d[k] * 256 + d[k + 1];
+      return v ? (v - 1) / 65534 : null;
+    };
+    const fmt = (v: number) => Math.round(v).toLocaleString('en-US');
+    const windowAt = (x: number, y: number) => {
+      const a = raw(name(view, 'heat_single'), x, y);
+      const b = raw(name(view, 'heat_mix'), x, y);
+      if (a === null || b === null) return null;
+      const hs = a * 1000, hm = b * 1000;
+      let best: Win | null = null, bd = Infinity;
+      for (const w of WINS) {
+        const d = Math.abs(w.hs - hs) + Math.abs(w.hm - hm);
+        if (d < bd) { bd = d; best = w; }
+      }
+      return bd < 1 ? best : null;
+    };
+
+    const panel = (v: number | null, w: Win | null) => {
+      if (v === null) {
+        P('pbig').textContent = '—';
+        P('punit').textContent = '';
+        P('pwhat').textContent = show === 'sun' ? 'no surface here.' : 'only the glass is painted. move over a window.';
+        return;
+      }
+      P('pbig').textContent = fmt(v);
+      P('punit').textContent = `kWh/m² a year (${fmt(v * 0.317)} kBtu/ft²)`;
+      if (show === 'sun') P('pwhat').textContent = w ? `sun on the glass: ${w.room}, ${w.floor} floor, ${w.facade} side.` : 'sun on this surface.';
+      else if (w) P('pwhat').textContent = `${w.room}, ${w.floor} floor, ${w.facade} side. ${show === 'heat_single' ? 'single glass, set 3' : GLASS[w.set]}. ${w.area.toLocaleString('en-US')} m² of glass in the energy model.`;
+      else P('pwhat').textContent = 'through the glass, per m².';
+    };
+
+    const radius = () => Math.max(52, Math.min(100, fig.clientWidth * 0.09));
+    const place = (x: number, y: number) => {
+      pos = { x, y };
+      const r = radius();
+      lens.hidden = false;
+      layerImg.hidden = false;
+      lens.style.width = lens.style.height = `${r * 2}px`;
+      lens.style.transform = `translate(${x - r}px, ${y - r}px)`;
+      if (!whole) {
+        const m = `radial-gradient(circle ${r}px at ${x}px ${y}px, #000 98%, transparent 100%)`;
+        layerImg.style.maskImage = m;
+        layerImg.style.webkitMaskImage = m;
+      }
+      read.classList.toggle('left', x > fig.clientWidth * 0.62);
+      const f = raw(name(), x, y);
+      const v = f === null ? null : f * SHOW[show].max;
+      const w = windowAt(x, y);
+      read.textContent = v === null ? '' : `${fmt(v)} kWh/m²`;
+      read.hidden = v === null;
+      panel(v, w);
+    };
+    const hide = () => {
+      pos = null;
+      lens.hidden = true;
+      if (!whole) layerImg.hidden = true;
+      P('pbig').textContent = '—';
+      P('punit').textContent = '';
+      P('pwhat').textContent = 'move over the drawing.';
+    };
+
+    const refresh = () => {
+      baseImg.src = `${BASE}/${view}/outline.webp`;
+      layerImg.src = `${name()}.webp`;
+      const S = SHOW[show];
+      P('lmin').textContent = '0';
+      P('lmax').textContent = S.max.toLocaleString('en-US');
+      P('lunit').textContent = S.unit;
+      P('lramp').style.background = `linear-gradient(90deg, ${S.ramp.join(', ')})`;
+      P('pcap').textContent = CAP[view];
+      root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+      root.querySelectorAll<HTMLButtonElement>('[data-show]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === show)));
+      P('all').setAttribute('aria-pressed', String(whole));
+      if (whole) {
+        layerImg.style.maskImage = 'none';
+        layerImg.style.webkitMaskImage = 'none';
+        layerImg.hidden = false;
+      }
+      if (pos) place(pos.x, pos.y);
+      else if (!whole) layerImg.hidden = true;
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view as 'front' | 'back'; preload(); refresh(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-show]').forEach((b) => b.addEventListener('click', () => { show = b.dataset.show as Show; preload(); refresh(); }));
+    P('all').addEventListener('click', () => { whole = !whole; preload(); refresh(); });
+
+    const stopDrift = () => { if (drift) { cancelAnimationFrame(drift); drift = 0; } };
+    const local = (e: PointerEvent) => {
+      const r = fig.getBoundingClientRect();
+      return [e.clientX - r.left, e.clientY - r.top] as const;
+    };
+    fig.addEventListener('pointerenter', preload, { once: true });
+    fig.addEventListener('pointermove', (e) => { stopDrift(); const [x, y] = local(e); place(x, y); });
+    fig.addEventListener('pointerdown', (e) => { stopDrift(); preload(); const [x, y] = local(e); place(x, y); });
+    fig.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+
+    // on a phone, before the first touch, the lens drifts slowly over the house
+    // (claudia's two sine waves), only while the drawing is on screen
+    const canDrift = matchMedia('(hover: none)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const s = (t - t0) / 1000;
+      place(fig.clientWidth * (0.5 + 0.28 * Math.sin(0.37 * s)), fig.clientHeight * (0.5 + 0.22 * Math.sin(0.61 * s)));
+      drift = requestAnimationFrame(step);
+    };
+    let touched = false;
+    fig.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { preload(); near.disconnect(); } }, { rootMargin: '400px' });
+      near.observe(fig);
+      if (canDrift) {
+        new IntersectionObserver(([e]) => {
+          if (e.isIntersecting && !touched && !drift) drift = requestAnimationFrame(step);
+          else if (!e.isIntersecting) stopDrift();
+        }, { threshold: 0.5 }).observe(fig);
+      }
+    }
+    // a new size moves the drawing under a lens drawn in old pixels
+    addEventListener('resize', () => { if (pos) hide(); });
+    refresh();
+  }
+</script>
+
+<style>
+  .hl, .hl :global(*) { text-transform: none; }
+  .hl { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px 40px; align-items: start; }
+  .hl-fig { grid-column: 1; grid-row: 1; position: relative; overflow: hidden; aspect-ratio: 2400 / 1500; touch-action: pan-y; cursor: none; }
+  .hl-fig img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hl-fig img[hidden], .hl-lens[hidden] { display: none; }
+  .hl-layer { pointer-events: none; }
+  .hl-lens {
+    position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none;
+    border: 1.5px solid var(--ink-on-paper); box-shadow: 0 0 0 4px rgba(244, 241, 234, 0.7), 0 14px 30px -12px rgba(28, 28, 28, 0.45);
+  }
+  .hl-lens::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink-on-paper); }
+  .hl-read {
+    position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+    background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 5px 9px; font-size: 12px; color: var(--ink-on-paper);
+    font-feature-settings: 'tnum' 1;
+  }
+  .hl-read[hidden] { display: none; }
+  .hl-read.left { left: auto; right: calc(100% + 8px); }
+
+  .hl-panel { grid-column: 2; grid-row: 1; background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 24px; margin-top: 4%; }
+  .hl-k { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase !important; color: var(--mute-on-paper); }
+  .hl-big { font-size: clamp(40px, 3.8vw, 54px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; margin-top: 16px; color: var(--ink-on-paper); font-feature-settings: 'tnum' 1; }
+  .hl-unit { font-size: 13px; color: var(--mute-on-paper); margin-top: 8px; min-height: 1.4em; }
+  .hl-what { font-size: 13px; line-height: 1.5; color: var(--ink-on-paper); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-on-paper); min-height: 4.5em; }
+  .hl-cap { font-size: 12px; line-height: 1.5; color: var(--mute-on-paper-2); margin: 12px 0 0; }
+
+  .hl-bar { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: var(--mute-on-paper); }
+  .hl-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .hl-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-on-paper-2); }
+  .hl-seg button, .hl-all { font: inherit; font-size: 12px; background: transparent; color: var(--ink-on-paper); border: 0; padding: 7px 11px; cursor: pointer; }
+  .hl-seg button + button { border-left: 1px solid var(--line-on-paper-2); }
+  .hl-seg button[aria-pressed='true'], .hl-all[aria-pressed='true'] { background: var(--ink-on-paper); color: #f4f1ea; }
+  .hl-all { border: 1px solid var(--line-on-paper-2); }
+  .hl-seg button:focus-visible, .hl-all:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .hl-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-feature-settings: 'tnum' 1; }
+  .hl-ramp { width: 140px; height: 8px; }
+  .hl-lunit { margin-left: 6px; }
+  .hl-hint { margin: 0; color: var(--mute-on-paper-2); }
+  .hl-touch { display: none; }
+  @media (hover: none) { .hl-mouse { display: none; } .hl-touch { display: inline; } .hl-fig { cursor: auto; } }
+  .hl-foot { grid-column: 1 / -1; grid-row: 3; margin: 0; padding-top: 14px; border-top: 1px solid var(--line-on-paper); font-size: 12px; line-height: 1.6; color: var(--mute-on-paper-2); }
+
+  @media (max-width: 960px) {
+    .hl { grid-template-columns: 1fr; }
+    .hl-fig, .hl-panel, .hl-bar, .hl-foot { grid-column: 1; grid-row: auto; }
+    .hl-panel { margin-top: 0; padding: 18px; }
+    .hl-big { margin-top: 10px; }
+    .hl-what { min-height: 0; }
+    .hl-row { flex-direction: column; align-items: stretch; }
+    .hl-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+    .hl-seg button { padding: 9px 6px; }
+    .hl-all { align-self: flex-start; }
+  }
+</style>
