@@ -18,7 +18,7 @@ metric:
   label: de calor por el vidrio en un año, de vidrio sencillo a la mezcla optimizada
   note: "simulado con el clima de tocumen, reejecutado en 2026. arquitectura de forza creativa, estudio de entrópica."
 brief: |
-  l12 ocean reef es una casa de tres pisos en panamá con 173 m² de vidrio. el proveedor, profil 2000 / metra, ofreció tres opciones: vidrio sencillo, vidrio doble selectivo y el mismo vidrio doble con una capa acústica.
+  l12 ocean reef es una casa de tres pisos en panamá con 173 m² de vidrio. el proveedor de vidrio ofreció tres opciones: vidrio sencillo, vidrio doble selectivo y el mismo vidrio doble con una capa acústica.
 approach: |
   la respuesta fue una mezcla: vidrio acústico en las áreas sociales y la suite principal, vidrio doble en las recámaras y sencillo en la cocina y el servicio. la mezcla logra 91% del ahorro de poner vidrio doble en toda la casa.
 
@@ -119,11 +119,11 @@ study:
         - { value: '6', unit: 'dB', label: 'set 1 contra set 2, mismo calor' }
   method:
     - 'modelo: la casa como se diseñó en 2023: 30 espacios, 173 m² de vidrio en 29 ventanas reales, las persianas y las celosías. energyplus 24.2 con honeybee (reejecución de 2026).'
-    - 'vidrio: valores de la ficha del proveedor (profil 2000 / metra) al centro del vidrio (sets 1 y 2: ug 1.1 W/m²K, g 0.40; set 3: ug 5.6 W/m²K, g 0.84). los marcos no se modelaron.'
+    - 'vidrio: valores de la ficha del proveedor al centro del vidrio (sets 1 y 2: ug 1.1 W/m²K, g 0.40; set 3: ug 5.6 W/m²K, g 0.84). los marcos no se modelaron.'
     - 'muros: bloque hueco con fachada ventilada (planta baja) o eifs (pisos altos). techo: losa de concreto sin aislamiento. suelo a la temperatura del terreno del archivo climático.'
     - 'aire acondicionado: familia de dos, a 24 °C solo donde y cuando están. electricidad = carga de enfriamiento / cop 3.2 (supuesto, igual en todos los casos). casa llena (10 personas) como control.'
     - 'confort: la misma casa sin aire acondicionado, con la mitad de cada ventana abierta cuando adentro hay más de 24 °C y afuera menos de 32 °C. ashrae 55 adaptativo, límites de 80% (± 3.5 °C), aire quieto.'
     - 'clima: año típico de tocumen 787920.'
     - 'control: en 2026 revisamos el estudio de 2023. el modelo de 2023 usaba vidrios de biblioteca, ventanas genéricas y el viento del aeropuerto como velocidad del aire interior, así que lo reconstruimos.'
-  credits: 'estudio de vidrios y gráficos: entrópica. arquitectura: forza creativa. vidrio: profil 2000 / metra. herramientas: energyplus, ladybug tools (honeybee), python.'
+  credits: 'estudio de vidrios y gráficos: entrópica. arquitectura: forza creativa. herramientas: energyplus, ladybug tools (honeybee), python.'
 ---
