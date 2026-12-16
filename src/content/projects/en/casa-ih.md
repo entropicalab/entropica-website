@@ -2,7 +2,7 @@
 title: casa ih
 slug: casa-ih
 locale: en
-eyebrow: '// residential'
+eyebrow: 'residential'
 lede: "a house on panamá's pacific coast, under construction. life happens on shaded terraces."
 location: pacific coast, panamá
 year: 2024
@@ -18,5 +18,5 @@ brief: |
 approach: |
   we'll share more as construction moves along.
 gallery:
-  - { src: '/projects/casa-ih/02.jpg', tag: '// view' }
+  - { src: '/projects/casa-ih/02.jpg', tag: 'view' }
 ---

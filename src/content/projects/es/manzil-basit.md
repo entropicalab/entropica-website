@@ -2,7 +2,7 @@
 title: manzil basit
 slug: manzil-basit
 locale: es
-eyebrow: '// estudio de estrategias pasivas'
+eyebrow: 'estudio de estrategias pasivas'
 lede: "¿qué enfría una habitación en el desierto? antes de diseñar esta casa en abu dabi, probamos seis estrategias en una sola habitación. sin aire acondicionado, pasó de estar cómoda 20% del año a 67%."
 location: abu dabi, emiratos árabes unidos
 year: 2020
@@ -13,7 +13,7 @@ status: concepto
 featured: false
 order: 13
 heroImage: /projects/manzil-basit/01.jpg
-heroCaption: '// visualización con ia, basada en el diseño conceptual del cliente'
+heroCaption: 'visualización con ia, basada en el diseño conceptual del cliente'
 heroAlt: 'visualización con ia de manzil basit, abu dabi, basada en el diseño conceptual del cliente: dos volúmenes bajo sombras de techo flotantes, con celosías perforadas sobre el vidrio'
 metric:
   value: '3.4'
@@ -38,7 +38,7 @@ study:
   figure:
     src: /projects/manzil-basit/02.jpg
     alt: 'visualización con ia de manzil basit, basada en el diseño conceptual del cliente: una esquina de la casa con celosías perforadas sobre el vidrio, sombras de techo profundas y un volumen de entrada revestido en piedra'
-    tag: '// visualización con ia, basada en el diseño conceptual del cliente'
+    tag: 'visualización con ia, basada en el diseño conceptual del cliente'
   panels:
     - headline: el aire es caliente, pero seco
       image: /projects/manzil-basit/manzil-basit_01_climate.webp

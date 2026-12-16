@@ -2,7 +2,7 @@
 title: new chautauqua institute
 slug: new-chautauqua-institute
 locale: es
-eyebrow: '// trabajo académico'
+eyebrow: 'trabajo académico'
 lede: "una fachada que lee la sombra de la ciudad. en singapur los vecinos dan sombra a los pisos bajos, así que las persianas se cierran a medida que el edificio sube. el sol sobre el vidrio baja 71%."
 location: singapur
 year: 2017
@@ -13,7 +13,7 @@ status: proyecto académico
 featured: false
 order: 14.5
 heroImage: /projects/new-chautauqua-institute/01.jpg
-heroCaption: '// visualización con ia, basada libremente en el proyecto de taller de 2017'
+heroCaption: 'visualización con ia, basada libremente en el proyecto de taller de 2017'
 heroAlt: 'visualización con ia basada libremente en el new chautauqua institute: un edificio de altura media envuelto en persianas horizontales de madera, con terrazas sembradas y paneles solares en el techo, sobre una calle arbolada de singapur'
 metric:
   value: '−71'

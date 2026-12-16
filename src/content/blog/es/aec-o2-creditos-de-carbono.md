@@ -5,7 +5,7 @@ locale: es
 categories: ['método', 'política de carbono']
 tags: ['créditos de carbono', 'carbono incorporado', 'carbono operativo', 'política pública']
 keywords: ['créditos de carbono construcción', 'carbono incorporado edificios', 'descarbonización AEC', 'mercado de carbono arquitectura']
-eyebrow: '// archivo 2020 · política de carbono'
+eyebrow: 'archivo 2020 · política de carbono'
 heroImage: /blog/aec-o2-creditos-de-carbono/aeco2-fase-construccion.jpg
 summary: una propuesta de política pública para dar créditos de carbono a los equipos de diseño y construcción cuando sus proyectos emiten menos que el promedio. el carbono de un edificio se decide en el diseño y en la obra.
 date: 2020-06-15

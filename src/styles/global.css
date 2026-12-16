@@ -8,9 +8,6 @@
         header/footer chrome, nav, lang toggle, forms)
    ============================================================ */
 
-@import '@fontsource/roboto-mono/300.css';
-@import '@fontsource/roboto-mono/400.css';
-@import '@fontsource/roboto-mono/500.css';
 @import './entropica.css';
 
 /* ------------------------------------------------------------
@@ -154,12 +151,12 @@ body .eyebrow.proof {
 .site-header .nav-panel ul {
   list-style: none; margin: 0; padding: 10px 0;
   background: var(--paper); border: 1px solid var(--line-on-paper);
-  box-shadow: 0 18px 40px -24px rgba(28, 28, 28, 0.35);
+  box-shadow: none;
 }
 .site-header .nav-panel a {
   display: block; padding: 8px 18px; color: var(--ink-on-paper); text-transform: lowercase;
 }
-.site-header .nav-panel a:hover, .site-header .nav-panel a:focus-visible { background: var(--sand, #e3ddd0); outline: none; }
+.site-header .nav-panel a:hover, .site-header .nav-panel a:focus-visible { background: var(--sand, #f3f3f3); outline: none; }
 .site-header .nav-panel .nav-all a { color: var(--mute-on-paper); border-top: 1px solid var(--line-on-paper); margin-top: 6px; padding-top: 12px; }
 @media (hover: hover) {
   .site-header .nav-item.has-panel:hover .nav-panel { visibility: visible; opacity: 1; transform: none; transition: opacity 0.15s, transform 0.15s; }
@@ -178,9 +175,9 @@ body .eyebrow.proof {
 .site-header .lang-toggle {
   display: flex;
   gap: 4px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute-on-paper);
   font-weight: 400;
 }
@@ -198,35 +195,30 @@ body .eyebrow.proof {
   color: var(--mute-on-paper-2);
 }
 
-/* mobile nav: stack */
+/* the menu button: phones only */
+.site-header .menu-btn { display: none; }
 @media (max-width: 720px) {
-  .site-header .inner {
-    grid-template-columns: 1fr auto;
-    grid-template-rows: auto auto;
-    row-gap: 12px;
-    padding: 16px var(--site-pad-x);
+  .site-header .inner { position: relative; padding: 14px var(--site-pad-x); grid-template-columns: 1fr auto; gap: 16px; }
+  .site-header .menu-btn {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 12px;
+    background: transparent; border: 0; color: var(--ink-on-paper); font: inherit; font-size: 15px; cursor: pointer;
   }
-  .site-header .logo {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .site-header .lang-toggle {
-    grid-column: 2;
-    grid-row: 1;
-  }
+  .site-header .menu-btn .material-symbols-outlined { font-size: 24px; color: var(--ink-on-paper); }
+  .site-header .menu-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
   .site-header nav.primary {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
+    background: var(--white); border-bottom: 1px solid var(--grey-line);
+    max-height: calc(100vh - 72px); overflow-y: auto;
   }
-  /* six items: two tight rows on a phone, all visible. a panel opens full
-     width under the header (the items are not positioned here). */
-  .site-header .inner { position: relative; }
-  .site-header .nav-list { justify-content: flex-start; gap: 2px 14px; flex-wrap: wrap; }
-  .site-header .nav-item { position: static; }
-  .site-header .nav-toggle { width: 30px; height: 36px; }
-  .site-header .nav-panel { left: 0; right: 0; min-width: 0; padding-top: 0; }
-  .site-header .nav-panel ul { border-left: 0; border-right: 0; max-height: 60vh; overflow-y: auto; }
-  .site-header .nav-panel a { white-space: normal; padding: 10px var(--site-pad-x); }
+  .site-header.menu-open nav.primary { display: block; }
+  .site-header .nav-list { flex-direction: column; align-items: stretch; gap: 0; padding: 8px 0 16px; }
+  .site-header .nav-item { position: relative; display: flex; flex-wrap: wrap; align-items: center; }
+  .site-header .nav-item > a { flex: 1; padding: 12px var(--site-pad-x); font-size: 17px; border-bottom: 0 !important; }
+  .site-header .nav-toggle { width: 56px; height: 48px; }
+  .site-header .nav-panel { position: static; flex-basis: 100%; min-width: 0; max-width: none; width: auto; padding-top: 0; display: none; visibility: visible; opacity: 1; transform: none; }
+  .site-header .nav-item.open .nav-panel { display: block; }
+  .site-header .nav-panel ul { border: 0; background: var(--grey-panel); padding: 8px 0; }
+  .site-header .nav-panel a { white-space: normal; padding: 10px calc(var(--site-pad-x) + 16px); font-size: 15px; }
 }
 
 /* ------------------------------------------------------------
@@ -260,9 +252,9 @@ body .eyebrow.proof {
   max-width: 38ch;
 }
 .site-footer .col h4 {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute-on-paper-2);
   margin: 0 0 14px;
   font-weight: 400;
@@ -294,9 +286,9 @@ body .eyebrow.proof {
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute-on-paper-2);
   font-weight: 400;
 }
@@ -407,8 +399,8 @@ body .eyebrow.proof {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   background: transparent;
   border: 1px solid var(--ink-on-paper);
   color: var(--ink-on-paper);
@@ -468,9 +460,9 @@ form.contact-form .field.full {
   grid-column: 1 / -1;
 }
 form.contact-form label {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--mute-on-paper-2);
   font-weight: 400;
 }
@@ -550,9 +542,9 @@ form.contact-form .honeypot {
   padding: 8px 12px;
   background: var(--amber);
   color: var(--ink);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* glossary tooltips (src/data/glossary.ts, src/scripts/terms.ts): a dotted
@@ -566,7 +558,7 @@ form.contact-form .honeypot {
   width: max-content; max-width: min(300px, calc(100vw - 32px));
   padding: 12px 14px; background: var(--ink); color: var(--text);
   font-size: 13px; line-height: 1.5; font-weight: 300; letter-spacing: 0; text-align: left; text-transform: none;
-  white-space: normal; box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.5);
+  white-space: normal; box-shadow: none;
   display: none; pointer-events: none;
 }
 /* display: none while closed, so a closed tip never widens the page */

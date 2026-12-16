@@ -2,7 +2,7 @@
 title: pacific research
 slug: pacific-research
 locale: en
-eyebrow: '// institutional'
+eyebrow: 'institutional'
 lede: "public space and outdoor exhibits for a marine research site, at the pacific entrance to the canal."
 location: pacific coast, panamá
 year: 2025
@@ -24,6 +24,6 @@ strategies:
   - label: "plants"
     body: "native species that give shade and bring wildlife."
 gallery:
-  - { src: '/projects/pacific-research/02.jpg', tag: '// view' }
-  - { src: '/projects/pacific-research/03.jpg', tag: '// view' }
+  - { src: '/projects/pacific-research/02.jpg', tag: 'view' }
+  - { src: '/projects/pacific-research/03.jpg', tag: 'view' }
 ---

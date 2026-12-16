@@ -2,7 +2,7 @@
 title: l12 ocean reef
 slug: l12-ocean-reef
 locale: es
-eyebrow: '// estudio de vidrios'
+eyebrow: 'estudio de vidrios'
 lede: "¿qué vidrio vale la pena pagar? simulamos esta casa en panamá con los tres vidrios que ofreció el proveedor. el vidrio doble deja entrar la mitad del calor y baja 10% la electricidad del aire acondicionado."
 location: ocean reef, panamá
 year: 2023

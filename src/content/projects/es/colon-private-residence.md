@@ -2,7 +2,7 @@
 title: residencia privada · colón
 slug: colon-private-residence
 locale: es
-eyebrow: '// residencial'
+eyebrow: 'residencial'
 lede: "una casa de 784 m² en colón, todavía en diseño, que busca producir toda la energía que usa."
 location: colón, panamá
 year: 2025

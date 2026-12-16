@@ -18,7 +18,6 @@ if (!analyticsConfigured) {
 {analyticsConfigured && (
   <div id="consent-banner" class="consent-banner" hidden aria-live="polite">
     <div class="consent-inner">
-      <div class="consent-eb">{t('consent.eyebrow')}</div>
       <p class="consent-text">{t('consent.text')}</p>
       <div class="consent-actions">
         <a class="consent-link" href="/en/privacy/">{t('consent.more')} →</a>
@@ -71,7 +70,7 @@ if (!analyticsConfigured) {
     z-index: 100;
     background: var(--paper);
     border-top: 1px solid var(--line-on-paper);
-    box-shadow: 0 -1px 0 var(--line-on-paper), 0 -8px 24px rgba(0, 0, 0, 0.04);
+    box-shadow: none;
     transform: translateY(8px);
     opacity: 0;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -90,9 +89,9 @@ if (!analyticsConfigured) {
     align-items: center;
   }
   .consent-eb {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--mute-on-paper-2);
     font-weight: 400;
     white-space: nowrap;
@@ -112,21 +111,21 @@ if (!analyticsConfigured) {
     flex-wrap: nowrap;
   }
   .consent-link {
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    font-size: 13px;
+    letter-spacing: 0;
     color: var(--mute-on-paper);
     border-bottom: 1px solid transparent;
     padding: 4px 0;
   }
   .consent-link:hover {
-    color: var(--amber);
-    border-bottom-color: var(--amber);
+    color: var(--ink-on-paper);
+    border-bottom: 3px solid var(--amber);
   }
   .consent-btn {
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.10em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     font-weight: 400;
     padding: 8px 14px;
     border: 1px solid var(--ink-on-paper);

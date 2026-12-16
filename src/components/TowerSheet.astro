@@ -101,10 +101,6 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
 ---
 
 <figure class="sheet tw" aria-label="a result from the sample study" data-tower data-floors={JSON.stringify(data)}>
-  <div class="sheet-head">
-    <span>sample study</span>
-    <span>hot-humid climate</span>
-  </div>
   <div class="sheet-body">
     <div class="tw-left">
       <svg class="tower" viewBox={box} tabindex="0" role="img"
@@ -122,15 +118,13 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
     </div>
 
     <div class="tw-right">
-      <div class="sheet-result" data-reveal data-bars>
-        <div class="sheet-label">30-floor office tower</div>
-        <div class="sheet-num" data-count data-count-delay="300">−232</div>
-        <p class="sheet-numunit">refrigeration tons of chiller capacity (816 kW) saved with double reflective glass, against single clear</p>
+      <div class="sheet-result">
+        <div class="hero-number tw-num">−232</div>
+        <p class="tw-say">refrigeration tons (816 kW) of chiller capacity saved with double reflective glass instead of single clear, on a 30-floor office tower in a hot-humid climate.</p>
         <div class="pair">
           <div class="brow calor"><span class="bl">single clear</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">852 tons</span></div>
           <div class="brow calor b"><span class="bl">double reflective</span><span class="btrack"><i style={`width:${(620 / 852) * 100}%`}></i></span><span class="bv">620 tons</span></div>
         </div>
-        <div class="sheet-unit">chiller capacity, refrigeration tons</div>
         <p class="tw-hint" data-js hidden><span class="tw-hint-m">point at a floor to see its four sides.</span><span class="tw-hint-t">tap a floor to see its four sides.</span></p>
       </div>
       <div class="tw-floor" data-panel hidden aria-live="polite">
@@ -156,10 +150,7 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
         </div>
     </div>
   </div>
-  <figcaption class="sheet-foot">
-    <span>radiance · energyplus · 8,760 hours</span>
-    <span><span class="dot" aria-hidden="true"></span>sun on all 30 floors · a/c on 10, 14 and 17</span>
-  </figcaption>
+  <figcaption class="source tw-source">sample study · radiance · energyplus 24.2 · 8,760 hours · sun on all 30 floors, a/c on floors 10, 14 and 17</figcaption>
 </figure>
 
 <script>
@@ -265,31 +256,35 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
 </script>
 
 <style>
-  .tw .sheet-body { align-items: start; }
+  /* 2026.2: no frame, no shadow; the tower and its number sit on white */
+  .sheet.tw { background: transparent; border: 0; box-shadow: none; }
+  .tw .sheet-body { align-items: start; padding: 0; }
+  .tw-num { font-size: clamp(64px, 6.4vw, 96px) !important; }
+  .tw-say { text-transform: none; font-size: 17px; line-height: 1.6; margin: 16px 0 20px; color: var(--ink-on-paper); }
+  .tw-source { display: block; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--grey-line); }
   .tw-left { min-width: 0; }
   .tw-controls { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   .tw-right { min-width: 0; align-self: end; }
   .tower { width: 100%; height: auto; max-height: 400px; overflow: visible; outline: none; cursor: pointer; touch-action: manipulation; }
   .tower:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
-  .floor { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d); transition: opacity 0.2s; }
+  .floor { transition: opacity 0.2s; }
   .floor polygon { stroke: var(--ink-on-paper); stroke-width: 0.16; stroke-linejoin: round; }
   .face { fill: var(--g3); transition: fill 0.45s; }
   .tower.t2 .face { fill: var(--t2); }
   /* a light shadow on the faces turned away from the light: keeps the solid
      readable without changing the hue much */
   .face.dim { filter: brightness(0.93); }
-  .roof { fill: #fbfaf6; }
+  .roof { fill: #ffffff; }
   .floor.sim polygon { stroke-width: 0.5; }
   .flabel { font-size: 5px; fill: var(--mute-on-paper); font-feature-settings: 'tnum' 1; }
   .picking .floor:not(.on) { opacity: 0.4; }
   .floor.on polygon { stroke-width: 0.7; }
-  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .floor { animation: none; } .face { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .face { transition: none; } }
 
   .tw-case { display: flex; flex: none; border: 1px solid var(--line-on-paper-2); }
   .tw-case[hidden] { display: none; }
   .tw-case button {
-    font: inherit; font-size: 12px; padding: 7px 11px; min-height: 34px; background: transparent; color: var(--ink-on-paper);
+    font: inherit; font-size: 13px; padding: 7px 11px; min-height: 34px; background: transparent; color: var(--ink-on-paper);
     border: 0; cursor: pointer; text-transform: lowercase;
   }
   .tw-case button + button { border-left: 1px solid var(--line-on-paper-2); }
@@ -297,10 +292,10 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
   .tw-case button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .tw-legend { display: flex; flex-direction: column; gap: 4px; flex: 1 1 180px; min-width: 0; }
   .tw-ramp { display: block; height: 6px; }
-  .tw-scale { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: var(--mute-on-paper); text-transform: none; }
+  .tw-scale { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--mute-on-paper); text-transform: none; }
   .tw-scale span:nth-child(2) { text-align: center; }
 
-  .tw-hint { margin: 14px 0 0; font-size: 12px; color: var(--mute-on-paper); }
+  .tw-hint { margin: 14px 0 0; font-size: 13px; color: var(--mute-on-paper); }
   .tw-hint[hidden] { display: none; }
   .tw-hint-t { display: none; }
   @media (hover: none) { .tw-hint-m { display: none; } .tw-hint-t { display: inline; } }
@@ -313,14 +308,14 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
   .tw-x { width: 32px; height: 32px; border: 1px solid var(--line-on-paper-2); background: transparent; font: inherit; font-size: 16px; color: var(--ink-on-paper); cursor: pointer; flex: none; }
   .tw-x:hover { border-color: var(--ink-on-paper); }
   .tw-x:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-  .tw-t { width: 100%; border-collapse: collapse; font-size: 12px; font-feature-settings: 'tnum' 1; text-transform: none; }
+  .tw-t { width: 100%; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; text-transform: none; }
   .tw-t :global(th), .tw-t :global(td) { text-align: left; padding: 6px 6px 6px 0; border-top: 1px solid var(--line-on-paper); font-weight: 400; white-space: nowrap; }
-  .tw-t thead th { font-size: 10px; letter-spacing: 0.06em; color: var(--mute-on-paper); border-top: 0; white-space: normal; vertical-align: bottom; text-transform: lowercase; }
+  .tw-t thead th { font-size: 13px; letter-spacing: 0; color: var(--mute-on-paper); border-top: 0; white-space: normal; vertical-align: bottom; text-transform: lowercase; }
   .tw-t th[hidden] { display: none; }
-  .tw-t :global(tbody th span) { color: var(--mute-on-paper); font-size: 11px; }
-  .tw-t :global(.tw-bar) { display: inline-block; width: 44px; height: 6px; background: #ece6da; margin-right: 6px; vertical-align: 1px; }
+  .tw-t :global(tbody th span) { color: var(--mute-on-paper); font-size: 13px; }
+  .tw-t :global(.tw-bar) { display: inline-block; width: 44px; height: 6px; background: var(--grey-line); margin-right: 6px; vertical-align: 1px; }
   .tw-t :global(.tw-bar i) { display: block; height: 100%; background: #fabf58; }
-  .tw-fnote { margin: 10px 0 0; font-size: 11px; line-height: 1.45; color: var(--mute-on-paper); text-transform: none; }
+  .tw-fnote { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--mute-on-paper); text-transform: none; }
 
   @media (max-width: 600px) {
     .tower { max-height: 300px; }

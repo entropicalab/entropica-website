@@ -2,7 +2,7 @@
 title: oficinas privadas de banca
 slug: private-bank-offices
 locale: es
-eyebrow: '// concurso'
+eyebrow: 'concurso'
 lede: "primero la sombra, luego el vidrio. en esta sucursal en chitré, un techo grande y una piel de bloque perforado le quitan al vidrio nuevo 94% del sol."
 location: chitré, panamá
 year: 2021

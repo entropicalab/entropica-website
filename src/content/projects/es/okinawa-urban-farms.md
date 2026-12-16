@@ -2,7 +2,7 @@
 title: okinawa urban farms
 slug: okinawa-urban-farms
 locale: es
-eyebrow: '// próximamente'
+eyebrow: 'próximamente'
 lede: un proyecto de agricultura urbana en okinawa. detalles próximamente.
 location: okinawa, japón
 year: 'TBD'

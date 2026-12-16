@@ -2,7 +2,7 @@
 title: pacific research
 slug: pacific-research
 locale: es
-eyebrow: '// institucional'
+eyebrow: 'institucional'
 lede: "espacio público y exhibiciones al aire libre para un sitio de investigación marina, en la entrada pacífica del canal."
 location: costa pacífica, panamá
 year: 2025
@@ -24,6 +24,6 @@ strategies:
   - label: "plantas"
     body: "especies nativas que dan sombra y atraen fauna."
 gallery:
-  - { src: '/projects/pacific-research/02.jpg', tag: '// vista' }
-  - { src: '/projects/pacific-research/03.jpg', tag: '// vista' }
+  - { src: '/projects/pacific-research/02.jpg', tag: 'vista' }
+  - { src: '/projects/pacific-research/03.jpg', tag: 'vista' }
 ---

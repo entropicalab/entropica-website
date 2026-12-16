@@ -2,7 +2,7 @@
 title: new chautauqua institute
 slug: new-chautauqua-institute
 locale: en
-eyebrow: '// academic work'
+eyebrow: 'academic work'
 lede: "a facade that reads the city's shadow. in singapore the neighbors shade the lower floors, so the louvers tighten as the building rises. the sun on the glass drops by 71%."
 location: singapore
 year: 2017
@@ -13,7 +13,7 @@ status: academic project
 featured: false
 order: 14.5
 heroImage: /projects/new-chautauqua-institute/01.jpg
-heroCaption: '// ai visualization, loosely based on the 2017 studio project'
+heroCaption: 'ai visualization, loosely based on the 2017 studio project'
 heroAlt: 'ai visualization loosely based on the new chautauqua institute: a mid-rise building wrapped in horizontal timber louvers, with planted terraces and roof solar panels, on a tree-lined street in singapore'
 metric:
   value: '−71'

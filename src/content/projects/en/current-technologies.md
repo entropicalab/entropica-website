@@ -2,7 +2,7 @@
 title: current technologies
 slug: current-technologies
 locale: en
-eyebrow: '// commercial'
+eyebrow: 'commercial'
 lede: "an office in clayton with little daylight. the design opened every space to the light of day."
 location: clayton, panamá
 year: 2018
@@ -25,6 +25,6 @@ strategies:
   - label: "ceilings"
     body: "white, to bounce the light further in."
 gallery:
-  - { src: '/projects/current-technologies/02.jpg', tag: '// view' }
-  - { src: '/projects/current-technologies/process.gif', tag: '// the design process' }
+  - { src: '/projects/current-technologies/02.jpg', tag: 'view' }
+  - { src: '/projects/current-technologies/process.gif', tag: 'the design process' }
 ---

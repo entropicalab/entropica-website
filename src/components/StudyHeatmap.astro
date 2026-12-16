@@ -66,7 +66,7 @@ const L = {
 // keep in sync with the script below
 const PAL = {
   changed: ['#fab31e', '#5a98a0', '#c8714f', '#e9e3d6', '#ecd3c4', '#d2e2e1'],
-  comfort: ['#014555', '#236e7d', '#5a98a0', '#96c1c3', '#e3ddd0', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
+  comfort: ['#014555', '#236e7d', '#5a98a0', '#96c1c3', '#f3f3f3', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
   comfortTicks: ['−10', '−6', '−4', '−2.5', '2.5', '4', '6', '10'],
   temp: ['#fde4d4', '#f6c0a8', '#ea957a', '#d36b56', '#b1483c', '#892a29', '#5b161a'],
   tempTicks: ['25', '30', '35', '40', '45', '55'],
@@ -76,7 +76,7 @@ const PAL = {
   airTicks: ['20', '25', '30', '35', '40', '45'],
   wb: ['#eef2ef', '#d2e2e1', '#96c1c3', '#5a98a0', '#236e7d', '#014555'],
   wbTicks: ['4', '8', '12', '16', '20'],
-  heat: ['#e3ddd0', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
+  heat: ['#f3f3f3', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
   heatTicks: ['26', '32', '38', '46'],
 };
 const scale = (colors: string[], ticks: string[], title: string) => ({ colors, ticks, title });
@@ -169,23 +169,23 @@ const legendCase =
   }
   .cmap-yaxis {
     display: flex; flex-direction: column; justify-content: space-between;
-    font-size: 11px; color: var(--mute-on-paper-2); text-align: right; font-feature-settings: 'tnum' 1;
+    font-size: 13px; color: var(--mute-on-paper-2); text-align: right; font-feature-settings: 'tnum' 1;
   }
   .cmap-yaxis span { line-height: 1; transform: translateY(-1px); }
   /* one square cell per hour: 365 days across, 24 hours up */
   .cmap-plot { position: relative; aspect-ratio: 365 / 24; cursor: crosshair; }
   .cmap-plot canvas { display: block; width: 100%; height: 100%; }
   .cmap-cursor { position: absolute; pointer-events: none; outline: 1.5px solid var(--ink-on-paper); outline-offset: 0; }
-  .cmap-xaxis { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 11px; color: var(--mute-on-paper-2); }
+  .cmap-xaxis { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 13px; color: var(--mute-on-paper-2); }
   .cmap-hours, .cmap-months { position: relative; }
-  .cmap-hours-label, .cmap-months-label { font-size: 10px; letter-spacing: 0.08em; color: var(--mute-on-paper-2); line-height: 1.3; }
+  .cmap-hours-label, .cmap-months-label { font-size: 13px; letter-spacing: 0; color: var(--mute-on-paper-2); line-height: 1.3; }
   .cmap-months-label { text-align: right; align-self: end; }
   .cmap-months { height: 36px; }
   .cmap-hours :global(svg), .cmap-months :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .cmap-hours :global(rect), .cmap-months :global(rect) { cursor: default; }
   .cmap-hours :global(rect:hover), .cmap-months :global(rect:hover) { opacity: 0.7; }
 
-  .cmap-legend { margin-top: 18px; font-size: 12px; color: var(--mute-on-paper); }
+  .cmap-legend { margin-top: 18px; font-size: 13px; color: var(--mute-on-paper); }
   .cmap-legend.chips { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .cmap-legend[hidden] { display: none; }
   .lg-item { display: inline-flex; align-items: center; gap: 8px; }
@@ -195,7 +195,7 @@ const legendCase =
   .lg-scale { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 2px; max-width: 560px; }
   .lg-scale i { width: 100%; }
   /* ticks sit on the boundaries between swatches */
-  .lg-ticks { display: grid; grid-template-columns: 0.5fr repeat(calc(var(--n) - 1), 1fr) 0.5fr; max-width: 560px; margin-top: 4px; font-size: 11px; font-feature-settings: 'tnum' 1; }
+  .lg-ticks { display: grid; grid-template-columns: 0.5fr repeat(calc(var(--n) - 1), 1fr) 0.5fr; max-width: 560px; margin-top: 4px; font-size: 13px; font-feature-settings: 'tnum' 1; }
   .lg-ticks span { text-align: center; }
   .lg-ticks span:first-child { grid-column: 2; }
 
@@ -206,15 +206,15 @@ const legendCase =
     background: var(--paper);
     border: 1px solid var(--ink-on-paper);
     padding: 10px 12px;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.5;
     min-width: 220px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    box-shadow: none;
   }
   .cmap-tip[hidden] { display: none; }
   .cmap-tip :global(.t-when) { font-size: 13px; color: var(--ink-on-paper); margin-bottom: 4px; }
   .cmap-tip :global(.t-row) { display: flex; justify-content: space-between; gap: 16px; color: var(--mute-on-paper); }
-  .cmap-tip :global(.t-row b) { color: var(--ink-on-paper); font-weight: 500; font-feature-settings: 'tnum' 1; white-space: nowrap; }
+  .cmap-tip :global(.t-row b) { color: var(--ink-on-paper); font-weight: 400; font-feature-settings: 'tnum' 1; white-space: nowrap; }
   .cmap-tip :global(.t-case) { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line-on-paper-2); }
   .cmap-tip :global(.t-state) { display: inline-flex; align-items: center; gap: 6px; }
   .cmap-tip :global(.t-state i) { width: 9px; height: 9px; display: inline-block; }
@@ -225,7 +225,7 @@ const legendCase =
     /* (a min-height with the aspect ratio would widen the plot past the screen) */
     .cmap-plot { aspect-ratio: auto; height: 96px; }
     .cmap-xaxis span:nth-child(even) { visibility: hidden; }
-    .cmap-hours-label, .cmap-months-label { font-size: 9px; }
+    .cmap-hours-label, .cmap-months-label { font-size: 13px; }
   }
 </style>
 
@@ -240,12 +240,12 @@ const legendCase =
 
   const PAL = {
     changed: ['#fab31e', '#5a98a0', '#c8714f', '#e9e3d6', '#ecd3c4', '#d2e2e1'],
-    comfort: ['#014555', '#236e7d', '#5a98a0', '#96c1c3', '#e3ddd0', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
+    comfort: ['#014555', '#236e7d', '#5a98a0', '#96c1c3', '#f3f3f3', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
     temp: ['#fde4d4', '#f6c0a8', '#ea957a', '#d36b56', '#b1483c', '#892a29', '#5b161a'],
     diff: ['#c8714f', '#e2b29a', '#e9e3d6', '#f8dfa8', '#fccb6a', '#fab31e', '#d9900c', '#a96a05'],
     air: ['#fde4d4', '#f6c0a8', '#ea957a', '#d36b56', '#b1483c', '#892a29', '#5b161a'],
     wb: ['#eef2ef', '#d2e2e1', '#96c1c3', '#5a98a0', '#236e7d', '#014555'],
-    heat: ['#e3ddd0', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
+    heat: ['#f3f3f3', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
   };
   const EDGES = { comfort: [-10, -6, -4, -2.5, 2.5, 4, 6, 10], temp: [25, 30, 35, 40, 45, 55], diff: [-3, -1, 1, 5, 10, 15, 20], air: [20, 25, 30, 35, 40, 45], wb: [4, 8, 12, 16, 20] };
   const HOT_AIR = 35; // the study counts evaporative potential in the hours above 35 °C

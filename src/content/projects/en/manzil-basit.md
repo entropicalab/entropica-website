@@ -2,7 +2,7 @@
 title: manzil basit
 slug: manzil-basit
 locale: en
-eyebrow: '// passive strategy study'
+eyebrow: 'passive strategy study'
 lede: "what cools a room in the desert? before designing this house in abu dhabi, we tested six strategies on a single room. with no air-conditioning, it went from comfortable 20% of the year to 67%."
 location: abu dhabi, united arab emirates
 year: 2020
@@ -13,7 +13,7 @@ status: concept
 featured: false
 order: 13
 heroImage: /projects/manzil-basit/01.jpg
-heroCaption: '// ai visualization, based on the client''s conceptual design'
+heroCaption: 'ai visualization, based on the client''s conceptual design'
 heroAlt: 'ai visualization of manzil basit, abu dhabi, based on the client''s conceptual design: two volumes under floating roof shades, with perforated screens over the glass'
 metric:
   value: '3.4'
@@ -38,7 +38,7 @@ study:
   figure:
     src: /projects/manzil-basit/02.jpg
     alt: 'ai visualization of manzil basit, based on the client''s conceptual design: a corner of the house with perforated screens over the glass, deep roof shades and a stone-clad entry volume'
-    tag: '// ai visualization, based on the client''s conceptual design'
+    tag: 'ai visualization, based on the client''s conceptual design'
   panels:
     - headline: the air is hot, but it is dry
       image: /projects/manzil-basit/manzil-basit_01_climate.webp

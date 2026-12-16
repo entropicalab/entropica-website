@@ -22,21 +22,21 @@ const { study, locale } = Astro.props;
 
 const L = {
   en: {
-    keyEb: '// key numbers',
+    keyEb: 'key numbers',
     keyH: (n: number) => `the study in ${['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'][n] ?? n} numbers.`,
     colValue: 'value',
     colMeans: 'what it means',
-    studyEb: '// the study',
-    methodEb: '// method and data',
+    studyEb: 'the study',
+    methodEb: 'method and data',
     methodH: 'how we got the numbers.',
   },
   es: {
-    keyEb: '// cifras clave',
+    keyEb: 'cifras clave',
     keyH: (n: number) => `el estudio en ${['', 'una', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve'][n] ?? n} cifras.`,
     colValue: 'valor',
     colMeans: 'qué significa',
-    studyEb: '// el estudio',
-    methodEb: '// método y datos',
+    studyEb: 'el estudio',
+    methodEb: 'método y datos',
     methodH: 'cómo llegamos a las cifras.',
   },
 }[locale];
@@ -49,7 +49,6 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     <div class="site-wrap">
       <div class={`key-grid ${study.figure ? 'with-fig' : ''}`}>
         <div class="key-main">
-          <div class="eyebrow">{L.keyEb}</div>
           <h2 class="st-h">{L.keyH(study.keyNumbers.length)}</h2>
           <table class="key-table">
             <thead>
@@ -75,7 +74,6 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
 
 <section class="st-panels">
   <div class="site-wrap">
-    <div class="eyebrow st-panels-eb">{L.studyEb}</div>
     {study.panels.map((p, i) => (
       p.interactive ? (
       <article class="panel wide">
@@ -152,7 +150,6 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     <div class="site-wrap">
       <div class="method-grid">
         <div class="method-side">
-          <div class="eyebrow">{L.methodEb}</div>
           <h2 class="st-h">{L.methodH}</h2>
         </div>
         <div class="method-body">
@@ -169,28 +166,25 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
 )}
 
 <style>
-  .st-key, .st-panels, .st-method {
-    border-top: 1px solid var(--line-on-paper);
-    padding: 56px 0;
-  }
+  .st-key, .st-panels, .st-method { padding: var(--space-5) 0 0; }
+  @media (max-width: 720px) { .st-key, .st-panels, .st-method { padding-top: 64px; } }
   .st-key :global(p), .st-key li, .st-key td, .st-key h2,
   .st-panels p, .st-panels li, .st-panels h2, .st-panels a,
   .st-method li, .st-method p, .st-method h2 {
     text-transform: none;
   }
   .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     font-weight: 400;
     margin-bottom: 12px;
   }
   .st-h {
-    font-size: clamp(20px, 2.2vw, 26px);
-    line-height: 1.18;
-    letter-spacing: -0.015em;
-    margin: 0 0 20px;
-    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.2;
+    margin: 0 0 var(--space-3);
+    font-weight: 300;
     max-width: 24ch;
     text-wrap: balance;
   }
@@ -198,12 +192,12 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
   /* key numbers */
   .key-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
   .key-grid.with-fig { grid-template-columns: 1.4fr 1fr; align-items: start; }
-  .key-table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+  .key-table { width: 100%; border-collapse: collapse; font-size: 17px; line-height: 1.6; }
   .key-table th {
     text-align: left;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--mute-on-paper-2);
     font-weight: 400;
     padding: 0 16px 10px 0;
@@ -213,22 +207,22 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     padding: 14px 16px 14px 0;
     border-bottom: 1px solid var(--line-on-paper-2);
     vertical-align: baseline;
-    font-weight: 400;
   }
   .key-table td.key-val {
     white-space: nowrap;
-    font-size: 20px;
-    letter-spacing: -0.01em;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 22px;
     font-feature-settings: 'tnum' 1;
     color: var(--ink-on-paper);
   }
   .key-fig { margin: 0; position: relative; }
-  .key-fig img { display: block; width: 100%; height: auto; cursor: zoom-in; border: 1px solid var(--line-on-paper); }
+  .key-fig img { display: block; width: 100%; height: auto; cursor: zoom-in; border: 1px solid var(--grey-line); }
   .key-fig figcaption {
     margin-top: 8px;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--mute-on-paper-2);
   }
 
@@ -242,10 +236,9 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     /* outer 1fr rows only take leftover height, centering the text block
        beside the graphic without stretching the panel */
     grid-template-rows: 1fr auto auto 1fr;
-    column-gap: 56px;
-    padding: 40px 0;
+    column-gap: var(--space-4);
+    padding: var(--space-4) 0;
   }
-  .panel + .panel { border-top: 1px solid var(--line-on-paper-2); }
   /* live chart: headline + caption side by side, chart full width below */
   .panel.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto; row-gap: 28px; }
   .panel.wide .panel-head { grid-column: 1; grid-row: 1; }
@@ -263,13 +256,13 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
   }
   .panel-text { max-width: 70ch; }
   .panel-ix {
-    font-size: 14px;
-    color: var(--mute-on-paper-2);
-    font-feature-settings: 'tnum' 1;
-    letter-spacing: 0.1em;
-    margin-bottom: 10px;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--grey-text);
+    margin-bottom: var(--space-1);
   }
-  .panel-cap { font-size: 16px; line-height: 1.5; margin: 0 0 20px; font-weight: 400; }
+  .panel-cap { font-size: 17px; line-height: 1.6; margin: 0 0 var(--space-3); }
   .panel-nums {
     list-style: none;
     padding: 0;
@@ -279,12 +272,12 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     gap: 6px;
     font-size: 15px;
     line-height: 1.5;
-    color: var(--mute-on-paper);
+    color: var(--grey-text);
   }
-  .panel-nums b { color: var(--ink-on-paper); font-weight: 500; margin-right: 6px; font-feature-settings: 'tnum' 1; }
+  .panel-nums b { color: var(--ink-on-paper); font-family: var(--font-mono); font-weight: 400; margin-right: 6px; font-feature-settings: 'tnum' 1; }
 
   /* method */
-  .method-grid { display: grid; grid-template-columns: 220px 1fr; gap: 64px; }
+  .method-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4); }
   .method-list {
     margin: 0 0 20px;
     padding-left: 18px;
@@ -292,11 +285,11 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     display: flex;
     flex-direction: column;
     gap: 10px;
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 17px;
+    line-height: 1.6;
   }
-  .method-list li::marker { color: var(--amber); }
-  .credits { font-size: 14px; color: var(--mute-on-paper); margin: 0; max-width: 70ch; line-height: 1.5; }
+  .method-list li::marker { color: var(--grey-text); }
+  .credits { font-size: 13px; color: var(--grey-text); margin: 0; max-width: 70ch; line-height: 1.5; }
 
   @media (max-width: 600px) {
     .key-table thead { display: none; }

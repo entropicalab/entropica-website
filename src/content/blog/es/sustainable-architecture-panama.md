@@ -5,7 +5,7 @@ locale: es
 categories: ['guía']
 tags: ['arquitectura tropical', 'clima', 'panamá']
 keywords: ['arquitectura sostenible panamá', 'arquitectura tropical panamá', 'arquitectura bioclimática panamá']
-eyebrow: '// la guía'
+eyebrow: 'la guía'
 heroImage: /blog/sustainable-architecture-panama/sust-arch-panama.jpg
 summary: por qué un edificio de vidrio sin sombra cuesta más en panamá, y qué decisiones de diseño tropical lo resuelven.
 date: 2024-10-21

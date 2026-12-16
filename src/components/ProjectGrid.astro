@@ -16,14 +16,13 @@ const { projects } = Astro.props;
           {p.data.heroImage ? (
             <img src={p.data.heroImage} alt={p.data.title} loading="lazy" />
           ) : (
-            <span class="ph-tag">{p.data.eyebrow ?? '// image'}</span>
+            <span class="ph-tag">{p.data.eyebrow ?? 'image'}</span>
           )}
           {cs && <span class="cs-badge">coming soon</span>}
         </div>
         <div class="pcard-meta">
-          <div class="pcard-eb">{p.data.eyebrow}</div>
           <h2 class="pcard-title">{p.data.title}</h2>
-          <div class="pcard-loc">{p.data.location}</div>
+          <div class="pcard-loc">{p.data.eyebrow ? `${p.data.eyebrow} · ` : ''}{p.data.location}</div>
         </div>
       </>
     );
@@ -39,7 +38,7 @@ const { projects } = Astro.props;
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: var(--space-4) var(--space-3);
   }
 
   .pcard {
@@ -47,16 +46,13 @@ const { projects } = Astro.props;
     flex-direction: column;
     color: inherit;
     text-decoration: none;
-    border: 1px solid var(--line-on-paper);
-    transition: border-color 0.15s;
   }
-  .pcard:hover { border-color: var(--mute-on-paper); }
+  .pcard:hover .pcard-title { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 5px; }
   .pcard--soon { opacity: 0.5; cursor: default; }
 
   .pcard-photo {
     aspect-ratio: 4 / 3;
-    background: var(--paper-2);
-    background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.03) 0 12px, transparent 12px 24px);
+    background: var(--grey-panel);
     position: relative;
     overflow: hidden;
     flex-shrink: 0;
@@ -68,16 +64,14 @@ const { projects } = Astro.props;
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.3s;
   }
-  .pcard:not(.pcard--soon):hover .pcard-photo img { transform: scale(1.03); }
   .pcard-photo .ph-tag {
     position: absolute;
     top: 14px;
     left: 16px;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--mute-on-paper-2);
     font-weight: 400;
   }
@@ -85,9 +79,9 @@ const { projects } = Astro.props;
     position: absolute;
     bottom: 12px;
     left: 14px;
-    font-size: 9px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--ink-on-paper);
     background: var(--paper);
     border: 1px solid var(--line-on-paper);
@@ -96,14 +90,14 @@ const { projects } = Astro.props;
   }
 
   .pcard-meta {
-    padding: 16px 18px 20px;
+    padding: var(--space-2) 0 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
-  .pcard-eb { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute-on-paper-2); font-weight: 400; }
-  .pcard-title { font-size: 18px; line-height: 1.15; letter-spacing: -0.01em; font-weight: 300; margin: 0; }
-  .pcard-loc { font-size: 12px; color: var(--mute-on-paper); font-weight: 400; }
+  .pcard-eb { font-size: 13px; text-transform: none; color: var(--mute-on-paper-2); font-weight: 400; }
+  .pcard-title { font-size: 22px; line-height: 1.3; font-weight: 300; margin: 0; }
+  .pcard-loc { font-size: 15px; color: var(--grey-text); }
 
   @media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 540px) { .projects-grid { grid-template-columns: 1fr; } }

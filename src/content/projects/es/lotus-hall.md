@@ -2,7 +2,7 @@
 title: lotus hall
 slug: lotus-hall
 locale: es
-eyebrow: '// institucional'
+eyebrow: 'institucional'
 lede: "un centro de visitantes en kunshan, cerca de shanghái, con un techo en forma de hoja de loto. el techo sombrea el vidrio y deja entrar luz suave."
 location: kunshan, china
 year: 2020
@@ -38,7 +38,7 @@ strategies:
   - label: "lluvia"
     body: "patios con plantas y embudos en el techo retienen y filtran el agua."
 gallery:
-  - { src: '/projects/lotus-hall/02.jpg', tag: '// vista' }
-  - { src: '/projects/lotus-hall/03.jpg', tag: '// vista' }
-  - { src: '/projects/lotus-hall/04.jpg', tag: '// vista' }
+  - { src: '/projects/lotus-hall/02.jpg', tag: 'vista' }
+  - { src: '/projects/lotus-hall/03.jpg', tag: 'vista' }
+  - { src: '/projects/lotus-hall/04.jpg', tag: 'vista' }
 ---

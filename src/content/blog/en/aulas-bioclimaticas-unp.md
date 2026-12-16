@@ -5,7 +5,7 @@ locale: en
 categories: ['case study', 'natural ventilation']
 tags: ['cross ventilation', 'thermal comfort', 'CFD', 'louvers', 'classrooms']
 keywords: ['natural ventilation classrooms panama', 'thermal comfort without air conditioning', 'CFD cross ventilation', 'louvers tropics']
-eyebrow: '// cases · ventilation'
+eyebrow: 'cases · ventilation'
 heroImage: /blog/aulas-bioclimaticas-unp/aulas-301-propuesta.jpg
 summary: a CFD study of two naturally ventilated classrooms at the national university of panamá. opening the corridor wall with louvers raises the hours in comfort by up to 26 points, with no air conditioning.
 date: 2021-07-15

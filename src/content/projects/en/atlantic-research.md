@@ -2,7 +2,7 @@
 title: atlantic research
 slug: atlantic-research
 locale: en
-eyebrow: '// institutional'
+eyebrow: 'institutional'
 lede: "a research and visitor pavilion on the caribbean coast. a concrete frame, deep overhangs and louvers that open to the wind, built to last by the sea."
 location: caribbean coast, panamá
 year: 2021
@@ -14,7 +14,7 @@ featured: false
 order: 6
 heroImage: /projects/atlantic-research/01.jpg
 gallery:
-  - { src: '/projects/atlantic-research/02.jpg', tag: '// view' }
+  - { src: '/projects/atlantic-research/02.jpg', tag: 'view' }
 metric:
   value: 'in progress'
   unit: ''

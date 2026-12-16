@@ -2,7 +2,7 @@
 title: l12 ocean reef
 slug: l12-ocean-reef
 locale: en
-eyebrow: '// glass study'
+eyebrow: 'glass study'
 lede: "which glass is worth paying for? we simulated this house in panamá with the three glass options the supplier offered. double glass lets in half the heat and cuts the a/c electricity by 10%."
 location: ocean reef, panamá
 year: 2023
@@ -13,7 +13,7 @@ status: unbuilt
 featured: false
 order: 12.5
 heroImage: /projects/l12-ocean-reef/01.jpg
-heroCaption: '// the approved 2023 model, coloured by the simulated sun on every surface in a year'
+heroCaption: 'the approved 2023 model, coloured by the simulated sun on every surface in a year'
 heroAlt: 'isometric line drawing of l12 ocean reef from the south-east, every surface coloured by its yearly sun, from pale on the shaded walls to deep amber on the roofs and terraces'
 metric:
   value: '−46'

@@ -5,7 +5,7 @@ locale: en
 categories: ['speculative', 'facc']
 tags: ['façades', 'algae', 'biofacade']
 keywords: ['living façade', 'bioclimatic architecture', 'biofacade']
-eyebrow: '// facc 3.0'
+eyebrow: 'facc 3.0'
 summary: a speculative design where building skins host algae instead of silicon, turning façades into urban biofactories that produce energy, biomass, and clean air.
 date: 2024-10-08
 author: josé barría

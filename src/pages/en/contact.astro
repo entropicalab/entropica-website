@@ -15,7 +15,6 @@ const locale = 'en' as const;
 >
   <section class="contact-hero">
     <div class="site-wrap">
-      <div class="eyebrow">// contact</div>
       <h1 class="hero-h">send the project, or just the question.</h1>
       <p class="hero-lede">
         tell us what you need in three taps, then where to send the quote.
@@ -33,7 +32,6 @@ const locale = 'en' as const;
 
         <aside class="info-col">
           <div class="info-block">
-            <div class="eyebrow">// entrópica</div>
             <p>
               ph plaza mar · paitilla<br />
               panamá city · republic of panama<br />
@@ -42,7 +40,6 @@ const locale = 'en' as const;
           </div>
 
           <div class="info-block">
-            <div class="eyebrow">// direct</div>
             <ul>
               <li><a class="info-link" href="mailto:info@entropica-lab.com">info@entropica-lab.com</a></li>
               <li><a class="info-link" href="https://wa.me/50762006909" target="_blank" rel="noopener">whatsapp · +507 6200-6909</a></li>
@@ -51,7 +48,6 @@ const locale = 'en' as const;
           </div>
 
           <div class="info-block">
-            <div class="eyebrow">// hours</div>
             <p class="muted">
               monday to friday<br />
               09:00 to 17:00 <span class="caps">UTC−5</span>, all year
@@ -67,16 +63,15 @@ const locale = 'en' as const;
   .legal-name, .caps { text-transform: none; }
   .contact-hero { padding: 96px 0 56px; }
   .contact-hero .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     margin-bottom: 24px;
     font-weight: 400;
   }
   .hero-h {
-    font-size: clamp(32px, 4.5vw, 56px);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+    font-size: clamp(36px, 4vw, 48px);
+    line-height: 1.1;
     margin: 0 0 28px;
     font-weight: 300;
     text-wrap: balance;
@@ -110,9 +105,9 @@ const locale = 'en' as const;
     padding-top: 12px;
   }
   .info-block .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--mute-on-paper-2);
     font-weight: 400;
     margin-bottom: 10px;
@@ -140,7 +135,7 @@ const locale = 'en' as const;
     border-bottom: 1px solid var(--line-on-paper-2);
   }
   .info-link:hover {
-    color: var(--amber);
-    border-bottom-color: var(--amber);
+    color: var(--ink-on-paper);
+    border-bottom: 3px solid var(--amber);
   }
 </style>

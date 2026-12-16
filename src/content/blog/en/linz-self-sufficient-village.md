@@ -5,7 +5,7 @@ locale: en
 categories: ['case study', 'urban planning']
 tags: ['self-sufficient village', 'carbon negative', 'medium density', 'mixed use', 'sizing']
 keywords: ['self-sufficient village carbon negative', 'sizing from people to m2 to kWh', 'medium density mixed use', 'sustainable urban planning']
-eyebrow: '// archive 2020 · planning'
+eyebrow: 'archive 2020 · planning'
 heroImage: /blog/linz-self-sufficient-village/linz-flujos.jpg
 summary: a carbon-negative village exercise, sized from people to m², to kWh and to dollars. the sizing method works in any climate; what changes in the tropics is the envelope.
 date: 2020-08-15

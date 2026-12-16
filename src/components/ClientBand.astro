@@ -33,15 +33,12 @@ const { label = 'building simulations for' } = Astro.props;
 </div>
 
 <style>
-  .clients { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .cl-k { margin: 0; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute-on-paper); white-space: nowrap; }
-  .cl-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 18px 24px; }
-  .cl-row li { display: flex; flex-direction: column; gap: 3px; }
-  .cl-name { display: block; overflow-wrap: break-word; hyphens: auto; font-size: 15px; line-height: 1.3; color: var(--ink-on-paper); text-transform: none; letter-spacing: -0.005em; }
-  .cl-place { text-transform: none; font-size: 11px; color: var(--mute-on-paper-2); }
+  /* brand book 2026.2: one confident strip, the names in ink at body size */
+  .clients { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; }
+  .cl-k { margin: 0; font-size: 15px; color: var(--grey-text); }
+  .cl-row { list-style: none; margin: 0; padding: 0; display: contents; }
+  .cl-row li { display: inline-flex; align-items: baseline; gap: 6px; }
+  .cl-name { font-size: 17px; line-height: 1.4; color: var(--ink-on-paper); text-transform: none; }
+  .cl-place { text-transform: none; font-size: 13px; color: var(--grey-text); }
   .cl-row img { height: 24px; width: auto; max-width: 100%; display: block; filter: grayscale(1) brightness(0); }
-  @media (max-width: 1180px) { .cl-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 760px) {
-    .cl-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
 </style>

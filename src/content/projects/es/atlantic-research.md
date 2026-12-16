@@ -2,7 +2,7 @@
 title: atlantic research
 slug: atlantic-research
 locale: es
-eyebrow: '// institucional'
+eyebrow: 'institucional'
 lede: "un pabellón de investigación y visitantes en la costa caribe. marco de concreto, aleros profundos y persianas que se abren al viento, hechos para durar junto al mar."
 location: costa caribe, panamá
 year: 2021
@@ -14,7 +14,7 @@ featured: false
 order: 6
 heroImage: /projects/atlantic-research/01.jpg
 gallery:
-  - { src: '/projects/atlantic-research/02.jpg', tag: '// vista' }
+  - { src: '/projects/atlantic-research/02.jpg', tag: 'vista' }
 metric:
   value: 'en obra'
   unit: ''

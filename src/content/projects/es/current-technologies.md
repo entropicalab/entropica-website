@@ -2,7 +2,7 @@
 title: current technologies
 slug: current-technologies
 locale: es
-eyebrow: '// comercial'
+eyebrow: 'comercial'
 lede: "una oficina en clayton con poca luz natural. el diseño abrió cada espacio a la luz del día."
 location: clayton, panamá
 year: 2018
@@ -25,6 +25,6 @@ strategies:
   - label: "cielos rasos"
     body: "blancos, para reflejar la luz más adentro."
 gallery:
-  - { src: '/projects/current-technologies/02.jpg', tag: '// vista' }
-  - { src: '/projects/current-technologies/process.gif', tag: '// el proceso de diseño' }
+  - { src: '/projects/current-technologies/02.jpg', tag: 'vista' }
+  - { src: '/projects/current-technologies/process.gif', tag: 'el proceso de diseño' }
 ---

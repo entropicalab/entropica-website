@@ -2,7 +2,7 @@
 title: casa castillo
 slug: casa-castillo
 locale: es
-eyebrow: "// estudio de diseño bioclimático"
+eyebrow: "estudio de diseño bioclimático"
 lede: "un parasol sobre la casa. labhaus studio diseñó un segundo techo encima del primero para el sol de los santos, y nosotros lo probamos: la casa gana 450 horas frescas al año, sin aire acondicionado."
 location: "los santos, panamá"
 year: 2020
@@ -13,7 +13,7 @@ roleNoteUrl: "https://www.instagram.com/labhausstudio/"
 featured: true
 order: 13.5
 heroImage: /projects/casa-castillo/01.jpg
-heroCaption: "// ilustración con ia, basada en el modelo del estudio de 2020"
+heroCaption: "ilustración con ia, basada en el modelo del estudio de 2020"
 heroAlt: "ilustración con ia de casa castillo, basada en el modelo del estudio de 2020: una casa larga y baja sobre pilotes bajo un techo plano delgado, con paneles de celosía, en una ladera con pasto entre palmas y árboles"
 metric:
   value: '+450'

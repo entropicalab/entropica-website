@@ -47,7 +47,11 @@ const isActive = (path: string): boolean => {
     <a class="logo" href="/en/" aria-label="entrópica">
       <img src="/entropica-dark.png" alt="entrópica" width="200" height="56" />
     </a>
-    <nav class="primary" aria-label="primary">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu>
+      <span class="material-symbols-outlined" aria-hidden="true" data-menu-icon>menu</span>
+      <span class="menu-label">menu</span>
+    </button>
+    <nav class="primary" id="primary-nav" aria-label="primary">
       <ul class="nav-list">
         {navItems.map((item, i) => (
           <li class:list={['nav-item', { 'has-panel': !!item.panel }]} data-nav-item>
@@ -93,6 +97,18 @@ const isActive = (path: string): boolean => {
     });
     it.querySelectorAll('.nav-panel a').forEach((a) => a.addEventListener('click', () => closeAll()));
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  // phones: one menu button opens the whole nav (brand book 2026.2: the nav
+  // never wraps). escape closes it.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const menu = document.querySelector<HTMLButtonElement>('[data-menu]');
+  const menuIcon = document.querySelector<HTMLElement>('[data-menu-icon]');
+  const setMenu = (open: boolean) => {
+    header?.classList.toggle('menu-open', open);
+    menu?.setAttribute('aria-expanded', String(open));
+    if (menuIcon) menuIcon.textContent = open ? 'close' : 'menu';
+  };
+  menu?.addEventListener('click', () => setMenu(!header?.classList.contains('menu-open')));
+  document.querySelectorAll('#primary-nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); setMenu(false); } });
   document.addEventListener('click', (e) => { if (!(e.target as Element).closest('[data-nav-item]')) closeAll(); });
 </script>

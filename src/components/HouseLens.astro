@@ -263,30 +263,30 @@ const BASE = '/studies/l12-ocean-reef/lens';
   .hl-layer { pointer-events: none; }
   .hl-lens {
     position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none;
-    border: 1.5px solid var(--ink-on-paper); box-shadow: 0 0 0 4px rgba(244, 241, 234, 0.7), 0 14px 30px -12px rgba(28, 28, 28, 0.45);
+    border: 1.5px solid var(--ink-on-paper); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.75);
   }
   .hl-lens::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink-on-paper); }
   .hl-read {
     position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap;
-    background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 5px 9px; font-size: 12px; color: var(--ink-on-paper);
+    background: #ffffff; border: 1px solid var(--line-on-paper); padding: 5px 9px; font-size: 13px; color: var(--ink-on-paper);
     font-feature-settings: 'tnum' 1;
   }
   .hl-read[hidden] { display: none; }
   .hl-read.left { left: auto; right: calc(100% + 8px); }
 
-  .hl-panel { grid-column: 2; grid-row: 1; background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 24px; margin-top: 4%; }
-  .hl-k { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase !important; color: var(--mute-on-paper); }
+  .hl-panel { grid-column: 2; grid-row: 1; background: #ffffff; border: 1px solid var(--line-on-paper); padding: 24px; margin-top: 4%; }
+  .hl-k { font-size: 13px; text-transform: none !important; color: var(--mute-on-paper); }
   .hl-big { font-size: clamp(40px, 3.8vw, 54px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; margin-top: 16px; color: var(--ink-on-paper); font-feature-settings: 'tnum' 1; }
   .hl-unit { font-size: 13px; color: var(--mute-on-paper); margin-top: 8px; min-height: 1.4em; }
   .hl-what { font-size: 13px; line-height: 1.5; color: var(--ink-on-paper); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-on-paper); min-height: 4.5em; }
-  .hl-cap { font-size: 12px; line-height: 1.5; color: var(--mute-on-paper-2); margin: 12px 0 0; }
+  .hl-cap { font-size: 13px; line-height: 1.5; color: var(--mute-on-paper-2); margin: 12px 0 0; }
 
-  .hl-bar { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: var(--mute-on-paper); }
+  .hl-bar { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--mute-on-paper); }
   .hl-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
   .hl-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-on-paper-2); }
-  .hl-seg button, .hl-all { font: inherit; font-size: 12px; background: transparent; color: var(--ink-on-paper); border: 0; padding: 7px 11px; cursor: pointer; }
+  .hl-seg button, .hl-all { font: inherit; font-size: 13px; background: transparent; color: var(--ink-on-paper); border: 0; padding: 7px 11px; cursor: pointer; }
   .hl-seg button + button { border-left: 1px solid var(--line-on-paper-2); }
-  .hl-seg button[aria-pressed='true'], .hl-all[aria-pressed='true'] { background: var(--ink-on-paper); color: #f4f1ea; }
+  .hl-seg button[aria-pressed='true'], .hl-all[aria-pressed='true'] { background: var(--ink-on-paper); color: #ffffff; }
   .hl-all { border: 1px solid var(--line-on-paper-2); }
   .hl-seg button:focus-visible, .hl-all:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .hl-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-feature-settings: 'tnum' 1; }
@@ -295,7 +295,7 @@ const BASE = '/studies/l12-ocean-reef/lens';
   .hl-hint { margin: 0; color: var(--mute-on-paper-2); }
   .hl-touch { display: none; }
   @media (hover: none) { .hl-mouse { display: none; } .hl-touch { display: inline; } .hl-fig { cursor: auto; } }
-  .hl-foot { grid-column: 1 / -1; grid-row: 3; margin: 0; padding-top: 14px; border-top: 1px solid var(--line-on-paper); font-size: 12px; line-height: 1.6; color: var(--mute-on-paper-2); }
+  .hl-foot { grid-column: 1 / -1; grid-row: 3; margin: 0; padding-top: 14px; border-top: 1px solid var(--line-on-paper); font-size: 13px; line-height: 1.6; color: var(--mute-on-paper-2); }
 
   @media (max-width: 960px) {
     .hl { grid-template-columns: 1fr; }

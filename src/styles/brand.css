@@ -1,0 +1,174 @@
+/* ============================================================
+   entrópica brand book 2026.2 on the website (jose, 2026-12-16)
+   source: the design system artifact "entrópica brand book 2026.2"
+   (README, website, visual expression, data colors, tokens.css).
+   loaded last by global.css, so it overrides the 2026.1 system:
+   - white ground, ink type, neutral greys; amber in three roles only
+     (on ink, as a block behind an ink hero number, as a 3 px line)
+   - roboto light 300 for what is read, roboto mono 400 for what is
+     measured. no other weights.
+   - no eyebrows, no tracked capitals, no // labels
+   - space separates sections: 104 px desktop, 64 px mobile
+   - square corners, 13 px minimum text, grey-text #6b6b6b at lightest
+   ============================================================ */
+
+:root {
+  /* brand tokens (tokens.css) */
+  --white: #ffffff;
+  --grey-panel: #f3f3f3;
+  --grey-line: #e2e2e2;
+  --grey-text: #6b6b6b;
+  --font-sans: Roboto, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 48px;
+  --space-5: 104px;
+  --line-highlight: 3px;
+  --duration-ui: 200ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+
+  /* the 2026.1 names the site still uses, mapped onto 2026.2 */
+  --paper: var(--white);
+  --paper-2: var(--grey-panel);
+  --paper-3: var(--grey-line);
+  --ink-on-paper: #1c1c1c;
+  --mute-on-paper: var(--grey-text);
+  --mute-on-paper-2: var(--grey-text);
+  --line-on-paper: var(--grey-line);
+  --line-on-paper-2: var(--grey-line);
+  /* on the ink band: secondary text stays above 4.5 : 1 */
+  --mute: rgba(255, 255, 255, 0.7);
+  --mute-2: rgba(255, 255, 255, 0.6);
+  --mute-3: rgba(255, 255, 255, 0.4);
+  --sand: var(--grey-panel);
+}
+
+html, body { background: var(--white); }
+body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-on-paper);
+}
+body p, body li, body td, body th, body .muted, body p.body, body p.lede,
+body .room, body .surface-paper, body button, body input, body textarea, body select, body label {
+  font-weight: 300;
+}
+body input, body textarea, body select, body button { font-family: var(--font-sans); }
+body h1, body h2, body h3, body h4 { font-family: var(--font-sans); font-weight: 300; letter-spacing: 0; }
+body h1 { font-size: 48px; line-height: 1.1; }
+body h2 { font-size: 32px; line-height: 1.2; }
+body h3 { font-size: 22px; line-height: 1.3; }
+body b, body strong { font-weight: 300; }
+@media (max-width: 600px) {
+  body h1 { font-size: 36px; }
+  body h2 { font-size: 26px; }
+  body h3 { font-size: 20px; }
+}
+
+/* what is measured: numbers, units, tables, legends and source lines */
+body .num, body .mono, body .figure, body .source, body time, body code, body kbd,
+body .bv, body .m-change, body .sheet-num, body .hero-number,
+body .r-num, body .mfr-big, body .cc-big, body .hl-big, body .who-facts b,
+body .metric-value, body .metric .v, body .kn-v, body .st-kn b, body .key-v,
+body .lens-read, body .hl-read, body .lb-legend, body .hl-legend, body .tw-legend,
+body .tw-t td, body .rv-count, body .flow-n {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-feature-settings: 'tnum' 1;
+}
+/* the house look: one hero number per page, roboto mono, ink on amber */
+body .hero-number {
+  display: inline-block;
+  font-size: clamp(72px, 8vw, 120px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  background: var(--amber);
+  color: var(--ink);
+  padding: 8px 16px;
+}
+body .source {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--grey-text);
+  text-transform: none;
+}
+
+/* no eyebrows, tracked capitals or // labels */
+body .eyebrow, body .kicker { display: none !important; }
+body .up, body .uppercase, body .units, body .meta-key, body .axis-label {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* links */
+body a.link { border-bottom: 1px solid currentColor; }
+body a.link:hover { color: var(--ink-on-paper); border-bottom: var(--line-highlight) solid var(--amber); }
+
+/* buttons: ink on white; amber only on the ink band */
+body .btn, body .btn.amber {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--white);
+  border-radius: 0;
+  padding: 14px 20px;
+  transition: background var(--duration-ui) var(--ease-out), color var(--duration-ui) var(--ease-out);
+}
+body .btn:hover, body .btn.amber:hover { background: #000; color: var(--white); border-color: #000; }
+body .btn.ghost { background: var(--white); color: var(--ink); border-color: var(--ink); }
+body .btn.ghost:hover { background: var(--ink); color: var(--white); }
+body .btn:focus-visible, body a:focus-visible, body button:focus-visible {
+  outline: var(--line-highlight) solid var(--amber);
+  outline-offset: 2px;
+}
+body .band.dark .btn, body .on-ink .btn { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+body .band.dark .btn:hover, body .on-ink .btn:hover { background: var(--white); border-color: var(--white); }
+
+/* square corners, no shadows on content */
+body img, body .btn, body input, body textarea, body select { border-radius: 0; }
+
+/* header and footer chrome */
+.site-header { background: var(--white); border-bottom-color: var(--grey-line); }
+.site-header nav.primary { font-size: 15px; }
+.site-header .nav-item > a:hover,
+.site-header .nav-item > a[aria-current='page'] { border-bottom: var(--line-highlight) solid var(--amber); }
+.site-footer, .site-footer * { text-transform: lowercase; letter-spacing: 0; }
+.site-footer .legal-name { text-transform: none; }
+.site-footer h4 { font-size: 13px; color: var(--grey-text); font-weight: 300; }
+.site-footer .legal { font-size: 13px; color: var(--grey-text); }
+.site-footer time { font-family: var(--font-mono); }
+
+/* the glossary tooltip */
+.term-tip { font-family: var(--font-sans); font-size: 13px; }
+
+/* a text link: ink, underlined; the amber 3 px line on hover and focus */
+body .text-link {
+  color: var(--ink-on-paper);
+  border-bottom: 1px solid var(--ink-on-paper);
+  padding-bottom: 2px;
+  font-size: 15px;
+  transition: border-color var(--duration-ui) var(--ease-out);
+}
+body .text-link::after { content: ' →'; }
+body .text-link:hover, body .text-link:focus-visible { color: var(--ink-on-paper); border-bottom: var(--line-highlight) solid var(--amber); outline: none; }
+body .num, body .mono { font-family: var(--font-mono); font-weight: 400; font-size: 0.94em; }
+
+.site-footer .col a:hover { color: var(--ink-on-paper); border-bottom: var(--line-highlight) solid var(--amber); }
+.site-footer .col ul, .site-footer .brand .tag { font-size: 15px; }
+.site-footer { margin-top: var(--space-5); }
+
+/* the consent banner: ink button, no amber on white */
+.consent-banner .consent-btn { font-family: var(--font-sans); font-weight: 300; font-size: 15px; letter-spacing: 0; }
+.consent-banner .consent-btn.accept { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.consent-banner .consent-btn.accept:hover { background: #000; border-color: #000; color: var(--white); }
+.consent-banner .consent-link:hover { color: var(--ink-on-paper); border-bottom: var(--line-highlight) solid var(--amber); }
+.consent-banner .consent-text { font-size: 13px; }
+body .caption { font-family: var(--font-sans); font-weight: 300; font-size: 13px; line-height: 1.5; color: var(--grey-text); }

@@ -2,7 +2,7 @@
 title: private bank offices
 slug: private-bank-offices
 locale: en
-eyebrow: '// competition entry'
+eyebrow: 'competition entry'
 lede: "shade first, then glass. in this bank branch in chitré, a large roof and a perforated block skin take 94% of the sun off the new glass."
 location: chitré, panamá
 year: 2021

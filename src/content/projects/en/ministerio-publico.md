@@ -2,7 +2,7 @@
 title: ministerio público
 slug: ministerio-publico
 locale: en
-eyebrow: '// institutional'
+eyebrow: 'institutional'
 lede: "a 1958 building in panamá city, now home to the metropolitan prosecutor's office. the facade could not change, so the work happened inside."
 location: ciudad de panamá, panamá
 year: 2020
@@ -31,9 +31,9 @@ strategies:
   - label: "the street"
     body: "new sidewalks and planters around the building."
 gallery:
-  - { src: '/projects/ministerio-publico/02.jpg', tag: '// façade · photo · j. barría' }
-  - { src: '/projects/ministerio-publico/03-luchau.jpg', tag: '// interior · photo · c. luchau' }
-  - { src: '/projects/ministerio-publico/04-luchau.jpg', tag: '// interior · photo · c. luchau' }
-  - { src: '/projects/ministerio-publico/05-barria.jpg', tag: '// detail · photo · j. barría' }
-  - { src: '/projects/ministerio-publico/06-barria.jpg', tag: '// detail · photo · j. barría' }
+  - { src: '/projects/ministerio-publico/02.jpg', tag: 'façade · photo · j. barría' }
+  - { src: '/projects/ministerio-publico/03-luchau.jpg', tag: 'interior · photo · c. luchau' }
+  - { src: '/projects/ministerio-publico/04-luchau.jpg', tag: 'interior · photo · c. luchau' }
+  - { src: '/projects/ministerio-publico/05-barria.jpg', tag: 'detail · photo · j. barría' }
+  - { src: '/projects/ministerio-publico/06-barria.jpg', tag: 'detail · photo · j. barría' }
 ---

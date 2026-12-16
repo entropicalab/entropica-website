@@ -5,7 +5,7 @@ locale: en
 categories: ['method', 'carbon policy']
 tags: ['carbon credits', 'embodied carbon', 'operational carbon', 'public policy']
 keywords: ['carbon credits construction', 'embodied carbon buildings', 'AEC decarbonization', 'carbon market architecture']
-eyebrow: '// archive 2020 · carbon policy'
+eyebrow: 'archive 2020 · carbon policy'
 heroImage: /blog/aec-o2-creditos-de-carbono/aeco2-fase-construccion.jpg
 summary: a public-policy proposal to give carbon credits to design and construction teams when their projects emit less than the average. a building's carbon is decided in the design and on site.
 date: 2020-06-15

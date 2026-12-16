@@ -5,7 +5,7 @@ locale: en
 categories: ['speculative', 'facc']
 tags: ['water', 'atmospheric harvesting', 'infrastructure']
 keywords: ['water harvesting', 'sustainable architecture', 'climate-led design']
-eyebrow: '// facc 1.0'
+eyebrow: 'facc 1.0'
 summary: 'a speculative design: what if buildings became atmospheric harvesters? textile structures that condense fog, dew, and rain into storage, blurring the line between shelter and water infrastructure.'
 date: 2024-07-15
 author: josé barría

@@ -2,7 +2,7 @@
 title: ministerio público
 slug: ministerio-publico
 locale: es
-eyebrow: '// institucional'
+eyebrow: 'institucional'
 lede: "un edificio de 1958 en ciudad de panamá, hoy sede de la fiscalía metropolitana. la fachada no se podía tocar, así que el trabajo fue por dentro."
 location: ciudad de panamá, panamá
 year: 2020
@@ -31,9 +31,9 @@ strategies:
   - label: "la calle"
     body: "aceras y jardineras nuevas alrededor del edificio."
 gallery:
-  - { src: '/projects/ministerio-publico/02.jpg', tag: '// fachada · foto · j. barría' }
-  - { src: '/projects/ministerio-publico/03-luchau.jpg', tag: '// interior · foto · c. luchau' }
-  - { src: '/projects/ministerio-publico/04-luchau.jpg', tag: '// interior · foto · c. luchau' }
-  - { src: '/projects/ministerio-publico/05-barria.jpg', tag: '// detalle · foto · j. barría' }
-  - { src: '/projects/ministerio-publico/06-barria.jpg', tag: '// detalle · foto · j. barría' }
+  - { src: '/projects/ministerio-publico/02.jpg', tag: 'fachada · foto · j. barría' }
+  - { src: '/projects/ministerio-publico/03-luchau.jpg', tag: 'interior · foto · c. luchau' }
+  - { src: '/projects/ministerio-publico/04-luchau.jpg', tag: 'interior · foto · c. luchau' }
+  - { src: '/projects/ministerio-publico/05-barria.jpg', tag: 'detalle · foto · j. barría' }
+  - { src: '/projects/ministerio-publico/06-barria.jpg', tag: 'detalle · foto · j. barría' }
 ---

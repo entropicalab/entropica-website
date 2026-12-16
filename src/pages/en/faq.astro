@@ -114,7 +114,6 @@ const termsSchema = {
 
   <section class="hero">
     <div class="site-wrap">
-      <div class="eyebrow">// frequently asked</div>
       <h1 class="hero-h">common questions.</h1>
       <p class="hero-lede">
         if yours isn’t here, write to us.
@@ -140,7 +139,6 @@ const termsSchema = {
 
   <section class="terms-section" id="terms">
     <div class="site-wrap">
-      <div class="eyebrow">// terms</div>
       <h2 class="terms-h">the terms in our studies.</h2>
       <dl class="terms-list">
         {glossary.map((t) => (
@@ -159,7 +157,6 @@ const termsSchema = {
   <section class="closing-cta">
     <div class="site-wrap">
       <div class="closing-inner">
-        <div class="eyebrow">// start a project</div>
         <h2 class="closing-h">send the project. get a fixed quote.</h2>
         <div class="closing-ctas">
           <a class="btn amber" href="/en/contact/">
@@ -175,15 +172,15 @@ const termsSchema = {
 
 <style>
   .hero { padding: 96px 0 56px; }
-  .hero .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 24px; font-weight: 400; }
-  .hero-h { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 28px; font-weight: 300; max-width: 22ch; text-wrap: balance; }
+  .hero .eyebrow { font-size: 13px; text-transform: none; margin-bottom: 24px; font-weight: 400; }
+  .hero-h { font-size: clamp(36px, 4vw, 48px); line-height: 1.1; margin: 0 0 28px; font-weight: 300; max-width: 22ch; text-wrap: balance; }
   .hero-lede { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: var(--mute-on-paper); max-width: 56ch; margin: 0; font-weight: 300; }
 
   .faq-section { padding: 24px 0 80px; }
   .faq-list { display: flex; flex-direction: column; }
   .faq-row { display: grid; grid-template-columns: 80px 1fr; gap: 48px; padding: 40px 0; border-top: 1px solid var(--line-on-paper); align-items: start; }
   .faq-row:last-child { border-bottom: 1px solid var(--line-on-paper); }
-  .faq-ix { font-size: 14px; color: var(--mute-on-paper-2); font-feature-settings: 'tnum' 1; letter-spacing: 0.10em; text-transform: uppercase; padding-top: 6px; }
+  .faq-ix { font-size: 14px; color: var(--mute-on-paper-2); font-feature-settings: 'tnum' 1; text-transform: none; padding-top: 6px; }
   .faq-content { max-width: 64ch; display: flex; flex-direction: column; gap: 12px; }
   .faq-q { font-size: clamp(19px, 2vw, 23px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 300; margin: 0; text-wrap: balance; }
   .faq-q :global(.caps-in), .faq-a :global(.caps-in) { text-transform: none; }
@@ -191,25 +188,26 @@ const termsSchema = {
   @media (max-width: 900px) { .faq-row { grid-template-columns: 1fr; gap: 12px; } }
 
   .terms-section { padding: 24px 0 88px; scroll-margin-top: 64px; }
-  .terms-section .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; font-weight: 400; }
+  .terms-section .eyebrow { font-size: 13px; text-transform: none; margin-bottom: 16px; font-weight: 400; }
   .terms-h { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 32px; font-weight: 300; }
   .terms-list { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
   .terms-row { padding: 20px 0; border-top: 1px solid var(--line-on-paper); }
   .terms-row dt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px; }
   .terms-t { font-size: 19px; font-weight: 300; text-transform: none; }
-  .terms-n { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute-on-paper); }
+  .terms-n { font-size: 13px; text-transform: none; color: var(--mute-on-paper); }
   .terms-row dd { margin: 0; font-size: 15px; line-height: 1.6; color: var(--mute-on-paper); font-weight: 300; text-transform: none; }
-  .terms-row dd.terms-src { margin-top: 8px; font-size: 12px; line-height: 1.5; }
+  .terms-row dd.terms-src { margin-top: 8px; font-size: 13px; line-height: 1.5; }
   .terms-src a { text-transform: none; }
   .terms-src a { color: inherit; border-bottom: 1px solid var(--line-on-paper-2); }
-  .terms-src a:hover { color: #a56d00; }
+  .terms-src a:hover { color: var(--ink-on-paper); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 4px; }
   @media (max-width: 900px) { .terms-list { grid-template-columns: minmax(0, 1fr); } }
 
   .closing-cta { padding: 96px 0; border-top: 1px solid var(--line-on-paper); }
   .closing-inner { max-width: 800px; }
-  .closing-inner .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; font-weight: 400; }
+  .closing-inner .eyebrow { font-size: 13px; text-transform: none; margin-bottom: 16px; font-weight: 400; }
   .closing-h { font-size: clamp(28px, 3.5vw, 44px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 32px; font-weight: 300; text-wrap: balance; }
   .closing-ctas { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
   .contact-line { font-size: 14px; color: var(--mute-on-paper); border-bottom: 1px solid transparent; padding: 4px 0; }
-  .contact-line:hover { color: var(--amber); border-bottom-color: var(--amber); }
+  .contact-line:hover { color: var(--ink-on-paper);
+    border-bottom: 3px solid var(--amber); }
 </style>

@@ -2,7 +2,7 @@
 title: eurostone showroom
 slug: eurostone-showroom
 locale: es
-eyebrow: '// comercial'
+eyebrow: 'comercial'
 lede: "un concepto de interiores para el showroom de eurostone en ciudad de panamá, donde la luz natural muestra la piedra."
 location: ciudad de panamá, panamá
 year: 2019
@@ -18,6 +18,6 @@ brief: |
 approach: |
   probamos con isometrías cómo se ve la piedra con el sol a distintas horas. el recorrido va del lounge al bar y la cocina, y de ahí al salón principal, con la misma piedra en todo.
 gallery:
-  - { src: '/projects/eurostone-showroom/02.jpg', tag: '// vista' }
-  - { src: '/projects/eurostone-showroom/03.jpg', tag: '// vista' }
+  - { src: '/projects/eurostone-showroom/02.jpg', tag: 'vista' }
+  - { src: '/projects/eurostone-showroom/03.jpg', tag: 'vista' }
 ---

@@ -74,7 +74,6 @@ const personSchema = {
   <!-- ============ hero ============ -->
   <section class="hero">
     <div class="site-wrap">
-      <div class="eyebrow">// about</div>
       <h1 class="hero-h">entrópica is a building-performance modeling practice in panamá.</h1>
       <p class="hero-lede">
         josé barría founded it and leads every study.
@@ -89,7 +88,6 @@ const personSchema = {
         <div class="portrait">
           <img src="/jose.jpg" alt="josé barría" />
           <div class="portrait-caption">
-            <div class="eyebrow">// leadership</div>
             <div class="name">josé barría</div>
             <div class="role">founder · lead modeler</div>
           </div>
@@ -140,7 +138,6 @@ const personSchema = {
   <section class="block">
     <div class="site-wrap">
       <div class="proof-head">
-        <div class="eyebrow">// background</div>
         <h2 class="block-h">where he has worked.</h2>
       </div>
 
@@ -191,16 +188,15 @@ const personSchema = {
     padding: 96px 0 64px;
   }
   .hero .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     margin-bottom: 24px;
     font-weight: 400;
   }
   .hero-h {
-    font-size: clamp(34px, 5vw, 60px);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+    font-size: clamp(36px, 4vw, 48px);
+    line-height: 1.1;
     margin: 0 0 28px;
     font-weight: 300;
     max-width: 22ch;
@@ -237,9 +233,9 @@ const personSchema = {
     margin-top: 16px;
   }
   .portrait-caption .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     font-weight: 400;
     margin-bottom: 6px;
   }
@@ -249,7 +245,7 @@ const personSchema = {
     font-weight: 300;
   }
   .portrait-caption .role {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--mute-on-paper);
     margin-top: 4px;
     font-weight: 300;
@@ -267,8 +263,8 @@ const personSchema = {
   }
   .bio-text h2 {
     font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
+    text-transform: none;
+    letter-spacing: 0;
     color: var(--mute-on-paper-2);
     font-weight: 400;
     margin-top: 40px;
@@ -276,7 +272,7 @@ const personSchema = {
   }
   .caps-in { text-transform: none; }
   .creds { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
-  .creds li::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--amber); margin-right: 10px; }
+  .creds li::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--ink-on-paper); margin-right: 10px; vertical-align: 2px; }
   .archive-line p { margin: 0; font-size: 15px; color: var(--mute-on-paper); max-width: 64ch; }
   .bio-text .muted {
     color: var(--mute-on-paper);
@@ -304,9 +300,9 @@ const personSchema = {
     margin-bottom: 48px;
   }
   .proof-head .eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     font-weight: 400;
     margin-bottom: 16px;
   }
@@ -333,9 +329,9 @@ const personSchema = {
   }
   /* no border-bottom on last cv-row, the following .block adds its own border-top */
   .cv-period {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--mute-on-paper-2);
     font-weight: 400;
   }
@@ -344,7 +340,7 @@ const personSchema = {
     font-weight: 400;
   }
   .cv-org {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--mute-on-paper);
     margin-top: 4px;
     font-weight: 300;
@@ -369,9 +365,9 @@ const personSchema = {
     gap: 32px;
   }
   .philosophy-grid > div .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
     font-weight: 400;
     margin-bottom: 10px;
   }
@@ -427,7 +423,7 @@ const personSchema = {
     padding: 4px 0;
   }
   .contact-line:hover {
-    color: var(--amber);
-    border-bottom-color: var(--amber);
+    color: var(--ink-on-paper);
+    border-bottom: 3px solid var(--amber);
   }
 </style>

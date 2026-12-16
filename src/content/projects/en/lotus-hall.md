@@ -2,7 +2,7 @@
 title: lotus hall
 slug: lotus-hall
 locale: en
-eyebrow: '// institutional'
+eyebrow: 'institutional'
 lede: "a visitor center in kunshan, near shanghai, with a roof shaped like a lotus leaf. the roof shades the glass and lets in soft light."
 location: kunshan, china
 year: 2020
@@ -38,7 +38,7 @@ strategies:
   - label: "rain"
     body: "planted courtyards and roof funnels hold and filter the water."
 gallery:
-  - { src: '/projects/lotus-hall/02.jpg', tag: '// view' }
-  - { src: '/projects/lotus-hall/03.jpg', tag: '// view' }
-  - { src: '/projects/lotus-hall/04.jpg', tag: '// view' }
+  - { src: '/projects/lotus-hall/02.jpg', tag: 'view' }
+  - { src: '/projects/lotus-hall/03.jpg', tag: 'view' }
+  - { src: '/projects/lotus-hall/04.jpg', tag: 'view' }
 ---

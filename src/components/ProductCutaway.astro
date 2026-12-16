@@ -136,7 +136,7 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
     ))}
   </div>
 
-  <p class="cut-foot">{caption}<br />{method}</p>
+  <details class="cut-foot"><summary>method</summary><p class="source">{caption}<br />{method}</p></details>
 </div>
 
 <script>
@@ -298,11 +298,11 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
   .cut-hl.on { opacity: 0.45; }
   .cut-dot {
     position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: 50%;
-    background: var(--ink-on-paper); color: #f4f1ea; border: 0; padding: 0; cursor: pointer;
-    font: inherit; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center;
+    background: var(--ink-on-paper); color: #ffffff; border: 0; padding: 0; cursor: pointer;
+    font: inherit; font-family: var(--font-mono); font-size: 13px; font-weight: 400; display: flex; align-items: center; justify-content: center;
     transition: transform 0.15s, box-shadow 0.15s;
   }
-  .cut-dot:hover, .cut-dot.on { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 6px rgba(250, 179, 30, 0.55); }
+  .cut-dot:hover, .cut-dot.on { transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 0 3px var(--amber); }
   .cut-dot:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
 
   .cut-fig { grid-column: 1; grid-row: 1; }
@@ -312,17 +312,9 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
   .cut-card {
     grid-area: 1 / 1; align-self: start; visibility: hidden; opacity: 0; transform: translateY(6px);
     transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
-    background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 26px;
+    background: var(--grey-panel); border: 0; padding: 24px;
   }
   .cut-card.on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.3s ease, transform 0.3s ease; }
-
-  /* hotspots pulse once when the drawing comes into view */
-  .cut-dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 0 rgba(250, 179, 30, 0.7); pointer-events: none; }
-  .cut-fig.pulse .cut-dot::after { animation: cut-pulse 1.4s ease-out 2; }
-  .cut-fig.pulse .cut-dot:nth-of-type(2)::after { animation-delay: 0.15s; }
-  .cut-fig.pulse .cut-dot:nth-of-type(3)::after { animation-delay: 0.3s; }
-  .cut-fig.pulse .cut-dot:nth-of-type(4)::after { animation-delay: 0.45s; }
-  @keyframes cut-pulse { to { box-shadow: 0 0 0 18px rgba(250, 179, 30, 0); } }
 
   /* the lens */
   .cut-fig { touch-action: pan-y; cursor: none; }
@@ -332,23 +324,23 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
   .cut-fig .heat[hidden], .cut-fig .lens[hidden] { display: none; }
   .lens {
     position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none;
-    border: 1.5px solid var(--ink-on-paper); box-shadow: 0 0 0 4px rgba(244, 241, 234, 0.7), 0 14px 30px -12px rgba(28, 28, 28, 0.45);
+    border: 1.5px solid var(--ink-on-paper); box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.75);
   }
   .lens::after { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--ink-on-paper); }
   .lens-read {
     position: absolute; left: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap;
-    background: #fbfaf6; border: 1px solid var(--line-on-paper); padding: 5px 9px; font-size: 12px; color: var(--ink-on-paper);
+    background: #ffffff; border: 1px solid var(--line-on-paper); padding: 5px 9px; font-size: 13px; color: var(--ink-on-paper);
     font-feature-settings: 'tnum' 1;
   }
   .lens-read[hidden] { display: none; }
   .lens-read.left { left: auto; right: calc(100% + 8px); }
 
-  .lens-bar { display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: var(--mute-on-paper); }
+  .lens-bar { display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--mute-on-paper); }
   .lb-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
   .lb-seg { display: inline-flex; border: 1px solid var(--line-on-paper-2); }
-  .lb-seg button, .lb-all { font: inherit; font-size: 12px; background: transparent; color: var(--ink-on-paper); border: 0; padding: 7px 11px; cursor: pointer; }
+  .lb-seg button, .lb-all { font: inherit; font-size: 13px; background: transparent; color: var(--ink-on-paper); border: 0; padding: 7px 11px; cursor: pointer; }
   .lb-seg button + button { border-left: 1px solid var(--line-on-paper-2); }
-  .lb-seg button[aria-pressed='true'], .lb-all[aria-pressed='true'] { background: var(--ink-on-paper); color: #f4f1ea; }
+  .lb-seg button[aria-pressed='true'], .lb-all[aria-pressed='true'] { background: var(--ink-on-paper); color: #ffffff; }
   .lb-all { border: 1px solid var(--line-on-paper-2); }
   .lb-seg button:focus-visible, .lb-all:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
   .lb-legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-feature-settings: 'tnum' 1; }
@@ -358,22 +350,23 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
   .lb-touch { display: none; }
   @media (hover: none) { .lb-mouse { display: none; } .lb-touch { display: inline; } .cut-fig { cursor: auto; } }
   @media (prefers-reduced-motion: reduce) {
-    .cut-fig.pulse .cut-dot::after { animation: none; }
     .cut-card, .cut-card.on { transition: none; transform: none; }
   }
-  .cc-k { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute-on-paper); }
+  .cc-k { font-size: 13px; text-transform: none; color: var(--mute-on-paper); }
   .cc-q { font-size: 17px; line-height: 1.4; margin: 14px 0 22px; color: var(--ink-on-paper); }
   .cc-big { font-size: clamp(40px, 3.8vw, 54px); font-weight: 300; letter-spacing: -0.045em; line-height: 1; color: var(--ink-on-paper); }
   .cc-big small { font-size: 0.5em; letter-spacing: 0; margin-left: 2px; }
   .cc-lab { font-size: 13px; color: var(--mute-on-paper); margin: 8px 0 14px; }
   .cut-card ul { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.5; }
   .cut-card li { padding: 5px 0; border-top: 1px solid var(--line-on-paper); }
-  .cc-cond { font-size: 12px; line-height: 1.5; color: var(--mute-on-paper-2); margin: 12px 0 0; }
-  .cut-foot { grid-column: 1 / -1; margin: 0; padding-top: 14px; border-top: 1px solid var(--line-on-paper); font-size: 12px; line-height: 1.6; color: var(--mute-on-paper-2); }
+  .cc-cond { font-size: 13px; line-height: 1.5; color: var(--mute-on-paper-2); margin: 12px 0 0; }
+  .cut-foot { grid-column: 1 / -1; margin: 0; padding-top: 14px; border-top: 1px solid var(--line-on-paper); font-size: 13px; line-height: 1.6; color: var(--grey-text); }
+  .cut-foot summary { cursor: pointer; font-size: 15px; color: var(--ink-on-paper); width: max-content; }
+  .cut-foot p { margin: 8px 0 0; max-width: 90ch; }
 
   @media (max-width: 960px) {
     .cut { grid-template-columns: 1fr; }
     .cut-fig, .lens-bar, .cut-panel, .cut-foot { grid-column: 1; grid-row: auto; }
-    .cut-dot { width: 34px; height: 34px; font-size: 12px; }
+    .cut-dot { width: 34px; height: 34px; font-size: 13px; }
   }
 </style>

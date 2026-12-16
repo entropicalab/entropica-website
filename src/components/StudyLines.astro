@@ -53,13 +53,13 @@ const fx = (x: number, i: number) => (xTicks?.[i] ?? `${x}${xUnit}`);
   .slines :global(*) { text-transform: none; }
   .slines-plot { position: relative; aspect-ratio: 16 / 9; }
   .slines-plot :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .slines-plot :global(text) { font-family: var(--font-mono); font-size: 11px; fill: var(--mute-on-paper-2); font-feature-settings: 'tnum' 1; }
+  .slines-plot :global(text) { font-family: var(--font-mono); font-size: 13px; fill: var(--mute-on-paper-2); font-feature-settings: 'tnum' 1; }
   .slines-plot :global(.grid) { stroke: var(--line-on-paper-2); }
   .slines-plot :global(.line) { fill: none; stroke: var(--ink-on-paper); stroke-width: 2; }
   .slines-plot :global(.line.s1) { stroke: var(--amber); }
   .slines-plot :global(.pt.s1) { stroke: var(--amber); }
   .slines-plot :global(.pt.s1.on), .slines-plot :global(.pt.s1:hover) { fill: var(--amber); }
-  .slines-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12px; margin-bottom: 12px; }
+  .slines-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; margin-bottom: 12px; }
   .slines-legend span { display: inline-flex; align-items: center; gap: 8px; }
   .slines-legend i { width: 18px; height: 2px; background: var(--ink-on-paper); }
   .slines-legend i.s1 { background: var(--amber); height: 3px; }
@@ -71,14 +71,14 @@ const fx = (x: number, i: number) => (xTicks?.[i] ?? `${x}${xUnit}`);
   .slines-plot :global(.pt.on), .slines-plot :global(.pt:hover) { fill: var(--ink-on-paper); }
   .slines-plot :global(.pt.chosen) { fill: var(--amber); stroke: var(--amber); }
   .slines-plot :global(.chosen-label) { fill: var(--ink-on-paper); }
-  .slines-axes { display: flex; justify-content: space-between; font-size: 11px; color: var(--mute-on-paper-2); margin-top: 6px; }
+  .slines-axes { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute-on-paper-2); margin-top: 6px; }
   /* the values as a real table, readable without the chart */
   .slines-table { margin-top: 18px; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; }
-  .slines-table th { text-align: left; font-weight: 400; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase !important; color: var(--mute-on-paper-2); padding: 0 20px 6px 0; }
+  .slines-table th { text-align: left; font-weight: 400; font-size: 13px; text-transform: none !important; color: var(--mute-on-paper-2); padding: 0 20px 6px 0; }
   .slines-table td { padding: 4px 20px 4px 0; border-top: 1px solid var(--line-on-paper-2); }
   .slines-tip {
     position: absolute; z-index: 5; pointer-events: none; background: var(--paper); border: 1px solid var(--ink-on-paper);
-    padding: 8px 10px; font-size: 12px; line-height: 1.5; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); white-space: pre;
+    padding: 8px 10px; font-size: 13px; line-height: 1.5; box-shadow: none; white-space: pre;
   }
   .slines-tip[hidden] { display: none; }
 </style>

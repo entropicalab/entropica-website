@@ -2,7 +2,7 @@
 title: cabañas las lajas
 slug: las-lajas-cabins
 locale: es
-eyebrow: '// residencial'
+eyebrow: 'residencial'
 lede: "un plan conceptual para un grupo de cabañas en las lajas, pensado para el clima del sitio."
 location: las lajas, panamá
 year: 'TBD'
@@ -14,8 +14,8 @@ featured: false
 order: 11
 heroImage: /projects/las-lajas-cabins/01.jpg
 gallery:
-  - { src: '/projects/las-lajas-cabins/02.jpg', tag: '// vista' }
-  - { src: '/projects/las-lajas-cabins/03.jpg', tag: '// vista' }
+  - { src: '/projects/las-lajas-cabins/02.jpg', tag: 'vista' }
+  - { src: '/projects/las-lajas-cabins/03.jpg', tag: 'vista' }
 metric:
   value: 'concepto'
   unit: ''

@@ -5,7 +5,7 @@ locale: es
 categories: ['estudios de caso', 'ventilación natural']
 tags: ['ventilación cruzada', 'confort térmico', 'CFD', 'celosías', 'aulas']
 keywords: ['ventilación natural aulas panamá', 'confort térmico sin aire acondicionado', 'CFD ventilación cruzada', 'celosías trópico']
-eyebrow: '// casos · ventilación'
+eyebrow: 'casos · ventilación'
 heroImage: /blog/aulas-bioclimaticas-unp/aulas-301-propuesta.jpg
 summary: un estudio CFD de dos aulas ventiladas de forma natural en la universidad nacional de panamá. abrir la pared del pasillo con celosías sube las horas en confort hasta 26 puntos, sin aire acondicionado.
 date: 2021-07-15

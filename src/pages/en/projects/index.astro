@@ -20,7 +20,6 @@ const studies = (await getCollection('projects', ({ data }) => data.locale === l
 >
   <section class="hero">
     <div class="site-wrap">
-      <div class="eyebrow">// projects</div>
       <h1 class="hero-h">projects.</h1>
       <p class="hero-lede">
         each one answered a design question with a model, against one fair baseline.
@@ -38,11 +37,11 @@ const studies = (await getCollection('projects', ({ data }) => data.locale === l
 
 <style>
   .hero { padding: 96px 0 64px; }
-  .hero .eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 24px; font-weight: 400; }
-  .hero-h { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 28px; font-weight: 300; max-width: 24ch; text-wrap: balance; }
+  .hero .eyebrow { font-size: 13px; text-transform: none; margin-bottom: 24px; font-weight: 400; }
+  .hero-h { font-size: clamp(36px, 4vw, 48px); line-height: 1.1; margin: 0 0 28px; font-weight: 300; max-width: 24ch; text-wrap: balance; }
   .hero-lede { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: var(--mute-on-paper); max-width: 60ch; margin: 0; font-weight: 300; }
   .projects-section { padding: 24px 0 96px; }
   .after { margin: 48px 0 0; font-size: 15px; color: var(--mute-on-paper); }
   .after a { color: var(--ink-on-paper); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-  .after a:hover { color: var(--amber); }
+  .after a:hover { color: var(--ink-on-paper); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 </style>

@@ -5,7 +5,7 @@ locale: es
 categories: ['estudios de caso', 'planificación urbana']
 tags: ['aldea autosuficiente', 'carbono negativo', 'densidad media', 'uso mixto', 'dimensionamiento']
 keywords: ['aldea autosuficiente carbono negativo', 'dimensionamiento de personas a m2 a kWh', 'densidad media uso mixto', 'planificación urbana sostenible']
-eyebrow: '// archivo 2020 · planificación'
+eyebrow: 'archivo 2020 · planificación'
 heroImage: /blog/linz-self-sufficient-village/linz-flujos.jpg
 summary: un ejercicio de aldea con huella de carbono negativa, dimensionada de personas a m², a kWh y a dólares. el método de dimensionamiento aplica en cualquier clima; lo que cambia en el trópico es la envolvente.
 date: 2020-08-15

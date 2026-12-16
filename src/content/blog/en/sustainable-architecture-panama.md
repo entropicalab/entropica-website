@@ -5,7 +5,7 @@ locale: en
 categories: ['guide']
 tags: ['facades', 'climate', 'panamá']
 keywords: ['sustainable architecture panama', 'glass facade energy panama', 'building energy simulation panama']
-eyebrow: '// the guide'
+eyebrow: 'the guide'
 heroImage: /blog/sustainable-architecture-panama/sust-arch-panama.jpg
 summary: why an unshaded glass building costs more in panamá, and which tropical design moves fix it.
 date: 2024-10-21

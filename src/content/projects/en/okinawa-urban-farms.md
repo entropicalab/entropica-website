@@ -2,7 +2,7 @@
 title: okinawa urban farms
 slug: okinawa-urban-farms
 locale: en
-eyebrow: '// coming soon'
+eyebrow: 'coming soon'
 lede: an urban farming project in okinawa. details coming soon.
 location: okinawa, japan
 year: 'TBD'

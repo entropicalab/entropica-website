@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/brand.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
@@ -73,9 +74,11 @@ const updatedText = locale === 'es' ? 'última actualización' : 'last updated';
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/favicon.png" />
 
-    {/* material symbols outlined — weight 300 to match brand's light feel */}
+    {/* brand book 2026.2: roboto light (300) for what is read, roboto mono
+        regular (400) for what is measured, material symbols outlined 300 */}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300&family=Roboto+Mono:wght@400&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0" />
 
     {/* opengraph + twitter */}
@@ -97,7 +100,7 @@ const updatedText = locale === 'es' ? 'última actualización' : 'last updated';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#ffffff" />
 
     {/* google analytics + consent mode v2. only renders if a real measurement id
         is set in src/config/analytics.ts. cookies stay denied until the visitor
@@ -120,14 +123,7 @@ const updatedText = locale === 'es' ? 'última actualización' : 'last updated';
     <main id="main">
       <slot />
     </main>
-    {!bare && (
-      <div class="page-updated">
-        <div class="site-wrap">
-          <time datetime={lastmodIso}>{updatedText}: {lastmodLabel}</time>
-        </div>
-      </div>
-    )}
-    {bare ? <slot name="footer" /> : <Footer locale={locale} />}
+    {bare ? <slot name="footer" /> : <Footer locale={locale} updated={{ iso: lastmodIso, text: `${updatedText}: ${lastmodLabel}` }} />}
     <ConsentBanner locale={locale} />
   </body>
 </html>
@@ -137,12 +133,4 @@ const updatedText = locale === 'es' ? 'última actualización' : 'last updated';
   .bare-header img { height: 30px; width: auto; max-width: 100%; display: block; }
   @media (max-width: 520px) { .bare-header img { height: 22px; } }
   .bare-header.dark { background: var(--ink); border-bottom-color: var(--line); }
-  .page-updated { padding: 14px 0 4px; }
-  .page-updated time {
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--mute-on-paper-2);
-    font-weight: 400;
-  }
 </style>

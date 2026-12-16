@@ -2,7 +2,7 @@
 title: eurostone showroom
 slug: eurostone-showroom
 locale: en
-eyebrow: '// commercial'
+eyebrow: 'commercial'
 lede: "an interior concept for the eurostone showroom in panamá city, where daylight shows off the stone."
 location: ciudad de panamá, panamá
 year: 2019
@@ -18,6 +18,6 @@ brief: |
 approach: |
   we used isometric studies to see the stone under the sun at different hours. the route goes from the lounge to the bar and kitchen, then to the main hall, with the same stone throughout.
 gallery:
-  - { src: '/projects/eurostone-showroom/02.jpg', tag: '// view' }
-  - { src: '/projects/eurostone-showroom/03.jpg', tag: '// view' }
+  - { src: '/projects/eurostone-showroom/02.jpg', tag: 'view' }
+  - { src: '/projects/eurostone-showroom/03.jpg', tag: 'view' }
 ---

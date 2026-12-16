@@ -5,8 +5,9 @@ import { LINKEDIN_COMPANY } from '../data/business';
 
 interface Props {
   locale: Locale;
+  updated?: { iso: string; text: string };
 }
-const { locale } = Astro.props;
+const { locale, updated } = Astro.props;
 // english-only site: always english chrome.
 const t = tr('en');
 const year = new Date().getFullYear();
@@ -43,9 +44,9 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="legal">
-    <div>{t('footer.copyright')} · {year}</div>
+    <div>{t('footer.copyright')} · {year}{updated && <> · <time datetime={updated.iso}>{updated.text}</time></>}</div>
     <div>
-      <a class="legal-link" href={localized('/privacy', 'en')}>{t('consent.eyebrow').replace('// ', '')}</a>
+      <a class="legal-link" href={localized('/privacy', 'en')}>{t('consent.eyebrow')}</a>
       <span class="legal-sep">·</span>
       <span class="legal-name">Watts And Matter Consulting, S.EP.</span> · est. 2020
     </div>
@@ -59,8 +60,8 @@ const year = new Date().getFullYear();
     padding-bottom: 1px;
   }
   .legal-link:hover {
-    color: var(--amber);
-    border-bottom-color: var(--amber);
+    color: var(--ink-on-paper);
+    border-bottom: 3px solid var(--amber);
   }
   .legal-name { text-transform: none; }
   .legal-sep {

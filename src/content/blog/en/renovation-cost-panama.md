@@ -5,7 +5,7 @@ locale: en
 categories: ['guide']
 tags: ['renovation', 'costs', 'panamá']
 keywords: ['renovation cost panama', 'renovation cost per square meter panama', 'remodeling cost panama city panama']
-eyebrow: '// the guide'
+eyebrow: 'the guide'
 summary: the municipality of panamá publishes a renovation cost table per m². it is a tax floor, not a market price. here is the gap between the two numbers, with the figures from mupa, coici and capac-suntracs.
 date: 2026-07-15
 author: josé barría

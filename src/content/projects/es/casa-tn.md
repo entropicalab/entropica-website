@@ -2,7 +2,7 @@
 title: casa tn
 slug: casa-tn
 locale: es
-eyebrow: '// residencial'
+eyebrow: 'residencial'
 lede: "una casa de 280 m² en chumico, frente al pacífico. dos volúmenes simples unidos por terrazas, para que el aire cruce y la familia viva afuera."
 location: chumico, panamá
 year: 2024
@@ -25,8 +25,8 @@ strategies:
   - label: "materiales"
     body: "concreto y metal, fáciles de construir y de mantener cerca del mar."
 gallery:
-  - { src: '/projects/casa-tn/02.jpg', tag: '// vista' }
-  - { src: '/projects/casa-tn/03.jpg', tag: '// vista' }
-  - { src: '/projects/casa-tn/04.jpg', tag: '// vista' }
-  - { src: '/projects/casa-tn/05.jpg', tag: '// vista' }
+  - { src: '/projects/casa-tn/02.jpg', tag: 'vista' }
+  - { src: '/projects/casa-tn/03.jpg', tag: 'vista' }
+  - { src: '/projects/casa-tn/04.jpg', tag: 'vista' }
+  - { src: '/projects/casa-tn/05.jpg', tag: 'vista' }
 ---

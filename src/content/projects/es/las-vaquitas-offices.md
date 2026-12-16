@@ -2,7 +2,7 @@
 title: oficinas las vaquitas
 slug: las-vaquitas-offices
 locale: es
-eyebrow: '// comercial'
+eyebrow: 'comercial'
 lede: "la fachada de un edificio de oficinas de 1,600 m² en domingo díaz. comparamos vidrios y sombras con simulaciones y recomendamos uno."
 location: domingo díaz, panamá
 year: 2022
@@ -27,6 +27,6 @@ strategies:
   - label: "techo"
     body: "aislamiento continuo y pintura que refleja el sol."
 gallery:
-  - { src: '/projects/las-vaquitas-offices/02.jpg', tag: '// interior' }
-  - { src: '/projects/las-vaquitas-offices/03.jpg', tag: '// detalle de fachada' }
+  - { src: '/projects/las-vaquitas-offices/02.jpg', tag: 'interior' }
+  - { src: '/projects/las-vaquitas-offices/03.jpg', tag: 'detalle de fachada' }
 ---

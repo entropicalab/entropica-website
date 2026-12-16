@@ -2,7 +2,7 @@
 title: agrupetrol
 slug: agrupetrol
 locale: es
-eyebrow: '// próximamente'
+eyebrow: 'próximamente'
 lede: un proyecto comercial para agrupetrol en panamá. detalles próximamente.
 location: panamá
 year: 'TBD'

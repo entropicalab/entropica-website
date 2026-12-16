@@ -47,18 +47,18 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
 <style>
   .sbars { margin: 0; position: relative; max-width: 760px; }
   .sbars :global(*) { text-transform: none; }
-  .sbars-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 12px; margin-bottom: 14px; }
+  .sbars-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; margin-bottom: 14px; }
   .sbars-legend span { display: inline-flex; align-items: center; gap: 8px; }
   .sbars-legend i { width: 12px; height: 12px; background: var(--bar-0); }
   .sbars-legend i.s1 { background: var(--amber); }
   .sbars-legend i.s2 { background: var(--bar-2); }
-  .sbars-ylabel { font-size: 11px; color: var(--mute-on-paper-2); margin-bottom: 6px; }
+  .sbars-ylabel { font-size: 13px; color: var(--mute-on-paper-2); margin-bottom: 6px; }
   .sbars { --bar-0: #5b564a; --bar-2: #d8cdb6; }
   .sbars-plot { position: relative; aspect-ratio: 16 / 10; }
   .sbars-plot :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .sbars-plot :global(text) { font-family: var(--font-mono); font-size: 11px; fill: var(--mute-on-paper-2); font-feature-settings: 'tnum' 1; }
+  .sbars-plot :global(text) { font-family: var(--font-mono); font-size: 13px; fill: var(--mute-on-paper-2); font-feature-settings: 'tnum' 1; }
   .sbars-plot :global(.val) { fill: var(--ink-on-paper); }
-  .sbars-plot :global(.cat) { fill: var(--ink-on-paper); font-size: 12px; }
+  .sbars-plot :global(.cat) { fill: var(--ink-on-paper); font-size: 13px; }
   .sbars-plot :global(.grid) { stroke: var(--line-on-paper-2); }
   .sbars-plot :global(.base) { stroke: var(--ink-on-paper); }
   .sbars-plot :global(.b0) { fill: var(--bar-0); }
@@ -67,14 +67,14 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
   .sbars-plot :global(.hit) { fill: transparent; cursor: pointer; }
   .sbars-plot :global(.hit:hover), .sbars-plot :global(.hit:focus) { fill: rgba(0, 0, 0, 0.04); outline: none; }
   .sbars-table { margin-top: 18px; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; }
-  .sbars-table th { text-align: left; font-weight: 400; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase !important; color: var(--mute-on-paper-2); padding: 0 20px 6px 0; }
+  .sbars-table th { text-align: left; font-weight: 400; font-size: 13px; text-transform: none !important; color: var(--mute-on-paper-2); padding: 0 20px 6px 0; }
   .sbars-table td { padding: 4px 20px 4px 0; border-top: 1px solid var(--line-on-paper-2); vertical-align: top; }
-  .sbars-table .sub { display: block; color: var(--mute-on-paper-2); font-size: 12px; }
+  .sbars-table .sub { display: block; color: var(--mute-on-paper-2); font-size: 13px; }
   /* a category's note runs under its values, the full width of the table */
-  .sbars-table .note-row td { border-top: 0; padding-top: 0; padding-bottom: 8px; color: var(--mute-on-paper-2); font-size: 12px; max-width: 60ch; }
+  .sbars-table .note-row td { border-top: 0; padding-top: 0; padding-bottom: 8px; color: var(--mute-on-paper-2); font-size: 13px; max-width: 60ch; }
   .sbars-tip {
     position: absolute; z-index: 5; pointer-events: none; background: var(--paper); border: 1px solid var(--ink-on-paper);
-    padding: 8px 10px; font-size: 12px; line-height: 1.5; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08); white-space: pre; max-width: 320px;
+    padding: 8px 10px; font-size: 13px; line-height: 1.5; box-shadow: none; white-space: pre; max-width: 320px;
   }
   .sbars-tip[hidden] { display: none; }
   @media (max-width: 560px) { .sbars-plot { aspect-ratio: 4 / 3; } }

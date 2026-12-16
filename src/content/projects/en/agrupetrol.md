@@ -2,7 +2,7 @@
 title: agrupetrol
 slug: agrupetrol
 locale: en
-eyebrow: '// coming soon'
+eyebrow: 'coming soon'
 lede: a commercial project for agrupetrol in panamá. details coming soon.
 location: panamá
 year: 'TBD'

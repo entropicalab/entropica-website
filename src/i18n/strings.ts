@@ -71,7 +71,7 @@ export const t = {
     'form.error': "that didn't go through. try again, or write to us at",
 
     // consent banner
-    'consent.eyebrow': '// privacy',
+    'consent.eyebrow': 'privacy',
     'consent.text': 'this site uses google analytics to measure how it is used. cookies are only stored if you accept. if you decline, google only receives a cookieless visit count.',
     'consent.accept': 'accept',
     'consent.decline': 'decline',
@@ -144,7 +144,7 @@ export const t = {
     'form.error': 'no se pudo enviar. intenta de nuevo o escríbenos a',
 
     // consent banner
-    'consent.eyebrow': '// privacidad',
+    'consent.eyebrow': 'privacidad',
     'consent.text': 'este sitio usa google analytics para medir su uso. solo se guardan cookies si aceptas. si rechazas, google solo recibe un conteo de la visita, sin cookies.',
     'consent.accept': 'aceptar',
     'consent.decline': 'rechazar',

@@ -5,7 +5,7 @@ locale: es
 categories: ['guía']
 tags: ['remodelación', 'costos', 'panamá']
 keywords: ['costo de remodelación panamá', 'precio de remodelación por m2 panamá', 'costo remodelacion metro cuadrado panama']
-eyebrow: '// la guía'
+eyebrow: 'la guía'
 summary: el municipio de panamá publica una tabla de costos de remodelación por m². es un piso fiscal, no un precio de mercado. esta es la diferencia entre los dos números, con las cifras de mupa, coici y capac-suntracs.
 date: 2026-07-15
 author: josé barría
