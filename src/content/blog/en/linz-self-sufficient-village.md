@@ -68,7 +68,7 @@ the study uses the climate of linz, austria, as a reference (linz airport statio
 | co-living | 50 units × 2 people, 60 m² per unit, plus 150 m² of coworking | 3,150 m² (3,465 m² gross) |
 | school | 60 students × 4 m², plus administration | 280 m² |
 | restaurants | 18% of meals eaten out = 800 meals per week | 3 dining rooms of 45 m² and a central kitchen of 60 m² |
-| café and coworking | — | 100 m² of café and 75 m² of coworking |
+| café and coworking | none | 100 m² of café and 75 m² of coworking |
 | market with rooftop garden | 82% of meals at home, 2.5 m² per person | 550 m² |
 | sports centre | 10% of the population (20 people) × 3 m², no courts | 60 m² |
 | offices | 110 formal workers × 12 m² | 1,320 m² |
@@ -102,7 +102,7 @@ the study counts 140 workers: the 40 adults in the families and the 100 young pe
 |---|---|---|---|
 | residential | 6,325 m² | 175 kWh/m²·year | 1,106,875 kWh |
 | commercial | 2,800 m² | 126 kWh/m²·year | 352,800 kWh |
-| **total** | **9,125 m²** | — | **1,459,675 kWh (1.46 GWh)** |
+| **total** | **9,125 m²** | | **1,459,675 kWh (1.46 GWh)** |
 
 the intensities start from a baseline improved with high-performance design guides. climate control is about 70% of the demand.
 
@@ -122,7 +122,7 @@ with option A, the district infrastructure adds up to about USD 3.1M.
 | type | use | roof | walls | glazing |
 |---|---|---|---|---|
 | 1 | infrastructure plants | metal sheet with polyisocyanurate | metal cladding, spray foam, gypsum board | PVC, double low-E glazing, only south-facing and in skylights |
-| 2 | urban agriculture | ETFE over an insulated aluminium frame, with operable openings | ETFE | — |
+| 2 | urban agriculture | ETFE over an insulated aluminium frame, with operable openings | ETFE | none (the ETFE lets the light in) |
 | 3 | commerce and co-living | intensive green roof over metal sheet | metal cladding, spray foam, gypsum board | PVC, double low-E glazing, operable |
 | 4 | townhouses | timber frame, polyisocyanurate, slate tile | timber frame, spray foam, gypsum board | PVC, triple low-E glazing, operable |
 
@@ -131,7 +131,7 @@ all types with a slab use high-performance concrete, except type 4, which uses a
 | type | roof | walls | slab | glazing | total |
 |---|---|---|---|---|---|
 | 1 | 150 m² × USD 160 = USD 24,000 | 200 m² × USD 152 = USD 30,400 | 150 m² × USD 236 = USD 35,400 | 50 m² × USD 785 = USD 39,250 | USD 129,050 |
-| 2 | 944 m² of ETFE (roof and walls) × USD 1,345 = USD 1,269,680 | (included) | 560 m² × USD 236 = USD 132,160 | — | USD 1,401,840 |
+| 2 | 944 m² of ETFE (roof and walls) × USD 1,345 = USD 1,269,680 | (included) | 560 m² × USD 236 = USD 132,160 | (in the ETFE) | USD 1,401,840 |
 | 3 | 2,335 m² × USD 376 = USD 877,960 | 4,744 m² × USD 152 = USD 721,088 | 5,935 m² × USD 236 = USD 1,400,660 | 1,898 m² × USD 785 = USD 1,489,616 | USD 4,489,324 |
 | 4 | 900 m² × USD 87 = USD 78,300 | 3,240 m² × USD 96 = USD 311,040 | 2,700 m² × USD 150 = USD 405,000 | 1,620 m² × USD 825 = USD 1,336,500 | USD 2,130,840 |
 | **total** | | | | | **USD 8,151,054** |
