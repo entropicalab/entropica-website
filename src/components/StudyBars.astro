@@ -35,7 +35,7 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
       <tbody>
         <tr>
           <td>{c.label}{c.sub && <span class="sub">{c.sub}</span>}</td>
-          {bars.map((b) => <td>{nf(b.values[i])}{yUnit ? (yUnit === '%' ? yUnit : ` ${yUnit}`) : ''}</td>)}
+          {bars.map((b) => <td>{nf(b.values[i])}{yUnit ? (yUnit === '%' ? yUnit : `\u00a0${yUnit}`) : ''}</td>)}
         </tr>
         {c.note && <tr class="note-row"><td colspan={bars.length + 1}>{c.note}</td></tr>}
       </tbody>
@@ -103,7 +103,7 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
     const tipText = (ci: number) => {
       const c = cats[ci];
       const lines = [c.sub ? `${c.label} · ${c.sub}` : c.label];
-      bars.forEach((b) => lines.push(`${b.label ? b.label + ': ' : ''}${nf(b.values[ci])}${yu ? (yu === '%' ? yu : ' ' + yu) : ''}`));
+      bars.forEach((b) => lines.push(`${b.label ? b.label + ': ' : ''}${nf(b.values[ci])}${yu ? (yu === '%' ? yu : '\u00a0' + yu) : ''}`));
       if (bars.length >= 2 && fig.dataset.change !== 'false') {
         const a = bars[0].values[ci], b = bars[1].values[ci], pct = ((b - a) / a) * 100;
         lines.push(`${pct < 0 ? '−' : '+'}${nf(Math.abs(pct), 0)}%`);

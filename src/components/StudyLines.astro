@@ -20,6 +20,10 @@ interface Props {
   locale: Locale;
 }
 const { series, xLabel, yLabel, xUnit = '', yUnit = '', chosen, xTicks, alt, locale } = Astro.props;
+// a unit authored with a leading space ('␣kWh') keeps to its number
+const xUnitN = xUnit.replace(/^ /, '\u00a0');
+const yUnitN = yUnit.replace(/^ /, '\u00a0');
+
 const chosenLabel = { en: 'chosen', es: 'elegido' }[locale];
 // show every y value with the same number of decimals as the most precise one
 const places = (v: number) => (String(v).split('.')[1] ?? '').length;
@@ -41,7 +45,7 @@ const fx = (x: number, i: number) => (xTicks?.[i] ?? `${x}${xUnit}`);
     <thead><tr><th>{xLabel}</th>{series.map((s) => <th>{s.label || yLabel}</th>)}</tr></thead>
     <tbody>
       {series[0].points.map((p, i) => (
-        <tr><td>{fx(p[0], i)}</td>{series.map((s) => <td>{fy(s.points[i]?.[1])}{yUnit}</td>)}</tr>
+        <tr><td>{fx(p[0], i)}</td>{series.map((s) => <td>{fy(s.points[i]?.[1])}{yUnitN}</td>)}</tr>
       ))}
     </tbody>
   </table>

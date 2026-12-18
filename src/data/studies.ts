@@ -31,7 +31,7 @@ export interface Result {
 export const results: Result[] = [
   {
     cat: 'glazing',
-    say: 'the as-built double reflective glass needs 816 kW (232 refrigeration tons) less chiller capacity on a 30-floor tower than single clear (reference).',
+    say: 'the as-built double reflective glass needs 816 kW (232 refrigeration tons) less chiller capacity on a 30-floor tower than single clear (reference).',
     num: '−816',
     numUnit: 'kW of chiller capacity (232 refrigeration tons)',
     a: { l: 'single clear (reference)', v: 2996 },
@@ -45,7 +45,7 @@ export const results: Result[] = [
     cat: 'facade systems',
     say: 'a shaded glass band cuts the same tower’s chiller by another 91 refrigeration tons.',
     num: '−91',
-    numUnit: 'refrigeration tons of chiller capacity (320 kW)',
+    numUnit: 'refrigeration tons of chiller capacity (320 kW)',
     a: { l: 'glass wall', v: 620 },
     b: { l: 'shaded band', v: 529 },
     u: ' tons',
@@ -55,9 +55,9 @@ export const results: Result[] = [
   },
   {
     cat: 'dynamic glass',
-    say: 'electrochromic glass cuts overheated working hours 1 m from the glass from 29.4% to 17.5%.',
+    say: 'electrochromic glass cuts overheated working hours 1 m from the glass from 29.4% to 17.5%.',
     num: '−40%',
-    numUnit: 'overheated working hours at a desk 1 m from the glass',
+    numUnit: 'overheated working hours at a desk 1 m from the glass',
     a: { l: 'double reflective', v: 29.4 },
     b: { l: 'electrochromic', v: 17.5 },
     u: '%',

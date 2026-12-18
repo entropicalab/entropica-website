@@ -6,7 +6,7 @@ eyebrow: 'institutional'
 lede: "a visitor center in kunshan, near shanghai, with a roof shaped like a lotus leaf. the roof shades the glass and lets in soft light."
 location: kunshan, china
 year: 2020
-area: '4,585 m²'
+area: '4,585 m²'
 typology: institutional
 role: daylight studies + energy modeling + façade specification
 status: concept

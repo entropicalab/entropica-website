@@ -3,10 +3,10 @@ title: las vaquitas offices
 slug: las-vaquitas-offices
 locale: en
 eyebrow: 'commercial'
-lede: "the facade of a 1,600 m² office building in domingo díaz. we compared glass and shading with simulations and recommended one."
+lede: "the facade of a 1,600 m² office building in domingo díaz. we compared glass and shading with simulations and recommended one."
 location: domingo díaz, panamá
 year: 2022
-area: '1,600 m²'
+area: '1,600 m²'
 typology: commercial
 role: façade design + envelope specification
 status: postponed

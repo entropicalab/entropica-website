@@ -3,10 +3,10 @@ title: casa tn
 slug: casa-tn
 locale: en
 eyebrow: 'residential'
-lede: "a 280 m² house in chumico, facing the pacific. two simple volumes joined by terraces, so the air crosses through and the family lives outdoors."
+lede: "a 280 m² house in chumico, facing the pacific. two simple volumes joined by terraces, so the air crosses through and the family lives outdoors."
 location: chumico, panamá
 year: 2024
-area: '280 m²'
+area: '280 m²'
 typology: residential
 role: conceptual design + construction documents + daylight studies
 status: in construction

@@ -248,7 +248,7 @@ const legendCase =
     heat: ['#f3f3f3', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
   };
   const EDGES = { comfort: [-10, -6, -4, -2.5, 2.5, 4, 6, 10], temp: [25, 30, 35, 40, 45, 55], diff: [-3, -1, 1, 5, 10, 15, 20], air: [20, 25, 30, 35, 40, 45], wb: [4, 8, 12, 16, 20] };
-  const HOT_AIR = 35; // the study counts evaporative potential in the hours above 35 °C
+  const HOT_AIR = 35; // the study counts evaporative potential in the hours above 35 °C
   // value -> swatch index for a list of ascending bin edges
   const bin = (v: number, edges: number[]) => { let k = 0; while (k < edges.length && v >= edges[k]) k++; return k; };
   const HOT = 45; // surface threshold quoted in the study
@@ -273,15 +273,15 @@ const legendCase =
       tipMonthCase: (m: string, v: number, of: number) => `${m}: ${v} of ${of} hours comfortable`,
       // surface
       statDiff: (d: string, a: string, b: string) => `${d} at the hottest hour (${a} → ${b})`,
-      subDiff: (n: string, m: string, a: string, b: string) => `${n} hours a year above 45 °C ${a}, ${m} ${b}.`,
+      subDiff: (n: string, m: string, a: string, b: string) => `${n} hours a year above 45 °C ${a}, ${m} ${b}.`,
       statPeak: (p: string) => `peak ${p}`,
-      subPeak: (n: string) => `${n} hours a year above 45 °C.`,
+      subPeak: (n: string) => `${n} hours a year above 45 °C.`,
       tipHourDiff: (h: string, v: string) => `${h}: ${v} on average`,
       tipHourMean: (h: string, v: string) => `${h}: ${v} on average`,
       // climate
-      statAir: (n: string) => `${n} hours a year above 35 °C outdoors`,
+      statAir: (n: string) => `${n} hours a year above 35 °C outdoors`,
       subAir: (p: string) => `the hottest hour reaches ${p}.`,
-      statWb: (m: string) => `${m} median cooling from evaporating water in the hours above 35 °C`,
+      statWb: (m: string) => `${m} median cooling from evaporating water in the hours above 35 °C`,
       subWb: (p: string) => `up to ${p}: the hotter the air, the drier it is.`,
       humidity: 'humidity',
       wetbulb: 'wet bulb',
@@ -311,14 +311,14 @@ const legendCase =
       tipMonthNet: (m: string, v: string) => `${m}: ${v} horas en confort`,
       tipMonthCase: (m: string, v: number, of: number) => `${m}: ${v} de ${of} horas en confort`,
       statDiff: (d: string, a: string, b: string) => `${d} en la hora más caliente (${a} → ${b})`,
-      subDiff: (n: string, m: string, a: string, b: string) => `${n} horas al año sobre 45 °C ${a}, ${m} ${b}.`,
+      subDiff: (n: string, m: string, a: string, b: string) => `${n} horas al año sobre 45 °C ${a}, ${m} ${b}.`,
       statPeak: (p: string) => `máximo de ${p}`,
-      subPeak: (n: string) => `${n} horas al año sobre 45 °C.`,
+      subPeak: (n: string) => `${n} horas al año sobre 45 °C.`,
       tipHourDiff: (h: string, v: string) => `${h}: ${v} en promedio`,
       tipHourMean: (h: string, v: string) => `${h}: ${v} en promedio`,
-      statAir: (n: string) => `${n} horas al año sobre 35 °C afuera`,
+      statAir: (n: string) => `${n} horas al año sobre 35 °C afuera`,
       subAir: (p: string) => `la hora más caliente llega a ${p}.`,
-      statWb: (m: string) => `${m} de enfriamiento mediano al evaporar agua en las horas sobre 35 °C`,
+      statWb: (m: string) => `${m} de enfriamiento mediano al evaporar agua en las horas sobre 35 °C`,
       subWb: (p: string) => `hasta ${p}: cuanto más caliente el aire, más seco.`,
       humidity: 'humedad',
       wetbulb: 'bulbo húmedo',

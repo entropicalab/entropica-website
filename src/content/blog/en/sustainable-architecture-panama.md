@@ -41,7 +41,7 @@ solar-control glass helps, but it doesn't replace shade. sun stopped outside nev
 
 ## how much passive design gains
 
-according to the un, keeping heat out of a building can lower indoor temperatures by 2 to 8 °C and cut annual cooling demand by 25 to 70 kWh per m² ([unep, global cooling watch 2025](https://www.uncclearn.org/wp-content/uploads/library/Global_Cooling_Watch_2025.pdf)). on average, passive measures save 29% of the energy.
+according to the un, keeping heat out of a building can lower indoor temperatures by 2 to 8 °C and cut annual cooling demand by 25 to 70 kWh per m² ([unep, global cooling watch 2025](https://www.uncclearn.org/wp-content/uploads/library/Global_Cooling_Watch_2025.pdf)). on average, passive measures save 29% of the energy.
 
 in panamá, the sustainable building guide asks new buildings to save 20% of their energy against a baseline ([panamá green building council, 2026](https://panamagbc.org/wp-content/uploads/2026/04/Avance-de-Sostenibilidad-en-la-edificacion-en-Panama.pdf)).
 

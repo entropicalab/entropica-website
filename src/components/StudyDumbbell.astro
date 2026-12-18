@@ -15,6 +15,9 @@ interface Props {
   locale: Locale;
 }
 const { rows, cases, xLabel, xUnit = '', alt, locale } = Astro.props;
+// a unit authored with a leading space ('␣kWh') keeps to its number
+const xUnitN = xUnit.replace(/^ /, '\u00a0');
+
 const changeHead = { en: 'change', es: 'cambio' }[locale];
 const sortLabels = { en: ['as listed', 'by change'], es: ['en orden', 'por cambio'] }[locale];
 const f1 = (v: number) => v.toFixed(1);
@@ -35,7 +38,7 @@ const sd = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}`;
     <thead><tr><th></th><th>{cases[0]}</th><th>{cases[1]}</th><th>{changeHead}</th></tr></thead>
     <tbody>
       {rows.map((r) => (
-        <tr><td>{r.label}</td><td>{f1(r.a)}{xUnit}</td><td>{f1(r.b)}{xUnit}</td><td>{sd(r.b - r.a)}</td></tr>
+        <tr><td>{r.label}</td><td>{f1(r.a)}{xUnitN}</td><td>{f1(r.b)}{xUnitN}</td><td>{sd(r.b - r.a)}</td></tr>
       ))}
     </tbody>
   </table>
@@ -112,7 +115,7 @@ const sd = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}`;
       const step = hi - lo > 30 ? 10 : 5;
       for (let v = lo; v <= hi; v += step) {
         svg.appendChild(el('line', { class: 'grid', x1: X(v), x2: X(v), y1: TOP - 4, y2: H - AX }));
-        svg.appendChild(el('text', { x: X(v), y: H - 6, 'text-anchor': 'middle' }, `${v}${v === hi ? ' ' + xu : ''}`));
+        svg.appendChild(el('text', { x: X(v), y: H - 6, 'text-anchor': 'middle' }, `${v}${v === hi ? '\u00a0' + xu : ''}`));
       }
       groups = rows.map((r) => {
         const g = el('g', { class: 'row' }) as SVGGElement;

@@ -23,7 +23,7 @@ metric:
 brief: |
   manzil basit, "simple house" in arabic, is a private house in abu dhabi. outdoors, half the year brings heat stress, even in the shade.
 
-  before any design, we tested one 6 × 9 × 3 m room with six strategies, one after the other.
+  before any design, we tested one 6 × 9 × 3 m room with six strategies, one after the other.
 approach: |
   air and water helped most: ventilation, moving air and cooling with water. blocking the sun added half as much.
 
@@ -34,7 +34,7 @@ study:
     - { value: '19.72 → 66.67%', label: 'share of the year inside the adaptive comfort band, base room to final room' }
     - { value: '64%', label: 'of the gain from air and water (ventilation, felt air movement, evaporative cooling)' }
     - { value: '32%', label: 'of the gain from blocking the sun (window shading, double roof)' }
-    - { value: '14 °C', label: 'median cooling available from evaporating water in the hours above 35 °C' }
+    - { value: '14 °C', label: 'median cooling available from evaporating water in the hours above 35 °C' }
   figure:
     src: /projects/manzil-basit/02.jpg
     alt: 'ai visualization of manzil basit, based on the client''s conceptual design: a corner of the house with perforated screens over the glass, deep roof shades and a stone-clad entry volume'
@@ -45,10 +45,10 @@ study:
       interactive: { type: climate-heatmap, data: /projects/manzil-basit/data/room-hourly.json }
       width: 2160
       height: 2200
-      alt: 'two hour-by-hour charts of the abu dhabi year. top: felt temperature in the shade (utci), with heat stress on 50% of hours, strongest from may to september in the afternoon. bottom: cooling available from evaporating water, up to 25 °C at midday.'
-      caption: "every hour of the year in abu dhabi. it is hot outside, but the air is dry: in the hours above 35 °C, evaporating water can cool it by 14 °C."
+      alt: 'two hour-by-hour charts of the abu dhabi year. top: felt temperature in the shade (utci), with heat stress on 50% of hours, strongest from may to september in the afternoon. bottom: cooling available from evaporating water, up to 25 °C at midday.'
+      caption: "every hour of the year in abu dhabi. it is hot outside, but the air is dry: in the hours above 35 °C, evaporating water can cool it by 14 °C."
       numbers:
-        - { value: '14', unit: '°C', label: 'median wet-bulb depression in the hours above 35 °C' }
+        - { value: '14', unit: '°C', label: 'median wet-bulb depression in the hours above 35 °C' }
         - { value: '50', unit: '%', label: 'of the year with heat stress outdoors, in the shade' }
     - headline: six moves, ranked
       image: /projects/manzil-basit/manzil-basit_02_ladder.webp
@@ -85,11 +85,11 @@ study:
         - { value: '49.20', unit: '%', label: 'chosen: 30% glass' }
   method:
     - 'climate: abu dhabi international airport, iwec weather file (8,760 hours).'
-    - 'model: one free-running 6 × 9 × 3 m room (heavy concrete walls, single clear glass, 40% glazing to start), simulated in energyplus through honeybee for grasshopper.'
-    - 'comfort: ashrae 55 adaptive model, 90% acceptability band (±2.5 °C around the target), monthly mean outdoor temperature.'
+    - 'model: one free-running 6 × 9 × 3 m room (heavy concrete walls, single clear glass, 40% glazing to start), simulated in energyplus through honeybee for grasshopper.'
+    - 'comfort: ashrae 55 adaptive model, 90% acceptability band (±2.5 °C around the target), monthly mean outdoor temperature.'
     - 'steps are cumulative: each strategy is added to the best case of the step before it.'
     - 'ventilation is shown in two parts: air exchange (the room with still air) and felt air movement (the comfort band widened by the air speed; the study used the weather-file wind speed).'
-    - 'evaporative cooling: 80% efficiency against the outdoor wet-bulb temperature, applied when the room air is above 29 °C. this step also includes +0.59 pts from an upgraded envelope (ashrae 189.1).'
+    - 'evaporative cooling: 80% efficiency against the outdoor wet-bulb temperature, applied when the room air is above 29 °C. this step also includes +0.59 pts from an upgraded envelope (ashrae 189.1).'
     - 'check: in 2026 we reran the archived 2020 models (energyplus 9.1). the rerun matches the delivered study within 0.3 pts.'
   credits: 'study and graphics: entrópica. tools: energyplus, ladybug tools (honeybee, ladybug), python.'
 ---

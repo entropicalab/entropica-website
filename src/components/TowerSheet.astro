@@ -122,8 +122,8 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
         <div class="hero-number tw-num">−816<span class="hero-unit">kW</span></div>
         <p class="tw-say">(232 refrigeration tons) of chiller capacity: the tower’s as-built double reflective glass against single clear (reference), on a 30-floor office tower in a hot-humid climate.</p>
         <div class="pair">
-          <div class="brow calor"><span class="bl">single clear (reference)</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">2,996 kW</span></div>
-          <div class="brow calor b"><span class="bl">double reflective (as built)</span><span class="btrack"><i style={`width:${(2180 / 2996) * 100}%`}></i></span><span class="bv">2,180 kW</span></div>
+          <div class="brow calor"><span class="bl">single clear (reference)</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">2,996 kW</span></div>
+          <div class="brow calor b"><span class="bl">double reflective (as built)</span><span class="btrack"><i style={`width:${(2180 / 2996) * 100}%`}></i></span><span class="bv">2,180 kW</span></div>
         </div>
         <p class="tw-hint" data-js hidden><span class="tw-hint-m">point at a floor to see its four sides.</span><span class="tw-hint-t">tap a floor to see its four sides.</span></p>
       </div>
@@ -196,7 +196,7 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
           + '</tr>';
       }).join('');
       fnote.textContent = sim
-        ? `sun and a/c in kWh/m²·yr (kBtu/ft²·yr). desk too warm: working hours, 1 m from the glass. a/c of the zone behind each side; inner zone ${d.interior![k].toFixed(1)} (${(d.interior![k] * 0.317).toFixed(1)}). shade from the neighbouring towers is approximate.`
+        ? `sun and a/c in kWh/m²·yr (kBtu/ft²·yr). desk too warm: working hours, 1 m from the glass. a/c of the zone behind each side; inner zone ${d.interior![k].toFixed(1)} (${(d.interior![k] * 0.317).toFixed(1)}). shade from the neighbouring towers is approximate.`
         : 'sun in kWh/m²·yr (kBtu/ft²·yr). a/c and desk comfort: floors 10, 14 and 17. shade from the neighbouring towers is approximate.';
     };
 

@@ -23,7 +23,7 @@ metric:
 brief: |
   casa castillo is a country house in los santos, in panamá's dry arc. labhaus studio designed it; we ran the simulations.
 
-  there the sun passes almost overhead, so the heat comes in through the roof. the design puts a second roof 30 cm above the first, like an umbrella.
+  there the sun passes almost overhead, so the heat comes in through the roof. the design puts a second roof 30 cm above the first, like an umbrella.
 approach: |
   the second roof takes almost all the sun, and the roof of the house stops burning.
 
@@ -31,11 +31,11 @@ approach: |
 study:
   keyNumbers:
     - { value: "74%", label: "of the direct sun on a flat roof comes from higher than 45°" }
-    - { value: "−99%", label: "yearly sun on the main roof (1,900 to 16 kWh/m²)" }
-    - { value: "−25 °C", label: "on the roof surface in its hottest hour (60.4 to 35.2 °C)" }
-    - { value: "−5.5 °C", label: "on the ceiling at 3–4 pm, on the average day of the year" }
-    - { value: "+450 h", label: "comfortable hours a year (3,441 to 3,891), no air-conditioning" }
-    - { value: "418–644 kWh/m²", label: "daytime sun on the patio, best to worst of 64 panel settings (868 with no panels)" }
+    - { value: "−99%", label: "yearly sun on the main roof (1,900 to 16 kWh/m²)" }
+    - { value: "−25 °C", label: "on the roof surface in its hottest hour (60.4 to 35.2 °C)" }
+    - { value: "−5.5 °C", label: "on the ceiling at 3–4 pm, on the average day of the year" }
+    - { value: "+450 h", label: "comfortable hours a year (3,441 to 3,891), no air-conditioning" }
+    - { value: "418–644 kWh/m²", label: "daytime sun on the patio, best to worst of 64 panel settings (868 with no panels)" }
   panels:
     - headline: "the second roof makes the shade"
       image: /projects/casa-castillo/casa-castillo_02_section.webp
@@ -44,13 +44,13 @@ study:
         spots:
           - label: "parasol"
             shapes: [[[16.0, 36.97], [54.67, 36.97], [54.67, 36.22], [16.0, 36.22]]]
-            body: "the second roof, 30 cm above the first and 1 m wider on each side. it takes the sun that used to fall on the house."
+            body: "the second roof, 30 cm above the first and 1 m wider on each side. it takes the sun that used to fall on the house."
           - label: "air gap"
             shapes: [[[16.0, 38.23], [54.67, 38.23], [54.67, 36.83], [16.0, 36.83]]]
-            body: "30 cm of open air. air gets through; the sun does not."
+            body: "30 cm of open air. air gets through; the sun does not."
           - label: "roof of the house"
             shapes: [[[16.0, 39.08], [54.67, 39.08], [54.67, 38.1], [16.0, 38.1]]]
-            body: "with the parasol it gets 99% less sun, and in its hottest hour it reaches 35 °C instead of 60 °C."
+            body: "with the parasol it gets 99% less sun, and in its hottest hour it reaches 35 °C instead of 60 °C."
           - label: "house"
             shapes: [[[27.9, 51.93], [49.9, 51.93], [49.9, 38.94], [27.9, 38.94]]]
             body: "no air-conditioning. with the parasol it has 450 more cool hours a year: from 3,441 to 3,891."
@@ -59,7 +59,7 @@ study:
             body: "the same in both cases. the study changes the roof, not the walls."
           - label: "air under the house"
             shapes: [[[20.76, 54.32], [88.0, 54.32], [88.0, 52.63], [20.76, 52.63]]]
-            body: "the house and the deck stand on 50 cm stilts, so air moves underneath."
+            body: "the house and the deck stand on 50 cm stilts, so air moves underneath."
           - label: "patio"
             shapes: [[[49.9, 51.93], [88.0, 51.93], [88.0, 39.64], [49.9, 39.64]]]
             body: "a patio with six sliding panels. try them further down."
@@ -68,7 +68,7 @@ study:
             body: "only the early morning and late afternoon sun, below 16.7°, gets under the overhang and onto the roof."
       width: 2160
       height: 2200
-      alt: "east-west section through the main house and the patio, cut elements hatched, with the house and the patio deck raised on 0.5 m stilts over a ventilated plenum. a detail of the west edge shows the slab roof, the parasol 0.30 m above it, the 1.00 m overhang, and a sun ray at 16.7°, the lowest sun that can reach the roof over the rooms."
+      alt: "east-west section through the main house and the patio, cut elements hatched, with the house and the patio deck raised on 0.5 m stilts over a ventilated plenum. a detail of the west edge shows the slab roof, the parasol 0.30 m above it, the 1.00 m overhang, and a sun ray at 16.7°, the lowest sun that can reach the roof over the rooms."
       caption: "section through the house and the patio. air moves between the two roofs; the sun does not, except early in the morning and late in the afternoon."
       numbers:
         - { value: "0.30", unit: "m", label: "between the two roofs" }
@@ -80,10 +80,10 @@ study:
         spots:
           - label: "roof of the house"
             shapes: [[[16, 58.2], [30.5, 66.8], [70, 45.4], [55.5, 36.8]]]
-            body: "16 kWh/m² of sun a year under the parasol, against 1,900 without it."
+            body: "16 kWh/m² of sun a year under the parasol, against 1,900 without it."
           - label: "parasol"
             shapes: [[[16, 49.1], [54.3, 27.8], [70.3, 36.8], [32, 58.4]]]
-            body: "lifted in the drawing to show the roof below. it gets 1,900 kWh/m² a year."
+            body: "lifted in the drawing to show the roof below. it gets 1,900 kWh/m² a year."
           - label: "walls"
             shapes: [[[18, 58.9], [46.2, 75.6], [46.2, 81.5], [18, 65.3]]]
             body: "the walls and the patio get the sun the parasol lets through."
@@ -92,8 +92,8 @@ study:
             body: "the patio with its panels, and the pool house. the patio sun, setting by setting, is further down."
       width: 2160
       height: 2200
-      alt: "exploded isometric of the house colored by yearly sun, from pale to dark red. the parasol, lifted above the house, is dark red (1,900 kWh/m²); the main roof under it is pale (16 kWh/m²). walls and patio are in between."
-      caption: "a year of sun on each surface, with the second roof lifted in the drawing to show the one below. the roof of the house goes from 1,900 to 16 kWh/m² a year."
+      alt: "exploded isometric of the house colored by yearly sun, from pale to dark red. the parasol, lifted above the house, is dark red (1,900 kWh/m²); the main roof under it is pale (16 kWh/m²). walls and patio are in between."
+      caption: "a year of sun on each surface, with the second roof lifted in the drawing to show the one below. the roof of the house goes from 1,900 to 16 kWh/m² a year."
       numbers:
         - { value: "1,900", unit: "kWh/m²", label: "a year on the roof, without the parasol" }
         - { value: "16", unit: "kWh/m²", label: "a year on the roof, with the parasol" }
@@ -112,18 +112,18 @@ study:
       interactive: { type: patio, data: /projects/casa-castillo/data/patio-64.json }
       width: 2160
       height: 2200
-      alt: "grid of 64 small patio plans, eight by eight, ranked from least to most sun. each plan is colored from pale to dark red by daytime sun on the floor, with sliding walls as lines and roof panels dashed. values run from 418 to 644 kWh/m²; the 2020 setting, 479, is framed."
-      caption: "we tested all 64 ways to close the patio with its six panels. the best lets in 418 kWh/m² of daytime sun a year, less than half the patio with no panels (868). the 2020 setting lets in 479."
+      alt: "grid of 64 small patio plans, eight by eight, ranked from least to most sun. each plan is colored from pale to dark red by daytime sun on the floor, with sliding walls as lines and roof panels dashed. values run from 418 to 644 kWh/m²; the 2020 setting, 479, is framed."
+      caption: "we tested all 64 ways to close the patio with its six panels. the best lets in 418 kWh/m² of daytime sun a year, less than half the patio with no panels (868). the 2020 setting lets in 479."
       numbers:
         - { value: "418", unit: "kWh/m²", label: "the best setting" }
         - { value: "479", unit: "kWh/m²", label: "the 2020 setting" }
         - { value: "868", unit: "kWh/m²", label: "no panels" }
   method:
     - "climate: santiago de veraguas (cantú airport) tmyx weather file, the closest station to the site. site 7.80 n, 80.57 w."
-    - "model: the main house (6.1 × 19.1 m) and the pool house, free-running with natural ventilation, simulated in energyplus through honeybee for grasshopper."
-    - "design case: the same house with a second roof 0.30 m above the slab roof and its 1 m overhang. in both cases the house and the patio deck stand on 0.5 m stilts, and the house floor is open to the outdoor air. the 2020 design model also draws the air under the house as a ventilated plenum zone; a 2026 test run without that zone changes the house results by 0.1 °C at most, so the gains come from the parasol."
-    - "comfort: ashrae 55 adaptive model, 90% acceptability band, still air. with the weather-file wind as air speed, as in the delivered study, the gain is 4,296 to 4,930 h."
-    - "sun on surfaces and on the patio: cumulative sky (tregenza patches, direct sun binned per patch, isotropic diffuse, 0.2 ground reflectance) and ray casting on 0.5 m grids. patio at 0.9 m, 07–18 h."
+    - "model: the main house (6.1 × 19.1 m) and the pool house, free-running with natural ventilation, simulated in energyplus through honeybee for grasshopper."
+    - "design case: the same house with a second roof 0.30 m above the slab roof and its 1 m overhang. in both cases the house and the patio deck stand on 0.5 m stilts, and the house floor is open to the outdoor air. the 2020 design model also draws the air under the house as a ventilated plenum zone; a 2026 test run without that zone changes the house results by 0.1 °C at most, so the gains come from the parasol."
+    - "comfort: ashrae 55 adaptive model, 90% acceptability band, still air. with the weather-file wind as air speed, as in the delivered study, the gain is 4,296 to 4,930 h."
+    - "sun on surfaces and on the patio: cumulative sky (tregenza patches, direct sun binned per patch, isotropic diffuse, 0.2 ground reflectance) and ray casting on 0.5 m grids. patio at 0.9 m, 07–18 h."
     - "drawings: rhino make2d lines of the 2020 model; colors computed on the same geometry and view."
     - "check: in 2026 we reran the archived 2020 energyplus models (9.1) to recover the hourly results shown here."
   credits: "design: labhaus studio. study and graphics: entrópica. tools: energyplus, ladybug tools (honeybee, ladybug), rhino, python."
