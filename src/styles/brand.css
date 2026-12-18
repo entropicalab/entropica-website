@@ -172,3 +172,14 @@ body .num, body .mono { font-family: var(--font-mono); font-weight: 400; font-si
 .consent-banner .consent-link:hover { color: var(--ink-on-paper); border-bottom: var(--line-highlight) solid var(--amber); }
 .consent-banner .consent-text { font-size: 13px; }
 body .caption { font-family: var(--font-sans); font-weight: 300; font-size: 13px; line-height: 1.5; color: var(--grey-text); }
+
+/* the unit after a hero number: a third of its size, same baseline, inside
+   the amber block (brand book HeroNumber). a percent sits tight. */
+body .hero-number .hero-unit {
+  font-size: 0.333em;
+  line-height: 1.15;
+  letter-spacing: 0;
+  margin-left: 0.3em;
+  vertical-align: baseline;
+  text-transform: none;
+}
