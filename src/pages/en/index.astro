@@ -271,12 +271,7 @@ const capsT = (t: string) => withTerms(caps(t), seen);
               </div>
             ))}
           </dl>
-          <p class="leed caption">
-            <span class="caps-in">LEED</span> and code compliance: energy models to
-            <span class="caps-in">ASHRAE 90.1 Appendix G</span> and <span class="caps-in">LEED</span>
-            daylight models. entrópica has not delivered one for a client yet, so we agree
-            the rules and your review steps with you before we quote.
-          </p>
+          <p class="leed caption" set:html={capsT('LEED and code compliance: entrópica has delivered daylight studies (sDA and ASE) for clients. energy models to ASHRAE 90.1 Appendix G have not been delivered for a client yet, so we agree the rules and your review steps with you before we quote.').replace('Appendix G', '<span class="caps-in">Appendix G</span>')} />
         </div>
       </div>
     </div>
