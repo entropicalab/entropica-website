@@ -109,5 +109,5 @@ export const results: Result[] = [
 ];
 
 export const num = (v: number) => v.toLocaleString('en-US');
-export const COMFORT = 'overheated: pmv above +0.5 (ashrae 55 pmv model; 1.1 met, 0.5 clo, air at 0.1 m/s). with the a/c at 24 °C and 53% humidity: operative temperature above 27 °C.';
+export const COMFORT = 'overheated: PMV above +0.5 (ASHRAE 55 PMV model; 1.1\u00a0met, 0.5\u00a0clo, air at 0.1\u00a0m/s). with the a/c at 24\u00a0°C and 53% humidity: operative temperature above 27\u00a0°C.';
 export const SCALING = '3 representative floors simulated. every floor has the same plate, rotated 8.18°, so results are scaled to 30 floors.';

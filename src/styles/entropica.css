@@ -451,7 +451,7 @@ ul.dot li::before {
   color: var(--mute);
 }
 
-/* ---------- charts wrappers ---------- */
+/* ---------- chart containers ---------- */
 .chart-card {
   background: var(--ink-2); border: 1px solid var(--line);
   padding: 24px;
