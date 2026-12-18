@@ -104,7 +104,7 @@ export const sampleReports: SampleReport[] = [
     lede: '40% glass with 1 m overhangs and selective glass, against the tower as built: a glass box with double reflective glass. a sample study on an existing 30-floor tower in panamá city, hot and humid all year.',
     stats: [
       { v: '−16.9%', k: 'a/c electricity', d: '71.4 to 59.4 kWh/m² a year (22.6 to 18.8 kBtu/ft²)' },
-      { v: '−320 kW', k: 'chiller, whole tower (91 refrigeration tons)', d: '1,860 kW instead of 2,180 kW as built' },
+      { v: '−320 kW', k: 'chiller, whole tower (91 RT)', d: '1,860 kW instead of 2,180 kW as built' },
       { v: '2.2%', k: 'working hours too warm at a desk 1 m from the glass', d: '29.4% in the tower as built' },
     ],
     question: 'can any glass rescue an all-glass office tower in a hot, humid climate?',

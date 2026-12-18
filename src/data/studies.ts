@@ -26,14 +26,14 @@ export interface Result {
 // ---- results, one per product type ---------------------------------------
 // say = the sentence a rep can use. num + numUnit = the headline figure, unit
 // in words. a = compared with, b = with the product. u = the unit on each bar.
-// ramp: 'calor' (cooling, heat) or 'sol' (sun). refrigeration tons to kW at
+// ramp: 'calor' (cooling, heat) or 'sol' (sun). refrigeration tons (RT) to kW at
 // 3.517 kW per ton.
 export const results: Result[] = [
   {
     cat: 'glazing',
-    say: 'the as-built double reflective glass needs 816 kW (232 refrigeration tons) less chiller capacity on a 30-floor tower than single clear (reference).',
+    say: 'the as-built double reflective glass needs 816 kW (232 RT) less chiller capacity on a 30-floor tower than single clear (reference).',
     num: '−816',
-    numUnit: 'kW of chiller capacity (232 refrigeration tons)',
+    numUnit: 'kW of chiller capacity (232 RT)',
     a: { l: 'single clear (reference)', v: 2996 },
     b: { l: 'double reflective (as built)', v: 2180 },
     u: ' kW',
@@ -43,13 +43,13 @@ export const results: Result[] = [
   },
   {
     cat: 'facade systems',
-    say: 'a shaded glass band cuts the same tower’s chiller by another 91 refrigeration tons.',
+    say: 'a shaded glass band cuts the same tower’s chiller by another 91 RT.',
     num: '−91',
-    numUnit: 'refrigeration tons of chiller capacity (320 kW)',
+    numUnit: 'RT of chiller capacity (320 kW)',
     a: { l: 'glass wall', v: 620 },
     b: { l: 'shaded band', v: 529 },
     u: ' tons',
-    unit: 'chiller capacity, refrigeration tons',
+    unit: 'chiller capacity, RT',
     src: 'office tower, sample study',
     ramp: 'calor',
   },
