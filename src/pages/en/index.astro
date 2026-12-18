@@ -52,9 +52,16 @@ const metrics = [
 // 5 · who it's for: four short blocks, an h3 and two lines each (brand book
 // 2026.2). manufacturers are the fourth block; their link presets the form.
 const lanes = [
-  { who: 'energy and sustainability consultancies', t: 'overflow and white-label modeling, in your templates and under your QA rules.' },
-  { who: 'facade and enclosure consultants', t: 'glass, shading and solar studies, traced to peak cooling and comfort at the desk.' },
-  { who: 'architecture firms', t: 'massing, window-to-wall ratio, daylight and comfort, while the design can still change.' },
+  { who: 'energy and sustainability consultancies', t: 'overflow and white-label modeling, in your templates and under your QA rules.',
+    p: 'a typical job: annual energy and peak load for three envelope options on one building, in about five business days.',
+    link: { href: '#start', l: 'send a project' } },
+  // tor_cases.csv desk_1m_too_warm_pct: G3 29.4 → T2 2.2
+  { who: 'facade and enclosure consultants', t: 'glass, shading and solar studies, traced to peak cooling and comfort at the desk.',
+    p: 'on the sample tower, a redesigned facade (<span class="num">40%</span> glass, <span class="num">1&nbsp;m</span> overhangs, selective glass) cut overheated hours at the desks next to the glass from <span class="num">29%</span> to <span class="num">2%</span> of working hours.' },
+  // casa castillo page: 3,441 → 3,891 comfortable hours a year
+  { who: 'architecture firms', t: 'massing, window-to-wall ratio, daylight and comfort, while the design can still change.',
+    p: 'at casa castillo, in los santos, a second, ventilated roof added <span class="num">450</span> cool hours a year, with no a/c.',
+    link: { href: '/en/projects/casa-castillo/', l: 'see the study' } },
 ];
 
 // 5 · the manufacturers card: the white coating from the bank branch study
@@ -204,6 +211,8 @@ const capsT = (t: string) => withTerms(caps(t), seen);
           <li>
             <h3>{l.who}</h3>
             <p set:html={caps(l.t)} />
+            <p set:html={l.p} />
+            {l.link && <a class="text-link" href={l.link.href}>{l.link.l}</a>}
           </li>
         ))}
         <li id="manufacturers">
