@@ -53,7 +53,7 @@ const EMAIL = 'info@entropica-lab.com';
 // 2 · the same glass, two metrics (tor_cases.csv G3 / G6). check the export
 // before changing a value.
 const metrics = [
-  { k: 'cooling electricity', unit: 'kWh/m² of floor a year', u: ' kWh/m²', a: 71.4, b: 66.8, change: '−6.5%', whole: 'of cooling electricity' },
+  { k: 'cooling electricity', unit: 'per m² of floor area, a year', u: '\u00a0kWh/m²·yr', ua: '(22.6\u00a0kBtu/ft²·yr)', ub: '(21.2\u00a0kBtu/ft²·yr)', a: 71.4, b: 66.8, change: '−6.5%', whole: 'of cooling electricity' },
   { k: 'overheated working hours, 1 m from the glass', unit: 'share of working hours', u: '%', a: 29.4, b: 17.5, change: '−40%', whole: 'of overheated hours' },
 ];
 
@@ -174,8 +174,8 @@ const capsT = (t: string) => withTerms(caps(t), seen);
             <div class="m-change">{m.change}<span class="m-whole">{m.whole}</span></div>
             <div class="m-k">{m.k}</div>
             <div class="pair">
-              <div class="brow calor"><span class="bl">double reflective (as built)</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">{m.a}{m.u}</span></div>
-              <div class="brow calor b"><span class="bl">electrochromic</span><span class="btrack"><i style={`width:${(m.b / m.a) * 100}%`}></i></span><span class="bv">{m.b}{m.u}</span></div>
+              <div class="brow calor"><span class="bl">double reflective (as built)</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">{m.a}{m.u}{m.ua && <span class="bv-us">{m.ua}</span>}</span></div>
+              <div class="brow calor b"><span class="bl">electrochromic</span><span class="btrack"><i style={`width:${(m.b / m.a) * 100}%`}></i></span><span class="bv">{m.b}{m.u}{m.ub && <span class="bv-us">{m.ub}</span>}</span></div>
             </div>
             <div class="m-unit">{m.unit}</div>
           </div>

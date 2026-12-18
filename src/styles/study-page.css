@@ -78,6 +78,8 @@ main h3, main .h3 { font-size: 22px; line-height: 1.3; font-weight: 300; margin:
 .motion [data-bars] .brow.b .btrack i { transition-delay: calc(var(--bd, 0s) + 0.35s); }
 .motion [data-bars]:not(.in) .btrack i { transform: scaleX(0); }
 .brow.b .btrack i { background: var(--b); }
+.bv-us { display: block; color: var(--mute); font-size: 13px; }
+.metric .brow { grid-template-columns: 13.5em 1fr auto; }
 .bv { text-align: right; font-feature-settings: 'tnum' 1; white-space: nowrap; text-transform: none; }
 
 /* ---- what / why / why us ---- */

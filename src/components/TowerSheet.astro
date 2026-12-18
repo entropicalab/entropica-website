@@ -146,7 +146,7 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
         </div>
         <div class="tw-legend">
           <span class="tw-ramp" style={`background:${gradient}`}></span>
-          <span class="tw-scale"><span>300</span><span>sun on the glass, kWh/m² a year</span><span>950</span></span>
+          <span class="tw-scale"><span>300 (95.1)</span><span>sun on the glass, kWh/m²·yr (kBtu/ft²·yr)</span><span>950 (301.2)</span></span>
         </div>
     </div>
   </div>
@@ -177,6 +177,8 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
     let pinned = false;
     let leaveT = 0;
 
+    // 1 kWh/m²·yr = 0.3170 kBtu/ft²·yr, one decimal, in brackets after the SI value
+    const us = (v: number) => `<span class="tw-us">(${(v * 0.317).toFixed(1)})</span>`;
     const render = () => {
       if (!current) return;
       const d = data[current - 1];
@@ -189,13 +191,13 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
         const v = s[2 + k];
         const w = Math.max(4, ((v - 250) / (950 - 250)) * 100);
         return `<tr><th scope="row">${dir(s[1])} <span>${Math.round(((s[1] % 360) + 360) % 360)}°</span></th>`
-          + `<td><span class="tw-bar"><i style="width:${w.toFixed(0)}%"></i></span>${Math.round(v)}</td>`
-          + (sim ? `<td>${s[6 + k]!.toFixed(1)}%</td><td>${s[4 + k]!.toFixed(1)}</td>` : '')
+          + `<td><span class="tw-bar"><i style="width:${w.toFixed(0)}%"></i></span>${Math.round(v)} ${us(v)}</td>`
+          + (sim ? `<td>${s[6 + k]!.toFixed(1)}%</td><td>${s[4 + k]!.toFixed(1)} ${us(s[4 + k]!)}</td>` : '')
           + '</tr>';
       }).join('');
       fnote.textContent = sim
-        ? `sun and a/c in kWh/m² a year. desk too warm: working hours, 1 m from the glass. a/c of the zone behind each side; inner zone ${d.interior![k].toFixed(1)}. shade from the neighbouring towers is approximate.`
-        : 'sun in kWh/m² a year. a/c and desk comfort: floors 10, 14 and 17. shade from the neighbouring towers is approximate.';
+        ? `sun and a/c in kWh/m²·yr (kBtu/ft²·yr). desk too warm: working hours, 1 m from the glass. a/c of the zone behind each side; inner zone ${d.interior![k].toFixed(1)} (${(d.interior![k] * 0.317).toFixed(1)}). shade from the neighbouring towers is approximate.`
+        : 'sun in kWh/m²·yr (kBtu/ft²·yr). a/c and desk comfort: floors 10, 14 and 17. shade from the neighbouring towers is approximate.';
     };
 
     const show = (f: number) => {
@@ -315,6 +317,7 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
   .tw-t :global(tbody th span) { color: var(--mute-on-paper); font-size: 13px; }
   .tw-t :global(.tw-bar) { display: inline-block; width: 44px; height: 6px; background: var(--grey-line); margin-right: 6px; vertical-align: 1px; }
   .tw-t :global(.tw-bar i) { display: block; height: 100%; background: #fabf58; }
+  .tw-t :global(.tw-us) { color: var(--grey-text); }
   .tw-fnote { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: var(--mute-on-paper); text-transform: none; }
 
   @media (max-width: 600px) {
