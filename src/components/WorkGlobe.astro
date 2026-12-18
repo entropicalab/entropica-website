@@ -4,7 +4,7 @@
 // the script then turns it, and hovering a city in the list turns the globe
 // to that city. colors follow the data color system: land in sand, context
 // lines in line, the one call-out in amber.
-// city list from jose, 2026-11-16 (rev 3): nine places, five continents.
+// city list from jose, 2026-12-10 (rev 4): 14 places, five continents.
 // only the city: no client, no project. the saint-gobain cities (medford,
 // orange county, nevada) stay off until saint-gobain clears publication.
 // nothing from the vyana market study.
@@ -24,6 +24,11 @@ const places: Place[] = [
   { city: 'abu dhabi', country: 'united arab emirates', lon: 54.38, lat: 24.45 },
   { city: 'singapore', country: 'singapore', lon: 103.82, lat: 1.35, note: 'academic' },
   { city: 'melbourne', country: 'australia', lon: 144.96, lat: -37.81 },
+  { city: 'kunshan', country: 'china', lon: 120.98, lat: 31.39 },
+  { city: 'chitré', country: 'panamá', lon: -80.43, lat: 7.96 },
+  { city: 'los santos', country: 'panamá', lon: -80.42, lat: 7.93 },
+  { city: 'manchester', country: 'united kingdom', lon: -2.24, lat: 53.48 },
+  { city: 'brno', country: 'czechia', lon: 16.61, lat: 49.20 },
 ];
 
 const SIZE = 520;
@@ -51,7 +56,7 @@ const countries = [...new Set(places.map((p) => p.country))];
 ---
 
 <div class="globe-wrap" data-globe>
-  <svg class="globe" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`a globe of the climates and cities where i’ve modeled buildings: ${places.map((p) => p.city).join(', ')}.`}>
+  <svg class="globe" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={`a globe of the climates and cities where entrópica has modeled buildings: ${places.map((p) => p.city).join(', ')}.`}>
     <path class="g-sphere" d={sphereD} data-sphere />
     <path class="g-grat" d={gratD} data-grat />
     <path class="g-land" d={landD} data-land />
@@ -64,7 +69,7 @@ const countries = [...new Set(places.map((p) => p.country))];
       ))}
     </g>
   </svg>
-  <p class="g-cap">climates and cities where i’ve modeled buildings.</p>
+  <p class="g-cap">climates and cities where entrópica has modeled buildings.</p>
   <ul class="places" aria-label="places">
     {countries.map((c) => (
       <li>
