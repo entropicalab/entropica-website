@@ -284,7 +284,7 @@ const BASE = '/studies/l12-ocean-reef/lens';
   .hl-bar { grid-column: 1 / -1; grid-row: 2; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--mute-on-paper); }
   .hl-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
   .hl-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-on-paper-2); }
-  .hl-seg button, .hl-all { font: inherit; font-size: 13px; background: transparent; color: var(--ink-on-paper); border: 0; padding: 7px 11px; cursor: pointer; }
+  .hl-seg button, .hl-all { font: inherit; font-size: 13px; background: transparent; color: var(--ink-on-paper); border: 0; padding: 7px 14px; min-height: 44px; cursor: pointer; }
   .hl-seg button + button { border-left: 1px solid var(--line-on-paper-2); }
   .hl-seg button[aria-pressed='true'], .hl-all[aria-pressed='true'] { background: var(--ink-on-paper); color: #ffffff; }
   .hl-all { border: 1px solid var(--line-on-paper-2); }
@@ -305,7 +305,7 @@ const BASE = '/studies/l12-ocean-reef/lens';
     .hl-what { min-height: 0; }
     .hl-row { flex-direction: column; align-items: stretch; }
     .hl-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-    .hl-seg button { padding: 9px 6px; }
+    .hl-seg button { padding: 9px 6px; min-height: 44px; }
     .hl-all { align-self: flex-start; }
   }
 </style>

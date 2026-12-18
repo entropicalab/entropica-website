@@ -57,7 +57,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <div class="rv-more-card on-ink">
             <p class="rv-more-k">{r.total - r.pages.length} more pages</p>
             <p class="rv-more-t">{r.more}</p>
-            <a class="btn amber" href="#report-get">get the full report <span class="arrow-tail" aria-hidden="true"></span></a>
+            <a class="btn" href="#report-get">get the full report <span class="arrow-tail" aria-hidden="true"></span></a>
           </div>
         </div>
       </div>
@@ -94,7 +94,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <label>do not fill this field</label>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
         </div>
-        <button type="submit" class="btn amber">get the report <span class="arrow-tail" aria-hidden="true"></span></button>
+        <button type="submit" class="btn">get the report <span class="arrow-tail" aria-hidden="true"></span></button>
         <p class="rv-err" data-form-error hidden role="alert">
           that didn't go through. check the email, or write to <a href={`mailto:${EMAIL}?subject=sample%20report`}>{EMAIL}</a> and we send it.
         </p>
