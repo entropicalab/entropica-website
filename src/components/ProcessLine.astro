@@ -1,0 +1,154 @@
+---
+// the process line (brand book 2026.2, diagrams · process line): how a study
+// runs, on a line of business days. four numbered ink discs for the steps,
+// the four checks as gates between modeling and delivery, and a loop back to
+// the model when a check fails. ink only: no amber on home-page diagrams.
+// live text, no JS. wide: a horizontal line with a day axis; when the
+// diagram is narrower than 860 px it turns into a vertical list (the gates
+// sit between steps 3 and 4).
+interface Step { b: string; t: string }
+interface Props { steps: Step[]; gates: string[] }
+const { steps, gates } = Astro.props;
+// where each step sits, in business days, and the label for the vertical list
+const at = [
+  { d: 0, day: 'day 0', pos: 'up start' },
+  { d: 1, day: 'by day 1', pos: 'down center' },
+  { d: 2.5, day: 'days 1 to 6', pos: 'up center' },
+  { d: 6, day: 'day 6', pos: 'up end' },
+];
+const gateAt = [3.45, 4.0, 4.55, 5.1];
+const label = `how a study runs: you send on day 0, a fixed quote by day 1, we model and check, then four checks (${gates.join(', ')}); a failed check goes back to the model. results arrive about day 6.`;
+---
+
+<figure class="pl" aria-label={label}>
+  <div class="pl-track">
+    <span class="pl-line" aria-hidden="true"></span>
+    <span class="pl-fast" aria-hidden="true"></span>
+    <ol class="pl-steps">
+      {steps.slice(0, 3).map((s, i) => (
+        <li class:list={['pl-step', at[i].pos]} style={`--d:${at[i].d}`}>
+          <span class="pl-disc">{i + 1}</span>
+          <span class="pl-txt">
+            <span class="pl-day">{at[i].day}</span>
+            <b>{s.b}</b>
+            <span set:html={s.t} />
+          </span>
+        </li>
+      ))}
+    </ol>
+    <ul class="pl-gates" aria-label="checks before the results go out">
+      {gates.map((g, i) => (
+        <li class="pl-gate" style={`--d:${gateAt[i]}`}><span>{g}</span></li>
+      ))}
+    </ul>
+    <p class="pl-loop" style="--a:2.5;--b:5.1">
+      <span class="pl-loop-t">a check fails: back to the model</span>
+    </p>
+    <ol class="pl-steps pl-last" start="4">
+      <li class:list={['pl-step', at[3].pos]} style={`--d:${at[3].d}`}>
+        <span class="pl-disc">4</span>
+        <span class="pl-txt">
+          <span class="pl-day">{at[3].day}</span>
+          <b>{steps[3].b}</b>
+          <span set:html={steps[3].t} />
+        </span>
+      </li>
+    </ol>
+    <div class="pl-axis" aria-hidden="true">
+      {[0, 1, 2, 3, 4, 5, 6].map((d) => (
+        <span class="pl-tick" style={`--d:${d}`}>{d === 6 ? '6 business days' : d}</span>
+      ))}
+    </div>
+  </div>
+</figure>
+
+<style>
+  .pl { margin: 0; container-type: inline-size; }
+  .pl-track {
+    --y: 120px;          /* the line */
+    --ly: 88px;          /* the loop, below the line */
+    --W: calc(100cqw - 32px);
+    position: relative;
+    height: calc(var(--y) + 168px);
+    margin: 0 16px;
+  }
+  .pl-track ol, .pl-track ul { list-style: none; margin: 0; padding: 0; }
+  .pl-line, .pl-fast { position: absolute; left: 0; top: var(--y); height: 1.5px; transform: translateY(-50%); background: var(--ink-on-paper); }
+  .pl-line { right: 0; }
+  .pl-fast { width: calc(var(--W) / 6); height: 3px; }
+
+  /* steps: a zero-width column at their day, the disc on the line */
+  .pl-step { position: absolute; top: 0; bottom: 0; left: calc(var(--W) * var(--d) / 6); width: 0; }
+  .pl-disc {
+    position: absolute; left: 0; top: var(--y); transform: translate(-50%, -50%);
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--ink-on-paper); color: #fff;
+    font-family: var(--font-mono); font-weight: 400; font-size: 14px;
+    display: grid; place-items: center;
+  }
+  .pl-txt { position: absolute; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.5; color: var(--grey-text); }
+  .pl-txt b { font-weight: 300; font-size: 17px; color: var(--ink-on-paper); }
+  .pl-day { display: none; }
+  .up .pl-txt { bottom: calc(100% - var(--y) + 26px); }
+  .down .pl-txt { top: calc(var(--y) + 26px); }
+  .start .pl-txt { left: -15px; width: min(300px, calc(var(--W) * 1.7 / 6 - 24px)); }
+  .center .pl-txt { left: 0; transform: translateX(-50%); text-align: center; width: min(300px, calc(var(--W) * 1.6 / 6)); }
+  .down.center .pl-txt { width: min(240px, calc(var(--W) * 1.6 / 6)); }
+  .end .pl-txt { right: -15px; text-align: right; width: min(320px, calc(var(--W) * 2.7 / 6 - 9px)); }
+
+  /* gates: 3 px ink bars across the line, the check named below */
+  .pl-gate { position: absolute; top: 0; left: calc(var(--W) * var(--d) / 6); }
+  .pl-gate::before { content: ''; position: absolute; left: -1.5px; top: calc(var(--y) - 16px); width: 3px; height: 32px; background: var(--ink-on-paper); }
+  .pl-gate span {
+    position: absolute; left: 6px; top: calc(var(--y) + 22px);
+    width: calc(var(--W) * 0.55 / 6 - 8px);
+    font-size: 13px; line-height: 1.35; color: var(--ink-on-paper);
+  }
+
+  /* the loop: down from the last gate, back along, up into disc 3 */
+  .pl-loop {
+    position: absolute; margin: 0;
+    left: calc(var(--W) * var(--a) / 6); width: calc(var(--W) * (var(--b) - var(--a)) / 6);
+    top: calc(var(--y) + 24px); height: calc(var(--ly) - 24px);
+    border: 1.5px solid var(--ink-on-paper); border-top: 0;
+    box-sizing: border-box;
+  }
+  .pl-loop::before { /* arrowhead into disc 3 */
+    content: ''; position: absolute; left: -6.75px; top: -8px;
+    border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 8px solid var(--ink-on-paper);
+  }
+  .pl-loop::after { /* joins the last gate */
+    content: ''; position: absolute; right: -1.5px; top: -8px; width: 1.5px; height: 8px; background: var(--ink-on-paper);
+  }
+  .pl-loop-t { position: absolute; left: 0; right: 0; top: calc(100% + 6px); text-align: center; font-size: 14px; line-height: 1.4; color: var(--ink-on-paper); }
+
+  /* business days */
+  .pl-axis { position: absolute; left: 0; right: 0; top: calc(var(--y) + 132px); height: 1px; background: var(--grey-line); }
+  .pl-tick { position: absolute; left: calc(var(--W) * var(--d) / 6); top: 0; transform: translateX(-50%); padding-top: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--grey-text); white-space: nowrap; }
+  .pl-tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 6px; background: var(--grey-text); }
+  .pl-tick:last-child { transform: translateX(calc(-100% + 0.5ch)); }
+  .pl-tick:last-child::before { left: auto; right: 0.5ch; }
+
+  /* mid widths: step texts wrap to three lines, so the line sits lower */
+  @container (max-width: 1099px) { .pl-track { --y: 144px; } }
+
+  /* narrow: a vertical list, the gates between steps 3 and 4 */
+  @container (max-width: 859px) {
+    .pl-track { height: auto; margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+    .pl-steps, .pl-gates { display: contents; }
+    .pl-line { left: 14px; right: auto; top: 15px; bottom: 15px; width: 1.5px; height: auto; transform: none; }
+    .pl-fast, .pl-axis { display: none; }
+    .pl-step, .pl-gate { position: relative; left: auto; top: auto; bottom: auto; width: auto; padding-left: 52px; }
+    .pl-disc { left: 15px; top: 15px; }
+    .pl-txt, .up .pl-txt, .down .pl-txt, .start .pl-txt, .center .pl-txt, .end .pl-txt, .down.center .pl-txt {
+      position: static; transform: none; width: auto; text-align: left;
+    }
+    .pl-day { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--grey-text); }
+    .pl-gate { margin: -8px 0; }
+    .pl-gate::before { left: 0; top: 50%; width: 30px; height: 3px; transform: translateY(-50%); }
+    .pl-gate span { position: static; width: auto; font-size: 15px; }
+    .pl-loop { position: relative; left: auto; top: auto; width: auto; height: auto; border: 0; padding-left: 52px; }
+    .pl-loop::before, .pl-loop::after { content: none; }
+    .pl-loop-t { position: static; text-align: left; font-size: 15px; }
+  }
+</style>
