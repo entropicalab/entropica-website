@@ -195,9 +195,9 @@ body .eyebrow.proof {
   color: var(--mute-on-paper-2);
 }
 
-/* the menu button: phones only */
+/* the menu button: under 1024 px (brand book page grid) */
 .site-header .menu-btn { display: none; }
-@media (max-width: 720px) {
+@media (max-width: 1023px) {
   .site-header .inner { position: relative; padding: 14px var(--site-pad-x); grid-template-columns: 1fr auto; gap: 16px; }
   .site-header .menu-btn {
     display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px 0 12px;

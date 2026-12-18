@@ -183,3 +183,14 @@ body .hero-number .hero-unit {
   vertical-align: baseline;
   text-transform: none;
 }
+
+/* "send a project" in the header: an ink text link with a 1 px ink
+   underline, never amber; the last item in the phone menu */
+.site-header .nav-list { justify-content: flex-end; }
+.site-header .nav-cta { margin-left: 8px; }
+.site-header .nav-cta > a { border-bottom: 1px solid var(--ink-on-paper) !important; }
+.site-header .nav-cta > a:hover, .site-header .nav-cta > a:focus-visible { border-bottom: var(--line-highlight) solid var(--amber) !important; }
+@media (max-width: 1023px) {
+  .site-header .nav-cta { margin-left: 0; }
+  .site-header .nav-cta > a { flex: 0 0 auto; margin: 4px var(--site-pad-x) 0; padding: 12px 0 4px !important; }
+}
