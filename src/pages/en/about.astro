@@ -39,7 +39,7 @@ const work = [
     role: 'research intern',
     org: 'panamá green building council',
     period: '2013',
-    body: 'research on sustainability and the first simulation tools in panamá.',
+    body: 'ten weeks: the emissions of the council’s 2013 forum and the trees to offset them, a survey of LEED practices among member firms, and the method for a study of how LEED-certified buildings in panamá perform.',
   },
 ];
 
@@ -156,7 +156,7 @@ const personSchema = {
               <div class="cv-role">{w.role}</div>
               <div class="cv-org">{w.org}</div>
             </div>
-            <div class="cv-body">{w.body}</div>
+            <div class="cv-body" set:html={w.body.replace(/\b(LEED)\b/g, '<span class="caps-in">$1</span>')} />
           </article>
         ))}
       </div>
@@ -277,7 +277,7 @@ const personSchema = {
     margin-top: 40px;
     margin-bottom: 12px;
   }
-  .caps-in { text-transform: none; }
+  .caps-in, .cv-body :global(.caps-in) { text-transform: none; }
   .creds { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
   .creds li::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--ink-on-paper); margin-right: 10px; vertical-align: 2px; }
   .archive-line p { margin: 0; font-size: 15px; color: var(--mute-on-paper); max-width: 64ch; }
