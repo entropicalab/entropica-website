@@ -15,12 +15,12 @@ const { steps, gates } = Astro.props;
 const at = [
   { d: 0, day: 'day 0', pos: 'up start' },
   { d: 1, day: 'by day 1', pos: 'down center' },
-  { d: 2.5, day: 'days 1 to 6', pos: 'up center' },
-  { d: 6, day: 'day 6', pos: 'up end' },
+  { d: 2.5, day: 'days 1 to 5', pos: 'up center' },
+  { d: 5, day: 'day 5', pos: 'up end' },  // the typical delivery day (jose, 2026-12-21)
 ];
-const gateAt = [3.45, 4.0, 4.55, 5.1];
+const gateAt = [3.1, 3.55, 4.0, 4.45];
 const ROMAN = ['I', 'II', 'III', 'IV'];
-const label = `how a study runs: you send on day 0, a fixed quote by day 1, we model and check, then four checks (${gates.join(', ')}); a failed check goes back to the model. results arrive about day 6.`;
+const label = `how a study runs: you send on day 0, a fixed quote by day 1, we model and check, then four checks (${gates.join(', ')}); a failed check goes back to the model. results arrive about day 5.`;
 ---
 
 <figure class="pl" aria-label={label}>
@@ -44,7 +44,7 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
         <li class="pl-gate" style={`--d:${gateAt[i]}`}><span>{g}</span></li>
       ))}
     </ul>
-    <p class="pl-loop" style="--a:2.5;--b:5.1">
+    <p class="pl-loop" style="--a:2.5;--b:4.45">
       <span class="pl-loop-t">a check fails: back to the model</span>
     </p>
     <ol class="pl-steps pl-last" start="4">
@@ -58,8 +58,8 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
       </li>
     </ol>
     <div class="pl-axis" aria-hidden="true">
-      {[0, 1, 2, 3, 4, 5, 6].map((d) => (
-        <span class:list={['pl-tick', { typical: d === 5 }]} style={`--d:${d}`}>{d === 5 ? <span>{d}</span> : d === 6 ? '6 business days' : d}</span>
+      {[0, 1, 2, 3, 4, 5].map((d) => (
+        <span class:list={['pl-tick', { typical: d === 5 }]} style={`--d:${d}`}>{d === 5 ? <><span>{d}</span><em class="pl-unit">business days</em></> : d}</span>
       ))}
     </div>
   </div>
@@ -72,16 +72,16 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
     --ly: 88px;          /* the loop, below the line */
     --W: calc(100cqw - 32px);
     position: relative;
-    height: calc(var(--y) + 168px);
+    height: calc(var(--y) + 188px);
     margin: 0 16px;
   }
   .pl-track ol, .pl-track ul { list-style: none; margin: 0; padding: 0; }
   .pl-line, .pl-fast { position: absolute; left: 0; top: var(--y); height: 1.5px; transform: translateY(-50%); background: var(--ink-on-paper); }
   .pl-line { right: 0; }
-  .pl-fast { width: calc(var(--W) / 6); height: 3px; }
+  .pl-fast { width: calc(var(--W) / 5); height: 3px; }
 
   /* steps: a zero-width column at their day, the disc on the line */
-  .pl-step { position: absolute; top: 0; bottom: 0; left: calc(var(--W) * var(--d) / 6); width: 0; }
+  .pl-step { position: absolute; top: 0; bottom: 0; left: calc(var(--W) * var(--d) / 5); width: 0; }
   .pl-disc {
     position: absolute; left: 0; top: var(--y); transform: translate(-50%, -50%);
     width: 30px; height: 30px; border-radius: 50%;
@@ -94,24 +94,24 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
   .pl-day { display: none; }
   .up .pl-txt { bottom: calc(100% - var(--y) + 26px); }
   .down .pl-txt { top: calc(var(--y) + 26px); }
-  .start .pl-txt { left: -15px; width: min(300px, calc(var(--W) * 1.7 / 6 - 24px)); }
-  .center .pl-txt { left: 0; transform: translateX(-50%); text-align: center; width: min(300px, calc(var(--W) * 1.6 / 6)); }
-  .down.center .pl-txt { width: min(240px, calc(var(--W) * 1.6 / 6)); }
-  .end .pl-txt { right: -15px; text-align: right; width: min(320px, calc(var(--W) * 2.7 / 6 - 9px)); }
+  .start .pl-txt { left: -15px; width: min(300px, calc(var(--W) * 1.7 / 5 - 24px)); }
+  .center .pl-txt { left: 0; transform: translateX(-50%); text-align: center; width: min(300px, calc(var(--W) * 1.5 / 5)); }
+  .down.center .pl-txt { width: min(240px, calc(var(--W) * 1.6 / 5)); }
+  .end .pl-txt { right: -15px; text-align: right; width: min(320px, calc(var(--W) * 1.6 / 5 - 9px)); }
 
   /* gates: 3 px ink bars across the line, the check named below */
-  .pl-gate { position: absolute; top: 0; left: calc(var(--W) * var(--d) / 6); }
+  .pl-gate { position: absolute; top: 0; left: calc(var(--W) * var(--d) / 5); }
   .pl-gate::before { content: ''; position: absolute; left: -1.5px; top: calc(var(--y) - 16px); width: 3px; height: 32px; background: var(--ink-on-paper); }
   .pl-gate span {
     position: absolute; left: 6px; top: calc(var(--y) + 22px);
-    width: calc(var(--W) * 0.55 / 6 - 8px);
+    width: calc(var(--W) * 0.45 / 5 - 8px);
     font-size: 13px; line-height: 1.35; color: var(--ink-on-paper);
   }
 
   /* the loop: down from the last gate, back along, up into disc 3 */
   .pl-loop {
     position: absolute; margin: 0;
-    left: calc(var(--W) * var(--a) / 6); width: calc(var(--W) * (var(--b) - var(--a)) / 6);
+    left: calc(var(--W) * var(--a) / 5); width: calc(var(--W) * (var(--b) - var(--a)) / 5);
     top: calc(var(--y) + 24px); height: calc(var(--ly) - 24px);
     border: 1.5px solid var(--ink-on-paper); border-top: 0;
     box-sizing: border-box;
@@ -127,10 +127,13 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
 
   /* business days */
   .pl-axis { position: absolute; left: 0; right: 0; top: calc(var(--y) + 132px); height: 1px; background: var(--grey-line); }
-  .pl-tick { position: absolute; left: calc(var(--W) * var(--d) / 6); top: 0; transform: translateX(-50%); padding-top: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--grey-text); white-space: nowrap; }
+  .pl-tick { position: absolute; left: calc(var(--W) * var(--d) / 5); top: 0; transform: translateX(-50%); padding-top: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--grey-text); white-space: nowrap; }
   .pl-tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 6px; background: var(--grey-text); }
   .pl-tick.typical span { display: inline-block; margin-top: -3px; padding: 3px 8px; border-radius: 999px; background: #fab31e; color: var(--ink-on-paper); }
   .pl-tick.typical::before { background: var(--ink-on-paper); }
+  .pl-tick.typical:last-child { transform: translateX(-50%); }
+  .pl-tick.typical:last-child::before { left: 50%; right: auto; }
+  .pl-unit { position: absolute; right: 0; top: calc(100% + 4px); font-style: normal; }
   .pl-tick:last-child { transform: translateX(calc(-100% + 0.5ch)); }
   .pl-tick:last-child::before { left: auto; right: 0.5ch; }
 
