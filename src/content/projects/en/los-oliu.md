@@ -145,7 +145,7 @@ study:
     width: 2160
     height: 2200
     alt: 'the impact of a louvered pergola on the sun on a west living room: two lines of the sun on the glass in each hour of the day, the year''s sum, with and without the pergola, and a section of the pergola, 3.30 m deep, 2.80 m high, with the 24° sun angle to the middle of the glass.'
-    caption: 'a louvered pergola 3.30 m (10.8 ft) deep over the terrace takes 67% of the sun on the glass: 748 to 246 kWh/m² a year. it stops the high sun of the early afternoon. after 16:00 the low sun comes in under it, and the glass still gets about half of what it got.'
+    caption: 'a louvered pergola 3.30 m (10.8 ft) deep over the terrace takes 67% of the sun on the glass: 748 to 246 kWh/m² a year. it stops the high sun of the early afternoon. after 16:00 the low sun comes in under it, and by 17:00 the glass gets three quarters of what it got.'
     numbers:
     - value: −67%
       label: sun on the glass

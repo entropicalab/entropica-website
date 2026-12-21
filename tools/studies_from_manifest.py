@@ -206,6 +206,31 @@ def read_md(path):
     return yaml.safe_load(fmt), body
 
 
+# caption and label corrections jose approved after the export (#tasks/261221 caption questions for jose.md).
+# applied on every rebuild until the poster sources carry them.
+EDITS = {
+    'los-oliu': [('and the glass still gets about half of what it got.',
+                  'and by 17:00 the glass gets three quarters of what it got.')],
+    'coral-palms-house': [("'0%'", "'less than 1%'"),
+                          ('the typical house would need almost all of it.',
+                           'the typical house would need almost three quarters of it: three times as much.')],
+    '845-boylston': [('in winter they give back little: the loss stays almost the same.',
+                      'in winter they give back little: the loss stays almost the same, and the east building loses a little more.')],
+}
+
+
+def apply_edits(node, edits):
+    if isinstance(node, str):
+        for a, b in edits:
+            node = (b.strip("'") if node == a.strip("'") else node) if a.startswith("'") else node.replace(a, b)
+        return node
+    if isinstance(node, list):
+        return [apply_edits(x, edits) for x in node]
+    if isinstance(node, dict):
+        return {k: apply_edits(v, edits) for k, v in node.items()}
+    return node
+
+
 def write_md(path, fm, body='\n'):
     y = yaml.dump(fm, allow_unicode=True, sort_keys=False, width=10000, default_flow_style=False)
     path.write_text(f'---\n{y}---{body}', encoding='utf-8')
@@ -298,6 +323,7 @@ def build(slug):
     }
     if (fm.get('study') or {}).get('figure'):
         base['study']['figure'] = fm['study']['figure']
+    base = apply_edits(base, EDITS.get(slug, []))  # a quoted old string replaces a whole value only
     write_md(md, base, body)
     print(f'{slug}: {len(panels)} panels, {len(kns)} key numbers, interactive on '
           f'{[i for i, p in enumerate(panels, 1) if "interactive" in p]}')

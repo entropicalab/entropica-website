@@ -56,7 +56,7 @@ study:
     width: 2160
     height: 2200
     alt: 'the impact of the setbacks on sun lost by each neighbor: paired bars of hours lost, first proposal against setbacks version, in summer and in winter.'
-    caption: 'the setbacks give back most of the summer loss, when the sun is high. in winter they give back little: the loss stays almost the same.'
+    caption: 'the setbacks give back most of the summer loss, when the sun is high. in winter they give back little: the loss stays almost the same, and the east building loses a little more.'
     numbers:
     - value: 88%
       label: of the summer loss given back, northwest house
@@ -111,11 +111,11 @@ study:
         b: 0.0
         note: '64 m from the site. june to august: 1045 h of sun today'
   - headline: why winter is different
-    image: /projects/845-boylston/261218_845-boylston_section_v01.webp
+    image: /projects/845-boylston/261221_845-boylston_section_v02.webp
     width: 2160
     height: 2200
     alt: 'the impact of roof height on winter shadow length: a section along the sun ray from the building to the northwest house, with both roofs and their shadow lines.'
-    caption: at 9:30 on 21 december the sun is 17.5° high. a roof at 21 m (69 ft) shades 67 m (218 ft) of ground behind it; at 18.5 m (61 ft) it still shades 59 m (193 ft). the garden starts at 22 m (72 ft).
+    caption: at 9:30 on 21 december the sun is 17.5° high. a roof at 21 m (69 ft) shades 67 m (218 ft) of ground behind it; at 18.5 m (61 ft) it still shades 59 m (192 ft). the garden starts at 22 m (72 ft).
     numbers:
     - value: 17.5°
       label: 'sun height: 21 december, 9:30'

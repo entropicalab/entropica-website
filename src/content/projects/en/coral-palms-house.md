@@ -4,7 +4,7 @@ slug: coral-palms-house
 locale: en
 eyebrow: design + simulation
 story: 'a net zero house on the caribbean coast: insulate, lift, then seal'
-lede: 'coral palms house is a single-storey house on the caribbean coast of panamá. the design began at pentagrama and continued at entrópica. the brief was a net zero house. we tested the design one move at a time in an energy model: insulation, a raised floor, then the air. the surprise is the air: once the house is insulated, two thirds of the a/c work in colón is drying the air, and insulation cannot stop that.'
+lede: 'coral palms house is a single-storey house on the caribbean coast of panamá, designed by entrópica. the brief was a net zero house. we tested the design one move at a time in an energy model: insulation, a raised floor, then the air. the surprise is the air: once the house is insulated, two thirds of the a/c work in colón is drying the air, and insulation cannot stop that.'
 description: how insulation, a raised floor and an airtight envelope cut the a/c of a caribbean house by 77%, and how much roof the pv then needs.
 location: colón, panamá
 year: 2026
@@ -18,7 +18,7 @@ detail:
 metric:
   value: −77
   unit: '%'
-  label: 'of a/c electricity: 42.9 to 9.7 MWh a year, typical house to the full design'
+  label: 'of a/c electricity: typical house (42.9 MWh a year) to the full design (9.7 MWh a year)'
 study:
   keyNumbers:
   - value: −77%
@@ -1749,7 +1749,7 @@ study:
     numbers:
     - value: −6%
       label: 'of a/c electricity: raised floor on the insulated house (1.8 MWh a year)'
-    - value: 0%
+    - value: less than 1%
       label: 'difference: if the soil under the house stayed at 25 °C (77 °F)'
     interactive:
       type: bars
@@ -3161,7 +3161,7 @@ study:
     width: 2160
     height: 2200
     alt: 'the impact of the design on the pv area for net zero: two roof plans with the pv area, 175 m² for the typical house and 58 m² for the full design.'
-    caption: pv on the sunniest part of the roof covers the year of the full design with a quarter of the roof. the typical house would need almost all of it.
+    caption: 'pv on the sunniest part of the roof covers the year of the full design with a quarter of the roof. the typical house would need almost three quarters of it: three times as much.'
     numbers:
     - value: '175'
       unit: m²
