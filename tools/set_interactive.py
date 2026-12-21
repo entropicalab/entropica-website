@@ -5,6 +5,8 @@ import json, sys, yaml
 from pathlib import Path
 
 def set_interactive(slug, word, spec):
+    import json
+    spec = json.loads(json.dumps(spec, default=lambda o: o.item() if hasattr(o, 'item') else str(o)))  # numpy values become plain numbers
     p = Path(f'src/content/projects/en/{slug}.md')
     t = p.read_text(encoding='utf-8')
     _, fm, body = t.split('---', 2)

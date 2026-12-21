@@ -173,7 +173,7 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
           if (!stack && w > 22 && nf(v).length * 7.2 < (bars.length === 1 ? gw : bw) - 2) svg.appendChild(el('text', { class: 'val', x: x + w / 2, y: Y(v) - 5, 'text-anchor': 'middle' }, nf(v)));
           if (stack) acc += v;
         });
-        if (stack) svg.appendChild(el('text', { class: 'val', x: x0 + bw / 2, y: Y(acc) - 5, 'text-anchor': 'middle' }, nf(acc)));
+        if (stack && !(yu === '%' && Math.abs(acc - 100) < 1.5)) svg.appendChild(el('text', { class: 'val', x: x0 + bw / 2, y: Y(acc) - 5, 'text-anchor': 'middle' }, nf(acc))); // a share of the whole needs no total
         if (slant) {
           const cx = gx + gw / 2 + 4, cy = H - pb + 14;
           svg.appendChild(el('text', { class: 'cat', x: cx, y: cy, 'text-anchor': 'end', transform: `rotate(-40 ${cx} ${cy})` }, lines[ci][0]));

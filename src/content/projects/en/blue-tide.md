@@ -62,6 +62,33 @@ study:
     - value: 376 to 823
       unit: lx
       label: median at desk height
+    interactive:
+      type: bars
+      stack: true
+      decimals: 0
+      yUnit: '%'
+      yLabel: share of the 9:00–17:00 hours over the whole floor (%)
+      categories:
+      - label: as found
+        note: median 376 lx · sDA 51%
+      - label: open plan
+        note: median 823 lx · sDA 87%
+      bars:
+      - label: too dark (below 100 lx)
+        color: '#1c1c1c'
+        values:
+        - 48
+        - 1
+      - label: useful (100–3,000 lx)
+        color: '#fab31e'
+        values:
+        - 37
+        - 83
+      - label: too bright (over 3,000 lx)
+        color: '#923719'
+        values:
+        - 15
+        - 16
   - headline: how far the daylight reaches
     image: /projects/blue-tide/261221_blue-tide_depth_v01.webp
     width: 2160
@@ -74,6 +101,224 @@ study:
     - value: '5.4'
       unit: m (18 ft)
       label: depth with 300 lx for 95% of the hours
+    interactive:
+      type: curves
+      series:
+      - label: as found
+        color: '#1c1c1c'
+        dash: true
+        points:
+        - - 0.1
+          - 89
+        - - 0.3
+          - 97
+        - - 0.5
+          - 99
+        - - 0.7
+          - 100
+        - - 0.9
+          - 100
+        - - 1.1
+          - 100
+        - - 1.3
+          - 100
+        - - 1.5
+          - 100
+        - - 1.7
+          - 100
+        - - 1.9
+          - 100
+        - - 2.1
+          - 100
+        - - 2.3
+          - 99
+        - - 2.5
+          - 99
+        - - 2.7
+          - 99
+        - - 2.9
+          - 98
+        - - 3.1
+          - 73
+        - - 3.3
+          - 72
+        - - 3.5
+          - 17
+        - - 3.7
+          - 17
+        - - 3.9
+          - 18
+        - - 4.1
+          - 18
+        - - 4.3
+          - 18
+        - - 4.5
+          - 18
+        - - 4.7
+          - 18
+        - - 4.9
+          - 18
+        - - 5.1
+          - 18
+        - - 5.3
+          - 18
+        - - 5.5
+          - 0
+        - - 5.7
+          - 0
+        - - 5.9
+          - 0
+        - - 6.1
+          - 0
+        - - 6.3
+          - 0
+        - - 6.5
+          - 0
+        - - 6.7
+          - 0
+        - - 6.9
+          - 0
+        - - 7.1
+          - 0
+        - - 7.3
+          - 0
+        - - 7.5
+          - 0
+        - - 7.7
+          - 0
+      - label: open plan
+        color: '#fab31e'
+        points:
+        - - 0.1
+          - 93
+        - - 0.3
+          - 99
+        - - 0.5
+          - 100
+        - - 0.7
+          - 100
+        - - 0.9
+          - 100
+        - - 1.1
+          - 100
+        - - 1.3
+          - 100
+        - - 1.5
+          - 100
+        - - 1.7
+          - 100
+        - - 1.9
+          - 100
+        - - 2.1
+          - 100
+        - - 2.3
+          - 100
+        - - 2.5
+          - 100
+        - - 2.7
+          - 99
+        - - 2.9
+          - 99
+        - - 3.1
+          - 98
+        - - 3.3
+          - 98
+        - - 3.5
+          - 97
+        - - 3.7
+          - 97
+        - - 3.9
+          - 97
+        - - 4.1
+          - 96
+        - - 4.3
+          - 96
+        - - 4.5
+          - 96
+        - - 4.7
+          - 96
+        - - 4.9
+          - 96
+        - - 5.1
+          - 96
+        - - 5.3
+          - 96
+        - - 5.5
+          - 82
+        - - 5.7
+          - 72
+        - - 5.9
+          - 63
+        - - 6.1
+          - 54
+        - - 6.3
+          - 47
+        - - 6.5
+          - 42
+        - - 6.7
+          - 39
+        - - 6.9
+          - 36
+        - - 7.1
+          - 34
+        - - 7.3
+          - 33
+        - - 7.5
+          - 31
+        - - 7.7
+          - 29
+      ticks:
+      - x: 0
+        label: '0'
+      - x: 2
+        label: '2'
+      - x: 4
+        label: '4'
+      - x: 6
+        label: '6'
+      - x: 8
+        label: 8 m
+      yTicks:
+      - 0
+      - 25
+      - 50
+      - 75
+      - 100
+      yUnit: '%'
+      xUnit: m
+      decimals: 0
+      yLabel: share of 9:00–17:00 hours with 300 lx or more (%)
+      xLabel: distance from the SSE glass (the offices as found had their wall at 3.4 m)
+      table:
+        head:
+        - distance from the glass
+        - as found
+        - open plan
+        rows:
+        - - 1 m (3 ft)
+          - 100%
+          - 100%
+        - - 2 m (7 ft)
+          - 100%
+          - 100%
+        - - 3 m (10 ft)
+          - 73%
+          - 98%
+        - - 4 m (13 ft)
+          - 18%
+          - 96%
+        - - 5 m (16 ft)
+          - 18%
+          - 96%
+        - - 6 m (20 ft)
+          - 0%
+          - 54%
+        - - 7 m (23 ft)
+          - 0%
+          - 34%
+        - - desk-hours that need electric light
+          - 49%
+          - 14%
   method:
   - 'status: simulated. nothing was measured. the client stays anonymous.'
   - 'geometry: the 2018 honeybee model of the floor, 77 m² (829 ft²), 3.5 m (11.5 ft) floor to ceiling. windows 1.02 to 2.50 m (3.3 to 8.2 ft) above the floor: three of 1.88 m (6.2 ft) to the sse and two of about 0.95 m (3.1 ft) to the wsw. north from the 2018 model (15°).'
