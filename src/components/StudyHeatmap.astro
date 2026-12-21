@@ -13,6 +13,10 @@
 //   heat     views: air temperature · felt in the shade (one weather year:
 //            top-level outdoor[], humidity[], utci[], utciCat "5566…" =
 //            ladybug utci category + 5, so 6+ is heat stress; no cases)
+// wipe (comfort only): a 'before and after' view, the default when set: case a
+// left of a line, case b right of it; drag the line or move it with the arrow
+// keys (handoff 261221 zoom-ins, task 4; look from claudia's note). without js
+// the poster image (the two years stacked) stays.
 // hover any hour for both cases; hover the margin bars for totals by hour of
 // day and by month. all labels are html: searchable and restylable.
 import type { Locale } from '../i18n/strings';
@@ -25,11 +29,15 @@ interface Props {
   alt: string;
   fallback: string; // poster image, shown if js is off
   locale: Locale;
+  wipe?: boolean;
 }
-const { kind, field = '', src, cases, alt, fallback, locale } = Astro.props;
+const { kind, field = '', src, cases, alt, fallback, locale, wipe: wipeProp = false } = Astro.props;
+const wipe = wipeProp && kind === 'comfort';
 
 const L = {
   en: {
+    wipe: 'before and after',
+    wipeHandle: 'move the line between the two rooms',
     first: { comfort: 'what changed', surface: 'the difference', climate: 'air temperature', heat: 'air temperature' },
     second: 'cooling from water',
     secondHeat: 'felt in the shade',
@@ -46,6 +54,8 @@ const L = {
     wbTitle: 'cooling available from evaporating water: air minus wet-bulb temperature (°C)',
   },
   es: {
+    wipe: 'antes y después',
+    wipeHandle: 'mover la línea entre las dos habitaciones',
     first: { comfort: 'qué cambió', surface: 'la diferencia', climate: 'temperatura del aire', heat: 'temperatura del aire' },
     second: 'enfriamiento con agua',
     secondHeat: 'sensación a la sombra',
@@ -85,10 +95,11 @@ const legendCase =
   kind === 'surface' ? scale(PAL.temp, PAL.tempTicks, L.surfaceCase) : kind === 'climate' ? scale(PAL.wb, PAL.wbTicks, L.wbTitle) : kind === 'heat' ? scale(PAL.heat, PAL.heatTicks, L.heatTitle) : scale(PAL.comfort, PAL.comfortTicks, L.comfortCase);
 ---
 
-<figure class="cmap" data-kind={kind} data-field={field} data-src={src} data-locale={locale} data-cases={JSON.stringify(cases)}>
+<figure class="cmap" data-wipe={wipe ? '1' : undefined} data-kind={kind} data-field={field} data-src={src} data-locale={locale} data-cases={JSON.stringify(cases)}>
   <div class="cmap-bar">
     <div class="cmap-views" role="group">
-      <button type="button" data-view="first" aria-pressed="true">{L.first[kind]}</button>
+      {wipe && <button type="button" data-view="wipe" aria-pressed="true">{L.wipe}</button>}
+      <button type="button" data-view="first" aria-pressed={wipe ? 'false' : 'true'}>{L.first[kind]}</button>
       <button type="button" data-view="base" aria-pressed="false">{kind === 'climate' ? L.second : kind === 'heat' ? L.secondHeat : cases[0]}</button>
       {kind !== 'climate' && kind !== 'heat' && <button type="button" data-view="design" aria-pressed="false">{cases[1]}</button>}
     </div>
@@ -107,6 +118,17 @@ const legendCase =
     <div class="cmap-plot">
       <canvas role="img" aria-label={alt}></canvas>
       <div class="cmap-cursor" hidden></div>
+      {wipe && (
+        <div class="cmap-wipe" hidden>
+          <span class="w-lab w-a">{cases[0]}</span>
+          <span class="w-lab w-b">{cases[1]}</span>
+          <div class="w-line">
+            <button type="button" class="w-handle" role="slider" aria-label={L.wipeHandle} aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+              <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M11 9.5 6.5 14l4.5 4.5M17 9.5l4.5 4.5-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.5" /></svg>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
     <div class="cmap-hours" aria-hidden="true"></div>
 
@@ -176,6 +198,21 @@ const legendCase =
   .cmap-plot { position: relative; aspect-ratio: 365 / 24; cursor: crosshair; }
   .cmap-plot canvas { display: block; width: 100%; height: 100%; }
   .cmap-cursor { position: absolute; pointer-events: none; outline: 1.5px solid var(--ink-on-paper); outline-offset: 0; }
+  /* the wipe: 2 px ink line, 8 px past the carpet, a 28 px ink handle; the case names 14 px above */
+  .cmap-wipe { position: absolute; inset: 0; pointer-events: none; }
+  .cmap-wipe[hidden] { display: none; }
+  .w-line { position: absolute; top: -8px; bottom: -8px; left: var(--split, 50%); width: 2px; margin-left: -1px; background: var(--ink-on-paper); }
+  .w-handle {
+    pointer-events: auto; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--ink-on-paper);
+    display: grid; place-items: center; cursor: ew-resize; touch-action: none;
+  }
+  .w-handle:focus-visible { outline: 2px solid var(--ink-on-paper); outline-offset: 3px; }
+  .w-lab { position: absolute; bottom: calc(100% + 14px); font-family: var(--font-sans); font-weight: 300; font-size: 16px; line-height: 1; color: var(--grey-text); white-space: nowrap; }
+  .w-a { left: 0; }
+  .w-b { right: 0; }
+  .cmap.is-wipe .cmap-plot { cursor: ew-resize; touch-action: pan-y; }
+  .cmap.is-wipe .cmap-months, .cmap.is-wipe .cmap-hours, .cmap.is-wipe .cmap-months-label, .cmap.is-wipe .cmap-hours-label { visibility: hidden; }
   .cmap-xaxis { display: grid; grid-template-columns: repeat(12, 1fr); font-size: 13px; color: var(--mute-on-paper-2); }
   .cmap-hours, .cmap-months { position: relative; }
   .cmap-hours-label, .cmap-months-label { font-size: 13px; letter-spacing: 0; color: var(--mute-on-paper-2); line-height: 1.3; }
@@ -234,7 +271,7 @@ const legendCase =
 
   type Case = { operative: number[]; target: number[]; fromTarget: number[]; comfortable: string; [k: string]: number[] | string };
   type Data = { hours: number; band?: number; outdoor: number[]; humidity?: number[]; wetbulb?: number[]; utci?: number[]; utciCat?: string; cases: { base: Case; design: Case } };
-  type View = 'first' | 'base' | 'design';
+  type View = 'wipe' | 'first' | 'base' | 'design';
   type State = 'ok' | 'hot' | 'cold';
   type Locale = 'en' | 'es';
 
@@ -364,7 +401,11 @@ const legendCase =
     let data: Data | null = null;
     // comfort band edges; a study on the 80% band (± 3.5 °C) sends band: 35
     let comfortEdges = EDGES.comfort;
-    let view: View = 'first';
+    let view: View = fig.dataset.wipe ? 'wipe' : 'first';
+    const wipeBox = fig.querySelector('.cmap-wipe') as HTMLElement | null;
+    const handle = fig.querySelector('.w-handle') as HTMLButtonElement | null;
+    let split = 50; // % of the width where case b starts
+    let bitmaps: { base: HTMLCanvasElement; design: HTMLCanvasElement } | null = null;
 
     // ---- per-kind behaviour ------------------------------------------------
     const stateOf = (c: Case, i: number): State => (c.comfortable[i] === '1' ? 'ok' : c.fromTarget[i] > 0 ? 'hot' : 'cold');
@@ -394,7 +435,7 @@ const legendCase =
           const a = stateOf(base, i), b = stateOf(design, i);
           return PAL.changed[a === b ? (a === 'ok' ? 3 : a === 'hot' ? 4 : 5) : b === 'ok' ? 0 : b === 'cold' ? 1 : 2];
         }
-        return comfortColor(view === 'base' ? base : design, i);
+        return comfortColor(view === 'design' ? design : base, i);
       }
       if (view === 'first') return PAL.diff[bin(diffAt(i), EDGES.diff)];
       return tempColor(view === 'base' ? base : design, i);
@@ -451,6 +492,7 @@ const legendCase =
       }
       if (kind === 'comfort') {
         const nB = base.comfortable.split('1').length - 1, nD = design.comfortable.split('1').length - 1;
+        if (view === 'wipe') return [t.statCase(`${t.n(nB)} → ${t.n(nD)}`), `${caseNames[0]} → ${caseNames[1]}. ${t.subCase(Math.round((nD / data!.hours) * 1000) / 10)}`];
         if (view === 'first') {
           let g = 0, l = 0;
           for (let i = 0; i < data!.hours; i++) {
@@ -502,7 +544,7 @@ const legendCase =
       return `${rest + 1} ${months[m]}`;
     }
 
-    function drawHeat() {
+    function bitmap(color: (i: number) => string): HTMLCanvasElement {
       // one pixel per hour on a 365 × 24 bitmap, scaled up without smoothing: crisp squares at any width
       const off = document.createElement('canvas');
       off.width = days; off.height = 24;
@@ -510,7 +552,7 @@ const legendCase =
       const img = ctx.createImageData(days, 24);
       for (let i = 0; i < data!.hours; i++) {
         const d = Math.floor(i / 24), h = i % 24; // h=0 is the hour ending at 1:00
-        const hex = colorAt(i);
+        const hex = color(i);
         const p = ((23 - h) * days + d) * 4;
         img.data[p] = parseInt(hex.slice(1, 3), 16);
         img.data[p + 1] = parseInt(hex.slice(3, 5), 16);
@@ -518,11 +560,29 @@ const legendCase =
         img.data[p + 3] = 255;
       }
       ctx.putImageData(img, 0, 0);
+      return off;
+    }
+
+    function drawHeat() {
       const dpr = window.devicePixelRatio || 1;
       canvas.width = Math.round(plot.clientWidth * dpr); canvas.height = Math.round(plot.clientHeight * dpr);
       const c = canvas.getContext('2d')!;
       c.imageSmoothingEnabled = false;
-      c.drawImage(off, 0, 0, canvas.width, canvas.height);
+      if (view !== 'wipe') { c.drawImage(bitmap(colorAt), 0, 0, canvas.width, canvas.height); return; }
+      const { base, design } = data!.cases;
+      bitmaps ??= { base: bitmap((i) => comfortColor(base, i)), design: bitmap((i) => comfortColor(design, i)) };
+      c.drawImage(bitmaps.base, 0, 0, canvas.width, canvas.height);
+      const x = Math.round((split / 100) * canvas.width);
+      c.save(); c.beginPath(); c.rect(x, 0, canvas.width - x, canvas.height); c.clip();
+      c.drawImage(bitmaps.design, 0, 0, canvas.width, canvas.height);
+      c.restore();
+    }
+
+    function setSplit(v: number) {
+      split = Math.max(0, Math.min(100, v));
+      wipeBox?.style.setProperty('--split', `${split}%`);
+      handle?.setAttribute('aria-valuenow', String(Math.round(split)));
+      if (data && view === 'wipe') drawHeat();
     }
 
     function drawMargins() {
@@ -564,7 +624,9 @@ const legendCase =
 
     function render() {
       if (!data) return;
-      drawHeat(); drawMargins();
+      fig.classList.toggle('is-wipe', view === 'wipe');
+      if (wipeBox) wipeBox.hidden = view !== 'wipe';
+      drawHeat(); if (view !== 'wipe') drawMargins();
       [big.textContent, sub.textContent] = stat();
       legends.forEach((l) => (l.hidden = (l.dataset.legend === 'first') !== (view === 'first')));
     }
@@ -598,6 +660,18 @@ const legendCase =
     }
     const hide = () => { tip.hidden = true; cursor.hidden = true; };
 
+    let dragging = false;
+    const splitAt = (e: PointerEvent) => { const r = plot.getBoundingClientRect(); setSplit(((e.clientX - r.left) / r.width) * 100); };
+    plot.addEventListener('pointerdown', (e) => { if (view !== 'wipe') return; dragging = true; plot.setPointerCapture(e.pointerId); splitAt(e); });
+    plot.addEventListener('pointermove', (e) => { if (dragging) splitAt(e); });
+    const stop = () => { dragging = false; };
+    plot.addEventListener('pointerup', stop); plot.addEventListener('pointercancel', stop);
+    handle?.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5 }[e.key];
+      if (step !== undefined) { e.preventDefault(); setSplit(split + step); }
+      else if (e.key === 'Home') { e.preventDefault(); setSplit(0); }
+      else if (e.key === 'End') { e.preventDefault(); setSplit(100); }
+    });
     plot.addEventListener('pointermove', hoverHeat);
     plot.addEventListener('pointerdown', hoverHeat);
     plot.addEventListener('pointerleave', hide);

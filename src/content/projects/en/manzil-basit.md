@@ -124,6 +124,7 @@ study:
       cases:
       - base room
       - final room
+      wipe: true
     width: 2160
     height: 2200
     alt: 'the impact of the six moves on every hour of the year: degrees from the comfort target in the base room (1,721 comfortable hours) and the final room (6,014), grey = comfortable.'

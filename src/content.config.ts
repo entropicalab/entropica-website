@@ -114,6 +114,7 @@ const projects = defineCollection({
                 data: z.string().optional(), // json under public/ (all types but hotspots)
                 cases: z.tuple([z.string(), z.string()]).optional(), // labels for the two cases (heatmaps, average-day)
                 field: z.string().optional(), // surface-heatmap: which series, e.g. 'roof'
+                wipe: z.boolean().optional(), // comfort-heatmap: a before-and-after wipe, the default view
                 surfaces: z.array(z.object({ field: z.string(), label: z.string() })).optional(), // average-day
                 spots: z
                   .array(
