@@ -157,6 +157,6 @@ const sd = (v: number) => `${v < 0 ? '−' : '+'}${Math.abs(v).toFixed(1)}`;
         place();
       })
     );
-    new ResizeObserver(draw).observe(box);
+    new ResizeObserver(() => requestAnimationFrame(draw)).observe(box); // next frame: no resize loop warning
   });
 </script>

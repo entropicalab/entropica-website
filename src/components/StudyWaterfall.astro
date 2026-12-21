@@ -145,6 +145,6 @@ const sign = (v: number) => (v < 0 ? '−' : '+') + nf(Math.abs(v));
       });
       box.replaceChildren(svg);
     }
-    new ResizeObserver(draw).observe(box);
+    new ResizeObserver(() => requestAnimationFrame(draw)).observe(box); // next frame: no resize loop warning
   });
 </script>

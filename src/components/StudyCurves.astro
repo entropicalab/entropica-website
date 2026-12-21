@@ -176,6 +176,6 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
         svg.insertBefore(el('rect', { class: 'ref-box', x: b.x - 4, y: b.y - 1, width: b.width + 8, height: b.height + 2 }), t);
       });
     }
-    new ResizeObserver(draw).observe(box);
+    new ResizeObserver(() => requestAnimationFrame(draw)).observe(box); // next frame: no resize loop warning
   });
 </script>

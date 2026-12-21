@@ -165,6 +165,6 @@ ${pct < 0 ? '−' : '+'}${nf(Math.abs(pct), 1)}%`;
       });
       box.replaceChildren(svg);
     }
-    new ResizeObserver(draw).observe(box);
+    new ResizeObserver(() => requestAnimationFrame(draw)).observe(box); // next frame: no resize loop warning
   });
 </script>
