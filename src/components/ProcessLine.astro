@@ -89,7 +89,7 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
     font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: -0.04em; text-transform: none;
     display: grid; place-items: center;
   }
-  .pl-txt { position: absolute; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.5; color: var(--grey-text); }
+  .pl-txt { position: absolute; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.5; color: var(--gray-text); }
   .pl-txt b { font-weight: 300; font-size: 17px; color: var(--ink-on-paper); }
   .pl-day { display: none; }
   .up .pl-txt { bottom: calc(100% - var(--y) + 26px); }
@@ -126,9 +126,9 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
   .pl-loop-t { position: absolute; left: 0; right: 0; top: calc(100% + 6px); text-align: center; font-size: 14px; line-height: 1.4; color: var(--ink-on-paper); }
 
   /* business days */
-  .pl-axis { position: absolute; left: 0; right: 0; top: calc(var(--y) + 132px); height: 1px; background: var(--grey-line); }
-  .pl-tick { position: absolute; left: calc(var(--W) * var(--d) / 5); top: 0; transform: translateX(-50%); padding-top: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--grey-text); white-space: nowrap; }
-  .pl-tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 6px; background: var(--grey-text); }
+  .pl-axis { position: absolute; left: 0; right: 0; top: calc(var(--y) + 132px); height: 1px; background: var(--gray-line); }
+  .pl-tick { position: absolute; left: calc(var(--W) * var(--d) / 5); top: 0; transform: translateX(-50%); padding-top: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--gray-text); white-space: nowrap; }
+  .pl-tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 6px; background: var(--gray-text); }
   .pl-tick.typical span { display: inline-block; margin-top: -3px; padding: 3px 8px; border-radius: 999px; background: #fab31e; color: var(--ink-on-paper); }
   .pl-tick.typical::before { background: var(--ink-on-paper); }
   .pl-tick.typical:last-child { transform: translateX(-50%); }
@@ -150,7 +150,7 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
     .pl-txt, .up .pl-txt, .down .pl-txt, .start .pl-txt, .center .pl-txt, .end .pl-txt, .down.center .pl-txt {
       position: static; transform: none; width: auto; text-align: left;
     }
-    .pl-day { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--grey-text); }
+    .pl-day { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--gray-text); }
     .pl-gate { margin: -8px 0; }
     .pl-gate::before { left: 0; top: 50%; width: 30px; height: 3px; transform: translateY(-50%); }
     .pl-gate span { position: static; width: auto; font-size: 15px; }

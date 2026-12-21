@@ -265,7 +265,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .rv-tab + .rv-tab { border-left: 1px solid var(--line-on-paper-2); }
   .rv-tab-k { font-size: 15px; }
   .rv-tab-s { font-size: 13px; text-transform: none; color: var(--mute-on-paper); transition: color 0.2s; }
-  .rv-tab:hover:not([aria-pressed="true"]) { background: var(--grey-panel); }
+  .rv-tab:hover:not([aria-pressed="true"]) { background: var(--gray-panel); }
   .rv-tab[aria-pressed="true"] { background: var(--ink); color: var(--text); cursor: default; }
   .rv-tab[aria-pressed="true"] .rv-tab-s { color: var(--amber); }
   .rv-tab:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
@@ -280,7 +280,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .rv-page { flex: 0 0 min(86%, 860px); margin: 0; scroll-snap-align: start; }
   .rv-page img {
     display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff;
-    border: 1px solid var(--grey-line);
+    border: 1px solid var(--gray-line);
   }
   .rv-page figcaption { margin-top: 12px; font-size: 13px; text-transform: none; color: var(--mute-on-paper); }
   .rv-n { font-feature-settings: 'tnum' 1; margin-right: 6px; color: var(--ink-on-paper); }
@@ -307,7 +307,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .rv-count { font-size: 13px; color: var(--mute-on-paper); font-feature-settings: 'tnum' 1; min-width: 4.5em; text-align: center; }
 
   .rv-get {
-    margin-top: 48px; padding: clamp(24px, 3vw, 48px); background: var(--grey-panel);
+    margin-top: 48px; padding: clamp(24px, 3vw, 48px); background: var(--gray-panel);
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; align-items: center; scroll-margin-top: 96px;
   }
   .rv-get h3 { margin: 0 0 8px; }

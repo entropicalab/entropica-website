@@ -207,7 +207,7 @@ body .eyebrow.proof {
   .site-header .menu-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
   .site-header nav.primary {
     display: none; position: absolute; top: 100%; left: 0; right: 0; z-index: 60;
-    background: var(--white); border-bottom: 1px solid var(--grey-line);
+    background: var(--white); border-bottom: 1px solid var(--gray-line);
     max-height: calc(100vh - 72px); overflow-y: auto;
   }
   .site-header.menu-open nav.primary { display: block; }
@@ -217,7 +217,7 @@ body .eyebrow.proof {
   .site-header .nav-toggle { width: 56px; height: 48px; }
   .site-header .nav-panel { position: static; flex-basis: 100%; min-width: 0; max-width: none; width: auto; padding-top: 0; display: none; visibility: visible; opacity: 1; transform: none; }
   .site-header .nav-item.open .nav-panel { display: block; }
-  .site-header .nav-panel ul { border: 0; background: var(--grey-panel); padding: 8px 0; }
+  .site-header .nav-panel ul { border: 0; background: var(--gray-panel); padding: 8px 0; }
   .site-header .nav-panel a { white-space: normal; padding: 10px calc(var(--site-pad-x) + 16px); font-size: 15px; }
 }
 

@@ -326,7 +326,7 @@ const projectSchema = {
   .hero-image {
     width: 100%;
     aspect-ratio: 16 / 10;
-    background: var(--grey-panel);
+    background: var(--gray-panel);
     position: relative;
     overflow: hidden;
   }
@@ -372,7 +372,7 @@ const projectSchema = {
     font-weight: 300;
     max-width: 24ch;
   }
-  .proof-text .note { font-size: 13px; color: var(--grey-text); line-height: 1.5; margin: 0; max-width: 60ch; }
+  .proof-text .note { font-size: 13px; color: var(--gray-text); line-height: 1.5; margin: 0; max-width: 60ch; }
   .proof-text .award {
     margin-top: 24px;
     display: flex;
@@ -390,12 +390,13 @@ const projectSchema = {
 
   .cs-narrative, .cs-cutaway, .cs-gallery, .cs-strategies, .cs-closing { padding: var(--space-5) 0 0; border-top: 0; }
   @media (max-width: 720px) { .cs-narrative, .cs-cutaway, .cs-gallery, .cs-strategies, .cs-closing, .cs-cta { padding-top: 64px; } }
-  .cut-h { font-size: 32px; line-height: 1.2; margin: 0 0 var(--space-4); font-weight: 300; max-width: 26ch; text-wrap: balance; }
+  .cut-h { font-size: 40px; line-height: 1.2; margin: 0 0 var(--space-4); font-weight: 300; max-width: 26ch; text-wrap: balance; }
   .narr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4); }
   .narr-side .eyebrow { font-size: 13px; text-transform: none; font-weight: 400; margin-bottom: 12px; }
-  .narr-h { font-size: 32px; line-height: 1.2; margin: 0; font-weight: 300; max-width: 18ch; text-wrap: balance; }
+  .narr-h { font-size: 40px; line-height: 1.2; margin: 0; font-weight: 300; max-width: 18ch; text-wrap: balance; }
+  @media (max-width: 600px) { .cut-h, .narr-h { font-size: 28px; } }
   .narr-detail { margin: 32px 0 0; max-width: 360px; }
-  .narr-detail img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: var(--grey-panel); }
+  .narr-detail img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: var(--gray-panel); }
   .narr-detail figcaption { margin: 10px 0 0; font-size: 13px; text-transform: none; color: var(--mute-on-paper-2); font-weight: 400; }
   @media (max-width: 900px) { .narr-detail { margin-top: 24px; max-width: 320px; } }
   .narr-body { font-size: 15px; }
@@ -424,7 +425,7 @@ const projectSchema = {
     min-height: 560px;
   }
   .gal-cell {
-    background: var(--grey-panel);
+    background: var(--gray-panel);
     position: relative;
     overflow: hidden;
   }

@@ -192,13 +192,14 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     margin-bottom: 12px;
   }
   .st-h {
-    font-size: 32px;
+    font-size: 40px;
     line-height: 1.2;
     margin: 0 0 var(--space-3);
     font-weight: 300;
     max-width: 24ch;
     text-wrap: balance;
   }
+  @media (max-width: 600px) { .st-h { font-size: 28px; } }
 
   /* key numbers */
   .key-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
@@ -228,7 +229,7 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     color: var(--ink-on-paper);
   }
   .key-fig { margin: 0; position: relative; }
-  .key-fig img { display: block; width: 100%; height: auto; cursor: zoom-in; border: 1px solid var(--grey-line); }
+  .key-fig img { display: block; width: 100%; height: auto; cursor: zoom-in; border: 1px solid var(--gray-line); }
   .key-fig figcaption {
     margin-top: 8px;
     font-size: 13px;
@@ -270,7 +271,7 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     font-family: var(--font-mono);
     font-weight: 400;
     font-size: 15px;
-    color: var(--grey-text);
+    color: var(--gray-text);
     margin-bottom: var(--space-1);
   }
   .panel-cap { font-size: 17px; line-height: 1.6; margin: 0 0 var(--space-3); }
@@ -283,7 +284,7 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     gap: 6px;
     font-size: 15px;
     line-height: 1.5;
-    color: var(--grey-text);
+    color: var(--gray-text);
   }
   .panel-nums b { color: var(--ink-on-paper); font-family: var(--font-mono); font-weight: 400; margin-right: 6px; font-feature-settings: 'tnum' 1; }
 
@@ -299,8 +300,8 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
     font-size: 17px;
     line-height: 1.6;
   }
-  .method-list li::marker { color: var(--grey-text); }
-  .credits { font-size: 13px; color: var(--grey-text); margin: 0; max-width: 70ch; line-height: 1.5; }
+  .method-list li::marker { color: var(--gray-text); }
+  .credits { font-size: 13px; color: var(--gray-text); margin: 0; max-width: 70ch; line-height: 1.5; }
 
   @media (max-width: 600px) {
     .key-table thead { display: none; }

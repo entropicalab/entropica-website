@@ -3,21 +3,21 @@
    source: the design system artifact "entrópica brand book 2026.2"
    (README, website, visual expression, data colors, tokens.css).
    loaded last by global.css, so it overrides the 2026.1 system:
-   - white ground, ink type, neutral greys; amber in three roles only
+   - white ground, ink type, neutral grays; amber in three roles only
      (on ink, as a block behind an ink hero number, as a 3 px line)
    - roboto light 300 for what is read, roboto mono 400 for what is
      measured. no other weights.
    - no eyebrows, no tracked capitals, no // labels
    - space separates sections: 104 px desktop, 64 px mobile
-   - square corners, 13 px minimum text, grey-text #6b6b6b at lightest
+   - square corners, 13 px minimum text, gray-text #6b6b6b at lightest
    ============================================================ */
 
 :root {
   /* brand tokens (tokens.css) */
   --white: #ffffff;
-  --grey-panel: #f3f3f3;
-  --grey-line: #e2e2e2;
-  --grey-text: #6b6b6b;
+  --gray-panel: #f3f3f3;
+  --gray-line: #e2e2e2;
+  --gray-text: #6b6b6b;
   --font-sans: Roboto, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --space-1: 8px;
@@ -31,18 +31,18 @@
 
   /* the 2026.1 names the site still uses, mapped onto 2026.2 */
   --paper: var(--white);
-  --paper-2: var(--grey-panel);
-  --paper-3: var(--grey-line);
+  --paper-2: var(--gray-panel);
+  --paper-3: var(--gray-line);
   --ink-on-paper: #1c1c1c;
-  --mute-on-paper: var(--grey-text);
-  --mute-on-paper-2: var(--grey-text);
-  --line-on-paper: var(--grey-line);
-  --line-on-paper-2: var(--grey-line);
+  --mute-on-paper: var(--gray-text);
+  --mute-on-paper-2: var(--gray-text);
+  --line-on-paper: var(--gray-line);
+  --line-on-paper-2: var(--gray-line);
   /* on the ink band: secondary text stays above 4.5 : 1 */
   --mute: rgba(255, 255, 255, 0.7);
   --mute-2: rgba(255, 255, 255, 0.6);
   --mute-3: rgba(255, 255, 255, 0.4);
-  --sand: var(--grey-panel);
+  --sand: var(--gray-panel);
 }
 
 html, body { background: var(--white); }
@@ -60,12 +60,12 @@ body .room, body .surface-paper, body button, body input, body textarea, body se
 body input, body textarea, body select, body button { font-family: var(--font-sans); }
 body h1, body h2, body h3, body h4 { font-family: var(--font-sans); font-weight: 300; letter-spacing: 0; }
 body h1 { font-size: 48px; line-height: 1.1; }
-body h2 { font-size: 32px; line-height: 1.2; }
+body h2 { font-size: 40px; line-height: 1.2; } /* design system 2026.2, 21 dec: section headings 40 px */
 body h3 { font-size: 22px; line-height: 1.3; }
 body b, body strong { font-weight: 300; }
 @media (max-width: 600px) {
   body h1 { font-size: 36px; }
-  body h2 { font-size: 26px; }
+  body h2 { font-size: 28px; }
   body h3 { font-size: 20px; }
 }
 
@@ -93,7 +93,7 @@ body .hero-number {
 body .source {
   font-size: 13px;
   line-height: 1.5;
-  color: var(--grey-text);
+  color: var(--gray-text);
   text-transform: none;
 }
 
@@ -136,14 +136,14 @@ body .band.dark .btn:hover, body .on-ink .btn:hover { background: var(--white); 
 body img, body .btn, body input, body textarea, body select { border-radius: 0; }
 
 /* header and footer chrome */
-.site-header { background: var(--white); border-bottom-color: var(--grey-line); }
+.site-header { background: var(--white); border-bottom-color: var(--gray-line); }
 .site-header nav.primary { font-size: 15px; }
 .site-header .nav-item > a:hover,
 .site-header .nav-item > a[aria-current='page'] { border-bottom: var(--line-highlight) solid var(--amber); }
 .site-footer, .site-footer * { text-transform: lowercase; letter-spacing: 0; }
 .site-footer .legal-name { text-transform: none; }
-.site-footer h4 { font-size: 13px; color: var(--grey-text); font-weight: 300; }
-.site-footer .legal { font-size: 13px; color: var(--grey-text); }
+.site-footer h4 { font-size: 13px; color: var(--gray-text); font-weight: 300; }
+.site-footer .legal { font-size: 13px; color: var(--gray-text); }
 .site-footer time { font-family: var(--font-mono); }
 
 /* the glossary tooltip */
@@ -171,7 +171,7 @@ body .num, body .mono { font-family: var(--font-mono); font-weight: 400; font-si
 .consent-banner .consent-btn.accept:hover { background: #000; border-color: #000; color: var(--white); }
 .consent-banner .consent-link:hover { color: var(--ink-on-paper); border-bottom: var(--line-highlight) solid var(--amber); }
 .consent-banner .consent-text { font-size: 13px; }
-body .caption { font-family: var(--font-sans); font-weight: 300; font-size: 13px; line-height: 1.5; color: var(--grey-text); }
+body .caption { font-family: var(--font-sans); font-weight: 300; font-size: 13px; line-height: 1.5; color: var(--gray-text); }
 
 /* the unit after a hero number: a third of its size, same baseline, inside
    the amber block (brand book HeroNumber). a percent sits tight. */
@@ -211,14 +211,14 @@ form[hidden], [data-form-error][hidden] { display: none !important; }
 
 /* the "data" toggle under an interactive chart (brand book 2026.2, website:
    the static version comes first): the numbers as a table, closed by default */
-.data-toggle { margin-top: 16px; border-top: 1px solid var(--grey-line); }
+.data-toggle { margin-top: 16px; border-top: 1px solid var(--gray-line); }
 .data-toggle > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; }
 .data-toggle > summary::-webkit-details-marker { display: none; }
 .data-toggle > summary::after { content: '+'; font-family: var(--font-mono); font-weight: 300; }
 .data-toggle[open] > summary::after { content: '−'; }
 .data-toggle .data-t { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; text-transform: none; }
 .data-t caption { text-align: left; caption-side: top; padding: 0 0 10px; color: var(--mute-on-paper); font-size: 13px; line-height: 1.5; max-width: 72ch; }
-.data-t th, .data-t td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border-top: 1px solid var(--grey-line); font-weight: 400; }
+.data-t th, .data-t td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border-top: 1px solid var(--gray-line); font-weight: 400; }
 .data-t thead th { color: var(--mute-on-paper); border-top: 0; vertical-align: bottom; }
 .data-t td.num, .data-t td:not(:has(*)) { font-variant-numeric: tabular-nums; }
 /* home hero: opening the tower's data table must not drag the copy down */

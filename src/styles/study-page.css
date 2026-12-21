@@ -17,9 +17,10 @@
   color: var(--mute-on-paper); margin: 0 0 18px;
 }
 main h2 {
-  font-size: 32px; line-height: 1.2; font-weight: 300;
+  font-size: 40px; line-height: 1.2; font-weight: 300;
   margin: 0 0 var(--space-4); max-width: 30ch; text-wrap: balance; color: var(--ink-on-paper);
 }
+@media (max-width: 600px) { main h2 { font-size: 28px; } }
 main h3, main .h3 { font-size: 22px; line-height: 1.3; font-weight: 300; margin: 0 0 var(--space-1); }
 /* brand book 2026.2: space separates sections, 104 px desktop, 64 px mobile */
 .band { padding: var(--space-5) 0 0; }
