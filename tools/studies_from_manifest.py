@@ -58,6 +58,16 @@ PAGES = {
     # coming soon until 2026-12-21; their placeholder pages keep the detail photo and order
     'blue-tide': (E / '00-Inactivos/041BTP_BlueTide/posters/web', 'blue-tide', 1, {}),
     'los-oliu': (E / '00-Inactivos/008-LOL/posters/web', 'los-oliu', 3, {}),
+    # an architecture page that gets a study (handoff 261221): its own lede, brief,
+    # approach and location stay (the eyebrow is the study tag, as on the other studies); the metric is the one jose chose
+    'l34': (E / '015-RAD/posters/web', 'l34', None,
+            {'keep': ('lede', 'location', 'brief', 'approach'),
+             'metric': {'value': '90', 'unit': '%', 'label': 'of daytime hours with useful daylight in the sea living room',
+                        'note': 'simulated in 2026, with the veranda as drawn.'}}),
+    # handoff 261221. never the street, the suburb or the clients: the folder name holds the street
+    'melbourne-house': (E / '00-Inactivos/030-AlisonVictoria/posters/web', 'melbourne-house', 3,
+                        {'new': {'typology': 'residential', 'order': 23},
+                         'set': {'heroImage': '/projects/melbourne-house/261221_melbourne-house_winter_v01.webp'}}),
 }
 
 NBSP = '\u00a0'
@@ -267,6 +277,12 @@ def build(slug):
     for k, v in fm.items():
         if k not in base and k not in ('study', 'brief', 'approach'):
             base[k] = v
+    for k in extra.get('keep', ()):
+        if k in fm:
+            base[k] = fm[k]
+    if extra.get('metric'):
+        base['metric'] = extra['metric']
+    base.update(extra.get('set', {}))
     if metric_i is not None:
         kn = kns[metric_i]
         mv = re.match(r'^([−+]?[\d.,]+(?: → [\d.,]+%?)?)\s*(.*)$', kn['value'].replace(NBSP, ' '))
