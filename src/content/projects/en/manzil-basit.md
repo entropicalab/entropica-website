@@ -14,6 +14,8 @@ roleNote: private client
 status: concept
 featured: false
 order: 15
+tile: /projects/manzil-basit/261221_manzil-basit_tile_v01.png
+loupe: /projects/manzil-basit/261221_manzil-basit_loupe_v01.png
 heroImage: /projects/manzil-basit/01.jpg
 detail:
   src: /projects/manzil-basit/detail.webp

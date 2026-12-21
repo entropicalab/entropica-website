@@ -14,6 +14,8 @@ roleNote: josé barría, bhakti kothari, neeharika siram
 status: academic project
 featured: false
 order: 11
+tile: /projects/new-chautauqua-institute/261221_new-chautauqua-institute_tile_v01.png
+loupe: /projects/new-chautauqua-institute/261221_new-chautauqua-institute_loupe_v01.png
 heroImage: /projects/new-chautauqua-institute/01.jpg
 detail:
   src: /projects/new-chautauqua-institute/detail.webp

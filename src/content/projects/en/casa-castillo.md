@@ -14,6 +14,8 @@ roleNote: 'design: labhaus studio'
 roleNoteUrl: https://www.instagram.com/labhausstudio/
 featured: true
 order: 3
+tile: /projects/casa-castillo/261221_casa-castillo_tile_v01.png
+loupe: /projects/casa-castillo/261221_casa-castillo_loupe_v01.png
 heroImage: /projects/casa-castillo/01.jpg
 detail:
   src: /projects/casa-castillo/detail.webp

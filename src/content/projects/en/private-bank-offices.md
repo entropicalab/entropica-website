@@ -14,6 +14,7 @@ role: architecture + simulation
 status: competition entry
 featured: true
 order: 6
+loupe: /projects/private-bank-offices/261221_private-bank-offices_loupe_v01.png
 heroImage: /projects/private-bank-offices/01.jpg
 detail:
   src: /projects/private-bank-offices/detail.webp

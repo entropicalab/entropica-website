@@ -11,6 +11,7 @@ year: 2026
 typology: commercial
 featured: false
 order: 7
+loupe: /projects/nairobi-office-tower/261221_nairobi-office-tower_loupe_v01.png
 metric:
   value: '48'
   unit: '%'

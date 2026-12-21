@@ -11,6 +11,7 @@ year: 2026
 typology: residential
 featured: false
 order: 5
+loupe: /projects/coral-palms-house/261221_coral-palms-house_loupe_v01.png
 detail:
   src: /projects/coral-palms-house/detail.webp
   alt: 'ai visualization of a detail of coral palms house: a double-height room with high windows onto palms, white walls and a sloped ceiling'

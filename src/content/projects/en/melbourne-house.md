@@ -11,6 +11,7 @@ year: 2026
 typology: residential
 featured: false
 order: 4
+loupe: /projects/melbourne-house/261221_melbourne-house_loupe_v01.png
 heroImage: /projects/melbourne-house/261221_melbourne-house_winter_v01.webp
 metric:
   value: '4.6'

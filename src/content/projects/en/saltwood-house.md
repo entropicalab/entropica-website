@@ -11,6 +11,7 @@ year: 2026
 typology: residential
 featured: false
 order: 14
+loupe: /projects/saltwood-house/261221_saltwood-house_loupe_v01.png
 metric:
   value: '95'
   unit: '%'

@@ -10,10 +10,13 @@ import type { CollectionEntry } from 'astro:content';
 // 3:4 detail close-up; a study without a photo shows its first graphic whole.
 // the architecture archive shows the hero image. all thumbnails are square (jose, 2026-12-21).
 // level: the card titles are h2 under a page's h1, h3 under a section's h2 (the home page)
-interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4; results?: boolean; portrait?: boolean; level?: 2 | 3 }
-const { projects, cols = 3, results = false, portrait = false, level = 2 } = Astro.props;
+// tiles: a project's close-up tile in place of its photo (home, other studies).
+// loupes: a project's loupe shows over the card on hover or focus; always, smaller, on touch screens.
+interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4; results?: boolean; portrait?: boolean; level?: 2 | 3; tiles?: boolean; loupes?: boolean }
+const { projects, cols = 3, results = false, portrait = false, level = 2, tiles = false, loupes = false } = Astro.props;
 const Title = level === 3 ? 'h3' : 'h2';
 const pick = (p: CollectionEntry<'projects'>) => {
+  if (tiles && p.data.tile) return { src: p.data.tile, fit: 'cover', tile: true };
   if (portrait && p.data.detail) return { src: p.data.detail.src, fit: 'cover' };
   if (p.data.heroImage) return { src: p.data.heroImage, fit: 'cover' };
   const first = p.data.study?.panels[0]?.image;
@@ -31,12 +34,13 @@ const fig = (m: { value: string; unit?: string }) =>
       <>
         <div class="pcard-photo">
           {img ? (
-            <img src={img.src} alt={p.data.title} loading="lazy" class:list={{ contain: img.fit === 'contain' }} />
+            <img src={img.src} alt={img.tile && p.data.metric ? `detail of the study: ${fig(p.data.metric)} ${p.data.metric.label}` : p.data.title} loading="lazy" class:list={{ contain: img.fit === 'contain', 'close-up': img.tile }} />
           ) : (
             <span class="ph-tag">{p.data.eyebrow ?? 'image'}</span>
           )}
           {cs && p.data.studySoon && <span class="hatch" aria-hidden="true"></span>}
           {cs && <span class="cs-badge">coming soon</span>}
+          {loupes && !cs && p.data.loupe && <span class="loupe" aria-hidden="true"><img src={p.data.loupe} alt="" loading="lazy" /></span>}
         </div>
         <div class="pcard-meta">
           <Title class="pcard-title">{p.data.title}</Title>
@@ -86,6 +90,20 @@ const fig = (m: { value: string; unit?: string }) =>
     object-fit: cover;
     display: block;
   }
+  .pcard-photo img.close-up { background: #fff; }
+  /* the loupe: a close-up of the study in a 3 px amber ring, top right of the photo */
+  .loupe {
+    position: absolute; top: 12px; right: 12px; z-index: 2;
+    width: min(160px, 53%); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    background: #fff; box-shadow: 0 0 0 3px var(--amber);
+    opacity: 0; transform: scale(0.9);
+    transition: opacity var(--duration-ui, 200ms) cubic-bezier(0.2, 0, 0, 1), transform var(--duration-ui, 200ms) cubic-bezier(0.2, 0, 0, 1);
+    pointer-events: none;
+  }
+  .loupe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pcard:hover .loupe, .pcard:focus-visible .loupe { opacity: 1; transform: none; }
+  @media (hover: none) { .loupe { width: 96px; opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .loupe { transition: none; } }
   .pcard-photo img.contain { object-fit: contain; background: #fff; padding: 6%; box-sizing: border-box; }
   /* a study whose graphs are in progress: the photo under a fine hatch */
   .hatch {

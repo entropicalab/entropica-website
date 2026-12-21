@@ -14,6 +14,8 @@ roleNote: 'architecture: forza creativa'
 status: unbuilt
 featured: false
 order: 10
+tile: /projects/l12-ocean-reef/261221_l12-ocean-reef_tile_v01.png
+loupe: /projects/l12-ocean-reef/261221_l12-ocean-reef_loupe_v01.png
 heroImage: /projects/l12-ocean-reef/01.jpg
 detail:
   src: /projects/l12-ocean-reef/detail.webp

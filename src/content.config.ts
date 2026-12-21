@@ -52,6 +52,10 @@ const projects = defineCollection({
     heroCaption: z.string().optional(),
     // portrait close-up (3:4) beside "what was asked", e.g. an ai detail image
     detail: z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }).optional(),
+    // close-ups cut from the study graphics (handoff 261221 zoom-ins): a square tile for the
+    // home page's other studies, and a round loupe shown over the card on /en/projects/
+    tile: z.string().optional(),
+    loupe: z.string().optional(),
     gallery: z.array(z.object({ src: z.string(), tag: z.string().optional() })).optional(),
     // award badge (image path + caption) — appears next to the metric block
     award: z
