@@ -20,6 +20,7 @@
 // hover any hour for both cases; hover the margin bars for totals by hour of
 // day and by month. all labels are html: searchable and restylable.
 import type { Locale } from '../i18n/strings';
+import { readFileSync } from 'node:fs';
 
 interface Props {
   kind: 'comfort' | 'surface' | 'climate' | 'heat';
@@ -89,6 +90,44 @@ const PAL = {
   heat: ['#f3f3f3', '#deab8a', '#c8714f', '#a0422d', '#6b1e1b'],
   heatTicks: ['26', '32', '38', '46'],
 };
+// the numbers under the chart, by month, read from the same hourly file at
+// build time so they are in the html (brand book 2026.2: every chart has its
+// numbers in a table, closed under 'data'). tenths of °C in the file.
+type Tbl = { caption: string; head: string[]; rows: string[][] };
+const table: Tbl | null = (() => {
+  let d: any;
+  try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { return null; }
+  const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const months = L.months;
+  const n = (v: number) => Math.round(v).toLocaleString('en-US');
+  const c1 = (t: number) => `${t < 0 ? '−' : ''}${(Math.round(Math.abs(t)) / 10).toFixed(1)}\u00a0°C`;
+  const ranges: [number, number][] = []; let h0 = 0;
+  MD.forEach((m) => { ranges.push([h0, h0 + m * 24]); h0 += m * 24; });
+  const all: [number, number] = [0, 8760];
+  const per = (f: (a: number, b: number) => string[]) => [...ranges.map(([a, b], k) => [months[k], ...f(a, b)]), [locale === 'es' ? 'año' : 'year', ...f(...all)]];
+  const sum = (arr: number[] | string, a: number, b: number, test: (v: any) => boolean) => { let c = 0; for (let i = a; i < b; i++) if (test(arr[i])) c++; return c; };
+  const mean = (arr: number[], a: number, b: number) => { let t = 0; for (let i = a; i < b; i++) t += arr[i]; return t / (b - a); };
+  const max = (arr: number[], a: number, b: number) => { let m = -1e9; for (let i = a; i < b; i++) m = Math.max(m, arr[i]); return m; };
+  if (kind === 'comfort') {
+    const ok = (c: any, a: number, b: number) => n(sum(c.comfortable, a, b, (v) => v === '1'));
+    return { caption: 'comfortable hours, by month.', head: ['', cases[0], cases[1]], rows: per((a, b) => [ok(d.cases.base, a, b), ok(d.cases.design, a, b)]) };
+  }
+  if (kind === 'surface') {
+    const s0 = d.cases.base[field], s1 = d.cases.design[field];
+    return { caption: `surface temperature, outside face: the average and the highest hour, by month.`,
+      head: ['', `${cases[0]}, average`, `${cases[1]}, average`, `${cases[0]}, highest`, `${cases[1]}, highest`],
+      rows: per((a, b) => [c1(mean(s0, a, b)), c1(mean(s1, a, b)), c1(max(s0, a, b)), c1(max(s1, a, b))]) };
+  }
+  if (kind === 'climate') {
+    return { caption: 'air temperature outdoors, by month, and the hours above 35 °C.',
+      head: ['', 'average', 'highest', 'hours above 35\u00a0°C'],
+      rows: per((a, b) => [c1(mean(d.outdoor, a, b)), c1(max(d.outdoor, a, b)), n(sum(d.outdoor, a, b, (v) => v > 350))]) };
+  }
+  const stress = (a: number, b: number) => `${Math.round((sum(d.utciCat, a, b, (v) => Number(v) - 5 >= 1) / (b - a)) * 100)}%`;
+  return { caption: 'air temperature outdoors, and the share of hours in heat stress in the shade (UTCI), by month.',
+    head: ['', 'average air', 'highest air', 'heat stress in the shade'],
+    rows: per((a, b) => [c1(mean(d.outdoor, a, b)), c1(max(d.outdoor, a, b)), stress(a, b)]) };
+})();
 const scale = (colors: string[], ticks: string[], title: string) => ({ colors, ticks, title });
 const legendFirst = kind === 'surface' ? scale(PAL.diff, PAL.diffTicks, L.surfaceDiff(cases[1])) : kind === 'climate' || kind === 'heat' ? scale(PAL.air, PAL.airTicks, L.airTitle) : null;
 const legendCase =
@@ -157,6 +196,16 @@ const legendCase =
   </div>
 
   <div class="cmap-tip" hidden></div>
+  {table && (
+    <details class="data-toggle">
+      <summary>data</summary>
+      <table class="data-t">
+        <caption>{table.caption}</caption>
+        <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{table.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+      </table>
+    </details>
+  )}
   <noscript><img src={fallback} alt={alt} width="2160" height="2200" style="width:100%;height:auto" /></noscript>
 </figure>
 

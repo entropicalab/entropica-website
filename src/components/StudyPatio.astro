@@ -6,6 +6,7 @@
 // data (see posters/web-data/*_patio_json.py): { step, depth, length, cells[[d,l]],
 //   elements[{id,type:'wall'|'roof'}], reference, configs{ bits|'none': {mean, values[]} } }
 import type { Locale } from '../i18n/strings';
+import { readFileSync } from 'node:fs';
 
 interface Props {
   src: string;
@@ -33,6 +34,17 @@ const L = {
 }[locale];
 const PAL = ['#fde4d4', '#f6c0a8', '#ea957a', '#d36b56', '#b1483c', '#892a29'];
 const TICKS = ['200', '400', '800', '1200', '1600'];
+// the four named settings as a table under the chart, read at build time (brand book 2026.2: every chart has its numbers)
+const table = (() => {
+  let d: any;
+  try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { return null; }
+  const keys = Object.keys(d.configs).filter((k) => k !== 'none').sort((a, b) => d.configs[a].mean - d.configs[b].mean);
+  const kwh = (k: string) => `${Math.round(d.configs[k].mean)}\u00a0kWh/m²`;
+  const rank = (k: string) => `${keys.indexOf(k) + 1} of ${keys.length}`;
+  const P = L.presets;
+  const rows = [[P.best, kwh(keys[0]), rank(keys[0])], [P.reference, kwh(d.reference), rank(d.reference)], [P.worst, kwh(keys[keys.length - 1]), rank(keys[keys.length - 1])], [P.none, kwh('none'), '']];
+  return { caption: `${L.legend}: the average over the patio.`, head: ['', 'average', 'rank'], rows };
+})();
 ---
 
 <figure class="patio" data-src={src} data-locale={locale} role="group" aria-label={alt}>
@@ -64,6 +76,16 @@ const TICKS = ['200', '400', '800', '1200', '1600'];
   </div>
 
   <div class="patio-tip" hidden></div>
+  {table && (
+    <details class="data-toggle">
+      <summary>data</summary>
+      <table class="data-t">
+        <caption>{table.caption}</caption>
+        <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{table.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+      </table>
+    </details>
+  )}
   <noscript><img src={fallback} alt={alt} width="2160" height="2200" style="width:100%;height:auto" /></noscript>
 </figure>
 

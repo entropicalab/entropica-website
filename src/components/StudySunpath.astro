@@ -6,6 +6,7 @@
 // data (see posters/web-data/*_sunpath_json.py): { lat, highShare,
 //   points[[hourIndex, alt*10, az*10, temp*10, dni]], arcs{ name: [[alt*10, az*10]] } }
 import type { Locale } from '../i18n/strings';
+import { readFileSync } from 'node:fs';
 
 interface Props {
   src: string;
@@ -37,6 +38,22 @@ const TEMP = ['#fde4d4', '#f6c0a8', '#ea957a', '#b1483c', '#892a29', '#5b161a'];
 const TEMP_TICKS = ['24', '26', '28', '30', '32'];
 const SUN = ['#f3eee2', '#f8dfa8', '#fccb6a', '#fab31e', '#d9900c', '#a96a05'];
 const SUN_TICKS = ['100', '300', '500', '700', '850'];
+// the sun by month as a table under the chart, read at build time (brand book 2026.2: every chart has its numbers)
+const table = (() => {
+  let d: any;
+  try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { return null; }
+  const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const start: number[] = []; let h0 = 0; MD.forEach((m) => { start.push(h0); h0 += m * 24; });
+  const month = (i: number) => { let k = 11; while (start[k] > i) k--; return k; };
+  const rows = L.months.map((m, k) => {
+    const pts = d.points.filter((p: number[]) => month(p[0]) === k);
+    const hi = Math.max(...pts.map((p: number[]) => p[1])) / 10;
+    const t = pts.reduce((a: number, p: number[]) => a + p[3], 0) / pts.length / 10;
+    const dni = pts.reduce((a: number, p: number[]) => a + p[4], 0) / pts.length;
+    return [m, `${pts.length}\u00a0h`, `${Math.round(hi)}°`, `${t.toFixed(1)}\u00a0°C`, `${Math.round(dni)}\u00a0W/m²`];
+  });
+  return { caption: 'the sun hours of the weather year, by month: the highest sun, and the average air temperature and direct sun at the sun hours.', head: ['', 'sun hours', 'highest sun', 'air', 'direct sun'], rows };
+})();
 ---
 
 <figure class="spath" data-src={src} data-locale={locale} role="group" aria-label={alt}>
@@ -74,6 +91,16 @@ const SUN_TICKS = ['100', '300', '500', '700', '850'];
   </div>
 
   <div class="spath-tip" hidden></div>
+  {table && (
+    <details class="data-toggle">
+      <summary>data</summary>
+      <table class="data-t">
+        <caption>{table.caption}</caption>
+        <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{table.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+      </table>
+    </details>
+  )}
   <noscript><img src={fallback} alt={alt} width="2160" height="2200" style="width:100%;height:auto" /></noscript>
 </figure>
 

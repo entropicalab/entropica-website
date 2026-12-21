@@ -4,6 +4,7 @@
 // one month (picker). hover any hour to read both cases on every surface.
 // data: same hourly json as StudyHeatmap (cases.base|design.<field>[] in tenths of °C).
 import type { Locale } from '../i18n/strings';
+import { readFileSync } from 'node:fs';
 
 interface Props {
   src: string;
@@ -19,6 +20,16 @@ const L = {
   en: { year: 'year', months: ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'], loading: 'loading 8,760 hours…', note: 'average day, inside surface temperature (°C)' },
   es: { year: 'año', months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], loading: 'cargando 8,760 horas…', note: 'día promedio, temperatura superficial interior (°C)' },
 }[locale];
+// the year's average day as a table under the chart, read at build time (brand book 2026.2: every chart has its numbers)
+const table = (() => {
+  let d: any;
+  try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { return null; }
+  if (!d.avgDay) return null;
+  const c = (v: number) => `${v < 0 ? '−' : ''}${(Math.abs(v) / 100).toFixed(1)}\u00a0°C`;
+  const head = [locale === 'es' ? 'hora' : 'hour', ...surfaces.flatMap((s) => [`${s.label}, ${cases[0]}`, `${s.label}, ${cases[1]}`])];
+  const rows = Array.from({ length: 24 }, (_, h) => [`${h}–${h + 1} h`, ...surfaces.flatMap((s) => [c(d.avgDay[s.field].base[0][h]), c(d.avgDay[s.field].design[0][h])])]);
+  return { caption: `${L.note}, the whole year.`, head, rows };
+})();
 ---
 
 <figure class="avgd" data-src={src} data-locale={locale} data-cases={JSON.stringify(cases)} data-surfaces={JSON.stringify(surfaces)} role="group" aria-label={alt}>
@@ -49,6 +60,16 @@ const L = {
   </div>
 
   <div class="avgd-tip" hidden></div>
+  {table && (
+    <details class="data-toggle">
+      <summary>data</summary>
+      <table class="data-t">
+        <caption>{table.caption}</caption>
+        <thead><tr>{table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{table.rows.map((r) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+      </table>
+    </details>
+  )}
   <noscript><img src={fallback} alt={alt} width="2160" height="2200" style="width:100%;height:auto" /></noscript>
 </figure>
 

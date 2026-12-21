@@ -16,6 +16,11 @@ const byLower = new Map(FORMS.map((f) => [f.toLowerCase(), f]));
 const words = [...FORMS].sort((a, b) => b.length - a.length).map((f) => f.replace(' ', '\\s+'));
 const RE = new RegExp(`(?<![\\w/.-])(${words.join('|')})(?![\\w/-])`, 'gi');
 
+// a number and its unit never break apart: the plain space between them
+// becomes a non-breaking space (brand book 2026.2, numbers; jose, 2026-12-21).
+// percent takes no space at all, so it is not in this list.
+const UNIT_SPACE = /(\d) (?=(?:°C|°F|kWh\/m²|kWh|MWh|GWh|kWp|kW|MW|W\/m²|kBtu\/ft²|kBtu|MBtu|lx|dB|RT|m²|ft²|m\/s|mph|mm|cm|km|m|ft|h)(?![\w/]))/g;
+
 const SKIP = /^<(script|style|svg|title|textarea|code|pre)\b/i;
 const TOKEN = /(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<svg\b[\s\S]*?<\/svg>|<title\b[\s\S]*?<\/title>|<textarea\b[\s\S]*?<\/textarea>|<pre\b[\s\S]*?<\/pre>|<code\b[\s\S]*?<\/code>|<!--[\s\S]*?-->|<[^>]+>)/i;
 
@@ -39,8 +44,9 @@ export function capsHtml(html: string): string {
       else if (inCaps && /^<\/span>/.test(p)) inCaps--;
       continue;
     }
-    if (inCaps || SKIP.test(p)) continue;
-    parts[i] = p.replace(RE, (m) => `<span class="caps-in">${byLower.get(m.toLowerCase().replace(/\s+/g, ' ')) ?? m}</span>`);
+    if (SKIP.test(p)) continue;
+    if (inCaps) { parts[i] = p.replace(UNIT_SPACE, '$1\u00a0'); continue; }
+    parts[i] = p.replace(UNIT_SPACE, '$1\u00a0').replace(RE, (m) => `<span class="caps-in">${byLower.get(m.toLowerCase().replace(/\s+/g, ' ')) ?? m}</span>`);
   }
   return parts.join('');
 }
