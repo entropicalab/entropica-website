@@ -8,7 +8,7 @@
 // data: src/data/tower-lens/ (claudia, 2026-12-09; README and sources in
 // C:\Entropica\#marketing\sample report\tower-lens\). tower_face_sun.csv: the
 // annual sun on the glass of each face of every floor (radiance, typical year,
-// crown and 3 neighbours as context; two neighbours placed from satellite
+// crown and 3 neighbors as context; two neighbors placed from satellite
 // images, so their shade is approximate). tower_floor_results.csv: a/c and desk
 // comfort by zone on the simulated floors 10, 14 and 17. two cases, as in the
 // sample report: G3 as built (glass box, double reflective) and T2 (40% glass,
@@ -215,8 +215,8 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
           + '</tr>';
       }).join('');
       fnote.textContent = sim
-        ? `sun and a/c in kWh/m²·yr (kBtu/ft²·yr). desk too warm: working hours, 1 m from the glass. a/c of the zone behind each side; inner zone ${d.interior![k].toFixed(1)} (${(d.interior![k] * 0.317).toFixed(1)}). shade from the neighbouring towers is approximate.`
-        : 'sun in kWh/m²·yr (kBtu/ft²·yr). a/c and desk comfort: floors 10, 14 and 17. shade from the neighbouring towers is approximate.';
+        ? `sun and a/c in kWh/m²·yr (kBtu/ft²·yr). desk too warm: working hours, 1 m from the glass. a/c of the zone behind each side; inner zone ${d.interior![k].toFixed(1)} (${(d.interior![k] * 0.317).toFixed(1)}). shade from the neighboring towers is approximate.`
+        : 'sun in kWh/m²·yr (kBtu/ft²·yr). a/c and desk comfort: floors 10, 14 and 17. shade from the neighboring towers is approximate.';
     };
 
     const show = (f: number) => {

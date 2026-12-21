@@ -64,6 +64,7 @@ def fix(s):
     if not isinstance(s, str):
         return s
     s = re.sub(r'(\d)\s+%', r'\1%', s)                        # "−46 %" -> "−46%"
+    s = re.sub(r'([Nn])eighbour', r'\1eighbor', s)            # us spelling, site-wide (jose, 2026-12-21)
     s = re.sub(r'(\d[\d.,]*)-ton\b', r'\1 RT', s)            # "1.7-ton a/c"
     s = re.sub(r'(\d[\d.,]*)\s*tons?\b', r'\1 RT', s)         # "91 tons" -> "91 RT"
     s = s.replace('per ton,', 'per RT,').replace('per ton ', 'per RT ')

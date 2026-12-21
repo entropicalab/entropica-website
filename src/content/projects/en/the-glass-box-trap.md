@@ -87,7 +87,7 @@ study:
       label: outside in working hours
   method:
   - 'status: simulated. sample study by entrópica; the tower is not named and nothing was measured.'
-  - 'model: the tower''s real twisted geometry (30 typical floors, 8.18° per floor); 3 office floors simulated at 3 rotations, the floors above as shade, the main neighbouring towers.'
+  - 'model: the tower''s real twisted geometry (30 typical floors, 8.18° per floor); 3 office floors simulated at 3 rotations, the floors above as shade, the main neighboring towers.'
   - 'glass by type, typical values, no products: single clear, single tinted, double reflective, double selective low-e, triple selective, electrochromic (generic, tints with the sun on its face).'
   - 'designed facade: 40% glass in a band, 1 m shade over each floor, insulated wall.'
   - 'energyplus 24.2 through honeybee: offices, a/c 24 °C weekdays 7:00–19:00, cop 3.2, no interior blinds. weather: panamá albrook tmyx.'

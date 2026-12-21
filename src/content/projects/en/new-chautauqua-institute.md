@@ -4,7 +4,7 @@ slug: new-chautauqua-institute
 locale: en
 eyebrow: academic work
 story: a facade that reads the city's shadow
-lede: 'the new chautauqua institute is a 2017 studio project for a research and residence building on a car-park site in central singapore, by josé barría, bhakti kothari and neeharika siram. this page follows one idea from an early version of the design: a cage of horizontal louvers that tightens as the building rises out of its neighbours'' shade. in 2026 the archived models were rerun and every number here was recomputed.'
+lede: 'the new chautauqua institute is a 2017 studio project for a research and residence building on a car-park site in central singapore, by josé barría, bhakti kothari and neeharika siram. this page follows one idea from an early version of the design: a cage of horizontal louvers that tightens as the building rises out of its neighbors'' shade. in 2026 the archived models were rerun and every number here was recomputed.'
 description: in dense singapore the city shades the lower floors. louvers that tighten with height cut the sun on the glass by 71% and keep 94% daylight.
 location: singapore
 year: 2017
@@ -92,8 +92,8 @@ study:
           - 602.6
     width: 2160
     height: 2200
-    alt: 'the impact of the neighbours on the sun on the glass: bars of yearly sun for each floor along the height, from 208 kWh/m² on the first floor to 603 on the top floor.'
-    caption: 'yearly sun on the glass of the box with no louvers, floor by floor. the first floor gets 208 kWh/m²; the top floor, above the neighbours'' 20 m roofs, gets 603: 2.9 times more. the facade does not need the same shade at every height.'
+    alt: 'the impact of the neighbors on the sun on the glass: bars of yearly sun for each floor along the height, from 208 kWh/m² on the first floor to 603 on the top floor.'
+    caption: 'yearly sun on the glass of the box with no louvers, floor by floor. the first floor gets 208 kWh/m²; the top floor, above the neighbors'' 20 m roofs, gets 603: 2.9 times more. the facade does not need the same shade at every height.'
     numbers:
     - value: '208'
       unit: kWh/m²·yr
@@ -253,7 +253,7 @@ study:
   method:
   - 'climate: singapore iwec weather file (changi, 1.37° n). utci in the shade with mean radiant temperature equal to air temperature.'
   - 'office room ladder: the archived 2017 energyplus room (7 × 12 × 4 m, south glass, free-running), rerun in energyplus 9.1 for all 8,760 hours; adaptive comfort (ashrae 55, 90%), still air. the 2017 boards used the weather-file wind indoors and one june week, so they read differently. better glass: ashrae 189.1 zone 1 values (assumed).'
-  - 'building: an early 2017 version of the design, a 25.0 × 51.5 m box of five floors above an open ground floor, wrapped in 50 horizontal louvers 0.30 m deep, on the 2017 site model with its neighbours. glass assumed full height at the inner face of the columns.'
+  - 'building: an early 2017 version of the design, a 25.0 × 51.5 m box of five floors above an open ground floor, wrapped in 50 horizontal louvers 0.30 m deep, on the 2017 site model with its neighbors. glass assumed full height at the inner face of the columns.'
   - 'sun on the glass: radiance (rcontrib), cumulative perez sky in 145 patches from the weather file, context included, no ground reflection. the even case moves the same 50 louvers to equal spacing.'
   - 'daylight: radiance two-phase daylight coefficients (577-patch sky, 6 bounces), work plane 0.75 m on a 1.5 m grid, 8-18 h. sDA = share of floor area with 300 lx or more half of the hours. assumed: glass visible transmittance 0.60, open floors with no core, reflectances 0.2 floor, 0.5 walls, 0.8 ceiling.'
   - 'north: as in the 2017 site model; the real lot runs about n30e.'
