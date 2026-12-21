@@ -1,0 +1,9 @@
+---
+// the glass box trap: a case study on the office tower, not a paid project, so
+// it lives under resources (jose, 2026-12-20). same page as a project study,
+// built from the projects collection entry (resource: true).
+import { getEntry } from 'astro:content';
+import ProjectPage from '../projects/[slug].astro';
+const entry = await getEntry('projects', 'en/the-glass-box-trap');
+---
+<ProjectPage entry={entry} />

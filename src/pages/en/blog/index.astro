@@ -6,7 +6,19 @@ import { localized } from '../../../i18n/utils';
 const locale = 'en' as const;
 
 const all = await getCollection('blog', ({ data }) => data.locale === locale && !data.draft);
-const posts = all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+// case studies from the projects collection (resource: true) sit with the posts
+const studies = await getCollection('projects', ({ data }) => data.locale === locale && !data.hidden && data.resource);
+type Item = { title: string; summary: string; href: string; img?: string; contain?: boolean; tag: string; date: Date; topic: string };
+const posts: Item[] = [
+  ...all.map((post) => ({
+    title: post.data.title, summary: post.data.summary, href: localized(`/blog/${post.data.slug}`, locale),
+    img: post.data.heroImage, tag: post.data.categories?.[0] ?? 'resources', date: post.data.date, topic: getTopic(post.data.categories),
+  })),
+  ...studies.map((s) => ({
+    title: s.data.title, summary: s.data.description ?? s.data.lede, href: localized(`/blog/${s.data.slug}`, locale),
+    img: s.data.study?.panels[0]?.image, contain: true, tag: 'case study', date: s.data.date ?? new Date(0), topic: 'case-studies',
+  })),
+].sort((a, b) => b.date.getTime() - a.date.getTime());
 const fmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 // Map categories to filter topics
@@ -50,31 +62,22 @@ function getTopic(categories: string[] = []): string {
         <p class="empty">no posts yet. check back soon.</p>
       ) : (
         <div class="res-grid">
-          {posts.map((post) => {
-            const topic = getTopic(post.data.categories);
-            return (
-              <a
-                class="res-card"
-                href={localized(`/blog/${post.data.slug}`, locale)}
-                data-topics={topic}
-              >
-                <div class="res-img">
-                  {post.data.heroImage ? (
-                    <img src={post.data.heroImage} alt={post.data.title} loading="lazy" />
-                  ) : (
-                    <span class="ph-tag">{post.data.categories?.[0] ?? 'resources'}</span>
-                  )}
-                </div>
-                <div class="res-meta">
-                  <h2 class="res-title">{post.data.title}</h2>
-                  <p class="res-summary">{post.data.summary}</p>
-                  <time class="res-date" datetime={post.data.date.toISOString()}>
-                    {fmt.format(post.data.date)}
-                  </time>
-                </div>
-              </a>
-            );
-          })}
+          {posts.map((post) => (
+            <a class="res-card" href={post.href} data-topics={post.topic}>
+              <div class="res-img">
+                {post.img ? (
+                  <img src={post.img} alt={post.title} loading="lazy" class:list={{ contain: post.contain }} />
+                ) : (
+                  <span class="ph-tag">{post.tag}</span>
+                )}
+              </div>
+              <div class="res-meta">
+                <h2 class="res-title">{post.title}</h2>
+                <p class="res-summary">{post.summary}</p>
+                <time class="res-date" datetime={post.date.toISOString()}>{fmt.format(post.date)}</time>
+              </div>
+            </a>
+          ))}
         </div>
       )}
     </div>
@@ -128,6 +131,7 @@ function getTopic(categories: string[] = []): string {
   .res-card { display: flex; flex-direction: column; gap: 0; color: inherit; text-decoration: none; }
   .res-img { aspect-ratio: 16 / 9; background: var(--grey-panel); position: relative; overflow: hidden; flex-shrink: 0; }
   .res-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .res-img img.contain { object-fit: contain; background: #fff; padding: 6%; box-sizing: border-box; }
   .res-img .ph-tag { position: absolute; top: 14px; left: 16px; font-size: 13px; text-transform: none; color: var(--mute-on-paper-2); font-weight: 400; }
   .res-meta { padding: var(--space-2) 0 0; display: flex; flex-direction: column; gap: 10px; flex: 1; }
   .res-eb { font-size: 13px; text-transform: none; color: var(--mute-on-paper-2); font-weight: 400; }

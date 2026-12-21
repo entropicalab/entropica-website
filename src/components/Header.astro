@@ -15,12 +15,20 @@ const t = tr('en');
 // panel); "work" is called "projects". hovering, focusing or tapping
 // "projects" or "resources" opens a panel with what is inside: the projects
 // and the posts, built from the collections, so new ones show up on their own.
-const projects = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !!data.study))
+const projects = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !!data.study && !data.resource))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   .map((p) => ({ label: p.data.title, href: `/en/projects/${p.data.slug}/` }));
-const posts = (await getCollection('blog', ({ data }) => data.locale === 'en' && !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .map((p) => ({ label: p.data.title.replace(/\.$/, ''), href: `/en/blog/${p.data.slug}/` }));
+// case studies that are not paid projects (projects collection, resource: true)
+// sit with the posts, newest first
+const resourceStudies = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && data.resource))
+  .map((p) => ({ date: p.data.date ?? new Date(0), label: p.data.title, href: `/en/blog/${p.data.slug}/` }));
+const posts = [
+  ...(await getCollection('blog', ({ data }) => data.locale === 'en' && !data.draft))
+    .map((p) => ({ date: p.data.date, label: p.data.title.replace(/\.$/, ''), href: `/en/blog/${p.data.slug}/` })),
+  ...resourceStudies,
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .map(({ label, href }) => ({ label, href }));
 
 type Item = { label: string; href: string };
 
