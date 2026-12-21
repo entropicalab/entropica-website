@@ -60,6 +60,13 @@ PAGES = {
 NBSP = '\u00a0'
 
 
+def as_list(v):
+    # a manifest may give the method as one string: one item per sentence (l12, 2026-12-21)
+    if isinstance(v, str):
+        return [x.strip().rstrip('.') + '.' for x in re.split(r'(?<=\.)\s+', v) if x.strip()]
+    return v
+
+
 def fix(s):
     if not isinstance(s, str):
         return s
@@ -261,13 +268,13 @@ def build(slug):
         kn = kns[metric_i]
         mv = re.match(r'^([−+]?[\d.,]+(?: → [\d.,]+%?)?)\s*(.*)$', kn['value'].replace(NBSP, ' '))
         val, unit = (mv.group(1), mv.group(2)) if mv else (kn['value'], '')
-        base['metric'] = {'value': val, 'unit': unit, 'label': kn['label'].split(': ')[0] if ': ' in kn['label'] else kn['label']}
+        base['metric'] = {'value': val, 'unit': unit, 'label': kn['label']}  # whole label: the number needs its values (jose, 2026-12-21)
         if fm.get('metric', {}).get('note'):
             base['metric']['note'] = fm['metric']['note']
     base['study'] = {
         'keyNumbers': kns,
         'panels': panels,
-        'method': [fix(x) for x in meta.get('method', [])],
+        'method': [fix(x) for x in as_list(meta.get('method', []))],
         'credits': fix(meta.get('credits', '')),
     }
     if (fm.get('study') or {}).get('figure'):

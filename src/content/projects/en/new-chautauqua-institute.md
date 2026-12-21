@@ -24,7 +24,7 @@ heroAlt: 'ai visualization loosely based on the new chautauqua institute: a mid-
 metric:
   value: −71
   unit: '%'
-  label: sun on the glass behind the louvers, in a year
+  label: 'sun on the glass behind the louvers: 389 to 114 kWh/m² a year'
   note: academic team project, university of pennsylvania, 2017. models rerun in 2026. the image is an ai visualization.
 study:
   keyNumbers:

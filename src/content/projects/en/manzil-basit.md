@@ -24,7 +24,7 @@ heroAlt: 'ai visualization of manzil basit, abu dhabi, based on the client''s co
 metric:
   value: '3.5'
   unit: ×
-  label: the comfortable hours of the base room, same room, no air-conditioning
+  label: 'the comfortable hours of the base room: 1,721 to 6,014 h a year, same room, no air-conditioning'
   note: simulated with the abu dhabi climate. the images of the house are ai visualizations based on the client's conceptual design.
 study:
   keyNumbers:

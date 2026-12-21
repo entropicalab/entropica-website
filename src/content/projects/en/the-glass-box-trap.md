@@ -16,7 +16,7 @@ order: 99
 metric:
   value: −11
   unit: '%'
-  label: a/c electricity, designed facade with selective glass against the best glass box (electrochromic)
+  label: 'a/c electricity: 66.8 to 59.4 kWh/m² a year, the best glass box (electrochromic) to the designed facade with selective glass'
 study:
   keyNumbers:
   - value: −11%

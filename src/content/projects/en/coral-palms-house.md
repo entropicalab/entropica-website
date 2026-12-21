@@ -18,7 +18,7 @@ detail:
 metric:
   value: −77
   unit: '%'
-  label: of a/c electricity
+  label: 'of a/c electricity: 42.9 to 9.7 MWh a year, typical house to the full design'
 study:
   keyNumbers:
   - value: −77%
