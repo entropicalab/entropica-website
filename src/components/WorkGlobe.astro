@@ -70,6 +70,9 @@ const countries = [...new Set(places.map((p) => p.country))];
     </g>
   </svg>
   <p class="g-cap">climates and cities where entrópica has modeled buildings.</p>
+  <!-- the list repeats the globe, so it folds (claudia, 2026-12-21) -->
+  <details class="data-toggle places-toggle">
+  <summary>see the list ({places.length} cities)</summary>
   <ul class="places" aria-label="places">
     {countries.map((c) => (
       <li>
@@ -84,6 +87,7 @@ const countries = [...new Set(places.map((p) => p.country))];
       </li>
     ))}
   </ul>
+  </details>
 </div>
 
 <script>
@@ -217,8 +221,9 @@ const countries = [...new Set(places.map((p) => p.country))];
   .g-dot.on .g-ring { opacity: 1; }
   .g-dot.on .g-pt { fill: var(--ink-on-paper); stroke: var(--amber); stroke-width: 2.5; }
 
-  .g-cap { margin: 0 0 -14px; font-size: 13px; color: var(--mute-on-paper); }
-  .places { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line-on-paper); }
+  .g-cap { margin: 0; font-size: 13px; color: var(--mute-on-paper); }
+  .places-toggle { margin-top: 8px; }
+  .places { list-style: none; padding: 0; margin: 0 0 8px; border-top: 1px solid var(--line-on-paper); }
   .places li { display: grid; grid-template-columns: 11em 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line-on-paper); font-size: 13px; }
   .pl-country { color: var(--mute-on-paper); }
   .pl-cities { display: flex; flex-wrap: wrap; gap: 2px 14px; }
