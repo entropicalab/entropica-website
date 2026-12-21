@@ -49,7 +49,8 @@ const sign = (v: number) => (v < 0 ? '−' : '+') + nf(Math.abs(v));
   .swater { margin: 0; position: relative; max-width: 760px; }
   .swater :global(*) { text-transform: none; }
   .swater-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; margin-bottom: 14px; }
-  .swater-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .swater-legend > span { display: inline-block; } /* not flex: a capitalised unit inside the label would become its own item */
+  .swater-legend > span > i { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
   .swater-legend i { width: 12px; height: 12px; }
   .swater-plot { position: relative; }
   .swater-plot :global(svg) { display: block; width: 100%; overflow: visible; }

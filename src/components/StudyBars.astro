@@ -55,7 +55,8 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
   .sbars { margin: 0; position: relative; max-width: 760px; }
   .sbars :global(*) { text-transform: none; }
   .sbars-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; margin-bottom: 14px; }
-  .sbars-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .sbars-legend > span { display: inline-block; } /* not flex: a capitalised unit inside the label would become its own item */
+  .sbars-legend > span > i { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
   .sbars-legend i { width: 12px; height: 12px; background: var(--bar-0); }
   .sbars-legend i.s1 { background: var(--amber); }
   .sbars-legend i.s2 { background: var(--bar-2); }
@@ -143,7 +144,9 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
       let lines = cats.map((c) => wrap(c.label)), nl = Math.max(...lines.map((l) => l.length));
       // too narrow to wrap (a word wider than its group, or more than 3 lines): one slanted line per category
       const maxc = Math.max(4, Math.floor((gw0 - 8) / 7.8));
-      const slant = lines.some((l) => l.some((w) => w.length > maxc)) || nl > 3;
+      // short one-line labels (months) that still collide: label every other category instead
+      const thin = nl === 1 && cats.length > 6 && Math.max(...lines.map((l) => l[0].length)) * 7.8 > gw0 - 4;
+      const slant = !thin && (lines.some((l) => l.some((w) => w.length > maxc)) || nl > 3);
       if (slant) { lines = cats.map((c) => [c.sub ? `${c.label}, ${c.sub}` : c.label]); nl = 1; }
       const longest = Math.max(...lines.map((l) => l[0].length));
       const pl0 = Math.max(28, 10 + 7 * nf(top, 0).length), pl = pl0 + extra, pr = 4, pt = 16,
@@ -174,7 +177,7 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
         if (slant) {
           const cx = gx + gw / 2 + 4, cy = H - pb + 14;
           svg.appendChild(el('text', { class: 'cat', x: cx, y: cy, 'text-anchor': 'end', transform: `rotate(-40 ${cx} ${cy})` }, lines[ci][0]));
-        } else lines[ci].forEach((ln, li) => svg.appendChild(el('text', { class: 'cat', x: gx + gw / 2, y: H - pb + 17 + li * 15, 'text-anchor': 'middle' }, ln)));
+        } else if (!thin || ci % 2 === 0) lines[ci].forEach((ln, li) => svg.appendChild(el('text', { class: 'cat', x: gx + gw / 2, y: H - pb + 17 + li * 15, 'text-anchor': 'middle' }, ln)));
         if (c.sub && !slant) svg.appendChild(el('text', { x: gx + gw / 2, y: H - pb + 33 + (nl - 1) * 15, 'text-anchor': 'middle' }, c.sub));
         const hit = el('rect', { class: 'hit', x: gx, y: pt, width: gw, height: H - pt, tabindex: 0, 'aria-label': tipText(ci).replace(/\n/g, ', ') });
         const show = (ev: { clientX: number; clientY: number }) => {
