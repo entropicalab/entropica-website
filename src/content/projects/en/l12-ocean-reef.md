@@ -193,6 +193,12 @@ study:
     - value: 7,258 → 8,248
       unit: h
       label: comfortable hours in the living room
+    interactive:
+      type: comfort-heatmap
+      data: /projects/l12-ocean-reef/data/living-room-hourly.json
+      cases:
+      - single glass
+      - optimized mix
   - headline: room by room
     image: /projects/l12-ocean-reef/261220_l12-ocean-reef_rooms_v01.webp
     interactive:
@@ -291,12 +297,12 @@ study:
       unit: dB
       label: of quiet from the acoustic set
   method:
-  - "energyplus 24.2 through honeybee-energy 1.128, 2026 rerun of the 2023 model: 30 rooms, 806.6 m², 29 real windows (172.8 m²), the 2023 frames and celosías as fixed shades."
-  - "glass: supplier center-of-glass values, frames not modelled."
-  - "family of two: living areas cooled in use, master bedroom at night; a/c at 24 °C (75 °F), cop 3.2."
-  - "comfort: no a/c, windows open above 24 °C inside when the outside is below 32 °C, ashrae 55 adaptive, 80% limits, still air."
-  - "heat through each window: energyplus surface window heat gain, summed over the year."
-  - "weather: tocumen typical year."
-  - "no new simulation for this page: the 2026 results, drawn again."
+  - 'energyplus 24.2 through honeybee-energy 1.128, 2026 rerun of the 2023 model: 30 rooms, 806.6 m², 29 real windows (172.8 m²), the 2023 frames and celosías as fixed shades.'
+  - 'glass: supplier center-of-glass values, frames not modelled.'
+  - 'family of two: living areas cooled in use, master bedroom at night; a/c at 24 °C (75 °F), cop 3.2.'
+  - 'comfort: no a/c, windows open above 24 °C inside when the outside is below 32 °C, ashrae 55 adaptive, 80% limits, still air.'
+  - 'heat through each window: energyplus surface window heat gain, summed over the year.'
+  - 'weather: tocumen typical year.'
+  - 'no new simulation for this page: the 2026 results, drawn again.'
   credits: ''
 ---

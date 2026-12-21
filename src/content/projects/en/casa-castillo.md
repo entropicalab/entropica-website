@@ -50,6 +50,9 @@ study:
     numbers:
     - value: 74%
       label: of the direct sun on a flat roof, from higher than 45°
+    interactive:
+      type: sunpath
+      data: /projects/casa-castillo/data/sunpath.json
   - headline: a second roof, 0.30 m up
     image: /projects/casa-castillo/261220_casa-castillo_section_v01.webp
     interactive:
@@ -230,6 +233,13 @@ study:
     - value: '35.2'
       unit: °C
       label: roof peak, under the parasol
+    interactive:
+      type: surface-heatmap
+      field: roof
+      data: /projects/casa-castillo/data/main-house-hourly.json
+      cases:
+      - without the parasol
+      - with the parasol
   - headline: the ceiling stops radiating
     image: /projects/casa-castillo/261220_casa-castillo_inside_v01.webp
     width: 2160
@@ -243,6 +253,17 @@ study:
     - value: −3.1
       unit: °C
       label: floor at 3–4 pm
+    interactive:
+      type: average-day
+      data: /projects/casa-castillo/data/main-house-hourly.json
+      cases:
+      - without the parasol
+      - with the parasol
+      surfaces:
+      - field: ceiling
+        label: ceiling
+      - field: floor
+        label: floor
   - headline: and the house gains 450 comfortable hours
     image: /projects/casa-castillo/261220_casa-castillo_comfort_v01.webp
     interactive:

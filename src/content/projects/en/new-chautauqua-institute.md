@@ -53,6 +53,9 @@ study:
       label: mean air temperature
     - value: 92%
       label: of the hours in heat stress in the shade
+    interactive:
+      type: heat-heatmap
+      data: /projects/new-chautauqua-institute/data/climate-hourly.json
   - headline: shade first, then glass, then air
     image: /projects/new-chautauqua-institute/261220_new-chautauqua-institute_ladder_v01.webp
     width: 2160
