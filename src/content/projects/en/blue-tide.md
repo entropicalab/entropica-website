@@ -2,16 +2,85 @@
 title: blue tide
 slug: blue-tide
 locale: en
-lede: "a study in panamá. the graphs are in progress."
-location: panamá
-year: 'TBD'
+eyebrow: daylight study
+story: 'closed rooms or an open plan: daylight on one office floor'
+lede: 'blue tide is an office floor in panamá city, 77 m² (829 ft²), with five windows: three to the sse and two to the wsw. as found, closed offices sat on the windows, and the rooms behind them had no window at all. the design opens the plan and keeps three small rooms behind glass partitions. we mapped the daylight of both in 2018 and ran them again in 2026 with more light bounces. the windows did not change. the walls did.'
+description: on one office floor in panamá city, an open plan takes the share of the floor with good daylight from 51% to 87%.
+location: panamá city, panamá
+year: 2026
 typology: commercial
 featured: false
-comingSoon: true
-studySoon: true
 order: 21
 detail:
   src: /projects/blue-tide/detail.webp
-  alt: "ai visualization of an office in blue tide: white desks, black mesh chairs and tall plants by glass partitions, under a dark teal wall"
+  alt: 'ai visualization of an office in blue tide: white desks, black mesh chairs and tall plants by glass partitions, under a dark teal wall'
   caption: detail · ai visualization
+metric:
+  value: '87'
+  unit: '%'
+  label: of the floor gets 300 lx for half the hours with the open plan (sDA; as found 51%)
+study:
+  keyNumbers:
+  - value: 48%
+    label: of the floor never gets 300 lx of daylight, as found
+  - value: 87%
+    label: of the floor gets 300 lx for half the hours with the open plan (sDA; as found 51%)
+  - value: 83%
+    label: of the hours with useful daylight, 100 to 2,000 lx, with the open plan (as found 37%)
+  - value: −71%
+    label: desk-hours below 300 lx that need electric light (49% to 14%)
+  panels:
+  - headline: the office as found
+    image: /projects/blue-tide/261221_blue-tide_existing_v01.webp
+    width: 2160
+    height: 2200
+    alt: 'the impact of closed rooms on daylight: a plan of the office floor as found, coloured by the share of 9:00–17:00 hours with 300 lx or more. the offices on the windows are at 75 to 100%; the rooms and the hall with no window, 48% of the floor, are at 0%.'
+    caption: 'three offices and a small room sat on the windows. the rooms and the hall behind them had no window: 48% of the floor never gets 300 lx of daylight. 51% of the floor gets 300 lx for half the hours.'
+    numbers:
+    - value: 48%
+      label: of the floor never gets 300 lx
+    - value: 51%
+      label: sDA
+  - headline: the open plan
+    image: /projects/blue-tide/261221_blue-tide_designed_v01.webp
+    width: 2160
+    height: 2200
+    alt: 'the impact of an open plan on daylight: a plan of the designed office floor, coloured by the share of 9:00–17:00 hours with 300 lx or more. the open area is at 75 to 100%; the three small north rooms behind glass partitions fall from about 70% at the glass to below 10% in their back half.'
+    caption: 'the design takes the walls off the windows. 87% of the floor now gets 300 lx for half the hours. the three small rooms on the north side get light through their glass partitions, but less: their back half stays below 10% of the hours.'
+    numbers:
+    - value: 87%
+      label: sDA (as found 51%)
+  - headline: the hours
+    image: /projects/blue-tide/261221_blue-tide_hours_v01.webp
+    width: 2160
+    height: 2200
+    alt: 'the impact of the open plan on daylight hours: stacked bars of 9:00–17:00 hours below 100 lx, 100 to 2,000 lx and above 2,000 lx. as found: 48%, 37%, 15%. open plan: 1%, 83%, 16%.'
+    caption: over the whole floor, the hours with useful daylight go from 37% to 83%. the hours too dark drop from 48% to 1%. the hours too bright stay about the same, 15% and 16%, near the windows. the median goes from 376 to 823 lx.
+    numbers:
+    - value: 37 to 83%
+      label: hours with useful daylight
+    - value: 376 to 823
+      unit: lx
+      label: median at desk height
+  - headline: how far the daylight reaches
+    image: /projects/blue-tide/261221_blue-tide_depth_v01.webp
+    width: 2160
+    height: 2200
+    alt: 'the impact of the open plan on how deep daylight reaches: two lines of the share of 9:00–17:00 hours with 300 lx or more, against the distance from the sse glass, 0 to 8 m. as found, the line falls to about 20% at the office wall, 3.4 m, and to 0 beyond 5.4 m. open plan: above 95% to 5.4 m, then down to about 30% at the back.'
+    caption: 'as found, daylight stops at the wall of the offices, 3.4 m (11 ft) from the sse glass. in the open plan, 300 lx holds for 95% of the hours or more up to 5.4 m (18 ft). the desk-hours that need electric light drop from 49% to 14%: 71% fewer.'
+    numbers:
+    - value: −71%
+      label: desk-hours with the lights on
+    - value: '5.4'
+      unit: m (18 ft)
+      label: depth with 300 lx for 95% of the hours
+  method:
+  - 'status: simulated. nothing was measured. the client stays anonymous.'
+  - 'geometry: the 2018 honeybee model of the floor, 77 m² (829 ft²), 3.5 m (11.5 ft) floor to ceiling. windows 1.02 to 2.50 m (3.3 to 8.2 ft) above the floor: three of 1.88 m (6.2 ft) to the sse and two of about 0.95 m (3.1 ft) to the wsw. north from the 2018 model (15°).'
+  - 'context: none. the 2018 model has no neighbors, no overhangs and no floors above, and the rerun keeps it that way. no doors and no blinds.'
+  - 'materials (typical values, no specification): walls 0.50, ceiling 0.80, floor 0.20 reflectance; window glass visible transmittance 0.60; designed glass partitions clear, 0.88, below a solid band from 2.5 m (8.2 ft).'
+  - 'simulation: radiance 2-phase daylight coefficients (rfluxmtx, reinhart sky of 577 patches + ground, 5 bounces), tocumen tmyx weather, 0.2 m (8 in) grid at 0.75 m (30 in), every day 9:00–17:00.'
+  - 'metrics: sDA = share of the floor with 300 lx for at least half the hours; useful daylight = 100 to 2,000 lx; lights on = a grid point below 300 lx in an hour.'
+  - 'changes against 2018: 5 bounces in place of 2, the floor at 0.20 (the 2018 floor carried the roof value, 0.80), the glass partitions as glass in place of open holes. the 2019 daysim results were 37% and 77% useful daylight; the rerun gives 37% and 83%.'
+  credits: 'daylight study: entrópica. the client stays anonymous.'
 ---

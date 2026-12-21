@@ -55,6 +55,9 @@ PAGES = {
                            {'new': {'typology': 'commercial', 'order': 99}, 'resource': True}),
     'tide-mill-housing': (E / '00-Inactivos/014-TideMill/posters/web', 'tide-mill-housing', 0,
                           {'new': {'typology': 'residential', 'order': 20}}),
+    # coming soon until 2026-12-21; their placeholder pages keep the detail photo and order
+    'blue-tide': (E / '00-Inactivos/041BTP_BlueTide/posters/web', 'blue-tide', 1, {}),
+    'los-oliu': (E / '00-Inactivos/008-LOL/posters/web', 'los-oliu', 3, {}),
 }
 
 NBSP = '\u00a0'
