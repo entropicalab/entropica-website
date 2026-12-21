@@ -51,8 +51,8 @@ study:
           - { label: optimized mix, values: [3.5, 18.3, 8.9, 9.1] }
       width: 2160
       height: 2200
-      alt: 'bar chart of the heat gain through the glass per facade, single glass against the optimized mix. north: 7.1 to 3.5 MWh (25 m² of glass); east: 35.8 to 18.3 MWh (50 m² of glass); south: 17.6 to 8.9 MWh (69 m² of glass); west: 12.6 to 9.1 MWh (29 m² of glass).'
-      caption: "the heat that comes in through the glass in a year, by facade. with the mix it drops from 73.1 to 39.8 MWh. the east facade gains the most."
+      alt: 'the impact of the glass on the heat that comes in through each facade: bar chart of the heat gain through the glass per facade, single glass against the optimized mix. north: 7.1 to 3.5 MWh (25 m² of glass); east: 35.8 to 18.3 MWh (50 m² of glass); south: 17.6 to 8.9 MWh (69 m² of glass); west: 12.6 to 9.1 MWh (29 m² of glass).'
+      caption: "the heat that comes in through the glass in a year, by facade: with the mix it drops from 73.1 to 39.8 MWh, and the east facade gains the most."
       numbers:
         - { value: '−46', unit: '%', label: 'heat through the glass' }
         - { value: '73.1 → 39.8', unit: 'MWh', label: 'a year, all windows' }
@@ -69,8 +69,8 @@ study:
           - { label: optimized mix, points: [[1, 1400.9], [2, 1338.8], [3, 1552.5], [4, 1748.9], [5, 1616.6], [6, 1469.7], [7, 1719.9], [8, 1523.4], [9, 1455.1], [10, 1411.3], [11, 1235.3], [12, 1397.8]] }
       width: 2160
       height: 2200
-      alt: 'line chart of the a/c electricity month by month, single glass against the optimized mix. the mix is lower in every month. year: 19,849 and 17,870 kWh.'
-      caption: "the a/c electricity month by month, for a family of two. the mix uses less every month: from 19,849 to 17,870 kWh a year. the glass is only one source of heat."
+      alt: 'the impact of the glass on the a/c electricity, month by month: line chart of the a/c electricity month by month, single glass against the optimized mix. the mix is lower in every month. year: 19,849 and 17,870 kWh.'
+      caption: "the a/c electricity month by month, for a family of two: the mix uses less every month, from 19,849 to 17,870 kWh a year, though the glass is only one source of heat."
       numbers:
         - { value: '−10', unit: '%', label: 'a/c electricity, family of two' }
         - { value: '1,979', unit: 'kWh', label: 'less a year' }
@@ -96,8 +96,8 @@ study:
           - { label: gym, a: 64.92, b: 70.14, note: 'set 2 in the mix · 25.6 m² of glass · 54.6 m² of floor' }
       width: 2160
       height: 2200
-      alt: 'dot chart of comfortable hours per room without a/c, single glass against the optimized mix. living / dining: 82.8 to 94.2%; kitchen: 91.7 to 93.4%; atrium / stair: 83.6 to 94.7%; guest room, ground floor: 82.3 to 89.0%; bedroom 1: 78.5 to 83.4%; bedroom 2: 80.3 to 84.0%; bedroom 3: 84.3 to 87.9%; master bedroom: 78.8 to 85.6%; guest room, top floor: 69.7 to 74.6%; den / office: 68.7 to 72.1%; gym: 64.9 to 70.1%.'
-      caption: "comfortable hours without a/c, room by room. the rooms with the most glass gain the most: the living room, 11.3 points."
+      alt: 'the impact of the glass on comfort without a/c, room by room: dot chart of comfortable hours per room without a/c, single glass against the optimized mix. living / dining: 82.8 to 94.2%; kitchen: 91.7 to 93.4%; atrium / stair: 83.6 to 94.7%; guest room, ground floor: 82.3 to 89.0%; bedroom 1: 78.5 to 83.4%; bedroom 2: 80.3 to 84.0%; bedroom 3: 84.3 to 87.9%; master bedroom: 78.8 to 85.6%; guest room, top floor: 69.7 to 74.6%; den / office: 68.7 to 72.1%; gym: 64.9 to 70.1%.'
+      caption: "comfortable hours without a/c, room by room: the rooms with the most glass gain the most, the living room 11.3 points."
       numbers:
         - { value: '+6.2', unit: 'pts', label: 'whole house' }
         - { value: '+11.3', unit: 'pts', label: 'living / dining' }
@@ -115,8 +115,8 @@ study:
           - { label: '', values: [74.1, 79.8, 18.9] }
       width: 2160
       height: 2200
-      alt: 'bar chart of the glass area in the optimized mix: set 1 74 m², set 2 80 m², set 3 19 m². set 1: ug 1.1, g 0.40, rw 43 dB; set 2: ug 1.1, g 0.40, rw 37 dB; set 3: ug 5.6, g 0.84, rw 32 dB.'
-      caption: "where each glass goes in the mix. sets 1 and 2 keep out the same heat; set 1 adds 6 dB of quiet."
+      alt: 'the impact of each glass set on the mix, by area: bar chart of the glass area in the optimized mix: set 1 74 m², set 2 80 m², set 3 19 m². set 1: ug 1.1, g 0.40, rw 43 dB; set 2: ug 1.1, g 0.40, rw 37 dB; set 3: ug 5.6, g 0.84, rw 32 dB.'
+      caption: "where each glass goes in the mix: sets 1 and 2 keep out the same heat, and set 1 adds 6 dB of quiet."
       numbers:
         - { value: '91', unit: '%', label: 'of the saving of double glass everywhere' }
         - { value: '6', unit: 'dB', label: 'set 1 against set 2, same heat' }

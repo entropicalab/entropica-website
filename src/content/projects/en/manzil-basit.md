@@ -45,8 +45,8 @@ study:
       interactive: { type: climate-heatmap, data: /projects/manzil-basit/data/room-hourly.json }
       width: 2160
       height: 2200
-      alt: 'two hour-by-hour charts of the abu dhabi year. top: felt temperature in the shade (utci), with heat stress on 50% of hours, strongest from may to september in the afternoon. bottom: cooling available from evaporating water, up to 25 °C at midday.'
-      caption: "every hour of the year in abu dhabi. it is hot outside, but the air is dry: in the hours above 35 °C, evaporating water can cool it by 14 °C."
+      alt: 'the impact of the abu dhabi climate on heat stress and on cooling with water: two hour-by-hour charts of the abu dhabi year. top: felt temperature in the shade (utci), with heat stress on 50% of hours, strongest from may to september in the afternoon. bottom: cooling available from evaporating water, up to 25 °C at midday.'
+      caption: "every hour of the year in abu dhabi: it is hot outside, but the air is dry, so in the hours above 35 °C evaporating water can cool it by 14 °C."
       numbers:
         - { value: '14', unit: '°C', label: 'median wet-bulb depression in the hours above 35 °C' }
         - { value: '50', unit: '%', label: 'of the year with heat stress outdoors, in the shade' }
@@ -54,8 +54,8 @@ study:
       image: /projects/manzil-basit/manzil-basit_02_ladder.webp
       width: 2160
       height: 2200
-      alt: 'step chart of comfortable hours, from 19.72% (base room) to 66.67% (final room). steps: orientation +1.04, window shading +6.38, double roof +8.73, air exchange +2.30, felt air movement +11.03, evaporative cooling +17.47 percentage points. air and water steps are amber (64% of the gain); sun-blocking steps are sand (32%).'
-      caption: "each bar adds one strategy to the room. cooling with water adds the most (+17.47 points) and orientation almost nothing (+1.04). the room ends up comfortable 66.67% of the year."
+      alt: 'the impact of each of the six moves on comfort in the room: step chart of comfortable hours, from 19.72% (base room) to 66.67% (final room). steps: orientation +1.04, window shading +6.38, double roof +8.73, air exchange +2.30, felt air movement +11.03, evaporative cooling +17.47 percentage points. air and water steps are amber (64% of the gain); sun-blocking steps are sand (32%).'
+      caption: "each bar adds one strategy to the room: cooling with water adds the most (+17.47 points), orientation almost nothing (+1.04), and the room ends up comfortable 66.67% of the year."
       numbers:
         - { value: '+17.47', unit: 'pts', label: 'evaporative cooling' }
         - { value: '+11.03', unit: 'pts', label: 'felt air movement' }
@@ -68,8 +68,8 @@ study:
       interactive: { type: comfort-heatmap, data: /projects/manzil-basit/data/room-hourly.json, cases: ["base room", "final room"] }
       width: 2160
       height: 2200
-      alt: 'two hour-by-hour charts of degrees from the comfort target. base room: dark red (too hot) most afternoons from march to november, 1,721 comfortable hours. final room: mostly sand (comfortable), light red on summer afternoons, blue (too cold) on winter mornings, 5,819 comfortable hours.'
-      caption: "every hour of the year, before and after. the base room is too hot almost every afternoon; the final room is comfortable most of the year. some winter mornings now run cool."
+      alt: 'the impact of the six moves on comfort in the room, hour by hour: two hour-by-hour charts of degrees from the comfort target. base room: dark red (too hot) most afternoons from march to november, 1,721 comfortable hours. final room: mostly sand (comfortable), light red on summer afternoons, blue (too cold) on winter mornings, 5,819 comfortable hours.'
+      caption: "every hour of the year, before and after: the base room is too hot almost every afternoon, the final room is comfortable most of the year, and some winter mornings now run cool."
       numbers:
         - { value: '1,721', unit: 'h', label: 'comfortable hours a year, base room' }
         - { value: '5,819', unit: 'h', label: 'comfortable hours a year, final room' }
@@ -78,8 +78,8 @@ study:
       interactive: { type: lines, series: [{ label: "", points: [[30, 49.20], [45, 47.83], [50, 47.48], [65, 47.08], [80, 46.13]] }], xLabel: "window-to-wall ratio", yLabel: "comfortable hours a year", xUnit: "%", yUnit: "%", chosen: [30, 49.20] }
       width: 2160
       height: 2200
-      alt: 'line chart of comfortable hours against window-to-wall ratio: 49.2% at 30%, 47.8% at 45%, 47.5% at 50%, 47.1% at 65% and 46.1% at 80%. the line is almost flat.'
-      caption: "with the room ventilated, going from 30% to 80% glass barely changes comfort (−3.07 points). the glass can follow the view and the light. we kept 30%."
+      alt: 'the impact of the window-to-wall ratio on comfort in the ventilated room: line chart of comfortable hours against window-to-wall ratio: 49.2% at 30%, 47.8% at 45%, 47.5% at 50%, 47.1% at 65% and 46.1% at 80%. the line is almost flat.'
+      caption: "with the room ventilated, going from 30% to 80% glass barely changes comfort (−3.07 points), so the glass can follow the view and the light; we kept 30%."
       numbers:
         - { value: '−3.07', unit: 'pts', label: 'from 30% to 80% glass' }
         - { value: '49.20', unit: '%', label: 'chosen: 30% glass' }

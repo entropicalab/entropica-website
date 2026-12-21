@@ -47,8 +47,8 @@ study:
           - { label: no louvers, points: [[1, 208.2], [2, 271.0], [3, 360.9], [4, 502.6], [5, 602.6]] }
       width: 2160
       height: 2200
-      alt: 'line chart of the yearly sun on the glass of each floor with no louvers: 208, 271, 361, 503 and 603 kWh/m² from the first floor to the fifth.'
-      caption: "a year of sun on the glass of each floor, with no louvers. the first floor gets 208 kWh/m²; the top floor, above the neighbors, 603."
+      alt: 'the impact of the neighbors on the sun on the glass of each floor: line chart of the yearly sun on the glass of each floor with no louvers: 208, 271, 361, 503 and 603 kWh/m² from the first floor to the fifth.'
+      caption: "a year of sun on the glass of each floor, with no louvers: the first floor gets 208 kWh/m², and the top floor, above the neighbors, 603."
       numbers:
         - { value: '208', unit: 'kWh/m²·yr', label: 'first floor, no louvers' }
         - { value: '603', unit: 'kWh/m²·yr', label: 'top floor, no louvers' }
@@ -70,8 +70,8 @@ study:
           - { label: in proportion to the sun, values: [5, 7, 9, 13, 15] }
       width: 2160
       height: 2200
-      alt: 'bar chart of louvers per floor, as drawn in 2017 (7, 7, 10, 11, 14) and in proportion to the sun on each floor (5, 7, 9, 13, 15).'
-      caption: "how many louvers each floor gets, as drawn in 2017 and spread by the sun. they are very close. one more sits below the first floor: 50 in all."
+      alt: 'the impact of the sun on how many louvers each floor gets: bar chart of louvers per floor, as drawn in 2017 (7, 7, 10, 11, 14) and in proportion to the sun on each floor (5, 7, 9, 13, 15).'
+      caption: "how many louvers each floor gets, as drawn in 2017 and spread by the sun: the two are very close, and one more sits below the first floor, 50 in all."
       numbers:
         - { value: '7 to 14', unit: '', label: 'louvers per floor, as drawn' }
         - { value: '5 to 15', unit: '', label: 'louvers per floor, in proportion to the sun' }
@@ -88,8 +88,8 @@ study:
           - { label: 2017 spacing, points: [[1, 62.2], [2, 69.3], [3, 103.6], [4, 151.5], [5, 182.6]] }
       width: 2160
       height: 2200
-      alt: 'line chart of the yearly sun on the glass of each floor behind the same 50 louvers, evenly spaced (25, 41, 71, 139, 221 kWh/m²) and as spaced in 2017 (62, 69, 104, 151, 183).'
-      caption: "the same 50 louvers, spaced as in 2017 or evenly. the 2017 spacing takes 17% of the sun off the top floor and leaves more light below, where the city already gives shade."
+      alt: 'the impact of louver spacing on the sun on the glass of each floor: line chart of the yearly sun on the glass of each floor behind the same 50 louvers, evenly spaced (25, 41, 71, 139, 221 kWh/m²) and as spaced in 2017 (62, 69, 104, 151, 183).'
+      caption: "the same 50 louvers, spaced as in 2017 or evenly: the 2017 spacing takes 17% of the sun off the top floor and leaves more light below, where the city already gives shade."
       numbers:
         - { value: '−17', unit: '%', label: 'sun on the top floor' }
         - { value: '62 vs 25', unit: 'kWh/m²·yr', label: 'first floor, 2017 against even' }
@@ -112,8 +112,8 @@ study:
           - { label: even louvers, values: [74.82, 85.29, 99.08, 100, 100] }
       width: 2160
       height: 2200
-      alt: 'bar chart of the floor area with enough daylight (sDA) per floor, with no louvers, the 2017 louvers and even louvers. floor 1: 97, 82 and 75%; floors 3 to 5 near 100% in every case.'
-      caption: "daylight on each floor. with the 2017 louvers, 94% of the floor has enough light (99% with no louvers), and the over-lit hours on the top floor drop from 37% to 10%."
+      alt: 'the impact of the louvers on daylight on each floor: bar chart of the floor area with enough daylight (sDA) per floor, with no louvers, the 2017 louvers and even louvers. floor 1: 97, 82 and 75%; floors 3 to 5 near 100% in every case.'
+      caption: "daylight on each floor: with the 2017 louvers 94% of the floor has enough light (99% with no louvers), and the over-lit hours on the top floor drop from 37% to 10%."
       numbers:
         - { value: '94', unit: '%', label: 'floor area with enough daylight, 2017 louvers' }
         - { value: '37 → 10', unit: '%', label: 'over-lit hours on the top floor' }

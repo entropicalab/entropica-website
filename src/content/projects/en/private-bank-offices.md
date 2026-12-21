@@ -38,8 +38,8 @@ study:
       image: /projects/private-bank-offices/private-bank-offices_01_street.webp
       width: 2160
       height: 2200
-      alt: 'three site plans, north up, colored by the share of bank hours with strong heat stress on the pedestrian area. before: 68%. glass block without the roof: 63%. 2021 design with the roof: 36%.'
-      caption: "the hours of strong heat on the street drop from 68% to 36% of bank hours. the glass block alone changes almost nothing (63%); the roof does the work."
+      alt: 'the impact of the roof on heat stress on the street: three site plans, north up, colored by the share of bank hours with strong heat stress on the pedestrian area. before: 68%. glass block without the roof: 63%. 2021 design with the roof: 36%.'
+      caption: "the hours of strong heat on the street drop from 68% to 36% of bank hours, and the glass block alone changes almost nothing (63%): the roof does the work."
       numbers:
         - { value: '68 → 36', unit: '%', label: 'bank hours with strong heat stress, street side' }
     - headline: the glass block can be glass
@@ -59,8 +59,8 @@ study:
           - { label: 'plaza glass, WNW', values: [466, 22, 22] }
       width: 2160
       height: 2200
-      alt: 'bar chart of the sun on the new glass in three steps. street glass: 252, 104, 21 kWh/m². plaza glass: 466, 22, 22 kWh/m².'
-      caption: "the sun on the new glass, step by step. the roof protects the plaza glass; the block skin protects the street glass, which gets its sun from april to august."
+      alt: 'the impact of the roof and the block skin on the sun on the new glass: bar chart of the sun on the new glass in three steps. street glass: 252, 104, 21 kWh/m². plaza glass: 466, 22, 22 kWh/m².'
+      caption: "the sun on the new glass, step by step: the roof protects the plaza glass, and the block skin protects the street glass, which gets its sun from april to august."
       numbers:
         - { value: '−94', unit: '%', label: 'sun on the new glass' }
         - { value: '331 → 21', unit: 'kWh/m²', label: 'a year' }
@@ -68,8 +68,8 @@ study:
       image: /projects/private-bank-offices/private-bank-offices_05_oldroof.webp
       width: 2160
       height: 2200
-      alt: 'dot chart of a/c electricity per m² for the 2021 design with five old-roof options: as is 75.5; insulation 72.5; white coating + insulation 71.1; white coating, aged 71.0; white coating, new 69.0 kWh/m². new full roof: 68.1. before: 76.0.'
-      caption: "a new roof over the whole branch would cut the air-conditioning to 68.1 kWh/m² a year. a white coating on the old roof gets 88% of that saving."
+      alt: 'the impact of five old-roof options on the a/c electricity: dot chart of a/c electricity per m² for the 2021 design with five old-roof options: as is 75.5; insulation 72.5; white coating + insulation 71.1; white coating, aged 71.0; white coating, new 69.0 kWh/m². new full roof: 68.1. before: 76.0.'
+      caption: "a new roof over the whole branch would cut the air-conditioning to 68.1 kWh/m² a year, and a white coating on the old roof gets 88% of that saving."
       numbers:
         - { value: '88', unit: '%', label: 'of the full-roof saving, white coating' }
         - { value: '69.0', unit: 'kWh/m²', label: 'a/c a year with the white coating' }
@@ -87,8 +87,8 @@ study:
           - { label: 'with a white coating on the old roof', points: [[1, 5.64], [2, 5.13], [3, 6.21], [4, 5.79], [5, 6.45], [6, 6.03], [7, 5.53], [8, 5.93], [9, 5.65], [10, 5.54], [11, 5.64], [12, 5.45]] }
       width: 2160
       height: 2200
-      alt: 'line chart of a/c electricity per m² month by month. before: 76.0 kWh/m² a year (40,852 kWh). 2021 design: 75.5 (53,214 kWh). with the white coating: 69.0 (48,649 kWh).'
-      caption: "air-conditioning per m², month by month. the branch grows from 537 to 705 m² and uses the same per m²: 76.0 before, 75.5 after and 69.0 with the white coating."
+      alt: 'the impact of the bigger branch and the white coating on a/c electricity per m², month by month: line chart of a/c electricity per m² month by month. before: 76.0 kWh/m² a year (40,852 kWh). 2021 design: 75.5 (53,214 kWh). with the white coating: 69.0 (48,649 kWh).'
+      caption: "air-conditioning per m², month by month: the branch grows from 537 to 705 m² and uses the same per m², 76.0 before, 75.5 after and 69.0 with the white coating."
       numbers:
         - { value: '76.0 → 75.5', unit: 'kWh/m²', label: 'a/c a year' }
         - { value: '−9', unit: '%', label: 'with the white coating' }

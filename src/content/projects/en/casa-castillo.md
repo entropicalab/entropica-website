@@ -68,8 +68,8 @@ study:
             body: "only the early morning and late afternoon sun, below 16.7°, gets under the overhang and onto the roof."
       width: 2160
       height: 2200
-      alt: "east-west section through the main house and the patio, cut elements hatched, with the house and the patio deck raised on 0.5 m stilts over a ventilated plenum. a detail of the west edge shows the slab roof, the parasol 0.30 m above it, the 1.00 m overhang, and a sun ray at 16.7°, the lowest sun that can reach the roof over the rooms."
-      caption: "section through the house and the patio. air moves between the two roofs; the sun does not, except early in the morning and late in the afternoon."
+      alt: "the impact of the second roof on the sun that reaches the house: east-west section through the main house and the patio, cut elements hatched, with the house and the patio deck raised on 0.5 m stilts over a ventilated plenum. a detail of the west edge shows the slab roof, the parasol 0.30 m above it, the 1.00 m overhang, and a sun ray at 16.7°, the lowest sun that can reach the roof over the rooms."
+      caption: "section through the house and the patio: air moves between the two roofs, and the sun does not, except early in the morning and late in the afternoon."
       numbers:
         - { value: "0.30", unit: "m", label: "between the two roofs" }
         - { value: "16.7", unit: "°", label: "the lowest sun that reaches the roof" }
@@ -92,8 +92,8 @@ study:
             body: "the patio with its panels, and the pool house. the patio sun, setting by setting, is further down."
       width: 2160
       height: 2200
-      alt: "exploded isometric of the house colored by yearly sun, from pale to dark red. the parasol, lifted above the house, is dark red (1,900 kWh/m²); the main roof under it is pale (16 kWh/m²). walls and patio are in between."
-      caption: "a year of sun on each surface, with the second roof lifted in the drawing to show the one below. the roof of the house goes from 1,900 to 16 kWh/m² a year."
+      alt: "the impact of the second roof on the sun each surface gets: exploded isometric of the house colored by yearly sun, from pale to dark red. the parasol, lifted above the house, is dark red (1,900 kWh/m²); the main roof under it is pale (16 kWh/m²). walls and patio are in between."
+      caption: "a year of sun on each surface, with the second roof lifted in the drawing to show the one below: the roof of the house goes from 1,900 to 16 kWh/m² a year."
       numbers:
         - { value: "1,900", unit: "kWh/m²", label: "a year on the roof, without the parasol" }
         - { value: "16", unit: "kWh/m²", label: "a year on the roof, with the parasol" }
@@ -102,8 +102,8 @@ study:
       interactive: { type: comfort-heatmap, data: /projects/casa-castillo/data/main-house-hourly.json, cases: ["without the parasol", "with the parasol"] }
       width: 2160
       height: 2200
-      alt: "two hour-by-hour charts of degrees from the comfort target in the main house. both show warm afternoons (red) and cool nights (blue); with the parasol the afternoon red is lighter and thinner. 3,441 comfortable hours without the parasol, 3,891 with the parasol."
-      caption: "every hour of the year inside the house, with no air-conditioning. with the parasol the afternoons heat up less: from 3,441 to 3,891 comfortable hours a year."
+      alt: "the impact of the parasol on comfort inside the house, hour by hour: two hour-by-hour charts of degrees from the comfort target in the main house. both show warm afternoons (red) and cool nights (blue); with the parasol the afternoon red is lighter and thinner. 3,441 comfortable hours without the parasol, 3,891 with the parasol."
+      caption: "every hour of the year inside the house, with no air-conditioning: with the parasol the afternoons heat up less, from 3,441 to 3,891 comfortable hours a year."
       numbers:
         - { value: "3,441", unit: "h", label: "comfortable a year, without the parasol" }
         - { value: "3,891", unit: "h", label: "comfortable a year, with the parasol" }
@@ -112,8 +112,8 @@ study:
       interactive: { type: patio, data: /projects/casa-castillo/data/patio-64.json }
       width: 2160
       height: 2200
-      alt: "grid of 64 small patio plans, eight by eight, ranked from least to most sun. each plan is colored from pale to dark red by daytime sun on the floor, with sliding walls as lines and roof panels dashed. values run from 418 to 644 kWh/m²; the 2020 setting, 479, is framed."
-      caption: "we tested all 64 ways to close the patio with its six panels. the best lets in 418 kWh/m² of daytime sun a year, less than half the patio with no panels (868). the 2020 setting lets in 479."
+      alt: "the impact of the six patio panels on the sun on the patio floor: grid of 64 small patio plans, eight by eight, ranked from least to most sun. each plan is colored from pale to dark red by daytime sun on the floor, with sliding walls as lines and roof panels dashed. values run from 418 to 644 kWh/m²; the 2020 setting, 479, is framed."
+      caption: "we tested all 64 ways to close the patio with its six panels: the best lets in 418 kWh/m² of daytime sun a year, less than half the patio with no panels (868), and the 2020 setting lets in 479."
       numbers:
         - { value: "418", unit: "kWh/m²", label: "the best setting" }
         - { value: "479", unit: "kWh/m²", label: "the 2020 setting" }
