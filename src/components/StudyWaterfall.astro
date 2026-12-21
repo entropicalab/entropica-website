@@ -19,7 +19,7 @@ interface Props {
 }
 const { steps, groups = [], xLabel, unit = '', decimals = 1, alt } = Astro.props;
 const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-const u = unit ? `\u00a0${unit}` : '';
+const u = unit ? (unit === '%' ? '%' : `\u00a0${unit}`) : ''; // no space before %
 const rows = steps.map((s, i) => ({ ...s, total: i === 0 || i === steps.length - 1, change: i === 0 ? 0 : s.value - steps[i - 1].value }));
 const sign = (v: number) => (v < 0 ? '−' : '+') + nf(Math.abs(v));
 ---
@@ -89,7 +89,7 @@ const sign = (v: number) => (v < 0 ? '−' : '+') + nf(Math.abs(v));
     const groups = JSON.parse(fig.dataset.groups!) as { id: string; label: string; color: string }[];
     const unit = fig.dataset.unit ?? '', dec = Number(fig.dataset.dec ?? 1);
     const nf = (v: number, d = dec) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-    const u = unit ? `\u00a0${unit}` : '';
+    const u = unit ? (unit === '%' ? '%' : `\u00a0${unit}`) : ''; // no space before %
     const color = (g?: string) => groups.find((x) => x.id === g)?.color ?? '#8a8a8a';
     const box = fig.querySelector('.swater-plot') as HTMLElement;
     const tip = fig.querySelector('.swater-tip') as HTMLElement;
@@ -141,7 +141,7 @@ const sign = (v: number) => (v < 0 ? '−' : '+') + nf(Math.abs(v));
         const xk = W - brkW + 8, ya = yOf(sp.a) + 6, yb = yOf(sp.b) + rowH - 6;
         svg.appendChild(el('line', { class: 'brk', x1: xk, x2: xk, y1: ya, y2: yb }));
         svg.appendChild(el('text', { x: xk + 10, y: (ya + yb) / 2 - 3 }, sp.g.label));
-        svg.appendChild(el('text', { class: 'val', x: xk + 10, y: (ya + yb) / 2 + 14 }, `−${nf(Math.abs(sp.sum))}`));
+        svg.appendChild(el('text', { class: 'val', x: xk + 10, y: (ya + yb) / 2 + 14 }, `${sp.sum < 0 ? '−' : '+'}${nf(Math.abs(sp.sum))}`));
       });
       box.replaceChildren(svg);
     }

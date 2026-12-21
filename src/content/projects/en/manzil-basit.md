@@ -79,6 +79,41 @@ study:
     - value: '+1.11'
       unit: points
       label: orientation
+    interactive:
+      type: waterfall
+      steps:
+      - label: base room
+        value: 19.6
+      - label: orientation
+        value: 20.8
+        group: sun
+      - label: window shading
+        value: 27.1
+        group: sun
+      - label: double roof (1.5:1 shade, 0.30 m gap)
+        value: 35.9
+        group: sun
+      - label: windows open (air exchange)
+        value: 33.8
+        group: air
+      - label: felt air movement
+        value: 47.2
+        group: air
+      - label: evaporative cooling
+        value: 68.7
+        group: air
+      - label: all six moves
+        value: 68.7
+      unit: '%'
+      decimals: 1
+      xLabel: comfortable hours, no air-conditioning (% of the year)
+      groups:
+      - id: sun
+        label: keep the sun out
+        color: '#923719'
+      - id: air
+        label: move and cool the air
+        color: '#59718b'
   - headline: every hour of the year, before and after
     image: /projects/manzil-basit/261220_manzil-basit_year_v01.webp
     interactive:
@@ -113,6 +148,73 @@ study:
       label: most a lower air gap adds
     - value: 35.87%
       label: chosen roof
+    interactive:
+      type: curves
+      series:
+      - label: air gap 0.30 m
+        color: '#fab31e'
+        points:
+        - - 1.0
+          - 33.36
+        - - 1.25
+          - 35.1
+        - - 1.5
+          - 35.87
+      - label: air gap 0.60 m
+        color: '#1c1c1c'
+        points:
+        - - 1.0
+          - 33.0
+        - - 1.25
+          - 34.79
+        - - 1.5
+          - 35.66
+      - label: air gap 0.90 m
+        color: '#8a8a8a'
+        dash: true
+        points:
+        - - 1.0
+          - 32.55
+        - - 1.25
+          - 34.38
+        - - 1.5
+          - 35.45
+      ticks:
+      - x: 1.0
+        label: '1 : 1'
+      - x: 1.25
+        label: '1.25 : 1'
+      - x: 1.5
+        label: '1.5 : 1'
+      yTicks:
+      - 32
+      - 33
+      - 34
+      - 35
+      - 36
+      yUnit: '%'
+      decimals: 1
+      yLabel: comfortable hours, still air (% of the year)
+      xLabel: roof shade, as a share of the roof it covers
+      table:
+        head:
+        - roof shade
+        - gap 0.30 m
+        - gap 0.60 m
+        - gap 0.90 m
+        rows:
+        - - '1 : 1'
+          - 33.4%
+          - 33.0%
+          - 32.5%
+        - - '1.25 : 1'
+          - 35.1%
+          - 34.8%
+          - 34.4%
+        - - '1.5 : 1'
+          - 35.9%
+          - 35.7%
+          - 35.5%
   - headline: with the room ventilated, more glass buys nothing
     image: /projects/manzil-basit/261220_manzil-basit_window_v01.webp
     interactive:

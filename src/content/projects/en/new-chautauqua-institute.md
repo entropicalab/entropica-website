@@ -67,6 +67,38 @@ study:
       label: the room as built
     - value: 74%
       label: with shades, better glass and natural ventilation
+    interactive:
+      type: waterfall
+      steps:
+      - label: 'the room as built: closed, clear glass'
+        value: 35.0
+      - label: 'sun shades: 0.7 m louvers and fins'
+        value: 52.1
+        group: sun
+      - label: 'better glass: ASHRAE 189.1, zone 1'
+        value: 56.9
+        group: glass
+      - label: 'natural ventilation: openings open'
+        value: 74.4
+        group: air
+      - label: all three
+        value: 74.4
+      unit: '%'
+      decimals: 1
+      xLabel: comfortable hours in the room (% of the year)
+      groups:
+      - id: sun
+        label: shade
+        color: '#923719'
+        bracket: false
+      - id: glass
+        label: glass
+        color: '#fab31e'
+        bracket: false
+      - id: air
+        label: air
+        color: '#59718b'
+        bracket: false
   - headline: the city shades the bottom, the sky burns the top
     image: /projects/new-chautauqua-institute/261220_new-chautauqua-institute_shadow_v01.webp
     interactive:
