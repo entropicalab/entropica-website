@@ -44,7 +44,7 @@ const work = [
 ];
 
 const honors = [
-  { year: '2024', name: 'dna paris design awards', detail: 'winner, cultural architecture: lotus hall by soba, with josé barría in the design team (energy and daylight strategy)', url: 'https://dna.paris/social/zoom.php?eid=71-91603-24' },
+  { year: '2024', name: 'dna paris design awards', detail: 'winner, cultural architecture: lotus hall by SoBA, with josé barría in the design team as green building consultant (energy, daylight and comfort)', url: 'https://dna.paris/social/zoom.php?eid=71-91603-24' },
   { year: '2022', name: 'moa awards (premios moa)', detail: 'distinción de honor, 68th edition (colegio de arquitectos de panamá, spia): new headquarters of the ministerio público metropolitan unit', url: 'https://ministeriopublico.gob.pa/notas-de-prensa/la-procuraduria-general-de-la-nacion-recibe-distincion-de-honor-en-los-premios-moa-por-el-proyecto-de-la-nueva-sede-de-la-fiscalia-metropolitana/' },
 ];
 
@@ -63,6 +63,7 @@ const personSchema = {
   ],
   knowsAbout: ['building energy modeling', 'daylight analysis', 'thermal comfort', 'CFD', 'EnergyPlus', 'Radiance', 'Ladybug Tools'],
 };
+import { caps } from '../../lib/caps';
 ---
 
 <BaseLayout
@@ -132,7 +133,7 @@ const personSchema = {
           <ul>
             {honors.map((h) => (
               <li>
-                <b>{h.url ? <a href={h.url} target="_blank" rel="noopener">{h.name}</a> : h.name}</b>, {h.detail} <span class="muted">({h.year})</span>
+                <b>{h.url ? <a href={h.url} target="_blank" rel="noopener">{h.name}</a> : h.name}</b>, <span set:html={caps(h.detail)} /> <span class="muted">({h.year})</span>
               </li>
             ))}
           </ul>

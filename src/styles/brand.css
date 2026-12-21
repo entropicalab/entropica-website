@@ -225,3 +225,6 @@ form[hidden], [data-form-error][hidden] { display: none !important; }
 .hero-grid:has(.data-toggle[open]) .hero-copy { align-self: start; }
 .data-toggle { min-width: 0; max-width: 100%; }
 .hero-grid > .tw, .tw { min-width: 0; }
+
+/* names and acronyms that keep their capitals (src/lib/caps.ts) */
+.caps-in { text-transform: none; }
