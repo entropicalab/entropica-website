@@ -1,0 +1,149 @@
+---
+// horizontal waterfall for simulation studies: a start total, the change each
+// design move makes (each step keeps the ones before), and the end total.
+// steps carry the level after the move; the bar shows the change.
+// groups color the moves (e.g. envelope, air) and may carry a bracket label
+// with their sum. hover or tap a row to read it; the values sit in a real
+// table under the chart.
+import type { Locale } from '../i18n/strings';
+
+interface Step { label: string; value: number; group?: string }
+interface Props {
+  steps: Step[]; // first and last are totals
+  groups?: { id: string; label: string; color: string; bracket?: boolean }[];
+  xLabel: string;
+  unit?: string;
+  decimals?: number;
+  alt: string;
+  locale: Locale;
+}
+const { steps, groups = [], xLabel, unit = '', decimals = 1, alt } = Astro.props;
+const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+const u = unit ? `\u00a0${unit}` : '';
+const rows = steps.map((s, i) => ({ ...s, total: i === 0 || i === steps.length - 1, change: i === 0 ? 0 : s.value - steps[i - 1].value }));
+const sign = (v: number) => (v < 0 ? '−' : '+') + nf(Math.abs(v));
+---
+
+<figure class="swater" role="group" aria-label={alt}
+  data-steps={JSON.stringify(steps)} data-groups={JSON.stringify(groups)} data-unit={unit} data-dec={decimals}>
+  {groups.length > 0 && (
+    <div class="swater-legend">
+      <span><i style="background:var(--ink-on-paper)"></i>total</span>
+      {groups.map((g) => <span><i style={`background:${g.color}`}></i>{g.label}</span>)}
+    </div>
+  )}
+  <div class="swater-plot"></div>
+  <div class="swater-xlabel">{xLabel}</div>
+  <table class="swater-table">
+    <thead><tr><th></th><th>change</th><th>after the step</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr class={r.total ? 'tot' : ''}><td>{r.label}</td><td>{r.total ? '' : `${sign(r.change)}${u}`}</td><td>{nf(r.value)}{u}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <div class="swater-tip" hidden></div>
+</figure>
+
+<style>
+  .swater { margin: 0; position: relative; max-width: 760px; }
+  .swater :global(*) { text-transform: none; }
+  .swater-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; margin-bottom: 14px; }
+  .swater-legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .swater-legend i { width: 12px; height: 12px; }
+  .swater-plot { position: relative; }
+  .swater-plot :global(svg) { display: block; width: 100%; overflow: visible; }
+  .swater-plot :global(text) { font-family: var(--font-mono); font-size: 13px; fill: var(--mute-on-paper-2); font-feature-settings: 'tnum' 1; }
+  .swater-plot :global(.lab) { font-family: var(--font-sans, inherit); fill: var(--mute-on-paper-2); }
+  .swater-plot :global(.lab.tot), .swater-plot :global(.val.tot) { fill: var(--ink-on-paper); }
+  .swater-plot :global(.val) { fill: var(--ink-on-paper); }
+  .swater-plot :global(.grid) { stroke: var(--line-on-paper-2); }
+  .swater-plot :global(.link) { stroke: var(--line-on-paper-2); }
+  .swater-plot :global(.hit) { fill: transparent; cursor: pointer; }
+  .swater-plot :global(.hit:hover), .swater-plot :global(.hit:focus) { fill: rgba(0, 0, 0, 0.04); outline: none; }
+  .swater-plot :global(.brk) { stroke: var(--mute-on-paper-2); }
+  .swater-xlabel { font-size: 13px; color: var(--mute-on-paper-2); margin-top: 4px; }
+  .swater-table { display: block; max-width: 100%; overflow-x: auto; margin-top: 18px; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; }
+  .swater-table th { text-align: left; font-weight: 400; font-size: 13px; text-transform: none !important; color: var(--mute-on-paper-2); padding: 0 20px 6px 0; }
+  .swater-table td { padding: 4px 20px 4px 0; border-top: 1px solid var(--line-on-paper-2); }
+  .swater-table tr.tot td { color: var(--ink-on-paper); }
+  .swater-tip {
+    position: absolute; z-index: 5; pointer-events: none; background: var(--paper); border: 1px solid var(--ink-on-paper);
+    padding: 8px 10px; font-size: 13px; line-height: 1.5; white-space: pre;
+  }
+  .swater-tip[hidden] { display: none; }
+</style>
+
+<script>
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const el = (n: string, a: Record<string, string | number>, text?: string) => {
+    const e = document.createElementNS(svgNS, n);
+    for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v));
+    if (text) e.textContent = text;
+    return e;
+  };
+  type Step = { label: string; value: number; group?: string };
+  document.querySelectorAll<HTMLElement>('.swater').forEach((fig) => {
+    const steps = JSON.parse(fig.dataset.steps!) as Step[];
+    const groups = JSON.parse(fig.dataset.groups!) as { id: string; label: string; color: string }[];
+    const unit = fig.dataset.unit ?? '', dec = Number(fig.dataset.dec ?? 1);
+    const nf = (v: number, d = dec) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const u = unit ? `\u00a0${unit}` : '';
+    const color = (g?: string) => groups.find((x) => x.id === g)?.color ?? '#8a8a8a';
+    const box = fig.querySelector('.swater-plot') as HTMLElement;
+    const tip = fig.querySelector('.swater-tip') as HTMLElement;
+    const n = steps.length, top0 = Math.max(...steps.map((s) => s.value));
+    const st = (() => { const raw = top0 / 5, p = 10 ** Math.floor(Math.log10(raw)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; })();
+    const top = Math.ceil(top0 / st) * st;
+    // the sum of each group, for its bracket
+    const spans = groups.filter((g) => (g as { bracket?: boolean }).bracket !== false).map((g) => {
+      const ix = steps.map((s, i) => (s.group === g.id && i > 0 && i < n - 1 ? i : -1)).filter((i) => i >= 0);
+      return ix.length ? { g, a: ix[0], b: ix[ix.length - 1], sum: steps[ix[ix.length - 1]].value - steps[ix[0] - 1].value } : null;
+    }).filter(Boolean) as { g: { label: string }; a: number; b: number; sum: number }[];
+    function draw() {
+      const W = box.clientWidth, narrow = W < 560;
+      const rowH = 34, pt = 4, pb = 24;
+      const labW = narrow ? 0 : Math.min(220, W * 0.32), brkW = spans.length && !narrow ? 120 : 0, valW = 64;
+      const lead = narrow ? 18 : 0; // on phones the label sits above its bar
+      const H = pt + n * (rowH + lead) + pb;
+      const xa = labW, xb = W - brkW - valW;
+      const X = (v: number) => xa + (v / top) * (xb - xa);
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H });
+      for (let v = 0; v <= top + 1e-9; v += st) {
+        svg.appendChild(el('line', { class: 'grid', x1: X(v), x2: X(v), y1: pt, y2: H - pb }));
+        svg.appendChild(el('text', { x: X(v), y: H - 6, 'text-anchor': 'middle' }, nf(v, 0)));
+      }
+      const yOf = (i: number) => pt + i * (rowH + lead) + lead;
+      steps.forEach((s, i) => {
+        const tot = i === 0 || i === n - 1, y = yOf(i), h = rowH * 0.62, yb = y + (rowH - h) / 2;
+        const lo = tot ? 0 : Math.min(s.value, steps[i - 1].value), hi = tot ? s.value : Math.max(s.value, steps[i - 1].value);
+        svg.appendChild(el('rect', { x: X(lo), y: yb, width: Math.max(1, X(hi) - X(lo)), height: h, fill: tot ? 'var(--ink-on-paper)' : color(s.group) }));
+        if (!tot) svg.appendChild(el('line', { class: 'link', x1: X(steps[i - 1].value), x2: X(steps[i - 1].value), y1: yOf(i - 1) + (rowH + h) / 2, y2: yb }));
+        const chg = tot ? nf(s.value) : `${s.value - steps[i - 1].value < 0 ? '−' : '+'}${nf(Math.abs(s.value - steps[i - 1].value))}`;
+        svg.appendChild(el('text', { class: `val${tot ? ' tot' : ''}`, x: X(hi) + 8, y: y + rowH / 2 + 4 }, chg));
+        svg.appendChild(el('text', { class: `lab${tot ? ' tot' : ''}`, x: narrow ? 0 : labW - 12, y: narrow ? y - 4 : y + rowH / 2 + 4, 'text-anchor': narrow ? 'start' : 'end' }, s.label));
+        const text = tot ? `${s.label}: ${nf(s.value)}${u}` : `${s.label}\n${chg}${u}\nafter the step: ${nf(s.value)}${u}`;
+        const hit = el('rect', { class: 'hit', x: 0, y: y - lead, width: W, height: rowH + lead, tabindex: 0, 'aria-label': text.replace(/\n/g, ', ') });
+        const show = (cx: number, cy: number) => {
+          tip.textContent = text; tip.hidden = false;
+          const fb = fig.getBoundingClientRect();
+          tip.style.left = `${Math.max(0, Math.min(cx - fb.left + 12, fb.width - tip.offsetWidth))}px`;
+          tip.style.top = `${cy - fb.top - tip.offsetHeight - 10}px`;
+        };
+        hit.addEventListener('pointermove', (e) => show((e as PointerEvent).clientX, (e as PointerEvent).clientY));
+        hit.addEventListener('focus', () => { const r = (hit as SVGRectElement).getBoundingClientRect(); show(r.left + r.width / 2, r.top); });
+        hit.addEventListener('pointerleave', () => (tip.hidden = true));
+        hit.addEventListener('blur', () => (tip.hidden = true));
+        svg.appendChild(hit);
+      });
+      if (brkW) spans.forEach((sp) => {
+        const xk = W - brkW + 8, ya = yOf(sp.a) + 6, yb = yOf(sp.b) + rowH - 6;
+        svg.appendChild(el('line', { class: 'brk', x1: xk, x2: xk, y1: ya, y2: yb }));
+        svg.appendChild(el('text', { x: xk + 10, y: (ya + yb) / 2 - 3 }, sp.g.label));
+        svg.appendChild(el('text', { class: 'val', x: xk + 10, y: (ya + yb) / 2 + 14 }, `−${nf(Math.abs(sp.sum))}`));
+      });
+      box.replaceChildren(svg);
+    }
+    new ResizeObserver(draw).observe(box);
+  });
+</script>

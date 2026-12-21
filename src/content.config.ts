@@ -105,7 +105,8 @@ const projects = defineCollection({
                 // hotspots: StudyHotspots.astro (clickable regions over the drawing itself)
                 // climate-heatmap / heat-heatmap: StudyHeatmap.astro (weather only; heat = utci heat stress) · lines: StudyLines.astro (points in this file)
                 // bars: StudyBars.astro · dumbbell: StudyDumbbell.astro (values in this file)
-                type: z.enum(['comfort-heatmap', 'surface-heatmap', 'climate-heatmap', 'average-day', 'patio', 'sunpath', 'hotspots', 'lines', 'bars', 'dumbbell', 'heat-heatmap']),
+                // curves: StudyCurves.astro (dense lines, e.g. a year of daily means) · waterfall: StudyWaterfall.astro (design steps)
+                type: z.enum(['comfort-heatmap', 'surface-heatmap', 'climate-heatmap', 'average-day', 'patio', 'sunpath', 'hotspots', 'lines', 'bars', 'dumbbell', 'heat-heatmap', 'curves', 'waterfall']),
                 data: z.string().optional(), // json under public/ (all types but hotspots)
                 cases: z.tuple([z.string(), z.string()]).optional(), // labels for the two cases (heatmaps, average-day)
                 field: z.string().optional(), // surface-heatmap: which series, e.g. 'roof'
@@ -120,7 +121,7 @@ const projects = defineCollection({
                     })
                   )
                   .optional(), // hotspots
-                series: z.array(z.object({ label: z.string(), points: z.array(z.tuple([z.number(), z.number()])) })).optional(), // lines
+                series: z.array(z.object({ label: z.string(), color: z.string().optional(), dash: z.boolean().optional(), points: z.array(z.tuple([z.number(), z.number()])) })).optional(), // lines, curves
                 xLabel: z.string().optional(),
                 yLabel: z.string().optional(),
                 xUnit: z.string().optional(),
@@ -128,7 +129,16 @@ const projects = defineCollection({
                 chosen: z.tuple([z.number(), z.number()]).optional(), // lines: the point to mark
                 xTicks: z.array(z.string()).optional(), // lines: text labels for the x values, in order
                 categories: z.array(z.object({ label: z.string(), sub: z.string().optional(), note: z.string().optional() })).optional(), // bars
-                bars: z.array(z.object({ label: z.string(), values: z.array(z.number()) })).optional(), // bars: one per case
+                bars: z.array(z.object({ label: z.string(), values: z.array(z.number()), color: z.string().optional() })).optional(), // bars: one per case (or per part, with stack)
+                stack: z.boolean().optional(), // bars: the bars of a category stack into one column
+                refs: z.array(z.object({ value: z.number(), label: z.string() })).optional(), // bars, curves: reference lines
+                ticks: z.array(z.object({ x: z.number(), label: z.string() })).optional(), // curves: x axis labels
+                yTicks: z.array(z.number()).optional(), // curves
+                xFmt: z.enum(['day', 'number']).optional(), // curves: day = x is the day of the year
+                table: z.object({ head: z.array(z.string()), rows: z.array(z.array(z.string())) }).optional(), // curves: the numbers as text
+                steps: z.array(z.object({ label: z.string(), value: z.number(), group: z.string().optional() })).optional(), // waterfall
+                groups: z.array(z.object({ id: z.string(), label: z.string(), color: z.string(), bracket: z.boolean().optional() })).optional(), // waterfall
+                unit: z.string().optional(), // waterfall
                 decimals: z.number().optional(), // bars
                 change: z.boolean().optional(), // bars: false hides the % change between the first two cases
                 rows: z.array(z.object({ label: z.string(), a: z.number(), b: z.number(), note: z.string().optional() })).optional(), // dumbbell (labels: cases)

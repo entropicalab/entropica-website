@@ -8,6 +8,8 @@ import type { Locale } from '../i18n/strings';
 import StudyHeatmap from './StudyHeatmap.astro';
 import StudyAverageDay from './StudyAverageDay.astro';
 import StudyPatio from './StudyPatio.astro';
+import StudyCurves from './StudyCurves.astro';
+import StudyWaterfall from './StudyWaterfall.astro';
 import StudySunpath from './StudySunpath.astro';
 import StudyHotspots from './StudyHotspots.astro';
 import StudyLines from './StudyLines.astro';
@@ -88,7 +90,11 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
           {p.interactive.type === 'lines' ? (
             <StudyLines series={p.interactive.series ?? []} xLabel={p.interactive.xLabel ?? ''} yLabel={p.interactive.yLabel ?? ''} xUnit={p.interactive.xUnit} yUnit={p.interactive.yUnit} chosen={p.interactive.chosen} xTicks={p.interactive.xTicks} alt={p.alt} locale={locale} />
           ) : p.interactive.type === 'bars' ? (
-            <StudyBars categories={p.interactive.categories ?? []} bars={p.interactive.bars ?? []} yLabel={p.interactive.yLabel ?? ''} yUnit={p.interactive.yUnit} decimals={p.interactive.decimals} change={p.interactive.change} alt={p.alt} locale={locale} />
+            <StudyBars categories={p.interactive.categories ?? []} bars={p.interactive.bars ?? []} yLabel={p.interactive.yLabel ?? ''} yUnit={p.interactive.yUnit} decimals={p.interactive.decimals} change={p.interactive.change} stack={p.interactive.stack} refs={p.interactive.refs} alt={p.alt} locale={locale} />
+          ) : p.interactive.type === 'curves' ? (
+            <StudyCurves series={p.interactive.series ?? []} xLabel={p.interactive.xLabel ?? ''} yLabel={p.interactive.yLabel ?? ''} xUnit={p.interactive.xUnit} yUnit={p.interactive.yUnit} xTicks={p.interactive.ticks} yTicks={p.interactive.yTicks} xFmt={p.interactive.xFmt} refs={p.interactive.refs} decimals={p.interactive.decimals} table={p.interactive.table} alt={p.alt} locale={locale} />
+          ) : p.interactive.type === 'waterfall' ? (
+            <StudyWaterfall steps={p.interactive.steps ?? []} groups={p.interactive.groups} xLabel={p.interactive.xLabel ?? ''} unit={p.interactive.unit} decimals={p.interactive.decimals} alt={p.alt} locale={locale} />
           ) : p.interactive.type === 'dumbbell' ? (
             <StudyDumbbell rows={p.interactive.rows ?? []} cases={p.interactive.cases ?? ['a', 'b']} xLabel={p.interactive.xLabel ?? ''} xUnit={p.interactive.xUnit} alt={p.alt} locale={locale} />
           ) : p.interactive.type === 'hotspots' ? (

@@ -10,7 +10,9 @@ import type { Locale } from '../i18n/strings';
 
 interface Props {
   categories: { label: string; sub?: string; note?: string }[];
-  bars: { label: string; values: number[] }[];
+  bars: { label: string; values: number[]; color?: string }[];
+  stack?: boolean; // the bars of a category stack into one column; the tip and the table add the total
+  refs?: { value: number; label: string }[];
   yLabel: string;
   yUnit?: string;
   decimals?: number;
@@ -18,26 +20,28 @@ interface Props {
   alt: string;
   locale: Locale;
 }
-const { categories, bars, yLabel, yUnit = '', decimals = 1, change = true, alt, locale } = Astro.props;
+const { categories, bars, yLabel, yUnit = '', decimals = 1, change = true, stack = false, refs = [], alt, locale } = Astro.props;
+const tot = (i: number) => bars.reduce((a, b) => a + b.values[i], 0);
 const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 ---
 
 <figure class="sbars" role="group" aria-label={alt}
-  data-categories={JSON.stringify(categories)} data-bars={JSON.stringify(bars)} data-yunit={yUnit} data-dec={decimals} data-change={String(change)}>
+  data-categories={JSON.stringify(categories)} data-bars={JSON.stringify(bars)} data-yunit={yUnit} data-dec={decimals} data-change={String(change)} data-stack={String(stack)} data-refs={JSON.stringify(refs)}>
   {bars.length > 1 && (
-    <div class="sbars-legend">{bars.map((b, i) => <span><i class={`s${i}`}></i>{b.label}</span>)}</div>
+    <div class="sbars-legend">{bars.map((b, i) => <span><i class={`s${i}`} style={b.color ? `background:${b.color}` : undefined}></i>{b.label}</span>)}</div>
   )}
   <div class="sbars-ylabel">{yLabel}</div>
   <div class="sbars-plot"></div>
   <table class="sbars-table">
-    <thead><tr><th></th>{bars.map((b) => <th>{b.label || yLabel}</th>)}</tr></thead>
+    <thead><tr><th></th>{bars.map((b) => <th>{b.label || yLabel}</th>)}{stack && <th>total</th>}</tr></thead>
     {categories.map((c, i) => (
       <tbody>
         <tr>
           <td>{c.label}{c.sub && <span class="sub">{c.sub}</span>}</td>
           {bars.map((b) => <td>{nf(b.values[i])}{yUnit ? (yUnit === '%' ? yUnit : `\u00a0${yUnit}`) : ''}</td>)}
+          {stack && <td>{nf(tot(i))}{yUnit ? (yUnit === '%' ? yUnit : `\u00a0${yUnit}`) : ''}</td>}
         </tr>
-        {c.note && <tr class="note-row"><td colspan={bars.length + 1}>{c.note}</td></tr>}
+        {c.note && <tr class="note-row"><td colspan={bars.length + (stack ? 2 : 1)}>{c.note}</td></tr>}
       </tbody>
     ))}
   </table>
@@ -64,9 +68,11 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
   .sbars-plot :global(.b0) { fill: var(--bar-0); }
   .sbars-plot :global(.b1), .sbars-plot :global(.solo) { fill: var(--amber); }
   .sbars-plot :global(.b2) { fill: var(--bar-2); }
+  .sbars-plot :global(.ref) { stroke: var(--ink-on-paper); stroke-dasharray: 4 3; }
+  .sbars-plot :global(.ref-label) { fill: var(--ink-on-paper); }
   .sbars-plot :global(.hit) { fill: transparent; cursor: pointer; }
   .sbars-plot :global(.hit:hover), .sbars-plot :global(.hit:focus) { fill: rgba(0, 0, 0, 0.04); outline: none; }
-  .sbars-table { margin-top: 18px; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; }
+  .sbars-table { display: block; max-width: 100%; overflow-x: auto; margin-top: 18px; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; }
   .sbars-table th { text-align: left; font-weight: 400; font-size: 13px; text-transform: none !important; color: var(--mute-on-paper-2); padding: 0 20px 6px 0; }
   .sbars-table td { padding: 4px 20px 4px 0; border-top: 1px solid var(--line-on-paper-2); vertical-align: top; }
   .sbars-table .sub { display: block; color: var(--mute-on-paper-2); font-size: 13px; }
@@ -91,8 +97,12 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
   type Cat = { label: string; sub?: string; note?: string };
   document.querySelectorAll<HTMLElement>('.sbars').forEach((fig) => {
     const cats = JSON.parse(fig.dataset.categories!) as Cat[];
-    const bars = JSON.parse(fig.dataset.bars!) as { label: string; values: number[] }[];
+    const bars = JSON.parse(fig.dataset.bars!) as { label: string; values: number[]; color?: string }[];
+    const stack = fig.dataset.stack === 'true';
+    const refs = JSON.parse(fig.dataset.refs ?? '[]') as { value: number; label: string }[];
+    const total = (ci: number) => bars.reduce((a, b) => a + b.values[ci], 0);
     const yu = fig.dataset.yunit ?? '', dec = Number(fig.dataset.dec ?? 1);
+    const uu = yu ? (yu === '%' ? yu : '\u00a0' + yu) : '';
     const nf = (v: number, d = dec) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
     const box = fig.querySelector('.sbars-plot') as HTMLElement;
     const tip = fig.querySelector('.sbars-tip') as HTMLElement;
@@ -104,7 +114,8 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
       const c = cats[ci];
       const lines = [c.sub ? `${c.label} · ${c.sub}` : c.label];
       bars.forEach((b) => lines.push(`${b.label ? b.label + ': ' : ''}${nf(b.values[ci])}${yu ? (yu === '%' ? yu : '\u00a0' + yu) : ''}`));
-      if (bars.length >= 2 && fig.dataset.change !== 'false') {
+      if (stack) lines.push(`total: ${nf(total(ci))}${uu}`);
+      else if (bars.length >= 2 && fig.dataset.change !== 'false') {
         const a = bars[0].values[ci], b = bars[1].values[ci], pct = ((b - a) / a) * 100;
         lines.push(`${pct < 0 ? '−' : '+'}${nf(Math.abs(pct), 0)}%`);
       }
@@ -113,13 +124,21 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
     };
     function draw() {
       const W = box.clientWidth, H = box.clientHeight;
-      const top0 = Math.max(...bars.flatMap((b) => b.values));
+      const top0 = Math.max(...(stack ? cats.map((_, ci) => total(ci)) : bars.flatMap((b) => b.values)), ...refs.map((r) => r.value));
       const step = niceStep(top0);
       // a share never runs past 100%
       const top = yu === '%' && top0 <= 100 ? Math.min(100, Math.ceil((top0 * 1.08) / step) * step) : Math.ceil((top0 * 1.08) / step) * step;
-      const pl = Math.max(28, 10 + 7 * nf(top, 0).length), pr = 4, pt = 16, pb = cats.some((c) => c.sub) ? 40 : 24;
+      // category labels wrap to the width of their group (about 7.8 px a character)
+      const gw0 = (W - 10 - 7 * nf(top, 0).length - 4) / cats.length;
+      const wrap = (t: string) => {
+        const max = Math.max(4, Math.floor((gw0 - 8) / 7.8)), out: string[] = [];
+        t.split(' ').forEach((w) => { const l = out[out.length - 1]; if (l !== undefined && (l + ' ' + w).length <= max) out[out.length - 1] = l + ' ' + w; else out.push(w); });
+        return out;
+      };
+      const lines = cats.map((c) => wrap(c.label)), nl = Math.max(...lines.map((l) => l.length));
+      const pl = Math.max(28, 10 + 7 * nf(top, 0).length), pr = 4, pt = 16, pb = 24 + (nl - 1) * 15 + (cats.some((c) => c.sub) ? 16 : 0);
       const Y = (v: number) => pt + (1 - v / top) * (H - pt - pb);
-      const gw = (W - pl - pr) / cats.length, inner = gw * 0.78, bw = inner / bars.length;
+      const gw = (W - pl - pr) / cats.length, inner = gw * (stack ? 0.5 : 0.78), bw = stack ? inner : inner / bars.length;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}` });
       for (let v = 0; v <= top + 1e-9; v += step) {
         if (v > 0) svg.appendChild(el('line', { class: 'grid', x1: pl, x2: W - pr, y1: Y(v), y2: Y(v) }));
@@ -127,13 +146,20 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
       }
       cats.forEach((c, ci) => {
         const gx = pl + ci * gw, x0 = gx + (gw - inner) / 2;
+        let acc = 0;
         bars.forEach((b, bi) => {
-          const v = b.values[ci], x = x0 + bi * bw + bw * 0.06, w = bw * 0.88;
-          svg.appendChild(el('rect', { class: bars.length === 1 ? 'solo' : `b${bi}`, x, y: Y(v), width: w, height: Y(0) - Y(v) }));
-          if (w > 22) svg.appendChild(el('text', { class: 'val', x: x + w / 2, y: Y(v) - 5, 'text-anchor': 'middle' }, nf(v)));
+          const v = b.values[ci], x = stack ? x0 : x0 + bi * bw + bw * 0.06, w = stack ? bw : bw * 0.88;
+          const yTop = Y(acc + v), yBot = Y(acc);
+          const r = el('rect', { class: bars.length === 1 ? 'solo' : `b${bi}`, x, y: yTop, width: w, height: Math.max(0, yBot - yTop) });
+          if (b.color) r.setAttribute('style', `fill:${b.color}`);
+          if (stack) r.setAttribute('stroke', 'var(--paper)');
+          svg.appendChild(r);
+          if (!stack && w > 22) svg.appendChild(el('text', { class: 'val', x: x + w / 2, y: Y(v) - 5, 'text-anchor': 'middle' }, nf(v)));
+          if (stack) acc += v;
         });
-        svg.appendChild(el('text', { class: 'cat', x: gx + gw / 2, y: H - pb + 17, 'text-anchor': 'middle' }, c.label));
-        if (c.sub) svg.appendChild(el('text', { x: gx + gw / 2, y: H - pb + 33, 'text-anchor': 'middle' }, c.sub));
+        if (stack) svg.appendChild(el('text', { class: 'val', x: x0 + bw / 2, y: Y(acc) - 5, 'text-anchor': 'middle' }, nf(acc)));
+        lines[ci].forEach((ln, li) => svg.appendChild(el('text', { class: 'cat', x: gx + gw / 2, y: H - pb + 17 + li * 15, 'text-anchor': 'middle' }, ln)));
+        if (c.sub) svg.appendChild(el('text', { x: gx + gw / 2, y: H - pb + 33 + (nl - 1) * 15, 'text-anchor': 'middle' }, c.sub));
         const hit = el('rect', { class: 'hit', x: gx, y: pt, width: gw, height: H - pt, tabindex: 0, 'aria-label': tipText(ci).replace(/\n/g, ', ') });
         const show = (ev: { clientX: number; clientY: number }) => {
           tip.textContent = tipText(ci); tip.hidden = false;
@@ -146,6 +172,10 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
         hit.addEventListener('pointerleave', () => (tip.hidden = true));
         hit.addEventListener('blur', () => (tip.hidden = true));
         svg.appendChild(hit);
+      });
+      refs.forEach((r) => {
+        svg.appendChild(el('line', { class: 'ref', x1: pl, x2: W - pr, y1: Y(r.value), y2: Y(r.value) }));
+        svg.appendChild(el('text', { class: 'ref-label', x: W - pr, y: Y(r.value) - 6, 'text-anchor': 'end' }, r.label));
       });
       svg.appendChild(el('line', { class: 'base', x1: pl, x2: W - pr, y1: Y(0), y2: Y(0) }));
       box.replaceChildren(svg);

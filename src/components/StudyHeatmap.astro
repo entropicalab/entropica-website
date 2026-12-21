@@ -625,5 +625,5 @@ const legendCase =
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); init(en.target as HTMLElement); } });
   }, { rootMargin: '400px' });
-  document.querySelectorAll<HTMLElement>('.cmap').forEach((f) => io.observe(f));
+  document.querySelectorAll<HTMLElement>('figure.cmap[data-src]').forEach((f) => io.observe(f)); // not the page-top ColorMap, which shares the class
 </script>
