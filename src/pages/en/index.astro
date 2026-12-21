@@ -209,7 +209,17 @@ const capsT = (t: string) => withTerms(caps(t), seen);
   <!-- 5 · who it's for: four short blocks -->
   <section class="band panel" id="who">
     <div class="site-wrap">
-      <h2>what design teams and product manufacturers get from a study</h2>
+      <!-- the nairobi close-up beside the heading (handoff 261221 zoom-ins, task 2) -->
+      <div class="who-head">
+        <h2>what design teams and product manufacturers get from a study</h2>
+        <figure class="who-fig">
+          <a href="/en/projects/nairobi-office-tower/">
+            <img src="/projects/nairobi-office-tower/261221_nairobi-office-tower_anchor_v01.png" width="960" height="1200" loading="lazy"
+              alt="ground floor plan of the nairobi office tower: amber where there is enough daylight, along the glass; pale in the deep middle of the floor" />
+          </a>
+          <figcaption><a href="/en/projects/nairobi-office-tower/">daylight on the ground floor, office tower, nairobi →</a></figcaption>
+        </figure>
+      </div>
       <ul class="lanes">
         {lanes.map((l) => (
           <li>
@@ -326,6 +336,14 @@ const capsT = (t: string) => withTerms(caps(t), seen);
   .more { margin: var(--space-4) 0 0; }
 
   /* 5 · who it's for: four blocks, no borders */
+  .who-head { display: grid; grid-template-columns: 7fr 5fr; gap: var(--space-3); align-items: start; margin-bottom: var(--space-4); }
+  .who-head h2 { margin: 0; }
+  .who-fig { margin: 0; }
+  .who-fig img { display: block; width: 100%; height: auto; background: #fff; }
+  .who-fig figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; }
+  .who-fig figcaption a { color: var(--grey-text); text-decoration: none; }
+  .who-fig figcaption a:hover { color: var(--ink-on-paper); }
+  @media (max-width: 599px) { .who-head { grid-template-columns: 1fr; } }
   .lanes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
   .lanes h3 { margin: 0 0 var(--space-2); max-width: 16ch; }
   .lanes p { margin: 0 0 var(--space-2); font-size: 17px; line-height: 1.6; color: var(--ink-on-paper); }
