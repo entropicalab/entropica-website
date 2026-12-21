@@ -6,9 +6,9 @@
 // roboto mono, ink, no border, then what it measures. a % sits tight against
 // the number; other units after a non-breaking space.
 import type { CollectionEntry } from 'astro:content';
-// portrait (/en/projects/ and the home page): 4:5 cards with the project's
+// portrait (/en/projects/ and the home page): square cards with the project's
 // 3:4 detail close-up; a study without a photo shows its first graphic whole.
-// the architecture archive keeps 4:3 cards with the hero image.
+// the architecture archive shows the hero image. all thumbnails are square (jose, 2026-12-21).
 // level: the card titles are h2 under a page's h1, h3 under a section's h2 (the home page)
 interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4; results?: boolean; portrait?: boolean; level?: 2 | 3 }
 const { projects, cols = 3, results = false, portrait = false, level = 2 } = Astro.props;
@@ -72,7 +72,7 @@ const fig = (m: { value: string; unit?: string }) =>
   .pcard--soon { opacity: 0.5; cursor: default; }
 
   .pcard-photo {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1; /* square thumbnails everywhere (jose, 2026-12-21) */
     background: var(--grey-panel);
     position: relative;
     overflow: hidden;
@@ -86,7 +86,6 @@ const fig = (m: { value: string; unit?: string }) =>
     object-fit: cover;
     display: block;
   }
-  .portrait .pcard-photo { aspect-ratio: 4 / 5; }
   .pcard-photo img.contain { object-fit: contain; background: #fff; padding: 6%; box-sizing: border-box; }
   /* a study whose graphs are in progress: the photo under a fine hatch */
   .hatch {
