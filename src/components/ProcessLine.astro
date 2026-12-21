@@ -1,8 +1,10 @@
 ---
 // the process line (brand book 2026.2, diagrams · process line): how a study
-// runs, on a line of business days. four numbered ink discs for the steps,
+// runs, on a line of business days. four ink discs for the steps, in roman
+// numerals so they don't read as days (jose, 2026-12-21),
 // the four checks as gates between modeling and delivery, and a loop back to
-// the model when a check fails. ink only: no amber on home-page diagrams.
+// the model when a check fails. ink only, but day 5 on the axis is amber:
+// the 'typically 5 business days' of the price line (jose, 2026-12-21).
 // live text, no JS. wide: a horizontal line with a day axis; when the
 // diagram is narrower than 860 px it turns into a vertical list (the gates
 // sit between steps 3 and 4).
@@ -17,6 +19,7 @@ const at = [
   { d: 6, day: 'day 6', pos: 'up end' },
 ];
 const gateAt = [3.45, 4.0, 4.55, 5.1];
+const ROMAN = ['I', 'II', 'III', 'IV'];
 const label = `how a study runs: you send on day 0, a fixed quote by day 1, we model and check, then four checks (${gates.join(', ')}); a failed check goes back to the model. results arrive about day 6.`;
 ---
 
@@ -27,7 +30,7 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
     <ol class="pl-steps">
       {steps.slice(0, 3).map((s, i) => (
         <li class:list={['pl-step', at[i].pos]} style={`--d:${at[i].d}`}>
-          <span class="pl-disc">{i + 1}</span>
+          <span class="pl-disc">{ROMAN[i]}</span>
           <span class="pl-txt">
             <span class="pl-day">{at[i].day}</span>
             <b>{s.b}</b>
@@ -46,7 +49,7 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
     </p>
     <ol class="pl-steps pl-last" start="4">
       <li class:list={['pl-step', at[3].pos]} style={`--d:${at[3].d}`}>
-        <span class="pl-disc">4</span>
+        <span class="pl-disc">{ROMAN[3]}</span>
         <span class="pl-txt">
           <span class="pl-day">{at[3].day}</span>
           <b>{steps[3].b}</b>
@@ -56,7 +59,7 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
     </ol>
     <div class="pl-axis" aria-hidden="true">
       {[0, 1, 2, 3, 4, 5, 6].map((d) => (
-        <span class="pl-tick" style={`--d:${d}`}>{d === 6 ? '6 business days' : d}</span>
+        <span class:list={['pl-tick', { typical: d === 5 }]} style={`--d:${d}`}>{d === 5 ? <span>{d}</span> : d === 6 ? '6 business days' : d}</span>
       ))}
     </div>
   </div>
@@ -83,7 +86,7 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
     position: absolute; left: 0; top: var(--y); transform: translate(-50%, -50%);
     width: 30px; height: 30px; border-radius: 50%;
     background: var(--ink-on-paper); color: #fff;
-    font-family: var(--font-mono); font-weight: 400; font-size: 14px;
+    font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: -0.04em; text-transform: none;
     display: grid; place-items: center;
   }
   .pl-txt { position: absolute; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.5; color: var(--grey-text); }
@@ -126,6 +129,8 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
   .pl-axis { position: absolute; left: 0; right: 0; top: calc(var(--y) + 132px); height: 1px; background: var(--grey-line); }
   .pl-tick { position: absolute; left: calc(var(--W) * var(--d) / 6); top: 0; transform: translateX(-50%); padding-top: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--grey-text); white-space: nowrap; }
   .pl-tick::before { content: ''; position: absolute; left: 50%; top: 0; width: 1px; height: 6px; background: var(--grey-text); }
+  .pl-tick.typical span { display: inline-block; margin-top: -3px; padding: 3px 8px; border-radius: 999px; background: #fab31e; color: var(--ink-on-paper); }
+  .pl-tick.typical::before { background: var(--ink-on-paper); }
   .pl-tick:last-child { transform: translateX(calc(-100% + 0.5ch)); }
   .pl-tick:last-child::before { left: auto; right: 0.5ch; }
 
