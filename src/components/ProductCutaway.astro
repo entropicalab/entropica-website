@@ -87,7 +87,7 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
 <div class="cut" data-cut>
   <div class="cut-fig">
     <img src={`${BASE}/axo.webp`} width="2400" height="1500" loading="lazy" decoding="async"
-      alt="cutaway drawing of a single-storey bank branch with a new glass block in front, under a large flat roof drawn lifted above it. four numbered markers: the shade roof, the old roof, the breezeblock screen on the street glass, and the glass itself." />
+      alt="the impact of four products on a bank branch: cutaway drawing of a single-storey bank branch with a new glass block in front, under a large flat roof drawn lifted above it. four numbered markers: the shade roof, the old roof, the breezeblock screen on the street glass, and the glass itself." />
     {hotspots.map((h, i) => (
       <span class:list={['cut-hl', { on: i === 0 }]} data-hl={h.id}
         style={`-webkit-mask-image:url(${BASE}/mask-${h.id}.png);mask-image:url(${BASE}/mask-${h.id}.png)`}></span>
@@ -136,6 +136,16 @@ const method = 'energy: energyplus 24.2, a/c 24 °C in bank hours, COP 3.2. sun
     ))}
   </div>
 
+  <details class="data-toggle">
+    <summary>data</summary>
+    <table class="data-t">
+      <caption>every part of the branch, its headline result and what else it changes.</caption>
+      <thead><tr><th scope="col">part</th><th scope="col">result</th><th scope="col">of what</th><th scope="col">also</th><th scope="col">condition</th></tr></thead>
+      <tbody>
+        {hotspots.map((h) => <tr><th scope="row">{h.n} · {h.product}</th><td class="num">{h.value}{h.unit === '%' ? '%' : `\u00a0${h.unit}`}</td><td>{h.label}</td><td>{h.lines.join('; ')}</td><td>{h.condition}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
   <details class="cut-foot"><summary>method</summary><p class="source">{caption}<br />{method}</p></details>
 </div>
 

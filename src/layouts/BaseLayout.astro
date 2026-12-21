@@ -127,6 +127,7 @@ const updatedText = locale === 'es' ? 'última actualización' : 'last updated';
     </main>
     {bare ? <slot name="footer" /> : <Footer locale={locale} updated={{ iso: lastmodIso, text: `${updatedText}: ${lastmodLabel}` }} />}
     <ConsentBanner locale={locale} />
+    <script>import '../scripts/toggle-keys';</script>
   </body>
 </html>
 

@@ -1,0 +1,45 @@
+---
+// study page header (brand book 2026.2, color-maps.md): a window of the
+// study's own hourly result, or its weather file, as square cells in one data
+// ramp. days run across, hours down; hairlines every 7 days and 4 hours.
+// static svg, no js. data from tools/colormaps.py → src/data/colormaps.json.
+import maps from '../data/colormaps.json';
+
+interface Props { slug: string }
+const m = (maps as Record<string, any>)[Astro.props.slug];
+const rows: number[][] = m?.grid ?? [];
+const W = rows[0]?.length ?? 0;
+const H = rows.length;
+const hair = m?.ramp === 'sol' ? 'var(--ink-on-paper)' : '#ffffff';
+---
+{m && (
+  <figure class="cmap">
+    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`cm-${m.slug}`} preserveAspectRatio="none">
+      <title id={`cm-${m.slug}`}>{m.alt}</title>
+      {rows.map((r, y) => r.map((c, x) => <rect x={x} y={y} width="1.02" height="1.02" fill={m.colors[c]} />))}
+      <g stroke={hair} stroke-opacity="0.55" stroke-width="1" vector-effect="non-scaling-stroke">
+        {[7, 14, 21].filter((x) => x < W).map((x) => <line x1={x} y1="0" x2={x} y2={H} vector-effect="non-scaling-stroke" />)}
+        {[4].filter((y) => y < H).map((y) => <line x1="0" y1={y} x2={W} y2={y} vector-effect="non-scaling-stroke" />)}
+      </g>
+    </svg>
+    <figcaption>
+      <p class="cmap-sum">{m.summary}</p>
+      <div class="cmap-key" aria-label={`key, ${m.unit}`}>
+        {m.key.map((k: any) => <span class="cmap-k"><i style={`background:${k.color}`}></i>{k.label}</span>)}
+        <span class="cmap-u">{m.unit}</span>
+      </div>
+      <p class="cmap-src">{m.source}</p>
+    </figcaption>
+  </figure>
+)}
+
+<style>
+  .cmap { margin: 0 0 var(--space-3); }
+  .cmap svg { display: block; width: 100%; height: auto; aspect-ratio: 25 / 6; }
+  .cmap figcaption { display: grid; gap: 6px; margin-top: 10px; text-transform: none; }
+  .cmap-sum { margin: 0; font-size: 15px; color: var(--ink-on-paper); }
+  .cmap-key { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-family: var(--font-mono, 'Roboto Mono', monospace); font-weight: 300; font-size: 13px; color: var(--mute-on-paper); text-transform: none; }
+  .cmap-k { display: inline-flex; align-items: center; gap: 6px; }
+  .cmap-k i { display: inline-block; width: 12px; height: 12px; }
+  .cmap-src { margin: 0; font-family: var(--font-mono, 'Roboto Mono', monospace); font-weight: 300; font-size: 13px; color: var(--mute-on-paper); text-transform: none; }
+</style>

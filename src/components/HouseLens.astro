@@ -25,7 +25,7 @@ const BASE = '/studies/l12-ocean-reef/lens';
 <div class="hl" data-hl data-base={BASE} data-windows={JSON.stringify(rows)}>
   <div class="hl-fig" data-fig>
     <img class="hl-base" data-base-img src={`${BASE}/front/outline.webp`} width="2400" height="1500" loading="lazy" decoding="async"
-      alt="isometric line drawing of the house, a three-level house with a long upper volume with folding screens, a glass atrium and a stair, on a sloping lot." />
+      alt="the impact of the glass on the sun and the heat on each window: isometric line drawing of the house, a three-level house with a long upper volume with folding screens, a glass atrium and a stair, on a sloping lot." />
     <img class="hl-layer" data-layer-img alt="" aria-hidden="true" width="2400" height="1500" hidden />
     <div class="hl-lens" data-lens aria-hidden="true" hidden><span class="hl-read" data-read></span></div>
   </div>
@@ -59,6 +59,17 @@ const BASE = '/studies/l12-ocean-reef/lens';
     </div>
     <p class="hl-hint"><span class="hl-mouse">move over the drawing.</span><span class="hl-touch">drag on the drawing to move the lens.</span></p>
   </div>
+
+  <details class="data-toggle">
+    <summary>data</summary>
+    <table class="data-t">
+      <caption>heat through the glass of each window, kWh per m² of glass a year (1 kWh/m² = 0.317 kBtu/ft²): single glass everywhere against the optimized mix, as designed.</caption>
+      <thead><tr><th scope="col">window</th><th scope="col">room</th><th scope="col">side</th><th scope="col">glass, m²</th><th scope="col">mix set</th><th scope="col">single glass</th><th scope="col">the mix</th></tr></thead>
+      <tbody>
+        {rows.map((r) => <tr><td>{r.id}</td><th scope="row">{r.room}</th><td>{r.facade}</td><td>{r.area.toFixed(2)}</td><td>{r.set}</td><td>{Math.round(r.hs).toLocaleString('en-US')}</td><td>{Math.round(r.hm).toLocaleString('en-US')}</td></tr>)}
+      </tbody>
+    </table>
+  </details>
 
   <p class="hl-foot">
     the approved 2023 model, drawn without furniture, plants or neighbours. sun: radiance, 145 sky patches, tocumen typical year; an open roof gets 1,541 kWh/m² a year. heat through the glass: energyplus 24.2, per window, solar and conducted, per m² of glass. the drawing has more glass than the energy model: each pane shows the model window on the same side and floor, and glass with no model window stays blank (4% of the glass in front, 28% at the back).

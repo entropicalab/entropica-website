@@ -208,3 +208,20 @@ body .hero-number .hero-unit {
 /* a component's display rule (flex, grid) beats the [hidden] attribute, so a
    form hidden after a send stayed on screen with a disabled button (dec 20) */
 form[hidden], [data-form-error][hidden] { display: none !important; }
+
+/* the "data" toggle under an interactive chart (brand book 2026.2, website:
+   the static version comes first): the numbers as a table, closed by default */
+.data-toggle { margin-top: 16px; border-top: 1px solid var(--grey-line); }
+.data-toggle > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; }
+.data-toggle > summary::-webkit-details-marker { display: none; }
+.data-toggle > summary::after { content: '+'; font-family: var(--font-mono); font-weight: 300; }
+.data-toggle[open] > summary::after { content: '−'; }
+.data-toggle .data-t { display: block; overflow-x: auto; width: 100%; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; text-transform: none; }
+.data-t caption { text-align: left; caption-side: top; padding: 0 0 10px; color: var(--mute-on-paper); font-size: 13px; line-height: 1.5; max-width: 72ch; }
+.data-t th, .data-t td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border-top: 1px solid var(--grey-line); font-weight: 400; }
+.data-t thead th { color: var(--mute-on-paper); border-top: 0; vertical-align: bottom; }
+.data-t td.num, .data-t td:not(:has(*)) { font-variant-numeric: tabular-nums; }
+/* home hero: opening the tower's data table must not drag the copy down */
+.hero-grid:has(.data-toggle[open]) .hero-copy { align-self: start; }
+.data-toggle { min-width: 0; max-width: 100%; }
+.hero-grid > .tw, .tw { min-width: 0; }
