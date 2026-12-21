@@ -34,7 +34,7 @@ export const t = {
 
     // footer
     'footer.tagline': 'building-performance modeling.',
-    'footer.bio': 'entrópica is a building-performance modeling practice in panamá. energy, daylight, comfort and airflow simulations for consultancies and design teams.',
+    'footer.bio': 'entrópica is a building-performance modeling practice in panamá. energy, daylight, comfort and airflow simulations for design teams and building-product manufacturers.',
     'footer.studio': 'entrópica',
     'footer.work': 'work',
     'footer.contact': 'contact',
