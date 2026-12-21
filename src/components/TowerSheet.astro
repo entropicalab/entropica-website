@@ -261,7 +261,11 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
   /* 2026.2: no frame, no shadow; the tower and its number sit on white */
   .sheet.tw { background: transparent; border: 0; box-shadow: none; }
   .tw .sheet-body { align-items: start; padding: 0; }
-  .tw-num { font-size: clamp(64px, 6.4vw, 96px) !important; }
+  /* brand book hero number: 96–144 px, 120 default. the result column can be
+     narrow around 1024–1200 px, so there the block shrinks to stay inside it
+     (block width ≈ 2.82 em + 32 px). */
+  .tw-right { container-type: inline-size; }
+  .tw-num { font-size: min(clamp(96px, 8.4vw, 120px), calc((100cqw - 20px) / 2.82)) !important; }
   .tw-say { text-transform: none; font-size: 17px; line-height: 1.6; margin: 16px 0 20px; color: var(--ink-on-paper); }
   .tw-source { display: block; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--grey-line); }
   .tw-left { min-width: 0; }
@@ -286,7 +290,7 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
   .tw-case { display: flex; flex: none; border: 1px solid var(--line-on-paper-2); }
   .tw-case[hidden] { display: none; }
   .tw-case button {
-    font: inherit; font-size: 13px; padding: 7px 14px; min-height: 44px; background: transparent; color: var(--ink-on-paper);
+    font: inherit; font-size: 15px; padding: 7px 14px; min-height: 44px; background: transparent; color: var(--ink-on-paper);
     border: 0; cursor: pointer; text-transform: lowercase;
   }
   .tw-case button + button { border-left: 1px solid var(--line-on-paper-2); }

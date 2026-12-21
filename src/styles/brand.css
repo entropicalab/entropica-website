@@ -194,3 +194,13 @@ body .hero-number .hero-unit {
   .site-header .nav-cta { margin-left: 0; }
   .site-header .nav-cta > a { flex: 0 0 auto; margin: 4px var(--site-pad-x) 0; padding: 12px 0 4px !important; }
 }
+
+/* page grid (brand book 2026.2, website · page grid): content never wider
+   than 1240 px; side margin 16 px on phones, 5vw from 600 px; header 64 px */
+:root {
+  --site-pad-x: 5vw;
+  --site-max: calc(1240px + 2 * var(--site-pad-x));
+  --header-h: 64px;
+}
+@media (max-width: 599px) { :root { --site-pad-x: 16px; } }
+.site-header .inner { padding-top: 0 !important; padding-bottom: 0 !important; min-height: var(--header-h); }
