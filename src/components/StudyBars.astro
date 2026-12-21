@@ -22,6 +22,9 @@ interface Props {
 }
 const { categories, bars, yLabel, yUnit = '', decimals = 1, change = true, stack = false, refs = [], alt, locale } = Astro.props;
 const tot = (i: number) => bars.reduce((a, b) => a + b.values[i], 0);
+// shares of a whole (stacked %, each column about 100) need no total: in the plot, the table or the tip
+const shares = stack && yUnit === '%' && categories.every((_, i) => Math.abs(tot(i) - 100) < 1.5);
+const showTot = stack && !shares;
 const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 ---
 
@@ -36,15 +39,15 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
   <div class="sbars-ylabel">{yLabel}</div>
   <div class="sbars-plot"></div>
   <table class="sbars-table">
-    <thead><tr><th></th>{bars.map((b) => <th>{b.label || yLabel}</th>)}{stack && <th>total</th>}</tr></thead>
+    <thead><tr><th></th>{bars.map((b) => <th>{b.label || yLabel}</th>)}{showTot && <th>total</th>}</tr></thead>
     {categories.map((c, i) => (
       <tbody>
         <tr>
           <td>{c.label}{c.sub && <span class="sub">{c.sub}</span>}</td>
           {bars.map((b) => <td>{nf(b.values[i])}{yUnit ? (yUnit === '%' ? yUnit : `\u00a0${yUnit}`) : ''}</td>)}
-          {stack && <td>{nf(tot(i))}{yUnit ? (yUnit === '%' ? yUnit : `\u00a0${yUnit}`) : ''}</td>}
+          {showTot && <td>{nf(tot(i))}{yUnit ? (yUnit === '%' ? yUnit : `\u00a0${yUnit}`) : ''}</td>}
         </tr>
-        {c.note && <tr class="note-row"><td colspan={bars.length + (stack ? 2 : 1)}>{c.note}</td></tr>}
+        {c.note && <tr class="note-row"><td colspan={bars.length + (showTot ? 2 : 1)}>{c.note}</td></tr>}
       </tbody>
     ))}
   </table>
@@ -119,7 +122,7 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
       const c = cats[ci];
       const lines = [c.sub ? `${c.label} · ${c.sub}` : c.label];
       bars.forEach((b) => lines.push(`${b.label ? b.label + ': ' : ''}${nf(b.values[ci])}${yu ? (yu === '%' ? yu : '\u00a0' + yu) : ''}`));
-      if (stack) lines.push(`total: ${nf(total(ci))}${uu}`);
+      if (stack && !(yu === '%' && Math.abs(total(ci) - 100) < 1.5)) lines.push(`total: ${nf(total(ci))}${uu}`);
       else if (bars.length >= 2 && fig.dataset.change !== 'false') {
         const a = bars[0].values[ci], b = bars[1].values[ci], pct = ((b - a) / a) * 100;
         lines.push(`${pct < 0 ? '−' : '+'}${nf(Math.abs(pct), 0)}%`);

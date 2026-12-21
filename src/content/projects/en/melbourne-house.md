@@ -38,6 +38,141 @@ study:
       label: winter daytime comfortable in the sun
     - value: 24%
       label: in the shade
+    interactive:
+      type: curves
+      series:
+      - label: in the sun
+        color: '#a56d00'
+        points:
+        - - 0
+          - 41
+        - - 1
+          - 38
+        - - 2
+          - 60
+        - - 3
+          - 68
+        - - 4
+          - 87
+        - - 5
+          - 77
+        - - 6
+          - 65
+        - - 7
+          - 83
+        - - 8
+          - 90
+        - - 9
+          - 83
+        - - 10
+          - 58
+        - - 11
+          - 45
+      - label: in the shade
+        color: '#1c1c1c'
+        dash: true
+        points:
+        - - 0
+          - 78
+        - - 1
+          - 89
+        - - 2
+          - 81
+        - - 3
+          - 90
+        - - 4
+          - 60
+        - - 5
+          - 26
+        - - 6
+          - 16
+        - - 7
+          - 30
+        - - 8
+          - 50
+        - - 9
+          - 64
+        - - 10
+          - 84
+        - - 11
+          - 82
+      ticks:
+      - x: 0
+        label: jan
+      - x: 1
+        label: feb
+      - x: 2
+        label: mar
+      - x: 3
+        label: apr
+      - x: 4
+        label: may
+      - x: 5
+        label: jun
+      - x: 6
+        label: jul
+      - x: 7
+        label: aug
+      - x: 8
+        label: sep
+      - x: 9
+        label: oct
+      - x: 10
+        label: nov
+      - x: 11
+        label: dec
+      yTicks:
+      - 0
+      - 25
+      - 50
+      - 75
+      - 100
+      yUnit: '%'
+      decimals: 0
+      yLabel: share of 9:00–17:00 hours with no thermal stress (UTCI 9 to 26 °C, 48 to 79 °F), each month (%)
+      xLabel: month
+      table:
+        head:
+        - ''
+        - jan
+        - feb
+        - mar
+        - apr
+        - may
+        - jun
+        - jul
+        - aug
+        - sep
+        - oct
+        - nov
+        - dec
+        rows:
+        - - in the sun
+          - 41%
+          - 38%
+          - 60%
+          - 68%
+          - 87%
+          - 77%
+          - 65%
+          - 83%
+          - 90%
+          - 83%
+          - 58%
+          - 45%
+        - - in the shade
+          - 78%
+          - 89%
+          - 81%
+          - 90%
+          - 60%
+          - 26%
+          - 16%
+          - 30%
+          - 50%
+          - 64%
+          - 84%
+          - 82%
   - headline: 21 june
     image: /projects/melbourne-house/261221_melbourne-house_winter_v01.webp
     width: 2160
@@ -73,6 +208,33 @@ study:
     numbers:
     - value: 4.6×
       label: winter sun, street side against the back garden
+    interactive:
+      type: bars
+      decimals: 1
+      yUnit: h
+      change: false
+      yLabel: hours of direct sun a day, mean over each part of the lot
+      categories:
+      - label: street garden
+      - label: north courtyard
+      - label: west side
+      - label: back garden
+        note: 'the biggest part of the lot: 102 m² (1,103 ft²)'
+      bars:
+      - label: winter, june to august, mean day
+        color: '#a56d00'
+        values:
+        - 9.1
+        - 6.9
+        - 3.2
+        - 2.0
+      - label: summer, 21 december
+        color: '#8a8a8a'
+        values:
+        - 11.2
+        - 8.2
+        - 7.6
+        - 10.6
   method:
   - 'status: simulated. nothing was measured. the clients stay anonymous; the address is not given.'
   - 'geometry: the 2022 rhino model of the lot, the house, its roof and the neighboring houses, as drawn (no trees, no fences). +y = north, as the 2022 study used it.'
