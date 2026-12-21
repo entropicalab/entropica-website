@@ -11,7 +11,7 @@ const locale = 'en' as const;
 const t = tr(locale);
 
 export async function getStaticPaths() {
-  const all = await getCollection('projects', ({ data }) => data.locale === 'en' && !data.comingSoon && !data.hidden);
+  const all = await getCollection('projects', ({ data }) => data.locale === 'en' && !data.comingSoon && !data.hidden && !data.resource);
   return all.map((entry) => ({
     params: { slug: entry.data.slug },
     props: { entry },
@@ -24,6 +24,11 @@ const { Content } = await render(entry);
 
 const briefParas = (data.brief ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const approachParas = (data.approach ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+// the detail close-up sits beside the key numbers on a study page
+const studyWithFigure = data.study && {
+  ...data.study,
+  figure: data.study.figure ?? (data.detail ? { src: data.detail.src, alt: data.detail.alt, tag: data.detail.caption } : undefined),
+};
 const hasNarrative = briefParas.length > 0 || approachParas.length > 0;
 const phaseValues = new Set(['concepto', 'concept', 'en obra', 'in progress', 'construido', 'built']);
 const hasProof = !!(data.award || (data.metric && !phaseValues.has(String(data.metric.value))));
@@ -34,7 +39,7 @@ const projectSchema = {
   '@context': 'https://schema.org',
   '@type': 'ArchitecturalService',
   name: data.title,
-  description: data.lede,
+  description: data.description ?? data.lede,
   ...(data.heroImage ? { image: new URL(data.heroImage, Astro.site).toString() } : {}),
   provider: { '@type': 'Organization', name: 'entrópica', url: 'https://entropica-lab.com' },
   areaServed: data.location,
@@ -44,7 +49,7 @@ const projectSchema = {
 
 <BaseLayout
   title={`${data.title} · entrópica`}
-  description={data.lede}
+  description={data.description ?? data.lede}
   locale={locale}
   ogImage={data.heroImage}
   noindex={!data.study}
@@ -53,9 +58,19 @@ const projectSchema = {
   <article class="cs">
     <div class="site-wrap">
       <div class="crumb">
-        <a href={localized('/projects', locale)}>← all projects</a>
-        <span class="sep">·</span>
-        <span class="muted">project</span>
+        {data.resource ? (
+          <>
+            <a href={localized('/blog', locale)}>← all resources</a>
+            <span class="sep">·</span>
+            <span class="muted">case study</span>
+          </>
+        ) : (
+          <>
+            <a href={localized('/projects', locale)}>← all projects</a>
+            <span class="sep">·</span>
+            <span class="muted">project</span>
+          </>
+        )}
       </div>
     </div>
 
@@ -65,16 +80,19 @@ const projectSchema = {
         {data.study && <ColorMap slug={data.slug} />}
         <div class="hero-top">
           <h1 class="cs-h1">{data.title}.</h1>
+          {data.story && data.story !== data.title && <p class="cs-story">{/[.?!]$/.test(data.story) ? data.story : `${data.story}.`}</p>}
           <p class="cs-lede">{data.lede}</p>
         </div>
 
-        <div class="hero-image">
-          {data.heroImage ? (
-            <img src={data.heroImage} alt={heroAlt} />
-          ) : (
-            <span class="ph-tag">{data.location}</span>
-          )}
-        </div>
+        {(data.heroImage || !data.study) && (
+          <div class="hero-image">
+            {data.heroImage ? (
+              <img src={data.heroImage} alt={heroAlt} />
+            ) : (
+              <span class="ph-tag">{data.location}</span>
+            )}
+          </div>
+        )}
         {data.heroCaption && <p class="hero-cap">{data.heroCaption}</p>}
 
         <div class="cs-meta">
@@ -137,7 +155,7 @@ const projectSchema = {
           <div class="narr-grid">
             <div class="narr-side">
               <h2 class="narr-h">what was asked, and how it was solved.</h2>
-              {data.detail && (
+              {data.detail && !data.study && (
                 <figure class="narr-detail">
                   <img src={data.detail.src} alt={data.detail.alt} width="900" height="1200" loading="lazy" decoding="async" />
                   {data.detail.caption && <figcaption>{data.detail.caption}</figcaption>}
@@ -166,7 +184,7 @@ const projectSchema = {
     )}
 
     <!-- simulation study (key numbers, annotated graphics, method) -->
-    {data.study && <ProjectStudy study={data.study} locale={locale} />}
+    {data.study && <ProjectStudy study={studyWithFigure} locale={locale} />}
 
     <!-- the bank-branch cutaway moved here from the home page (2026-11-24,
          home page copy doc): it is this building. copy unchanged. -->
@@ -296,6 +314,7 @@ const projectSchema = {
     font-weight: 300;
     text-wrap: balance;
   }
+  .cs-story { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.25; font-weight: 300; margin: 14px 0 20px; max-width: 30ch; text-wrap: balance; color: var(--ink-on-paper); }
   .cs-lede {
     font-size: 17px;
     line-height: 1.6;

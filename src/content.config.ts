@@ -20,6 +20,11 @@ const projects = defineCollection({
     locale: z.enum(['en', 'es']),
     eyebrow: z.string().optional(),
     lede: z.string(),
+    // the study's story title (claudia's exports, 2026-12-20): shown under the
+    // project name, which stays the h1
+    story: z.string().optional(),
+    // meta description; falls back to the lede
+    description: z.string().optional(),
     location: z.string(),
     // year can be a number, a year range, or 'TBD' for new drafts
     year: z.union([z.number(), z.string()]),
@@ -137,6 +142,11 @@ const projects = defineCollection({
       .optional(),
     featured: z.boolean().default(false),
     comingSoon: z.boolean().default(false),
+    // a study whose graphs are in progress: a hatched 'coming soon' card on /en/projects/
+    studySoon: z.boolean().default(false),
+    // a case study that is not a paid project: lives under resources (/en/blog/<slug>/), not in the project lists
+    resource: z.boolean().default(false),
+    date: z.coerce.date().optional(),
     hidden: z.boolean().default(false), // temporarily pull a project from the site
 
     order: z.number().optional(),

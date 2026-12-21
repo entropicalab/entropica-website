@@ -1,0 +1,281 @@
+"""
+build the projects-collection `study` entries from claudia's sim-poster web
+exports (posters/web/<slug>_manifest.json), so no page text is retyped.
+
+usage:  python -X utf8 tools/studies_from_manifest.py            (all pages)
+        python -X utf8 tools/studies_from_manifest.py casa-castillo
+
+for each page it:
+- copies the .webp graphics into public/projects/<site slug>/ (never the
+  .png: no download links on the site, jose 2026-11-11) and deletes the old
+  graphics listed in `old` (handoff 261220)
+- writes story (the h1 story title), lede (intro), description, eyebrow (tag),
+  key numbers, panels, method and credits from the manifest
+- keeps the interactive layer of the old panel with the same number
+  (cc_06 <- casa-castillo_06_*), except hotspots that come with the export
+  (<image>_hotspots.json, px of the png), which are converted to % here
+- applies the site rules the exports break: tons -> RT, no space before %,
+  no competition placement, no glass supplier name
+
+site slugs and urls stay as they are (/en/projects/<slug>/), whatever the
+export calls them.
+"""
+import json, re, shutil, sys
+from pathlib import Path
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT = ROOT / 'src/content/projects/en'
+PUBLIC = ROOT / 'public/projects'
+E = Path('C:/Entropica')
+
+PAGES = {
+    # site slug: (export folder, manifest stem, metric key-number index, extra)
+    # the redrawn isometric (cc_03) is the same drawing, scaled 0.896 and moved:
+    # old hotspots refit from the extent of the coloured surfaces, old -> new (% of the image)
+    'casa-castillo': (E / '00-Inactivos/006-CasaCastilloPAN/posters/web', 'casa-castillo-roof-parasol', 4,
+                      {'remap': {3: ((16.30, 27.95, 83.84, 81.23), (19.81, 27.73, 80.32, 75.45))}}),
+    'manzil-basit': (E / '00-Inactivos/003-MeryBeyUAE/posters/web', 'manzil-basit', 0, {}),
+    'private-bank-offices': (E / '00-Inactivos/016-GlobalChitre/posters/web', 'oficinas-privadas-de-banca', 1, {}),
+    'new-chautauqua-institute': (E / '00-Inactivos/016-NCI-Singapore-UPenn2017/posters/web', 'new-chautauqua-institute', None, {}),
+    # l12: the front / back views (00, 00b) are already the house lens on the page
+    'l12-ocean-reef': (E / '00-Inactivos/034-CasaValencia/posters/web', 'l12-ocean-reef', 0, {'skip': {'00', '00b'}}),
+    'coral-palms-house': (E / '037-CoralPalmsHouse/posters/web', 'coral-palms-house', 0,
+                          {'new': {'typology': 'residential', 'order': 15}}),
+    '845-boylston': (E / '00-Inactivos/026-Brookline/posters/web', '845-boylston', 0,
+                     {'new': {'typology': 'residential', 'order': 16}}),
+    'oak-road': (E / '00-Inactivos/028-OakRoad/posters/web', 'oak-road', 1,
+                 {'new': {'typology': 'residential', 'order': 17}}),
+    'saltwood-house': (E / '00-Inactivos/013-MBrownSaltwoodHouse/posters/web', 'saltwood-house', 0,
+                       {'new': {'typology': 'residential', 'order': 18}}),
+    'nairobi-office-tower': (E / '00-Inactivos/027-Kenya/posters/web', 'nairobi-office-tower', 0,
+                             {'new': {'typology': 'commercial', 'order': 19}}),
+    # a case study, not a paid project: served under resources (jose, 2026-12-20)
+    'the-glass-box-trap': (E / '00-Inactivos/047-ElTornillo/posters/web', 'the-glass-box-trap', 0,
+                           {'new': {'typology': 'commercial', 'order': 99}, 'resource': True}),
+    'tide-mill-housing': (E / '00-Inactivos/014-TideMill/posters/web', 'tide-mill-housing', 0,
+                          {'new': {'typology': 'residential', 'order': 20}}),
+}
+
+NBSP = '\u00a0'
+
+
+def fix(s):
+    if not isinstance(s, str):
+        return s
+    s = re.sub(r'(\d)\s+%', r'\1%', s)                        # "−46 %" -> "−46%"
+    s = re.sub(r'(\d[\d.,]*)-ton\b', r'\1 RT', s)            # "1.7-ton a/c"
+    s = re.sub(r'(\d[\d.,]*)\s*tons?\b', r'\1 RT', s)         # "91 tons" -> "91 RT"
+    s = s.replace('per ton,', 'per RT,').replace('per ton ', 'per RT ')
+    s = re.sub(r',?\s*2nd place', '', s)                      # placements are private
+    s = s.replace('the glass supplier, profil 2000 / metra, proposed', 'the glass supplier proposed')
+    s = s.replace('oficinas privadas de banca', 'private bank offices')   # the site is in english
+    for bad in ('profil 2000', 'metra', 'merybey', 'valencia', 'tornillo', 'saint-gobain', 'gobain'):
+        assert bad not in s.lower(), (bad, s)
+    return s
+
+
+CONT = ('on ', 'of ', 'in ', 'from ', 'to ', 'for ', 'with ', 'at ', 'as ', 'than ', 'over ', 'under ', 'by ',
+        'between ', 'inside ', 'outside ', 'during ', 'per ', 'when ', 'where ', 'each ',
+        'every ', 'against ', 'comes ', 'meets ', 'given ', 'stays ', 'stay ')
+
+# words that are units; anything else after the number goes to the label
+UNITS = {'points', 'kWh/m²·yr', 'h', '°C', '°F', 'kW', 'kWh', 'kWp', 'MWh', 'lx', 'm', 'm²', 'kWh/m²', 'W/m²', 'dB', 'pts', 'RT', 'm/s', 'mm', 'cm'}
+
+
+def unit_split(u):
+    """'h of sun a day' -> ('h', 'of sun a day'); 'louvers per floor' -> ('', 'louvers per floor')"""
+    for g in ('%', '×'):
+        if u.startswith(g):
+            return g, u[1:].strip()
+    if u.startswith('°') and not u.startswith(('°C', '°F')):
+        return '°', u[1:].strip()
+    m = re.match(r'^(\S+ \([^)]*\))\s*(.*)$', u)        # "m (200 ft)" keeps its bracket
+    if m and m.group(1).split(' ')[0] in UNITS:
+        return m.group(1), m.group(2)
+    unit, _, rest = u.partition(' ')
+    return (unit, rest.strip()) if unit in UNITS else ('', u)
+
+
+def split_value(v, u):
+    """manifest (value, unit-ish) -> (value with its unit, leftover words)"""
+    v, u = fix(v.strip()), fix(u.strip())
+    unit, rest = unit_split(u) if u else ('', '')
+    if unit in ('%', '×', '°'):
+        return v + unit, rest
+    return (f'{v}{NBSP}{unit}' if unit else v), rest
+
+
+def key_numbers(meta):
+    out = []
+    for kn in meta['key_numbers']:
+        if len(kn) == 2:
+            value, label = fix(kn[0]).replace(' ×', '×'), fix(kn[1])
+        else:
+            value, rest = split_value(kn[0], kn[1])
+            meaning = fix(kn[2])
+            if rest and meaning:
+                label = f'{rest} {meaning}' if meaning.startswith(CONT) else f'{rest}: {meaning}'
+            else:
+                label = rest or meaning
+        out.append({'value': value, 'label': label})
+    return out
+
+
+def panel_numbers(p):
+    rows = p.get('numbers') or p.get('bullets') or []
+    out = []
+    for r in rows:
+        if isinstance(r, dict):
+            out.append({k: fix(v) for k, v in r.items()})
+            continue
+        if isinstance(r, str):                     # l12: "−46% heat through the glass"
+            m = re.match(r'^([−+]?[\d.,]+(?:\s*(?:→|–| to )\s*[−+]?[\d.,]+)?)\s?([%×])?\s*(.*)$', fix(r))
+            if not m:
+                out.append({'value': '', 'label': fix(r)})
+                continue
+            v, g, rest = m.group(1), m.group(2) or '', m.group(3)
+            if g:
+                out.append({'value': v + g, 'label': rest})
+                continue
+            unit, lab = unit_split(rest)
+            out.append({'value': v, 'unit': unit, 'label': lab} if unit else {'value': v, 'label': lab})
+            continue
+        if len(r) == 2:
+            out.append({'value': fix(r[0]).replace(' ×', '×'), 'label': fix(r[1])})
+            continue
+        v, u, label = fix(r[0]), fix(r[1]), fix(r[2])
+        unit, rest = unit_split(u) if u else ('', '')
+        lab = (f'{rest} {label}' if label.startswith(CONT) else f'{rest}: {label}') if rest and label else (rest or label)
+        if unit in ('%', '×', '°'):
+            out.append({'value': v + unit, 'label': lab})
+        elif unit:
+            out.append({'value': v, 'unit': unit, 'label': lab})
+        else:
+            out.append({'value': v, 'label': lab})
+    return out
+
+
+def num(pid):
+    m = re.search(r'(\d+)[a-z]?$', pid)
+    return int(m.group(1)) if m else None
+
+
+def old_interactives(fm, slug):
+    out = {}
+    for p in (fm.get('study') or {}).get('panels', []):
+        m = re.search(rf'{re.escape(slug)}_(\d+)_', p['image'])
+        if m and p.get('interactive'):
+            out[int(m.group(1))] = p['interactive']
+    return out
+
+
+def hotspots_pct(path, w, h):
+    d = json.loads(path.read_text(encoding='utf-8'))
+    spots = []
+    for s in d['hotspots']:
+        poly = [[round(x / w * 100, 2), round(y / h * 100, 2)] for x, y in s['polygon']]
+        spots.append({'label': fix(s['label']), 'shapes': [poly], 'body': fix(s['text'])})
+    return {'type': 'hotspots', 'spots': spots}
+
+
+def read_md(path):
+    t = path.read_text(encoding='utf-8')
+    _, fmt, body = t.split('---', 2)
+    return yaml.safe_load(fmt), body
+
+
+def write_md(path, fm, body='\n'):
+    y = yaml.dump(fm, allow_unicode=True, sort_keys=False, width=10000, default_flow_style=False)
+    path.write_text(f'---\n{y}---{body}', encoding='utf-8')
+
+
+def build(slug):
+    folder, stem, metric_i, extra = PAGES[slug]
+    m = json.loads((folder / f'{stem}_manifest.json').read_text(encoding='utf-8'))
+    meta = m['meta']
+    panels_src = m.get('panels') or m.get('sections')
+    md = CONTENT / f'{slug}.md'
+    new = 'new' in extra
+    if md.exists():
+        fm, body = read_md(md)
+    else:
+        assert new, slug
+        fm, body = {}, '\n'
+    olds = old_interactives(fm, slug)
+    pub = PUBLIC / slug
+    pub.mkdir(parents=True, exist_ok=True)
+
+    # remove the old graphics (the handoff's "remove" lists: <slug>_NN_*.webp)
+    for f in pub.glob(f'{slug}_[0-9][0-9]_*.webp'):
+        f.unlink()
+
+    panels = []
+    for p in panels_src:
+        if p['id'] in extra.get('skip', set()):
+            continue
+        webp = p.get('webp') or p['image'].replace('.png', '.webp')
+        src = folder / webp if (folder / webp).exists() else folder / 'graphics' / Path(webp).name
+        shutil.copy2(src, pub / Path(webp).name)
+        panel = {'headline': fix(p['headline']), 'image': f'/projects/{slug}/{Path(webp).name}'}
+        n = num(p['id'])
+        if p.get('hotspots'):
+            panel['interactive'] = hotspots_pct(folder / p['hotspots'], p['width'], p['height'])
+        elif n in olds and not new:
+            panel['interactive'] = olds[n]
+            if n in extra.get('remap', {}):
+                (a0, b0, a1, b1), (c0, d0, c1, d1) = extra['remap'][n]
+                fx = lambda x: round(c0 + (x - a0) * (c1 - c0) / (a1 - a0), 2)
+                fy = lambda y: round(d0 + (y - b0) * (d1 - d0) / (b1 - b0), 2)
+                for s in panel['interactive']['spots']:
+                    s['shapes'] = [[[fx(x), fy(y)] for x, y in poly] for poly in s['shapes']]
+        panel.update({'width': p['width'], 'height': p['height'], 'alt': fix(p['alt']), 'caption': fix(p['caption'])})
+        nums = panel_numbers(p)
+        if nums:
+            panel['numbers'] = nums
+        panels.append(panel)
+
+    kns = key_numbers(meta)
+    tags = meta.get('tags') or []
+    base = {
+        'title': fm.get('title') or fix(meta.get('project')),
+        'slug': slug,
+        'locale': 'en',
+        'eyebrow': fix(tags[0]) if tags else fm.get('eyebrow'),
+        'story': fix(meta['title']),
+        'lede': fix(meta['intro']),
+        'description': fix(meta['description']),
+        'location': fix(meta.get('location') or fm.get('location')),
+        'year': fm.get('year', meta.get('year')),
+    }
+    if extra.get('resource'):
+        base.update({'resource': True, 'date': str(meta.get('date'))})
+    if new:
+        base.update({'typology': extra['new']['typology'], 'featured': False, 'order': extra['new']['order']})
+    # keep the site-only fields (hero, detail, role, order, metric, ...)
+    for k, v in fm.items():
+        if k not in base and k not in ('study', 'brief', 'approach'):
+            base[k] = v
+    if metric_i is not None:
+        kn = kns[metric_i]
+        mv = re.match(r'^([−+]?[\d.,]+(?: → [\d.,]+%?)?)\s*(.*)$', kn['value'].replace(NBSP, ' '))
+        val, unit = (mv.group(1), mv.group(2)) if mv else (kn['value'], '')
+        base['metric'] = {'value': val, 'unit': unit, 'label': kn['label'].split(': ')[0] if ': ' in kn['label'] else kn['label']}
+        if fm.get('metric', {}).get('note'):
+            base['metric']['note'] = fm['metric']['note']
+    base['study'] = {
+        'keyNumbers': kns,
+        'panels': panels,
+        'method': [fix(x) for x in meta.get('method', [])],
+        'credits': fix(meta.get('credits', '')),
+    }
+    if (fm.get('study') or {}).get('figure'):
+        base['study']['figure'] = fm['study']['figure']
+    write_md(md, base, body)
+    print(f'{slug}: {len(panels)} panels, {len(kns)} key numbers, interactive on '
+          f'{[i for i, p in enumerate(panels, 1) if "interactive" in p]}')
+
+
+if __name__ == '__main__':
+    for s in (sys.argv[1:] or PAGES):
+        build(s)
