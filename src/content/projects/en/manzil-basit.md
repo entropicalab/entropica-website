@@ -13,7 +13,7 @@ role: passive strategy study + building performance simulation
 roleNote: private client
 status: concept
 featured: false
-order: 13
+order: 15
 heroImage: /projects/manzil-basit/01.jpg
 detail:
   src: /projects/manzil-basit/detail.webp

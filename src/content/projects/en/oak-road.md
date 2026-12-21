@@ -10,7 +10,7 @@ location: near manchester, england
 year: 2026
 typology: residential
 featured: false
-order: 17
+order: 2
 metric:
   value: −63
   unit: '%'

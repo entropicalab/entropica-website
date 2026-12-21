@@ -10,7 +10,7 @@ location: nairobi, kenya
 year: 2026
 typology: commercial
 featured: false
-order: 19
+order: 7
 metric:
   value: '48'
   unit: '%'

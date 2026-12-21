@@ -13,7 +13,7 @@ typology: commercial
 role: architecture + simulation
 status: competition entry
 featured: true
-order: 3
+order: 6
 heroImage: /projects/private-bank-offices/01.jpg
 detail:
   src: /projects/private-bank-offices/detail.webp

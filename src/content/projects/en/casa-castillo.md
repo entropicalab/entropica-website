@@ -13,7 +13,7 @@ role: simulations + strategy validation
 roleNote: 'design: labhaus studio'
 roleNoteUrl: https://www.instagram.com/labhausstudio/
 featured: true
-order: 13.5
+order: 3
 heroImage: /projects/casa-castillo/01.jpg
 detail:
   src: /projects/casa-castillo/detail.webp

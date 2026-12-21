@@ -297,7 +297,8 @@ def build(slug):
     if extra.get('resource'):
         base.update({'resource': True, 'date': str(meta.get('date'))})
     if new:
-        base.update({'typology': extra['new']['typology'], 'featured': False, 'order': extra['new']['order']})
+        # a page that exists keeps its order: the grid order is set by hand (jose, 2026-12-21)
+        base.update({'typology': extra['new']['typology'], 'featured': False, 'order': fm.get('order', extra['new']['order'])})
     # keep the site-only fields (hero, detail, role, order, metric, ...)
     for k, v in fm.items():
         if k not in base and k not in ('study', 'brief', 'approach'):

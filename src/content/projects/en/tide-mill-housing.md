@@ -10,7 +10,7 @@ location: newhaven, east sussex, uk
 year: 2026
 typology: residential
 featured: false
-order: 20
+order: 12
 metric:
   value: '57'
   unit: '%'

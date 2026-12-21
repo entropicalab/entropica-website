@@ -10,7 +10,7 @@ location: brookline, massachusetts, usa
 year: 2026
 typology: residential
 featured: false
-order: 16
+order: 9
 metric:
   value: −1.5
   unit: h

@@ -10,7 +10,7 @@ location: kent, united kingdom
 year: 2026
 typology: residential
 featured: false
-order: 18
+order: 14
 metric:
   value: '95'
   unit: '%'

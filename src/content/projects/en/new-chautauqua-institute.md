@@ -13,7 +13,7 @@ role: team project, upenn arch 708
 roleNote: josé barría, bhakti kothari, neeharika siram
 status: academic project
 featured: false
-order: 14.5
+order: 11
 heroImage: /projects/new-chautauqua-institute/01.jpg
 detail:
   src: /projects/new-chautauqua-institute/detail.webp

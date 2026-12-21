@@ -10,7 +10,7 @@ location: melbourne, australia
 year: 2026
 typology: residential
 featured: false
-order: 23
+order: 4
 heroImage: /projects/melbourne-house/261221_melbourne-house_winter_v01.webp
 metric:
   value: '4.6'

@@ -10,7 +10,7 @@ location: panamá city, panamá
 year: 2026
 typology: commercial
 featured: false
-order: 21
+order: 13
 detail:
   src: /projects/blue-tide/detail.webp
   alt: 'ai visualization of an office in blue tide: white desks, black mesh chairs and tall plants by glass partitions, under a dark teal wall'

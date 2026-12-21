@@ -13,7 +13,7 @@ role: glass study + building performance simulation
 roleNote: 'architecture: forza creativa'
 status: unbuilt
 featured: false
-order: 12.5
+order: 10
 heroImage: /projects/l12-ocean-reef/01.jpg
 detail:
   src: /projects/l12-ocean-reef/detail.webp

@@ -10,7 +10,7 @@ location: panamá city, panamá
 year: 2026
 typology: residential
 featured: false
-order: 22
+order: 8
 detail:
   src: /projects/los-oliu/detail.webp
   alt: 'ai visualization of a detail of los oliu: a black steel and timber pergola over a deck beside the pool'
