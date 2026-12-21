@@ -9,7 +9,7 @@ import ProjectGrid from '../../../components/ProjectGrid.astro';
 import { getCollection } from 'astro:content';
 
 const locale = 'en' as const;
-const studies = (await getCollection('projects', ({ data }) => data.locale === locale && !data.hidden && !!data.study))
+const studies = (await getCollection('projects', ({ data }) => data.locale === locale && !data.hidden && !data.resource && (!!data.study || data.studySoon)))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
@@ -29,7 +29,7 @@ const studies = (await getCollection('projects', ({ data }) => data.locale === l
 
   <section class="projects-section">
     <div class="site-wrap">
-      <ProjectGrid projects={studies} />
+      <ProjectGrid projects={studies} portrait />
       <p class="after">need a study like these? <a href="/en/contact/">send a project</a></p>
     </div>
   </section>

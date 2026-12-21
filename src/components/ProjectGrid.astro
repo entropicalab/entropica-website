@@ -6,23 +6,34 @@
 // roboto mono, ink, no border, then what it measures. a % sits tight against
 // the number; other units after a non-breaking space.
 import type { CollectionEntry } from 'astro:content';
-interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4; results?: boolean }
-const { projects, cols = 3, results = false } = Astro.props;
+// portrait (/en/projects/ and the home page): 4:5 cards with the project's
+// 3:4 detail close-up; a study without a photo shows its first graphic whole.
+// the architecture archive keeps 4:3 cards with the hero image.
+interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4; results?: boolean; portrait?: boolean }
+const { projects, cols = 3, results = false, portrait = false } = Astro.props;
+const pick = (p: CollectionEntry<'projects'>) => {
+  if (portrait && p.data.detail) return { src: p.data.detail.src, fit: 'cover' };
+  if (p.data.heroImage) return { src: p.data.heroImage, fit: 'cover' };
+  const first = p.data.study?.panels[0]?.image;
+  return first ? { src: first, fit: 'contain' } : null;
+};
 const fig = (m: { value: string; unit?: string }) =>
   m.unit ? (/^[%×]/.test(m.unit) ? `${m.value}${m.unit}` : `${m.value}\u00a0${m.unit}`) : m.value;
 ---
 
-<div class:list={['projects-grid', { four: cols === 4 }]}>
+<div class:list={['projects-grid', { four: cols === 4, portrait }]}>
   {projects.map((p) => {
     const cs = p.data.comingSoon;
+    const img = pick(p);
     const inner = (
       <>
         <div class="pcard-photo">
-          {p.data.heroImage ? (
-            <img src={p.data.heroImage} alt={p.data.title} loading="lazy" />
+          {img ? (
+            <img src={img.src} alt={p.data.title} loading="lazy" class:list={{ contain: img.fit === 'contain' }} />
           ) : (
             <span class="ph-tag">{p.data.eyebrow ?? 'image'}</span>
           )}
+          {cs && p.data.studySoon && <span class="hatch" aria-hidden="true"></span>}
           {cs && <span class="cs-badge">coming soon</span>}
         </div>
         <div class="pcard-meta">
@@ -73,6 +84,15 @@ const fig = (m: { value: string; unit?: string }) =>
     object-fit: cover;
     display: block;
   }
+  .portrait .pcard-photo { aspect-ratio: 4 / 5; }
+  .pcard-photo img.contain { object-fit: contain; background: #fff; padding: 6%; box-sizing: border-box; }
+  /* a study whose graphs are in progress: the photo under a fine hatch */
+  .hatch {
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.55) 0 1.5px, transparent 1.5px 9px);
+  }
+  .pcard--soon:has(.hatch) { opacity: 1; }
+  .pcard--soon:has(.hatch) .pcard-meta { opacity: 0.6; }
   .pcard-photo .ph-tag {
     position: absolute;
     top: 14px;
