@@ -45,6 +45,8 @@ const projects = defineCollection({
     heroAlt: z.string().optional(),
     // short visible line under the hero, e.g. to flag a render as an ai visualization
     heroCaption: z.string().optional(),
+    // portrait close-up (3:4) beside "what was asked", e.g. an ai detail image
+    detail: z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }).optional(),
     gallery: z.array(z.object({ src: z.string(), tag: z.string().optional() })).optional(),
     // award badge (image path + caption) — appears next to the metric block
     award: z

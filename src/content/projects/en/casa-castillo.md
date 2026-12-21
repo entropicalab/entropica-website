@@ -13,6 +13,10 @@ roleNoteUrl: "https://www.instagram.com/labhausstudio/"
 featured: true
 order: 13.5
 heroImage: /projects/casa-castillo/01.jpg
+detail:
+  src: /projects/casa-castillo/detail.webp
+  alt: "ai visualization of a detail of casa castillo: the timber underside of the roof, slatted timber sliding panels and a raised timber deck with steps"
+  caption: 'detail · ai visualization'
 heroCaption: "ai illustration, based on the 2020 study model"
 heroAlt: "ai illustration of casa castillo, based on the 2020 study model: a long, low house on stilts under a thin flat roof, with louvered panels, on a grassy hillside among palms and trees"
 metric:

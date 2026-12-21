@@ -13,6 +13,10 @@ status: in construction
 featured: false
 order: 6
 heroImage: /projects/atlantic-research/01.jpg
+detail:
+  src: /projects/atlantic-research/detail.webp
+  alt: "ai visualization of a detail of atlantic research: a concrete column under the deep roof, timber louvres in black frames, and tropical planting behind"
+  caption: 'detail · ai visualization'
 gallery:
   - { src: '/projects/atlantic-research/02.jpg', tag: 'view' }
 metric:

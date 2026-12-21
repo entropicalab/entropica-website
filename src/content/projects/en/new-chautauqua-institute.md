@@ -13,6 +13,10 @@ status: academic project
 featured: false
 order: 14.5
 heroImage: /projects/new-chautauqua-institute/01.jpg
+detail:
+  src: /projects/new-chautauqua-institute/detail.webp
+  alt: "ai visualization of a detail of the new chautauqua institute: horizontal timber louvres and planted balconies along a concrete frame"
+  caption: 'detail · ai visualization'
 heroCaption: 'ai visualization, loosely based on the 2017 studio project'
 heroAlt: 'ai visualization loosely based on the new chautauqua institute: a mid-rise building wrapped in horizontal timber louvers, with planted terraces and roof solar panels, on a tree-lined street in singapore'
 metric:

@@ -13,6 +13,10 @@ status: concept
 featured: false
 order: 13
 heroImage: /projects/manzil-basit/01.jpg
+detail:
+  src: /projects/manzil-basit/detail.webp
+  alt: "ai visualization of a detail of manzil basit: perforated geometric screens over a bay window, stone cladding and a deep roof overhang"
+  caption: 'detail · ai visualization'
 heroCaption: 'ai visualization, based on the client''s conceptual design'
 heroAlt: 'ai visualization of manzil basit, abu dhabi, based on the client''s conceptual design: two volumes under floating roof shades, with perforated screens over the glass'
 metric:

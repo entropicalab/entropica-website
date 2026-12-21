@@ -13,6 +13,10 @@ status: postponed
 featured: false
 order: 8
 heroImage: /projects/las-vaquitas-offices/01.jpg
+detail:
+  src: /projects/las-vaquitas-offices/detail.webp
+  alt: "ai visualization of a detail of las vaquitas offices: perforated black metal screens over a concrete facade, above a black steel canopy"
+  caption: 'detail · ai visualization'
 brief: |
   the structure was already designed. the facade was still open: which glass, and how much shade.
 approach: |

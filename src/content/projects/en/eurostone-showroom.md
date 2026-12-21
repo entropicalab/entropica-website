@@ -13,6 +13,10 @@ status: concept
 featured: false
 order: 14
 heroImage: /projects/eurostone-showroom/01.jpg
+detail:
+  src: /projects/eurostone-showroom/detail.webp
+  alt: "ai visualization of a detail of the eurostone showroom: a floating stair of dark stone treads along a veined marble wall, with a pale marble counter in front"
+  caption: 'detail · ai visualization'
 brief: |
   eurostone wanted a showroom that reads as a single piece of stone, under light that changes through the day.
 approach: |

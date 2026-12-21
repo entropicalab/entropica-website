@@ -13,6 +13,10 @@ status: unbuilt
 featured: false
 order: 12.5
 heroImage: /projects/l12-ocean-reef/01.jpg
+detail:
+  src: /projects/l12-ocean-reef/detail.webp
+  alt: "ai visualization of a detail of l12 ocean reef: black louvred shutters folded open over a white volume, above the pool and the timber deck"
+  caption: 'detail · ai visualization'
 heroCaption: 'the approved 2023 model, coloured by the simulated sun on every surface in a year'
 heroAlt: 'isometric line drawing of l12 ocean reef from the south-east, every surface coloured by its yearly sun, from pale on the shaded walls to deep amber on the roofs and terraces'
 metric:

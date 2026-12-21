@@ -13,6 +13,10 @@ status: competition entry
 featured: true
 order: 3
 heroImage: /projects/private-bank-offices/01.jpg
+detail:
+  src: /projects/private-bank-offices/detail.webp
+  alt: "ai visualization of a detail of the private bank offices: a white concrete breezeblock screen under a timber soffit, beside a steel column and the glass"
+  caption: 'detail · ai visualization'
 metric:
   value: '−94'
   unit: '%'

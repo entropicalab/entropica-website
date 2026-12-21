@@ -137,6 +137,12 @@ const projectSchema = {
           <div class="narr-grid">
             <div class="narr-side">
               <h2 class="narr-h">what was asked, and how it was solved.</h2>
+              {data.detail && (
+                <figure class="narr-detail">
+                  <img src={data.detail.src} alt={data.detail.alt} width="900" height="1200" loading="lazy" decoding="async" />
+                  {data.detail.caption && <figcaption>{data.detail.caption}</figcaption>}
+                </figure>
+              )}
             </div>
             <div class="narr-body">
               <div class="narr-cols">
@@ -368,6 +374,10 @@ const projectSchema = {
   .narr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4); }
   .narr-side .eyebrow { font-size: 13px; text-transform: none; font-weight: 400; margin-bottom: 12px; }
   .narr-h { font-size: 32px; line-height: 1.2; margin: 0; font-weight: 300; max-width: 18ch; text-wrap: balance; }
+  .narr-detail { margin: 32px 0 0; max-width: 360px; }
+  .narr-detail img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: var(--grey-panel); }
+  .narr-detail figcaption { margin: 10px 0 0; font-size: 13px; text-transform: none; color: var(--mute-on-paper-2); font-weight: 400; }
+  @media (max-width: 900px) { .narr-detail { margin-top: 24px; max-width: 320px; } }
   .narr-body { font-size: 15px; }
   .narr-cols {
     columns: 2;
