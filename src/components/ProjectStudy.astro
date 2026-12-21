@@ -10,6 +10,7 @@ import StudyAverageDay from './StudyAverageDay.astro';
 import StudyPatio from './StudyPatio.astro';
 import StudyCurves from './StudyCurves.astro';
 import StudyWaterfall from './StudyWaterfall.astro';
+import StudyWindRose from './StudyWindRose.astro';
 import StudySunpath from './StudySunpath.astro';
 import StudyHotspots from './StudyHotspots.astro';
 import StudyLines from './StudyLines.astro';
@@ -93,6 +94,8 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
             <StudyBars categories={p.interactive.categories ?? []} bars={p.interactive.bars ?? []} yLabel={p.interactive.yLabel ?? ''} yUnit={p.interactive.yUnit} decimals={p.interactive.decimals} change={p.interactive.change} stack={p.interactive.stack} refs={p.interactive.refs} alt={p.alt} locale={locale} />
           ) : p.interactive.type === 'curves' ? (
             <StudyCurves series={p.interactive.series ?? []} xLabel={p.interactive.xLabel ?? ''} yLabel={p.interactive.yLabel ?? ''} xUnit={p.interactive.xUnit} yUnit={p.interactive.yUnit} xTicks={p.interactive.ticks} yTicks={p.interactive.yTicks} xFmt={p.interactive.xFmt} refs={p.interactive.refs} decimals={p.interactive.decimals} table={p.interactive.table} alt={p.alt} locale={locale} />
+          ) : p.interactive.type === 'windrose' ? (
+            <StudyWindRose sectors={p.interactive.sectors ?? []} bins={p.interactive.bins ?? []} values={p.interactive.values ?? []} calm={p.interactive.calm} alt={p.alt} locale={locale} />
           ) : p.interactive.type === 'waterfall' ? (
             <StudyWaterfall steps={p.interactive.steps ?? []} groups={p.interactive.groups} xLabel={p.interactive.xLabel ?? ''} unit={p.interactive.unit} decimals={p.interactive.decimals} alt={p.alt} locale={locale} />
           ) : p.interactive.type === 'dumbbell' ? (

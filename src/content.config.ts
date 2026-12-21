@@ -106,7 +106,7 @@ const projects = defineCollection({
                 // climate-heatmap / heat-heatmap: StudyHeatmap.astro (weather only; heat = utci heat stress) · lines: StudyLines.astro (points in this file)
                 // bars: StudyBars.astro · dumbbell: StudyDumbbell.astro (values in this file)
                 // curves: StudyCurves.astro (dense lines, e.g. a year of daily means) · waterfall: StudyWaterfall.astro (design steps)
-                type: z.enum(['comfort-heatmap', 'surface-heatmap', 'climate-heatmap', 'average-day', 'patio', 'sunpath', 'hotspots', 'lines', 'bars', 'dumbbell', 'heat-heatmap', 'curves', 'waterfall']),
+                type: z.enum(['comfort-heatmap', 'surface-heatmap', 'climate-heatmap', 'average-day', 'patio', 'sunpath', 'hotspots', 'lines', 'bars', 'dumbbell', 'heat-heatmap', 'curves', 'waterfall', 'windrose']),
                 data: z.string().optional(), // json under public/ (all types but hotspots)
                 cases: z.tuple([z.string(), z.string()]).optional(), // labels for the two cases (heatmaps, average-day)
                 field: z.string().optional(), // surface-heatmap: which series, e.g. 'roof'
@@ -139,6 +139,10 @@ const projects = defineCollection({
                 steps: z.array(z.object({ label: z.string(), value: z.number(), group: z.string().optional() })).optional(), // waterfall
                 groups: z.array(z.object({ id: z.string(), label: z.string(), color: z.string(), bracket: z.boolean().optional() })).optional(), // waterfall
                 unit: z.string().optional(), // waterfall
+                sectors: z.array(z.string()).optional(), // windrose: directions, clockwise from north
+                bins: z.array(z.object({ label: z.string(), color: z.string() })).optional(), // windrose: speed classes
+                values: z.array(z.array(z.number())).optional(), // windrose: [sector][bin], % of all hours
+                calm: z.number().optional(), // windrose
                 decimals: z.number().optional(), // bars
                 change: z.boolean().optional(), // bars: false hides the % change between the first two cases
                 rows: z.array(z.object({ label: z.string(), a: z.number(), b: z.number(), note: z.string().optional() })).optional(), // dumbbell (labels: cases)

@@ -1,0 +1,128 @@
+---
+// wind rose for simulation studies: the share of all hours the wind blows from
+// each direction, stacked by speed. hover or tap a direction to read it; the
+// values sit in a real table under the chart (indexable).
+import type { Locale } from '../i18n/strings';
+
+interface Props {
+  sectors: string[]; // direction labels, clockwise from north (e.g. 16)
+  bins: { label: string; color: string }[]; // speed classes, calm to strong
+  values: number[][]; // [sector][bin], % of all hours
+  calm?: number; // % of hours below the first class
+  alt: string;
+  locale: Locale;
+}
+const { sectors, bins, values, calm, alt } = Astro.props;
+const f1 = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+---
+
+<figure class="srose" role="group" aria-label={alt}
+  data-sectors={JSON.stringify(sectors)} data-bins={JSON.stringify(bins)} data-values={JSON.stringify(values)}>
+  <div class="srose-legend">
+    {bins.map((b) => <span><i style={`background:${b.color}`}></i>{b.label}</span>)}
+  </div>
+  <div class="srose-plot"></div>
+  <div class="srose-note">share of all hours of the year, by the direction the wind comes from{calm !== undefined && `; calm (below the first class): ${f1(calm)}%`}</div>
+  <table class="srose-table">
+    <thead><tr><th>from</th>{bins.map((b) => <th>{b.label}</th>)}<th>all</th></tr></thead>
+    <tbody>
+      {sectors.map((s, i) => (
+        <tr><td>{s}</td>{values[i].map((v) => <td>{f1(v)}%</td>)}<td>{f1(values[i].reduce((a, b) => a + b, 0))}%</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <div class="srose-tip" hidden></div>
+</figure>
+
+<style>
+  .srose { margin: 0; position: relative; max-width: 760px; }
+  .srose :global(*) { text-transform: none; }
+  .srose-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; margin-bottom: 10px; }
+  .srose-legend > span { display: inline-block; }
+  .srose-legend > span > i { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; width: 12px; height: 12px; }
+  .srose-plot { position: relative; max-width: 460px; margin: 0 auto; aspect-ratio: 1; }
+  .srose-plot :global(svg) { display: block; width: 100%; height: 100%; overflow: visible; }
+  .srose-plot :global(text) { font-family: var(--font-mono); font-size: 13px; fill: var(--mute-on-paper-2); }
+  .srose-plot :global(.dir) { fill: var(--ink-on-paper); }
+  .srose-plot :global(.ring) { fill: none; stroke: var(--line-on-paper-2); }
+  .srose-plot :global(.spoke) { stroke: var(--line-on-paper-2); }
+  .srose-plot :global(.hit) { fill: transparent; cursor: pointer; }
+  .srose-plot :global(.hit:hover), .srose-plot :global(.hit:focus) { fill: rgba(0, 0, 0, 0.05); outline: none; }
+  .srose-note { font-size: 13px; color: var(--mute-on-paper-2); margin-top: 8px; }
+  .srose-table { display: block; max-width: 100%; overflow-x: auto; margin-top: 18px; border-collapse: collapse; font-size: 13px; font-feature-settings: 'tnum' 1; }
+  .srose-table th { text-align: left; font-weight: 400; color: var(--mute-on-paper-2); padding: 0 18px 6px 0; }
+  .srose-table td { padding: 3px 18px 3px 0; border-top: 1px solid var(--line-on-paper-2); }
+  .srose-tip {
+    position: absolute; z-index: 5; pointer-events: none; background: var(--paper); border: 1px solid var(--ink-on-paper);
+    padding: 8px 10px; font-size: 13px; line-height: 1.5; white-space: pre;
+  }
+  .srose-tip[hidden] { display: none; }
+</style>
+
+<script>
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const el = (n: string, a: Record<string, string | number>, text?: string) => {
+    const e = document.createElementNS(svgNS, n);
+    for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v));
+    if (text) e.textContent = text;
+    return e;
+  };
+  const f1 = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  document.querySelectorAll<HTMLElement>('.srose').forEach((fig) => {
+    const sectors = JSON.parse(fig.dataset.sectors!) as string[];
+    const bins = JSON.parse(fig.dataset.bins!) as { label: string; color: string }[];
+    const values = JSON.parse(fig.dataset.values!) as number[][];
+    const box = fig.querySelector('.srose-plot') as HTMLElement, tip = fig.querySelector('.srose-tip') as HTMLElement;
+    const n = sectors.length, tot = values.map((r) => r.reduce((a, b) => a + b, 0));
+    const step = [1, 2, 2.5, 5, 10].find((s) => Math.max(...tot) / s <= 5) ?? 10;
+    const top = Math.ceil(Math.max(...tot) / step) * step;
+    const S = 400, c = S / 2, R = c - 30;
+    const rr = (v: number) => (v / top) * R;
+    // a wedge between two radii, centred on sector i (0 = north, clockwise)
+    const wedge = (i: number, r0: number, r1: number) => {
+      const half = (Math.PI / n) * 0.86, a = (i * 2 * Math.PI) / n;
+      const p = (r: number, t: number) => `${(c + r * Math.sin(t)).toFixed(1)},${(c - r * Math.cos(t)).toFixed(1)}`;
+      return `M${p(r0, a - half)}L${p(r1, a - half)}A${r1},${r1} 0 0 1 ${p(r1, a + half)}L${p(r0, a + half)}` + (r0 > 0 ? `A${r0},${r0} 0 0 0 ${p(r0, a - half)}Z` : 'Z');
+    };
+    const svg = el('svg', { viewBox: `0 0 ${S} ${S}` });
+    // ring labels run along the direction with the fewest hours, where no wedge covers them
+    const quiet = tot.indexOf(Math.min(...tot)), ta = (quiet * 2 * Math.PI) / n;
+    for (let v = step; v <= top + 1e-9; v += step) {
+      svg.appendChild(el('circle', { class: 'ring', cx: c, cy: c, r: rr(v) }));
+      if (v < top - 1e-9) svg.appendChild(el('text', { x: c + rr(v) * Math.sin(ta) + 3, y: c - rr(v) * Math.cos(ta) - 3 }, `${v}%`)); // the outer ring would meet the direction labels
+    }
+    [0, 4, 8, 12].forEach((k) => {
+      const t = (k * 2 * Math.PI) / 16;
+      svg.appendChild(el('line', { class: 'spoke', x1: c, y1: c, x2: c + R * Math.sin(t), y2: c - R * Math.cos(t) }));
+    });
+    values.forEach((row, i) => {
+      let acc = 0;
+      row.forEach((v, b) => {
+        if (v > 0) svg.appendChild(el('path', { d: wedge(i, rr(acc), rr(acc + v)), fill: bins[b].color, stroke: 'var(--paper)', 'stroke-width': 0.8 }));
+        acc += v;
+      });
+    });
+    sectors.forEach((s, i) => {
+      if (n > 8 && i % (n / 8) !== 0) return; // label the eight main directions
+      const t = (i * 2 * Math.PI) / n;
+      svg.appendChild(el('text', { class: 'dir', x: c + (R + 16) * Math.sin(t), y: c - (R + 16) * Math.cos(t) + 4, 'text-anchor': 'middle' }, s));
+    });
+    sectors.forEach((s, i) => {
+      const text = `from ${s}: ${f1(tot[i])}% of the hours\n` + bins.map((b, k) => `${b.label}: ${f1(values[i][k])}%`).join('\n');
+      const hit = el('path', { class: 'hit', d: wedge(i, 0, R), tabindex: 0, 'aria-label': text.replace(/\n/g, ', ') });
+      const show = (e: { clientX: number; clientY: number }) => {
+        tip.textContent = text; tip.hidden = false;
+        const fb = fig.getBoundingClientRect();
+        tip.style.left = `${Math.max(0, Math.min(e.clientX - fb.left + 14, fb.width - tip.offsetWidth))}px`;
+        tip.style.top = `${e.clientY - fb.top + 14}px`;
+      };
+      hit.addEventListener('pointermove', show);
+      hit.addEventListener('pointerdown', show);
+      hit.addEventListener('focus', () => { const r = hit.getBoundingClientRect(); show({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }); });
+      hit.addEventListener('pointerleave', () => (tip.hidden = true));
+      hit.addEventListener('blur', () => (tip.hidden = true));
+      svg.appendChild(hit);
+    });
+    box.replaceChildren(svg);
+  });
+</script>

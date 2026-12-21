@@ -35,6 +35,100 @@ study:
     numbers:
     - value: 57%
       label: of the strong winds from south to west
+    interactive:
+      type: windrose
+      sectors:
+      - N
+      - NNE
+      - NE
+      - ENE
+      - E
+      - ESE
+      - SE
+      - SSE
+      - S
+      - SSW
+      - SW
+      - WSW
+      - W
+      - WNW
+      - NW
+      - NNW
+      bins:
+      - label: 0.5–3 m/s
+        color: '#9db1c1'
+      - label: 3–5 m/s
+        color: '#7b90a5'
+      - label: 5–8 m/s (11–18 mph)
+        color: '#3e5268'
+      - label: over 8 m/s (18 mph)
+        color: '#243447'
+      values:
+      - - 1.3
+        - 1.7
+        - 1.6
+        - 1.6
+      - - 0.9
+        - 1.0
+        - 1.4
+        - 1.6
+      - - 1.0
+        - 1.1
+        - 1.6
+        - 1.4
+      - - 0.9
+        - 1.1
+        - 1.7
+        - 1.1
+      - - 0.8
+        - 1.2
+        - 1.5
+        - 1.4
+      - - 0.8
+        - 1.0
+        - 1.6
+        - 1.3
+      - - 0.9
+        - 1.3
+        - 1.9
+        - 1.4
+      - - 0.9
+        - 1.3
+        - 1.4
+        - 1.5
+      - - 1.0
+        - 1.3
+        - 1.8
+        - 2.6
+      - - 1.1
+        - 1.4
+        - 2.0
+        - 2.5
+      - - 1.1
+        - 1.4
+        - 1.9
+        - 2.3
+      - - 1.0
+        - 1.4
+        - 2.4
+        - 3.8
+      - - 1.5
+        - 1.9
+        - 3.7
+        - 3.6
+      - - 0.9
+        - 1.0
+        - 1.1
+        - 0.9
+      - - 0.6
+        - 0.9
+        - 0.8
+        - 0.8
+      - - 0.9
+        - 1.2
+        - 1.1
+        - 1.0
+      calm: 8.0
   - headline: out of the wind first
     image: /projects/tide-mill-housing/261220_tide-mill-housing_outdoors_v01.webp
     width: 2160
@@ -46,6 +140,192 @@ study:
       label: 'of the daytime hours: sheltered, shade'
     - value: 21%
       label: 'of the daytime hours: open, shade'
+    interactive:
+      type: curves
+      series:
+      - label: sun, out of the wind
+        color: '#fab31e'
+        points:
+        - - 0
+          - 15
+        - - 1
+          - 36
+        - - 2
+          - 52
+        - - 3
+          - 76
+        - - 4
+          - 82
+        - - 5
+          - 72
+        - - 6
+          - 47
+        - - 7
+          - 67
+        - - 8
+          - 90
+        - - 9
+          - 91
+        - - 10
+          - 54
+        - - 11
+          - 13
+      - label: shade, out of the wind
+        color: '#1c1c1c'
+        points:
+        - - 0
+          - 3
+        - - 1
+          - 6
+        - - 2
+          - 2
+        - - 3
+          - 29
+        - - 4
+          - 79
+        - - 5
+          - 94
+        - - 6
+          - 100
+        - - 7
+          - 100
+        - - 8
+          - 94
+        - - 9
+          - 75
+        - - 10
+          - 31
+        - - 11
+          - 3
+      - label: sun, in the open
+        color: '#fab31e'
+        dash: true
+        points:
+        - - 0
+          - 1
+        - - 1
+          - 11
+        - - 2
+          - 9
+        - - 3
+          - 24
+        - - 4
+          - 65
+        - - 5
+          - 76
+        - - 6
+          - 78
+        - - 7
+          - 68
+        - - 8
+          - 57
+        - - 9
+          - 38
+        - - 10
+          - 14
+        - - 11
+          - 1
+      - label: shade, in the open
+        color: '#1c1c1c'
+        dash: true
+        points:
+        - - 0
+          - 0
+        - - 1
+          - 5
+        - - 2
+          - 0
+        - - 3
+          - 5
+        - - 4
+          - 29
+        - - 5
+          - 34
+        - - 6
+          - 77
+        - - 7
+          - 47
+        - - 8
+          - 31
+        - - 9
+          - 16
+        - - 10
+          - 8
+        - - 11
+          - 0
+      ticks:
+      - x: 0
+        label: jan
+      - x: 1
+        label: feb
+      - x: 2
+        label: mar
+      - x: 3
+        label: apr
+      - x: 4
+        label: may
+      - x: 5
+        label: jun
+      - x: 6
+        label: jul
+      - x: 7
+        label: aug
+      - x: 8
+        label: sep
+      - x: 9
+        label: oct
+      - x: 10
+        label: nov
+      - x: 11
+        label: dec
+      yTicks:
+      - 0
+      - 25
+      - 50
+      - 75
+      - 100
+      yUnit: '%'
+      decimals: 0
+      yLabel: daytime hours comfortable outdoors, each month (%)
+      xLabel: month
+      table:
+        head:
+        - ''
+        - the year
+        - may
+        - jun
+        - jul
+        - aug
+        - sep
+        rows:
+        - - sun, out of the wind
+          - 58%
+          - 82%
+          - 72%
+          - 47%
+          - 67%
+          - 90%
+        - - shade, out of the wind
+          - 52%
+          - 79%
+          - 94%
+          - 100%
+          - 100%
+          - 94%
+        - - sun, in the open
+          - 37%
+          - 65%
+          - 76%
+          - 78%
+          - 68%
+          - 57%
+        - - shade, in the open
+          - 21%
+          - 29%
+          - 34%
+          - 77%
+          - 47%
+          - 31%
   - headline: three forms, three gardens
     image: /projects/tide-mill-housing/261220_tide-mill-housing_forms_v01.webp
     width: 2160
@@ -64,6 +344,29 @@ study:
     numbers:
     - value: 6%
       label: 'apart: the heating of the three forms'
+    interactive:
+      type: bars
+      decimals: 1
+      yUnit: kWh/m²
+      change: false
+      yLabel: heat a year, same envelope (kWh/m²)
+      categories:
+      - label: bar
+        note: 'best 500 m² of garden: comfortable 44% of the daytime hours (open field: 37%)'
+      - label: L-form
+        note: 'best 500 m² of garden: comfortable 49% of the daytime hours (open field: 37%)'
+      - label: courtyard
+        note: 'best 500 m² of garden: comfortable 45% of the daytime hours (open field: 37%)'
+      bars:
+      - label: heat a year
+        colors:
+        - '#8a8a8a'
+        - '#fab31e'
+        - '#8a8a8a'
+        values:
+        - 19.0
+        - 20.2
+        - 20.2
   method:
   - 'program: a retirement home of 48 rooms on 2 floors, 2,400 m² (25,800 ft²), 6.5 m (21 ft) high. three forms with the same floor area and footprint (1,200 m²): a bar, an l-form open to the south-east and a courtyard.'
   - 'climate: newhaven lighthouse tmyx weather file, about 2 km from the site. minimum −2.1 °C, 58 h below 0 °C a year, maximum 24.8 °C, mean wind 6.1 m/s at 10 m height.'
