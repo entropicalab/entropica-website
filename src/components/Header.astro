@@ -35,6 +35,7 @@ type Item = { label: string; href: string };
 const navItems: { key: Parameters<typeof t>[0]; path: string; panel?: Item[]; all?: string }[] = [
   { key: 'nav.work', path: '/projects', panel: projects, all: 'all projects' },
   { key: 'nav.journal', path: '/blog', panel: posts, all: 'all posts' },
+  { key: 'nav.method', path: '/method' },
   { key: 'nav.about', path: '/about' },
   { key: 'nav.faq', path: '/faq' },
   { key: 'nav.contact', path: '/contact' },

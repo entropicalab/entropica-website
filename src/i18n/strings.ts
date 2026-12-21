@@ -15,6 +15,7 @@ export const t = {
     'nav.services': 'services',
     'nav.about': 'about',
     'nav.journal': 'resources',
+    'nav.method': 'method',
     'nav.faq': 'faq',
     'nav.contact': 'contact',
 
@@ -88,6 +89,7 @@ export const t = {
     'nav.services': 'servicios',
     'nav.about': 'nosotros',
     'nav.journal': 'recursos',
+    'nav.method': 'método',
     'nav.faq': 'faq',
     'nav.contact': 'contacto',
 
