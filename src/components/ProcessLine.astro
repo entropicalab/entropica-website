@@ -136,8 +136,7 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
   @container (max-width: 859px) {
     .pl-track { height: auto; margin: 0; display: flex; flex-direction: column; gap: var(--space-3); }
     .pl-steps, .pl-gates { display: contents; }
-    .pl-line { left: 14px; right: auto; top: 15px; bottom: 15px; width: 1.5px; height: auto; transform: none; }
-    .pl-fast, .pl-axis { display: none; }
+    .pl-line, .pl-fast, .pl-axis { display: none; }
     .pl-step, .pl-gate { position: relative; left: auto; top: auto; bottom: auto; width: auto; padding-left: 52px; }
     .pl-disc { left: 15px; top: 15px; }
     .pl-txt, .up .pl-txt, .down .pl-txt, .start .pl-txt, .center .pl-txt, .end .pl-txt, .down.center .pl-txt {
@@ -148,7 +147,16 @@ const label = `how a study runs: you send on day 0, a fixed quote by day 1, we m
     .pl-gate::before { left: 0; top: 50%; width: 30px; height: 3px; transform: translateY(-50%); }
     .pl-gate span { position: static; width: auto; font-size: 15px; }
     .pl-loop { position: relative; left: auto; top: auto; width: auto; height: auto; border: 0; padding-left: 52px; }
-    .pl-loop::before, .pl-loop::after { content: none; }
+    .pl-loop::before { content: none; }
+    /* the line, drawn per item so it stops at disc 4: each item carries it
+       down through the gap to the next one */
+    .pl-step::after, .pl-gate::after, .pl-loop::after {
+      content: ''; position: absolute; left: 14px; right: auto; top: 0; bottom: calc(-1 * var(--space-3));
+      width: 1.5px; height: auto; background: var(--ink-on-paper);
+    }
+    .pl-steps:not(.pl-last) .pl-step:first-child::after { top: 15px; }
+    .pl-disc { z-index: 1; }
+    .pl-last .pl-step::after { content: none; }
     .pl-loop-t { position: static; text-align: left; font-size: 15px; }
   }
 </style>

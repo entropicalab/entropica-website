@@ -39,7 +39,7 @@ const work = [
     role: 'research intern',
     org: 'panamá green building council',
     period: '2013',
-    body: 'ten weeks: the emissions of the council’s 2013 forum and the trees to offset them, a survey of LEED practices among member firms, and the method for a study of how LEED-certified buildings in panamá perform.',
+    body: '',
   },
 ];
 
@@ -156,7 +156,7 @@ const personSchema = {
               <div class="cv-role">{w.role}</div>
               <div class="cv-org">{w.org}</div>
             </div>
-            <div class="cv-body" set:html={w.body.replace(/\b(LEED)\b/g, '<span class="caps-in">$1</span>')} />
+            {w.body && <div class="cv-body" set:html={w.body.replace(/\b(LEED)\b/g, '<span class="caps-in">$1</span>')} />}
           </article>
         ))}
       </div>

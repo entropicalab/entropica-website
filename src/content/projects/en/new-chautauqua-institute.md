@@ -2,7 +2,7 @@
 title: new chautauqua institute
 slug: new-chautauqua-institute
 locale: en
-eyebrow: 'academic work'
+eyebrow: 'speculative · archive'
 lede: "a facade that reads the city's shadow. in singapore the neighbors shade the lower floors, so the louvers tighten as the building rises. the sun on the glass drops by 71%."
 location: singapore
 year: 2017
