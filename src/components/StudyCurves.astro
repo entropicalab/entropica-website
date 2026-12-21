@@ -61,7 +61,8 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
   .scurves-plot :global(text) { font-family: var(--font-mono); font-size: 13px; fill: var(--mute-on-paper-2); font-feature-settings: 'tnum' 1; }
   .scurves-plot :global(.grid) { stroke: var(--line-on-paper-2); }
   .scurves-plot :global(.ref) { stroke: var(--ink-on-paper); stroke-dasharray: 4 3; }
-  .scurves-plot :global(.ref-label) { fill: var(--ink-on-paper); }
+  .scurves-plot :global(.ref-box) { fill: var(--paper); }
+  .scurves-plot :global(.ref-label) { fill: var(--ink-on-paper); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; } /* a halo, so the label reads over bars and lines */
   .scurves-plot :global(.line) { fill: none; stroke-width: 2; stroke-linejoin: round; }
   .scurves-plot :global(.cross) { stroke: var(--ink-on-paper); stroke-width: 1; }
   .scurves-plot :global(.dot) { stroke: var(--paper); stroke-width: 1.5; }
@@ -125,13 +126,15 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
       xticks.forEach((t) => { const x = X(t.x); if (x - last < minGap) return; last = x; svg.appendChild(el('text', { x, y: H - 6, 'text-anchor': 'middle' }, t.label)); });
       refs.forEach((r) => {
         svg.appendChild(el('line', { class: 'ref', x1: pl, x2: W - pr, y1: Y(r.value), y2: Y(r.value) }));
-        svg.appendChild(el('text', { class: 'ref-label', x: W - pr, y: Y(r.value) - 6, 'text-anchor': 'end' }, r.label));
       });
       series.forEach((s) => {
         const a: Record<string, string | number> = { class: 'line', d: s.points.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(''), stroke: s.color };
         if (s.dash) a['stroke-dasharray'] = '6 4';
         svg.appendChild(el('path', a));
       });
+      // reference labels over the lines, on a halo
+      // reference labels over the lines, each on a paper box (sized once the svg is in the page)
+      const refLabels = refs.map((r) => { const t = el('text', { class: 'ref-label', x: W - pr, y: Y(r.value) - 6, 'text-anchor': 'end' }, r.label); svg.appendChild(t); return t; });
       const cross = el('line', { class: 'cross', y1: pt, y2: H - pb, x1: -10, x2: -10, visibility: 'hidden' });
       svg.appendChild(cross);
       const dots = series.map((s) => { const d = el('circle', { class: 'dot', r: 4.5, fill: s.color, visibility: 'hidden' }); svg.appendChild(d); return d; });
@@ -156,6 +159,21 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
       hit.addEventListener('blur', hide);
       svg.appendChild(hit);
       box.replaceChildren(svg);
+      // each label goes right, or left when a line runs through it there; then a paper box behind it
+      const yAt = (sr: S, x: number) => {
+        const p = sr.points; if (x < p[0][0] || x > p[p.length - 1][0]) return null;
+        for (let i = 1; i < p.length; i++) if (x <= p[i][0]) { const f = (x - p[i - 1][0]) / ((p[i][0] - p[i - 1][0]) || 1); return p[i - 1][1] + f * (p[i][1] - p[i - 1][1]); }
+        return null;
+      };
+      const hits = (bx: number, bw: number, by: number, bh: number) => series.some((sr) => {
+        for (let k = 0; k <= 12; k++) { const px = bx + (bw * k) / 12, v = yAt(sr, x0 + ((px - pl) / (W - pl - pr)) * (x1 - x0)); if (v !== null && Y(v) >= by - 2 && Y(v) <= by + bh + 2) return true; }
+        return false;
+      });
+      refLabels.forEach((t) => {
+        let b = (t as SVGTextElement).getBBox();
+        if (hits(b.x, b.width, b.y, b.height) && !hits(pl + 4, b.width, b.y, b.height)) { t.setAttribute('x', String(pl + 4)); t.setAttribute('text-anchor', 'start'); b = (t as SVGTextElement).getBBox(); }
+        svg.insertBefore(el('rect', { class: 'ref-box', x: b.x - 4, y: b.y - 1, width: b.width + 8, height: b.height + 2 }), t);
+      });
     }
     new ResizeObserver(draw).observe(box);
   });

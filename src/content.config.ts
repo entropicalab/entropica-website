@@ -129,7 +129,7 @@ const projects = defineCollection({
                 chosen: z.tuple([z.number(), z.number()]).optional(), // lines: the point to mark
                 xTicks: z.array(z.string()).optional(), // lines: text labels for the x values, in order
                 categories: z.array(z.object({ label: z.string(), sub: z.string().optional(), note: z.string().optional() })).optional(), // bars
-                bars: z.array(z.object({ label: z.string(), values: z.array(z.number()), color: z.string().optional() })).optional(), // bars: one per case (or per part, with stack)
+                bars: z.array(z.object({ label: z.string(), values: z.array(z.number()), color: z.string().optional(), colors: z.array(z.string()).optional() })).optional(), // bars: one per case (or per part, with stack)
                 stack: z.boolean().optional(), // bars: the bars of a category stack into one column
                 refs: z.array(z.object({ value: z.number(), label: z.string() })).optional(), // bars, curves: reference lines
                 ticks: z.array(z.object({ x: z.number(), label: z.string() })).optional(), // curves: x axis labels

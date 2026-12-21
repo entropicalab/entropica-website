@@ -10,7 +10,7 @@ import type { Locale } from '../i18n/strings';
 
 interface Props {
   categories: { label: string; sub?: string; note?: string }[];
-  bars: { label: string; values: number[]; color?: string }[];
+  bars: { label: string; values: number[]; color?: string; colors?: string[] }[]; // colors: one per category, overrides color
   stack?: boolean; // the bars of a category stack into one column; the tip and the table add the total
   refs?: { value: number; label: string }[];
   yLabel: string;
@@ -27,8 +27,11 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
 
 <figure class="sbars" role="group" aria-label={alt}
   data-categories={JSON.stringify(categories)} data-bars={JSON.stringify(bars)} data-yunit={yUnit} data-dec={decimals} data-change={String(change)} data-stack={String(stack)} data-refs={JSON.stringify(refs)}>
-  {bars.length > 1 && (
-    <div class="sbars-legend">{bars.map((b, i) => <span><i class={`s${i}`} style={b.color ? `background:${b.color}` : undefined}></i>{b.label}</span>)}</div>
+  {(bars.length > 1 || refs.length > 0) && (
+    <div class="sbars-legend">
+      {bars.length > 1 && bars.map((b, i) => <span><i class={`s${i}`} style={b.color ? `background:${b.color}` : undefined}></i>{b.label}</span>)}
+      {refs.map((r) => <span><i class="ref-key"></i>{r.label}</span>)}
+    </div>
   )}
   <div class="sbars-ylabel">{yLabel}</div>
   <div class="sbars-plot"></div>
@@ -68,6 +71,7 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
   .sbars-plot :global(.b0) { fill: var(--bar-0); }
   .sbars-plot :global(.b1), .sbars-plot :global(.solo) { fill: var(--amber); }
   .sbars-plot :global(.b2) { fill: var(--bar-2); }
+  .sbars-legend i.ref-key { width: 20px; height: 0; border-top: 1.5px dashed var(--ink-on-paper); background: none; align-self: center; }
   .sbars-plot :global(.ref) { stroke: var(--ink-on-paper); stroke-dasharray: 4 3; }
   .sbars-plot :global(.ref-label) { fill: var(--ink-on-paper); }
   .sbars-plot :global(.hit) { fill: transparent; cursor: pointer; }
@@ -97,7 +101,7 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
   type Cat = { label: string; sub?: string; note?: string };
   document.querySelectorAll<HTMLElement>('.sbars').forEach((fig) => {
     const cats = JSON.parse(fig.dataset.categories!) as Cat[];
-    const bars = JSON.parse(fig.dataset.bars!) as { label: string; values: number[]; color?: string }[];
+    const bars = JSON.parse(fig.dataset.bars!) as { label: string; values: number[]; color?: string; colors?: string[] }[];
     const stack = fig.dataset.stack === 'true';
     const refs = JSON.parse(fig.dataset.refs ?? '[]') as { value: number; label: string }[];
     const total = (ci: number) => bars.reduce((a, b) => a + b.values[ci], 0);
@@ -122,8 +126,9 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
       if (c.note) lines.push(c.note);
       return lines.join('\n');
     };
-    function draw() {
-      const W = box.clientWidth, H = box.clientHeight;
+    function draw(extra = 0) {
+      box.style.height = ''; box.style.aspectRatio = ''; // back to the css height (aspect ratio), before any growth for slanted labels
+      const W = box.clientWidth; let H = box.clientHeight;
       const top0 = Math.max(...(stack ? cats.map((_, ci) => total(ci)) : bars.flatMap((b) => b.values)), ...refs.map((r) => r.value));
       const step = niceStep(top0);
       // a share never runs past 100%
@@ -132,11 +137,19 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
       const gw0 = (W - 10 - 7 * nf(top, 0).length - 4) / cats.length;
       const wrap = (t: string) => {
         const max = Math.max(4, Math.floor((gw0 - 8) / 7.8)), out: string[] = [];
-        t.split(' ').forEach((w) => { const l = out[out.length - 1]; if (l !== undefined && (l + ' ' + w).length <= max) out[out.length - 1] = l + ' ' + w; else out.push(w); });
+        t.split(/ |(?<=-)/).forEach((w) => { const l = out[out.length - 1], sep = l?.endsWith('-') ? '' : ' '; if (l !== undefined && (l + sep + w).length <= max) out[out.length - 1] = l + sep + w; else out.push(w); });
         return out;
       };
-      const lines = cats.map((c) => wrap(c.label)), nl = Math.max(...lines.map((l) => l.length));
-      const pl = Math.max(28, 10 + 7 * nf(top, 0).length), pr = 4, pt = 16, pb = 24 + (nl - 1) * 15 + (cats.some((c) => c.sub) ? 16 : 0);
+      let lines = cats.map((c) => wrap(c.label)), nl = Math.max(...lines.map((l) => l.length));
+      // too narrow to wrap (a word wider than its group, or more than 3 lines): one slanted line per category
+      const maxc = Math.max(4, Math.floor((gw0 - 8) / 7.8));
+      const slant = lines.some((l) => l.some((w) => w.length > maxc)) || nl > 3;
+      if (slant) { lines = cats.map((c) => [c.sub ? `${c.label}, ${c.sub}` : c.label]); nl = 1; }
+      const longest = Math.max(...lines.map((l) => l[0].length));
+      const pl0 = Math.max(28, 10 + 7 * nf(top, 0).length), pl = pl0 + extra, pr = 4, pt = 16,
+        pb = slant ? 18 + Math.round(longest * 7.2 * 0.64) : 24 + (nl - 1) * 15 + (cats.some((c) => c.sub) ? 16 : 0);
+      // slanted labels take their room below the plot, not from it
+      if (slant) { H += pb - 24; box.style.aspectRatio = 'auto'; box.style.height = `${H}px`; }
       const Y = (v: number) => pt + (1 - v / top) * (H - pt - pb);
       const gw = (W - pl - pr) / cats.length, inner = gw * (stack ? 0.5 : 0.78), bw = stack ? inner : inner / bars.length;
       const svg = el('svg', { viewBox: `0 0 ${W} ${H}` });
@@ -151,15 +164,18 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
           const v = b.values[ci], x = stack ? x0 : x0 + bi * bw + bw * 0.06, w = stack ? bw : bw * 0.88;
           const yTop = Y(acc + v), yBot = Y(acc);
           const r = el('rect', { class: bars.length === 1 ? 'solo' : `b${bi}`, x, y: yTop, width: w, height: Math.max(0, yBot - yTop) });
-          if (b.color) r.setAttribute('style', `fill:${b.color}`);
+          const fc = b.colors?.[ci] ?? b.color; if (fc) r.setAttribute('style', `fill:${fc}`);
           if (stack) r.setAttribute('stroke', 'var(--paper)');
           svg.appendChild(r);
-          if (!stack && w > 22) svg.appendChild(el('text', { class: 'val', x: x + w / 2, y: Y(v) - 5, 'text-anchor': 'middle' }, nf(v)));
+          if (!stack && w > 22 && nf(v).length * 7.2 < (bars.length === 1 ? gw : bw) - 2) svg.appendChild(el('text', { class: 'val', x: x + w / 2, y: Y(v) - 5, 'text-anchor': 'middle' }, nf(v)));
           if (stack) acc += v;
         });
         if (stack) svg.appendChild(el('text', { class: 'val', x: x0 + bw / 2, y: Y(acc) - 5, 'text-anchor': 'middle' }, nf(acc)));
-        lines[ci].forEach((ln, li) => svg.appendChild(el('text', { class: 'cat', x: gx + gw / 2, y: H - pb + 17 + li * 15, 'text-anchor': 'middle' }, ln)));
-        if (c.sub) svg.appendChild(el('text', { x: gx + gw / 2, y: H - pb + 33 + (nl - 1) * 15, 'text-anchor': 'middle' }, c.sub));
+        if (slant) {
+          const cx = gx + gw / 2 + 4, cy = H - pb + 14;
+          svg.appendChild(el('text', { class: 'cat', x: cx, y: cy, 'text-anchor': 'end', transform: `rotate(-40 ${cx} ${cy})` }, lines[ci][0]));
+        } else lines[ci].forEach((ln, li) => svg.appendChild(el('text', { class: 'cat', x: gx + gw / 2, y: H - pb + 17 + li * 15, 'text-anchor': 'middle' }, ln)));
+        if (c.sub && !slant) svg.appendChild(el('text', { x: gx + gw / 2, y: H - pb + 33 + (nl - 1) * 15, 'text-anchor': 'middle' }, c.sub));
         const hit = el('rect', { class: 'hit', x: gx, y: pt, width: gw, height: H - pt, tabindex: 0, 'aria-label': tipText(ci).replace(/\n/g, ', ') });
         const show = (ev: { clientX: number; clientY: number }) => {
           tip.textContent = tipText(ci); tip.hidden = false;
@@ -175,11 +191,16 @@ const nf = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: dec
       });
       refs.forEach((r) => {
         svg.appendChild(el('line', { class: 'ref', x1: pl, x2: W - pr, y1: Y(r.value), y2: Y(r.value) }));
-        svg.appendChild(el('text', { class: 'ref-label', x: W - pr, y: Y(r.value) - 6, 'text-anchor': 'end' }, r.label));
-      });
+      }); // the label is in the legend: over bars it would collide
       svg.appendChild(el('line', { class: 'base', x1: pl, x2: W - pr, y1: Y(0), y2: Y(0) }));
       box.replaceChildren(svg);
+      // a slanted label that runs off the left edge: measure it, then draw again with that much more room
+      if (slant && !extra) {
+        const left = Math.min(...[...svg.querySelectorAll('text.cat')].map((t) => t.getBoundingClientRect().left)) - svg.getBoundingClientRect().left;
+        if (left < 0) draw(Math.ceil(-left * (W / svg.getBoundingClientRect().width)) + 4);
+      }
     }
-    new ResizeObserver(draw).observe(box);
+    let lastW = -1; // redraw on width changes only: draw itself sets the height
+    new ResizeObserver(() => { if (box.clientWidth !== lastW) { lastW = box.clientWidth; draw(); } }).observe(box);
   });
 </script>
