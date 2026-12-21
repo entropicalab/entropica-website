@@ -124,7 +124,7 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
       });
       const minGap = 7 * Math.max(3, ...xticks.map((t) => t.label.length)) + 8;
       let last = -1e9;
-      xticks.forEach((t) => { const x = X(t.x); if (x - last < minGap) return; last = x; svg.appendChild(el('text', { x, y: H - 6, 'text-anchor': 'middle' }, t.label)); });
+      xticks.forEach((t) => { const x = X(t.x); if (t.x < x0 - 1e-9 || t.x > x1 + 1e-9 || x - last < minGap) return; last = x; svg.appendChild(el('text', { x, y: H - 6, 'text-anchor': 'middle' }, t.label)); });
       refs.forEach((r) => {
         svg.appendChild(el('line', { class: 'ref', x1: pl, x2: W - pr, y1: Y(r.value), y2: Y(r.value) }));
       });

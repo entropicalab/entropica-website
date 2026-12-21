@@ -63,6 +63,33 @@ study:
     - value: '713'
       unit: lx
       label: south-east room, with the screen (770 lx without)
+    interactive:
+      type: bars
+      decimals: 0
+      yUnit: lx
+      change: false
+      yLabel: median daylight in the room (lx)
+      categories:
+      - label: west room
+        note: the screen takes 12%
+      - label: south-east room
+        note: the screen takes 7%
+      bars:
+      - label: no screen
+        color: '#8a8a8a'
+        values:
+        - 514
+        - 770
+      - label: clear glass rail
+        color: '#c4c4c4'
+        values:
+        - 495
+        - 755
+      - label: the timber screen
+        color: '#1c1c1c'
+        values:
+        - 453
+        - 713
   - headline: what the rooflights give
     image: /projects/saltwood-house/261220_saltwood-house_rooflights_v01.webp
     width: 2160

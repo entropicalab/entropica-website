@@ -62,6 +62,54 @@ study:
       label: of the summer loss given back, northwest house
     - value: 9%
       label: of the winter loss given back, northwest house
+    interactive:
+      type: dumbbell
+      cases:
+      - first proposal
+      - setbacks
+      xUnit: ' h'
+      xLabel: hours of sun lost in the season, against today
+      rows:
+      - label: northwest house · winter
+        a: 134.1
+        b: 121.6
+        note: '22 m from the site. december to february: 410 h of sun today'
+      - label: east building · winter
+        a: 25.6
+        b: 26.4
+        note: '27 m from the site. december to february: 440 h of sun today'
+      - label: west house · winter
+        a: 21.8
+        b: 19.1
+        note: '55 m from the site. december to february: 483 h of sun today'
+      - label: house farther west · winter
+        a: 28.2
+        b: 17.1
+        note: '71 m from the site. december to february: 545 h of sun today'
+      - label: long building north · winter
+        a: 18.5
+        b: 12.6
+        note: '64 m from the site. december to february: 456 h of sun today'
+      - label: northwest house · summer
+        a: 18.1
+        b: 2.3
+        note: '22 m from the site. june to august: 797 h of sun today'
+      - label: east building · summer
+        a: 65.5
+        b: 47.8
+        note: '27 m from the site. june to august: 743 h of sun today'
+      - label: west house · summer
+        a: 5.6
+        b: 0.8
+        note: '55 m from the site. june to august: 977 h of sun today'
+      - label: house farther west · summer
+        a: 0.0
+        b: 0.0
+        note: '71 m from the site. june to august: 1054 h of sun today'
+      - label: long building north · summer
+        a: 0.0
+        b: 0.0
+        note: '64 m from the site. june to august: 1045 h of sun today'
   - headline: why winter is different
     image: /projects/845-boylston/261218_845-boylston_section_v01.webp
     width: 2160
@@ -85,6 +133,32 @@ study:
       label: of the volume of the first proposal
     - value: 78%
       label: of the sun lost on the ground, against the first proposal
+    interactive:
+      type: bars
+      decimals: 0
+      yUnit: '%'
+      change: false
+      yLabel: the setbacks version, as a share of the first proposal (%)
+      categories:
+      - label: building volume
+        note: 18,911 of 26,185 m³
+      - label: sun lost on the ground, whole year
+        note: all ground in the view, outside the buildings
+      - label: winter sun lost, northwest garden
+        note: 122 of 134 h
+      bars:
+      - label: setbacks
+        colors:
+        - '#1c1c1c'
+        - '#8a8a8a'
+        - '#8a8a8a'
+        values:
+        - 72
+        - 78
+        - 91
+      refs:
+      - value: 100
+        label: the first proposal
   method:
   - 'geometry: the 2022 rhino model of the block, as it is. neighbor houses are 4.3 m (14 ft) blocks; the ground is flat.'
   - 'states: the empty lot today, the first proposal (21 m, 69 ft, to the lot lines) and the setbacks version (18.5 m, 61 ft, pulled back from the lot lines, top step at 15.1 m, 50 ft).'

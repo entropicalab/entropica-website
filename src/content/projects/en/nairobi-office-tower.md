@@ -71,6 +71,103 @@ study:
     numbers:
     - value: 24%
       label: 'of the floor: above 3,000 lx for 250 h, at 64 m'
+    interactive:
+      type: curves
+      series:
+      - label: ground level
+        color: '#8a8a8a'
+        points:
+        - - 0.5
+          - 22.5
+        - - 1.5
+          - 8.9
+        - - 2.5
+          - 2.3
+        - - 3.5
+          - 0.4
+        - - 4.5
+          - 0.0
+        - - 5.5
+          - 0.0
+        - - 6.5
+          - 0.0
+        - - 7.5
+          - 0.0
+        - - 8.5
+          - 0.0
+      - label: at 64 m
+        color: '#fab31e'
+        points:
+        - - 0.5
+          - 31.4
+        - - 1.5
+          - 19.2
+        - - 2.5
+          - 5.4
+        - - 3.5
+          - 1.1
+        - - 4.5
+          - 0.2
+        - - 5.5
+          - 0.0
+        - - 6.5
+          - 0.0
+        - - 7.5
+          - 0.0
+        - - 8.5
+          - 0.0
+      ticks:
+      - x: 1
+        label: '1'
+      - x: 2
+        label: '2'
+      - x: 3
+        label: '3'
+      - x: 4
+        label: '4'
+      - x: 5
+        label: '5'
+      - x: 6
+        label: '6'
+      - x: 7
+        label: '7'
+      - x: 8
+        label: 8 m
+      yTicks:
+      - 0
+      - 10
+      - 20
+      - 30
+      - 40
+      yUnit: '%'
+      xUnit: m
+      decimals: 1
+      yLabel: share of the office hours above 3,000 lx (%)
+      xLabel: distance from the glass
+      table:
+        head:
+        - distance from the glass
+        - ground level
+        - at 64 m
+        rows:
+        - - 0–1 m
+          - 22.5%
+          - 31.4%
+        - - 1–2 m
+          - 8.9%
+          - 19.2%
+        - - 2–3 m
+          - 2.3%
+          - 5.4%
+        - - 3–4 m
+          - 0.4%
+          - 1.1%
+        - - 4–5 m
+          - 0.0%
+          - 0.2%
+        - - floor above 3,000 lx for 250 h or more
+          - 15%
+          - 24%
   method:
   - 'geometry: the 2022 model. one office floor of 1,222 m² (13,160 ft²), 2.9 m high, 147 partitions, 41 windows from 0.15 to 2.75 m (about 250 m² of glass, 42% of the wall), facade elements and the four neighbor towers. north as in the 2022 definition.'
   - 'two states: the floor at ground level, as in 2022, and the same floor at 64 m (210 ft), above the tallest neighbor.'
