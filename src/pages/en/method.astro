@@ -1,0 +1,150 @@
+---
+// /en/method/: how every study on the site is built (jose, 2026-12-21). the
+// study pages keep their own method lists (the facts of each run); this page
+// says what they have in common, so a visitor reads it once. every line is
+// something the study pages already state: check them before adding a claim.
+// never "engineering" for our work; no stamp or guarantee language; LEED
+// energy models (ASHRAE 90.1 Appendix G) are "can do", never past work.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { scope, checks } from '../../data/method';
+import { withTerms } from '../../data/glossary';
+import '../../styles/study-page.css';
+
+const locale = 'en' as const;
+const seen = new Set<string>();
+const T = (t: string) => withTerms(t, seen);
+
+// every published study, newest page order first, the case study last
+const studies = (await getCollection('projects', ({ data }) => data.locale === 'en' && !!data.study && !data.resource))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .map((p) => ({ href: `/en/projects/${p.data.slug}/#method`, title: p.data.title, story: p.data.story }));
+studies.push({ href: '/en/blog/the-glass-box-trap/#method', title: 'the glass box trap', story: 'a sample study on an office tower' });
+
+// the inputs: what goes into every model, and where it comes from
+const inputs = [
+  { k: 'geometry', t: 'the drawings or the model the client sends. neighbors and context go in as simple blocks of the right height.' },
+  { k: 'weather', t: 'a typical year of hourly weather (TMYx, TMY3 or IWEC) from the station closest to the site. each page names the station.' },
+  { k: 'use', t: 'who is in each room and when, the set points, and when the a/c runs. a/c electricity is the cooling load divided by the system’s COP.' },
+  { k: 'materials', t: 'from the specification when there is one. when there is not, typical values, and the page says “assumed”.' },
+];
+
+// the measures: what each kind of result is counted in
+const measures = [
+  { k: 'energy', t: 'kWh/m² a year, peak load in kW (and RT for chillers), and the electricity the systems use.' },
+  { k: 'daylight', t: 'sDA and ASE, and the share of hours with useful daylight: not too dark, not too bright. each page gives its limits in lux.' },
+  { k: 'indoor comfort', t: 'PMV (ASHRAE 55) in rooms with a/c; the ASHRAE 55 adaptive model in rooms that run on open windows.' },
+  { k: 'outdoor comfort', t: 'UTCI, hour by hour, in the sun and in the shade. 32 °C or more is strong heat stress.' },
+  { k: 'sun', t: 'kWh/m² a year on each surface, and hours of direct sun on the ground.' },
+];
+---
+
+<BaseLayout
+  title="method · how every study is built · entrópica"
+  description="how entrópica builds every building simulation study: the inputs, the tools, the measures, the checks, and what a simulated number is and is not."
+  locale={locale}
+>
+  <section class="hero">
+    <div class="site-wrap">
+      <h1 class="hero-h">method.</h1>
+      <p class="hero-lede">every study on this site is built the same way. this page says how. each study keeps its own list of what was different.</p>
+    </div>
+  </section>
+
+  <section class="band" id="study">
+    <div class="site-wrap m-grid">
+      <h2>one building, one question, options against a starting point.</h2>
+      <div class="m-body">
+        <p>a study compares options on one building: two kinds of glass, three depths of shade, a roof with and without a second skin. every option runs in the same model, with the same weather and the same use, so the difference comes from the option alone.</p>
+        <p>every result names what it is compared with: the building as drawn, the typical local build, or no shade at all.</p>
+        <p>the numbers on this site are simulated. nothing was measured, unless a page says so.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="inputs">
+    <div class="site-wrap m-grid">
+      <h2>what goes into the model.</h2>
+      <dl class="m-list">
+        {inputs.map((x) => (<div><dt>{x.k}</dt><dd set:html={T(x.t)} /></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="tools">
+    <div class="site-wrap m-grid">
+      <h2>the question decides the tool.</h2>
+      <dl class="m-list">
+        {scope.map((s) => (<div><dt>{s.k}</dt><dd><span set:html={T(s.v)} /> <span class="source">{s.tool}</span></dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="measures">
+    <div class="site-wrap m-grid">
+      <h2>what the results are counted in.</h2>
+      <div>
+        <dl class="m-list">
+          {measures.map((x) => (<div><dt>{x.k}</dt><dd set:html={T(x.t)} /></div>))}
+        </dl>
+        <p class="m-note">every term, in plain words and with its source: <a class="text-link" href="/en/faq/#terms">the terms in our studies</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="checks">
+    <div class="site-wrap m-grid">
+      <h2>how every study is checked.</h2>
+      <ul class="m-checks">
+        {checks.map((c) => <li><b>{c.b}:</b> {c.t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="limits">
+    <div class="site-wrap m-grid">
+      <h2>what a simulated number is, and what it is not.</h2>
+      <div class="m-body">
+        <p>it is a comparison: what one option changes against another, under the same assumptions. that is what a design decision needs.</p>
+        <p>it is not a bill. a real building’s use depends on the people in it, how the systems are run and the weather of that year.</p>
+        <p>older studies on this site were run again in 2026, with current versions of the tools. where the result changed, the page says why.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band close" id="each">
+    <div class="site-wrap m-grid">
+      <h2>each study’s own method.</h2>
+      <ul class="m-studies">
+        {studies.map((s) => (
+          <li><a href={s.href}><span class="m-t">{s.title}</span>{s.story && <span class="m-s">{s.story}</span>}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding: 96px 0 0; }
+  .hero-h { font-size: clamp(36px, 4vw, 48px); line-height: 1.1; margin: 0 0 28px; font-weight: 300; }
+  .hero-lede { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: var(--grey-text); max-width: 56ch; margin: 0; font-weight: 300; }
+  .m-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3) var(--space-4); align-items: start; }
+  .m-grid h2 { margin: 0; max-width: 20ch; }
+  .m-body p { margin: 0 0 var(--space-2); max-width: 62ch; font-size: 17px; line-height: 1.6; }
+  .m-list { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .m-list div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--space-2); }
+  .m-list dt { color: var(--ink-on-paper); }
+  .m-list dd { margin: 0; font-size: 17px; line-height: 1.6; max-width: 62ch; }
+  .m-list .source { display: block; }
+  .m-note { margin: var(--space-3) 0 0; font-size: 15px; color: var(--grey-text); }
+  .m-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); font-size: 17px; line-height: 1.6; color: var(--grey-text); }
+  .m-checks b { color: var(--ink-on-paper); font-weight: 400; }
+  .m-studies { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--grey-line); }
+  .m-studies a { display: grid; grid-template-columns: 14em minmax(0, 1fr); gap: var(--space-2); padding: 12px 0; border-bottom: 1px solid var(--grey-line); text-decoration: none; color: var(--ink-on-paper); }
+  .m-studies a:hover .m-t { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .m-s { color: var(--grey-text); }
+  @media (max-width: 900px) { .m-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) {
+    .m-list div, .m-studies a { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>

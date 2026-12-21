@@ -8,7 +8,7 @@ import { defineMiddleware } from 'astro:middleware';
 
 // canonical forms. matched as whole words, any case.
 const FORMS = [
-  'PV', 'UK', 'USA', 'USD', 'sDA', 'ASE', 'UDI', 'UTCI', 'HVAC', 'CFD', 'IWEC', 'TMYx', 'TMY3', 'TMY',
+  'PV', 'UK', 'USA', 'USD', 'sDA', 'ASE', 'UDI', 'UTCI', 'PMV', 'HVAC', 'CFD', 'IWEC', 'TMYx', 'TMY3', 'TMY',
   'EPW', 'SHGC', 'VLT', 'WWR', 'EUI', 'UV', 'RT', 'COP', 'kWh/m²·yr', 'kWh/m²', 'W/m²', 'MWh', 'kWh', 'GWh', 'kW', 'MW', 'kWp', 'MBtu', 'dB', 'LEED', 'ASHRAE', 'NDA', 'PDF', 'SoBA',
   'NNE', 'ENE', 'ESE', 'SSE', 'SSW', 'WSW', 'WNW', 'NNW', 'Part L',
 ];

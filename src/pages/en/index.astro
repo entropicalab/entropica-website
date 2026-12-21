@@ -39,6 +39,7 @@ import ProcessLine from '../../components/ProcessLine.astro';
 import { getCollection } from 'astro:content';
 import { SCALING, COMFORT } from '../../data/studies';
 import { business } from '../../data/business';
+import { scope, checks } from '../../data/method';
 import { withTerms } from '../../data/glossary';
 import '../../styles/study-page.css';
 
@@ -77,15 +78,7 @@ const lanes = [
 // (sample report slide 8, opb_summary.csv per_m2). cooling bars use calor.
 const coating = { a: 75.5, b: 69.0, change: '−8.6%' };
 
-// 6 · what a study can model: a plain list, the tools in source style.
-const scope = [
-  { k: 'energy', v: 'annual energy use, peak cooling load and chiller size.', tool: 'energyplus · openstudio' },
-  { k: 'comfort', v: 'indoor PMV (ASHRAE 55) and outdoor UTCI.', tool: 'energyplus · ladybug tools' },
-  { k: 'sun', v: 'solar radiation on facades and roofs.', tool: 'radiance' },
-  { k: 'daylight', v: 'useful daylight hours, sDA and ASE.', tool: 'radiance · climatestudio' },
-  { k: 'airflow', v: 'wind around the building and air movement inside, with CFD.', tool: 'butterfly · openfoam' },
-  { k: 'facade options', v: 'glass, louvers, screens and overhangs on the same building.', tool: 'rhino · grasshopper' },
-];
+// 6 · what a study can model (shared with /en/method/): src/data/method.ts
 
 // 6 · the four steps, a plain numbered list. NDA and the call stay.
 const steps = [
@@ -95,13 +88,7 @@ const steps = [
   { b: 'you receive', t: 'results in your format, typically in 5 business days, and a call on the model.' },
 ];
 
-// 6 · how every study is checked: four ticks, one line each.
-const checks = [
-  { b: 'a named starting point', t: 'every result says what it is compared with.' },
-  { b: 'inputs written down', t: 'weather, schedules, set points and materials.' },
-  { b: 'physics checks', t: 'loads and temperatures against what the building can do.' },
-  { b: 'a last review', t: 'the lead modeler checks every model before it goes out.' },
-];
+// 6 · how every study is checked (shared with /en/method/): src/data/method.ts
 
 // 8 · the offer, beside the form. from USD 1,000 for every study (jose,
 // 2026-11-30); quotes per job; never publish an hourly rate. the block of
