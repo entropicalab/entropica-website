@@ -9,8 +9,10 @@ import type { CollectionEntry } from 'astro:content';
 // portrait (/en/projects/ and the home page): 4:5 cards with the project's
 // 3:4 detail close-up; a study without a photo shows its first graphic whole.
 // the architecture archive keeps 4:3 cards with the hero image.
-interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4; results?: boolean; portrait?: boolean }
-const { projects, cols = 3, results = false, portrait = false } = Astro.props;
+// level: the card titles are h2 under a page's h1, h3 under a section's h2 (the home page)
+interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4; results?: boolean; portrait?: boolean; level?: 2 | 3 }
+const { projects, cols = 3, results = false, portrait = false, level = 2 } = Astro.props;
+const Title = level === 3 ? 'h3' : 'h2';
 const pick = (p: CollectionEntry<'projects'>) => {
   if (portrait && p.data.detail) return { src: p.data.detail.src, fit: 'cover' };
   if (p.data.heroImage) return { src: p.data.heroImage, fit: 'cover' };
@@ -37,7 +39,7 @@ const fig = (m: { value: string; unit?: string }) =>
           {cs && <span class="cs-badge">coming soon</span>}
         </div>
         <div class="pcard-meta">
-          <h2 class="pcard-title">{p.data.title}</h2>
+          <Title class="pcard-title">{p.data.title}</Title>
           <div class="pcard-loc">{p.data.eyebrow ? `${p.data.eyebrow} · ` : ''}{p.data.location}</div>
           {results && p.data.metric && (
             <p class="pcard-result"><span class="pcard-fig">{fig(p.data.metric)}</span> {p.data.metric.label}</p>
