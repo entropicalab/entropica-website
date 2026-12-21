@@ -6,6 +6,7 @@ import ProjectStudy from '../../../components/ProjectStudy.astro';
 import ColorMap from '../../../components/ColorMap.astro';
 import ProductCutaway from '../../../components/ProductCutaway.astro';
 import HouseLens from '../../../components/HouseLens.astro';
+import { caps } from '../../../lib/caps';
 
 const locale = 'en' as const;
 const t = tr(locale);
@@ -127,9 +128,9 @@ const projectSchema = {
               </div>
             )}
             <div class="proof-text">
-              {data.metric && <h2>{data.metric.label}.</h2>}
-              {!data.metric && data.award && <h2>{data.award.label}.</h2>}
-              {data.metric?.note && <p class="note">{data.metric.note}</p>}
+              {data.metric && <h2 set:html={caps(`${data.metric.label}.`)} />}
+              {!data.metric && data.award && <h2 set:html={caps(`${data.award.label}.`)} />}
+              {data.metric?.note && <p class="note" set:html={caps(data.metric.note)} />}
               {data.award && (
                 <div class="award">
                   {data.award.url ? (
@@ -139,7 +140,7 @@ const projectSchema = {
                   ) : (
                     <img src={data.award.logo} alt={data.award.label} />
                   )}
-                  {data.metric && <span class="award-caption">{data.award.label}</span>}
+                  {data.metric && <span class="award-caption" set:html={caps(data.award.label)} />}
                 </div>
               )}
             </div>
@@ -167,13 +168,13 @@ const projectSchema = {
                 {briefParas.length > 0 && (
                   <div class="narr-col">
                     <h3 class="narr-eb">brief</h3>
-                    {briefParas.map((p) => (<p>{p}</p>))}
+                    {briefParas.map((p) => (<p set:html={caps(p)} />))}
                   </div>
                 )}
                 {approachParas.length > 0 && (
                   <div class="narr-col">
                     <h3 class="narr-eb">the answer</h3>
-                    {approachParas.map((p) => (<p>{p}</p>))}
+                    {approachParas.map((p) => (<p set:html={caps(p)} />))}
                   </div>
                 )}
               </div>

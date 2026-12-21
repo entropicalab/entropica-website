@@ -17,17 +17,17 @@ metric:
   value: "−36"
   unit: "%"
   label: "less heat to cool"
-  note: "simulated. energy and daylight studies by entrópica; design by soba architecture."
+  note: "simulated. energy and daylight studies by entrópica; design by SoBA (soft build architecture)."
 award:
   logo: /projects/lotus-hall/award-paris-2024.png
-  label: 'dna paris design awards · 2024 · winner, cultural architecture · soba, with josé barría in the design team'
+  label: 'dna paris design awards · 2024 · winner, cultural architecture · SoBA, with josé barría in the design team'
   url: 'https://dna.paris/social/zoom.php?eid=71-91603-24'
 brief: |
-  the entrance to the historic town of zhengyi, in kunshan. soba architecture designed an event hall and visitor center that recalls the lotus of the local landscape.
+  the entrance to the historic town of zhengyi, in kunshan. SoBA designed an event hall and visitor center that recalls the lotus of the local landscape.
 
   summers are hot and humid, winters are cold. the building had to be comfortable in both seasons.
 approach: |
-  entrópica did the daylight and energy studies and the facade specification, together with the soba team.
+  entrópica did the daylight and energy studies and the facade specification, together with the SoBA team.
 strategies:
   - label: "roof"
     body: "deep overhangs, following the curve of the leaf, that shade the glass in summer."
