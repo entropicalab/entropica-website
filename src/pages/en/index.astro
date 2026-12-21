@@ -202,7 +202,7 @@ const capsT = (t: string) => withTerms(caps(t), seen);
   </section>
 
   <!-- 4 · the sample report: swipe, then the PDF by email -->
-  <section class="band" id="sample-report">
+  <section class="band panel" id="sample-report">
     <div class="site-wrap">
       <h2>a report your team can put its name on.</h2>
       <p class="lede">two full studies: a white roof coating on the bank branch above, and glass and facade options on the office tower at the top of the page. pick one and swipe through its pages.</p>
@@ -220,7 +220,7 @@ const capsT = (t: string) => withTerms(caps(t), seen);
   </section>
 
   <!-- 5 · who it's for: four short blocks -->
-  <section class="band" id="who">
+  <section class="band panel" id="who">
     <div class="site-wrap">
       <h2>what design teams and product manufacturers get from a study</h2>
       <ul class="lanes">
@@ -278,7 +278,7 @@ const capsT = (t: string) => withTerms(caps(t), seen);
   </section>
 
   <!-- 7 · who leads the work -->
-  <section class="band" id="lead">
+  <section class="band panel" id="lead">
     <div class="site-wrap">
       <h2>who builds and checks your model</h2>
       <WhoDoesTheWork />
@@ -320,6 +320,17 @@ const capsT = (t: string) => withTerms(caps(t), seen);
 
 <style>
   section[id] { scroll-margin-top: 64px; }
+
+  /* section rhythm (claudia, 2026-12-21): below the dark band, white and grey
+     grounds alternate, full width; the colour change is the border. every
+     section gets the same space above and below its content. home page only:
+     the study pages keep study-page.css as it is. */
+  .band { padding: var(--space-5) 0; }
+  .band.dark + .band { padding-top: var(--space-5); }
+  .band.panel { background: var(--grey-panel); }
+  /* a box that is grey on white turns white on a grey section */
+  .band.panel :global(.rv-get) { background: var(--white); }
+  .band.panel :global(.rv-tab:hover:not([aria-pressed="true"])) { background: var(--white); }
   .hero-clients { margin-top: var(--space-4); }
   :global(.caps-in) { text-transform: none; }
   .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: var(--space-4); }
@@ -364,6 +375,7 @@ const capsT = (t: string) => withTerms(caps(t), seen);
   }
   @media (max-width: 720px) { section[id] { scroll-margin-top: 72px; } }
   @media (max-width: 600px) {
+    .band, .band.dark + .band { padding: 64px 0; }
     .lanes, .offer { grid-template-columns: minmax(0, 1fr); }
     .scope div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   }
