@@ -204,3 +204,7 @@ body .hero-number .hero-unit {
 }
 @media (max-width: 599px) { :root { --site-pad-x: 16px; } }
 .site-header .inner { padding-top: 0 !important; padding-bottom: 0 !important; min-height: var(--header-h); }
+
+/* a component's display rule (flex, grid) beats the [hidden] attribute, so a
+   form hidden after a send stayed on screen with a disabled button (dec 20) */
+form[hidden], [data-form-error][hidden] { display: none !important; }

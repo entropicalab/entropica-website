@@ -114,7 +114,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const label = button.innerHTML;
       button.disabled = true;
+      button.textContent = 'sending…';
       error.hidden = true;
       try {
         const res = await fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form) as any) });
@@ -125,7 +127,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
         window.gtag?.('event', 'generate_lead', { lead_type: form.dataset.leadType ?? 'general', report: form.querySelector<HTMLInputElement>('[data-report-key]')?.value });
       } catch {
         error.hidden = false;
+      } finally {
         button.disabled = false;
+        button.innerHTML = label;
       }
     });
   });
@@ -309,6 +313,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .rv-get h3 { margin: 0 0 8px; }
   .rv-get-copy p { margin: 0; color: var(--mute-on-paper); font-size: 16px; line-height: 1.5; }
   .rv-get form { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; position: relative; }
+  /* the flex rule above would beat [hidden]: after a send the form must go */
+  .rv-get form[hidden] { display: none; }
+  .rv-get button[disabled] { opacity: 0.6; cursor: progress; }
   .rv-f { flex: 1 1 220px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--mute-on-paper); }
   .rv-f input {
     font: inherit; font-size: 16px; color: var(--ink-on-paper); background: #fff; border: 1px solid var(--line-on-paper-2);
