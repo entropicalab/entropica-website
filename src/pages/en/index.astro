@@ -49,7 +49,10 @@ const locale = 'en' as const;
 // (private-bank-offices) is left out: it is the cutaway above. a study shows
 // only once it has its close-up tile: lotus hall switches on by itself when
 // its tile is set (strategy handoff 261222; no photo or ai image on a home tile).
-const MORE = ['l12-ocean-reef', 'manzil-basit', 'lotus-hall', 'casa-castillo', 'new-chautauqua-institute']; // the two amber tiles apart
+// no two tiles of the same kind side by side (jose, 22 dec). all five are hour-by-day grids;
+// three show comfort (°C from the target: manzil basit, l12, casa castillo, teal and clay) and
+// two show sun on the glass (W/m²: lotus hall, new chautauqua, amber). so: comfort, sun, comfort, sun, comfort.
+const MORE = ['manzil-basit', 'lotus-hall', 'l12-ocean-reef', 'new-chautauqua-institute', 'casa-castillo'];
 const allProjects = await getCollection('projects', ({ data }) => data.locale === 'en');
 const more = MORE.map((slug) => allProjects.find((p) => p.data.slug === slug)!).filter((p) => p && p.data.tile);
 const EMAIL = 'info@entropica-lab.com';
