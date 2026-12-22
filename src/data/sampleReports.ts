@@ -75,7 +75,7 @@ export const sampleReports: SampleReport[] = [
       'the saving is largest in the afternoon and in the dry season.',
     ],
     method: 'energyplus 24.2 through honeybee-energy (ladybug tools). four zones, 705 m² of floor. a/c at 24 °C in bank hours, COP 3.2. weather: chitré, one typical year (TMYx). one run for each roof option.',
-    limits: 'a simulation of an unbuilt design (2021), made in 2026. nothing was measured. two fixed values for the coating, new and aged.',
+    limits: 'a simulation of an unbuilt design (2021), made in 2026, with two fixed values for the coating: new and aged.',
     project: { href: '/en/projects/private-bank-offices/', label: 'the project: private bank offices' },
   },
   {

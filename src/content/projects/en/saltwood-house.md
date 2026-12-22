@@ -110,5 +110,5 @@ study:
   - 'simulation: radiance 6.0a, 2-phase daylight coefficients, 577-patch sky, 6 bounces; hourly illuminance for the 4,446 daylight hours of the year (sun above the horizon). weather: langdon bay (dover) tmyx, 25 km from the site.'
   - 'uk criterion: bs en 17037 uk national annex (also in br 209, 2022). a point passes when it gets its target for at least half of the daylight hours. targets by room use (assumed): kitchen-living 200 lx, bedrooms 100 lx.'
   - 'versions: as designed; no screen; a clear glass rail without louvers; as designed with the rooflights closed. grid 0.4 m (16 in), 0.75 m (30 in) above the floor.'
-  credits: 'daylight study: entrópica. the client stays anonymous.'
+  credits: 'daylight study: entrópica.'
 ---

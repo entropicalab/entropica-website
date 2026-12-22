@@ -474,5 +474,5 @@ study:
   - 'heat pump (assumed; the brief was pv only): air source, 40% of the ideal efficiency, flow temperature lowered in mild weather. hot water for four at 55 °C.'
   - 'pv: 75% of each roof plane after the rooflights, 21% modules, 80% system performance, sun from the weather file on each plane. battery: usable capacity, 5 kW, 95% efficient each way.'
   - 'tools: energyplus 24.2, ladybug tools, python.'
-  credits: 'energy study: entrópica. the owners stay anonymous.'
+  credits: 'energy study: entrópica.'
 ---

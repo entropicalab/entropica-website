@@ -328,11 +328,11 @@ study:
         - 57
         - 30
   method:
-  - 'status: simulated. nothing was measured. the client stays anonymous; the towers are not named.'
+  - 'status: simulated, for a private client.'
   - 'geometry: the 2020 study model (the row of houses and the two towers as boxes, 150 m and 128 m (490 and 420 ft) high, 225 to 340 m (740 to 1,110 ft) away) and the 2020 design drawings: the living room extended 4.30 m (14.1 ft) toward the garden, with glass across its width, and a louvered pergola 3.30 × 9.95 m (10.8 × 32.6 ft), underside 2.80 m (9.2 ft).'
   - 'assumed: glass 2.6 m (8.5 ft) high (not dimensioned on the drawings); pergola louvers closed; north as in the 2020 model. the retractable canvas on the side of the terrace is not modelled.'
   - 'sun on the glass: radiance rfluxmtx, reinhart sky of 577 patches + ground, sun and sky, no reflections, tocumen tmyx weather, 350 points on the glass. cases: no towers; towers; towers + pergola.'
   - 'terrace: a standing person (1.1 m, 3.6 ft) at 140 points under the pergola, each hour of the year. sun or shade from a ray test; mean radiant temperature in the sun from ladybug solarcal, in the shade equal to the air. utci with pythermalcomfort, weather-file wind. strong heat stress = utci above 32 °C (90 °F).'
   - 'the 2020 study (ladybug sun path and shadow study) saw the towers block the late-afternoon sun in the middle of the year. the rerun puts a number on it: the months are april and august.'
-  credits: 'sun study and design: entrópica. the client stays anonymous.'
+  credits: 'sun study and design: entrópica.'
 ---

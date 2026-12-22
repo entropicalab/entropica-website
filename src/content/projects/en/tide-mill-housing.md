@@ -376,5 +376,5 @@ study:
   - 'garden: grid 1.5 m (5 ft), from 0.5 to 15 m (49 ft) around each form. result: the mean share of comfortable daytime hours over the best 500 m² (5,400 ft²) of the garden.'
   - 'heating: energyplus 24.2, ideal loads, kiva ground, 22 °C. same envelope for all (assumed new build): walls 0.18, roof 0.11, floor 0.13 W/m²K; windows U 1.2, g 0.40, 30% of every wall; 0.25 ach; mvhr 75%.'
   - 'heat a year: bar 19.0, l-form 20.2, courtyard 20.2 kWh/m². best 500 m² of garden: bar 44%, l-form 49%, courtyard 45%, open field 37%.'
-  credits: 'climate-led concept and simulation: entrópica. the client stays anonymous.'
+  credits: 'climate-led concept and simulation: entrópica.'
 ---

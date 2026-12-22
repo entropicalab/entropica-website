@@ -167,5 +167,5 @@ study:
   - 'shadows: each building and tree is projected onto the ground along the sun ray, on a 0.5 m (1.6 ft) grid.'
   - 'trees: trunks block the sun. crowns pass 20% of it with leaves (may to october) and 60% without (november to april). typical values for deciduous trees, not measured.'
   - 'neighbors: the ground within 12 m (40 ft) of each building, not the legal lot lines. neighbors are named by position only.'
-  credits: 'shadow study: entrópica. the developer stays anonymous.'
+  credits: 'shadow study: entrópica.'
 ---

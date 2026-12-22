@@ -711,7 +711,7 @@ study:
         - 1
         - 0
   method:
-  - 'status: simulated, design stage. nothing was measured.'
+  - 'status: simulated at design stage.'
   - 'model: rebuilt in 2026 from the 2021 competition drawings (rhino). site at 7.96° n; the street facade faces nne (19°), the plaza glass faces wnw (289°). neighbor on the wnw side: 7 m (assumed).'
   - 'weather: chitré tmyx (climate.onebuilding.org). rain: imhpa station los santos (128-001), 3 km away, mean since 1964.'
   - 'outdoor comfort: utci (pythermalcomfort) every 0.5 m at 1.25 m height, 8:00–17:00. shade and sky view from radiance (rebuilt 2026-12 with radiance 6.0a: same results), radiant temperature from ladybug solarcal, wind from the weather file (no shelter credit under the roof). strong heat stress: utci 32 °C or more.'

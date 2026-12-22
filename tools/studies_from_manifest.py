@@ -218,6 +218,18 @@ EDITS = {
                       'in winter they give back little: the loss stays almost the same, and the east building loses a little more.')],
 }
 
+# every page: no defensive notes (jose, 21 dec). the exports still carry them.
+EVERY_PAGE = [
+    (' the clients stay anonymous; the address is not given.', ''),
+    (' the client stays anonymous; the towers are not named.', ''),
+    (' the clients stay anonymous.', ''), (' the client stays anonymous.', ''),
+    (' the owners stay anonymous.', ''), (' the developer stays anonymous.', ''),
+    ('status: simulated. nothing was measured.', 'status: simulated, for a private client.'),
+    ('status: simulated, design stage. nothing was measured.', 'status: simulated at design stage.'),
+    ('status: simulated. sample study by entrópica; the tower is not named and nothing was measured.',
+     'status: a sample study, simulated by entrópica.'),
+]
+
 
 def apply_edits(node, edits):
     if isinstance(node, str):
@@ -324,7 +336,7 @@ def build(slug):
     }
     if (fm.get('study') or {}).get('figure'):
         base['study']['figure'] = fm['study']['figure']
-    base = apply_edits(base, EDITS.get(slug, []))  # a quoted old string replaces a whole value only
+    base = apply_edits(base, EVERY_PAGE + EDITS.get(slug, []))  # a quoted old string replaces a whole value only
     write_md(md, base, body)
     print(f'{slug}: {len(panels)} panels, {len(kns)} key numbers, interactive on '
           f'{[i for i, p in enumerate(panels, 1) if "interactive" in p]}')

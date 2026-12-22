@@ -321,12 +321,12 @@ study:
           - 49%
           - 14%
   method:
-  - 'status: simulated. nothing was measured. the client stays anonymous.'
+  - 'status: simulated, for a private client.'
   - 'geometry: the 2018 honeybee model of the floor, 77 m² (829 ft²), 3.5 m (11.5 ft) floor to ceiling. windows 1.02 to 2.50 m (3.3 to 8.2 ft) above the floor: three of 1.88 m (6.2 ft) to the sse and two of about 0.95 m (3.1 ft) to the wsw. north from the 2018 model (15°).'
   - 'context: none. the 2018 model has no neighbors, no overhangs and no floors above, and the rerun keeps it that way. no doors and no blinds.'
   - 'materials (typical values, no specification): walls 0.50, ceiling 0.80, floor 0.20 reflectance; window glass visible transmittance 0.60; designed glass partitions clear, 0.88, below a solid band from 2.5 m (8.2 ft).'
   - 'simulation: radiance 2-phase daylight coefficients (rfluxmtx, reinhart sky of 577 patches + ground, 5 bounces), tocumen tmyx weather, 0.2 m (8 in) grid at 0.75 m (30 in), every day 9:00–17:00.'
   - 'metrics: sDA = share of the floor with 300 lx for at least half the hours; useful daylight = 100 to 2,000 lx; lights on = a grid point below 300 lx in an hour.'
   - 'changes against 2018: 5 bounces in place of 2, the floor at 0.20 (the 2018 floor carried the roof value, 0.80), the glass partitions as glass in place of open holes. the 2019 daysim results were 37% and 77% useful daylight; the rerun gives 37% and 83%.'
-  credits: 'daylight study: entrópica. the client stays anonymous.'
+  credits: 'daylight study: entrópica.'
 ---

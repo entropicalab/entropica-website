@@ -176,5 +176,5 @@ study:
   - 'simulation: radiance 6.0a, 2-phase daylight coefficients, 577-patch sky, 6 bounces, nairobi kenyatta tmyx weather. grid 0.6 m (2 ft), 0.75 m (30 in) above the floor, 3,236 points.'
   - 'sda 300/50%: share of the floor with 300 lx for at least half of the office hours, 8:00 to 18:00 every day (3,650 h, as leed v4). glare risk: hours above 3,000 lx.'
   - 'point-in-time medians over the floor at 9 / 12 / 15 h. ground level: 21 mar 475 / 456 / 229, 21 jun 337 / 386 / 110, 21 sep 457 / 376 / 135, 21 dec 440 / 419 / 160 lx. at 64 m: 21 mar 724 / 677 / 653, 21 jun 556 / 650 / 553, 21 sep 601 / 498 / 428, 21 dec 677 / 528 / 391 lx.'
-  credits: 'daylight study: entrópica. the client stays anonymous.'
+  credits: 'daylight study: entrópica.'
 ---

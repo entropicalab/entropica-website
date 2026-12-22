@@ -2545,7 +2545,7 @@ study:
         - '#fab31e'
         - '#fabf58'
   method:
-  - 'status: simulated. sample study by entrópica; the tower is not named and nothing was measured.'
+  - 'status: a sample study, simulated by entrópica.'
   - 'model: the tower''s real twisted geometry (30 typical floors, 8.18° per floor); 3 office floors simulated at 3 rotations, the floors above as shade, the main neighboring towers.'
   - 'glass by type, typical values, no products: single clear, single tinted, double reflective, double selective low-e, triple selective, electrochromic (generic, tints with the sun on its face).'
   - 'designed facade: 40% glass in a band, 1 m shade over each floor, insulated wall.'

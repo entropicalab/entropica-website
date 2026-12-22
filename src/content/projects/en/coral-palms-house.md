@@ -3203,5 +3203,5 @@ study:
   - 'air: fresh air 0.35 air changes an hour. airtight envelope: 1.5 ach50, the measured average of 49 icf houses (rdh building science for the icfma, 2019). heat recovery 70% sensible, 60% latent.'
   - 'a/c electricity = cooling load / cop 3.2. pv: radiance roof sun, panels flat, 21% efficient, 80% system performance.'
   - 'the airtight envelope, heat recovery and 26 °C with fans are not in the 2026 design: they show what the next step would add.'
-  credits: 'design and simulation: entrópica. the client stays anonymous.'
+  credits: 'design and simulation: entrópica.'
 ---

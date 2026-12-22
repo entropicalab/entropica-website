@@ -237,11 +237,11 @@ study:
         - 7.6
         - 10.6
   method:
-  - 'status: simulated. nothing was measured. the clients stay anonymous; the address is not given.'
+  - 'status: simulated, for a private client.'
   - 'geometry: the 2022 rhino model of the lot, the house, its roof and the neighboring houses, as drawn (no trees, no fences). +y = north, as the 2022 study used it.'
   - 'sun: radiance ray test from each point to the sun, 0.5 m (20 in) grid, 5 cm above the ground or deck. 21 june and 21 december in 2-minute steps; june to august hourly. sun times in standard time.'
   - 'comfort: utci for a standing person outdoors with pythermalcomfort. in the sun, mean radiant temperature from ladybug solarcal, body fully exposed; in the shade, equal to the air. weather-file wind. no thermal stress = utci 9 to 26 °C (48 to 79 °F), 9:00–17:00.'
   - 'weather: scoresby research institute tmyx, about 20 km (12 mi) east of melbourne (the 2022 file).'
   - the 2022 study mapped the same sun hours and the sun on surfaces in kWh/m² with ladybug. the trees on the street and in the gardens are not in either model; they take some of the sun shown here.
-  credits: 'sun study: entrópica. the clients stay anonymous.'
+  credits: 'sun study: entrópica.'
 ---
