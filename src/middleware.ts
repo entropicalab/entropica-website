@@ -11,6 +11,8 @@ const FORMS = [
   'PV', 'UK', 'USA', 'USD', 'sDA', 'ASE', 'UDI', 'UTCI', 'PMV', 'HVAC', 'CFD', 'IWEC', 'TMYx', 'TMY3', 'TMY',
   'EPW', 'SHGC', 'VLT', 'WWR', 'EUI', 'UV', 'RT', 'COP', 'kWh/m²·yr', 'kWh/m²', 'W/m²', 'MWh', 'kWh', 'GWh', 'kW', 'MW', 'kWp', 'MBtu', 'dB', 'LEED', 'ASHRAE', 'NDA', 'PDF', 'SoBA',
   'NNE', 'ENE', 'ESE', 'SSE', 'SSW', 'WSW', 'WNW', 'NNW', 'Part L',
+  // from the graphs assistant's text rule (answers 261221, 15; jose, 2026-12-21)
+  'MRT', 'ACH50', 'ACH', 'MVHR', 'ICF', 'BS EN', 'DHW', 'ERV', 'ASHP',
 ];
 const byLower = new Map(FORMS.map((f) => [f.toLowerCase(), f]));
 const words = [...FORMS].sort((a, b) => b.length - a.length).map((f) => f.replace(' ', '\\s+'));
