@@ -17,6 +17,9 @@ ROOT = Path('C:/Entropica/00-Inactivos')
 R = json.loads((ROOT / '013-MBrownSaltwoodHouse/sim_2026/results.json').read_text())
 SC = [('no_screen', 'no screen'), ('clear_rail', 'clear glass rail'), ('design', 'the timber screen')]
 set_interactive('saltwood-house', 'screen', {
+    # the section, beside the bars (graphs assistant's answers 261221, 17)
+    'drawing': {'image': '/projects/saltwood-house/261221_saltwood-house_screen-section_v01.webp', 'width': 1052, 'height': 1084,
+                'alt': 'the impact of the privacy screen on the west room: a section through the window, with the obscured glass and the wooden louvers 1.5 m out.'},
     'type': 'bars', 'decimals': 0, 'yUnit': 'lx', 'change': False, 'yLabel': 'median daylight in the room (lx)',
     'categories': [{'label': 'west room', 'note': f"the screen takes {100 * (1 - R['design']['N1A']['median_lx'] / R['no_screen']['N1A']['median_lx']):.0f}%"},
                    {'label': 'south-east room', 'note': f"the screen takes {100 * (1 - R['design']['N1b']['median_lx'] / R['no_screen']['N1b']['median_lx']):.0f}%"}],

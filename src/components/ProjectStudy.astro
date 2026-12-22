@@ -87,7 +87,12 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
         <div class="panel-text">
           <p class="panel-cap">{p.caption}</p>
         </div>
-        <div class="panel-live">
+        <div class:list={["panel-live", { "with-drawing": p.interactive.drawing }]}>
+          {p.interactive.drawing && (
+            <figure class="panel-drawing">
+              <img src={p.interactive.drawing.image} alt={p.interactive.drawing.alt} width={p.interactive.drawing.width} height={p.interactive.drawing.height} loading="lazy" decoding="async" class="lb-trigger" />
+            </figure>
+          )}
           {p.interactive.type === 'lines' ? (
             <StudyLines series={p.interactive.series ?? []} xLabel={p.interactive.xLabel ?? ''} yLabel={p.interactive.yLabel ?? ''} xUnit={p.interactive.xUnit} yUnit={p.interactive.yUnit} chosen={p.interactive.chosen} xTicks={p.interactive.xTicks} alt={p.alt} locale={locale} />
           ) : p.interactive.type === 'bars' ? (
@@ -256,6 +261,17 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
   .panel.wide .panel-head { grid-column: 1; grid-row: 1; }
   .panel.wide .panel-text { grid-column: 2; grid-row: 1; }
   .panel.wide .panel-live { grid-column: 1 / -1; grid-row: 2; }
+  /* a drawing beside the chart: the chart keeps the width, the drawing sits to its right */
+  .panel-live.with-drawing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.42fr); gap: var(--space-4); align-items: start; }
+  .panel-live.with-drawing > :not(.panel-drawing) { grid-column: 1; grid-row: 1; min-width: 0; }
+  .panel-drawing { grid-column: 2; grid-row: 1; margin: 0; }
+  .panel-drawing img { display: block; width: 100%; height: auto; }
+  @media (max-width: 899px) {
+    .panel-live.with-drawing { grid-template-columns: minmax(0, 1fr); }
+    .panel-live.with-drawing > :not(.panel-drawing) { grid-row: 1; }
+    .panel-drawing { grid-column: 1; grid-row: 2; }
+    .panel-drawing img { width: auto; max-width: 100%; max-height: 440px; }
+  }
   .panel-head { grid-column: 2; grid-row: 2; }
   .panel-text { grid-column: 2; grid-row: 3; }
   .panel-img { margin: 0; grid-column: 1; grid-row: 1 / 5; align-self: center; }

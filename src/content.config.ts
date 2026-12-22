@@ -137,6 +137,8 @@ const projects = defineCollection({
                 xTicks: z.array(z.string()).optional(), // lines: text labels for the x values, in order
                 categories: z.array(z.object({ label: z.string(), sub: z.string().optional(), note: z.string().optional() })).optional(), // bars
                 bars: z.array(z.object({ label: z.string(), values: z.array(z.number()), color: z.string().optional(), colors: z.array(z.string()).optional() })).optional(), // bars: one per case (or per part, with stack)
+                // a drawing beside the live chart (e.g. the plan the bars measure); bars only for now
+                drawing: z.object({ image: z.string(), width: z.number(), height: z.number(), alt: z.string() }).optional(),
                 stack: z.boolean().optional(), // bars: the bars of a category stack into one column
                 refs: z.array(z.object({ value: z.number(), label: z.string() })).optional(), // bars, curves: reference lines
                 ticks: z.array(z.object({ x: z.number(), label: z.string() })).optional(), // curves: x axis labels

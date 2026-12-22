@@ -55,6 +55,9 @@ set_interactive('l34', 'daylight', {
 R4 = J('r4/r4_summary.json')
 PER = [('morning', 'morning, 7:00–11:00'), ('afternoon', 'afternoon, 14:00–18:00')]
 set_interactive('l34', 'veranda', {
+    # the plan, beside the bars (graphs assistant's answers 261221, 8)
+    'drawing': {'image': '/projects/l34/261221_l34_veranda-plan_v01.webp', 'width': 787, 'height': 1282,
+                'alt': 'the impact of the veranda on morning sun: a plan of the +300 veranda, colored by the share of morning hours in the sun.'},
     'type': 'bars', 'decimals': 0, 'yUnit': '%', 'change': False,
     'yLabel': 'hours with strong heat stress or more, a standing person (UTCI 32 °C or more) (%)',
     'categories': [{'label': lab, 'note': f"the veranda floor is in the sun {R4['sunlit_share_' + k]:.0f}% of these hours"} for k, lab in PER],

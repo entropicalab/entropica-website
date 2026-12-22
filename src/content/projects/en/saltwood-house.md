@@ -66,6 +66,11 @@ study:
       unit: lx
       label: south-east room, with the screen (770 lx without)
     interactive:
+      drawing:
+        image: /projects/saltwood-house/261221_saltwood-house_screen-section_v01.webp
+        width: 1052
+        height: 1084
+        alt: 'the impact of the privacy screen on the west room: a section through the window, with the obscured glass and the wooden louvers 1.5 m out.'
       type: bars
       decimals: 0
       yUnit: lx
