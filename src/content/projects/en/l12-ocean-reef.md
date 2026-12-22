@@ -57,6 +57,486 @@ study:
     - value: 73.1 to 39.8
       unit: MWh
       label: a year through all the glass
+    interactive:
+      type: hotspots
+      spots:
+      - label: guest room, ground floor
+        shapes:
+        - - - 44.41
+            - 46.64
+          - - 43.59
+            - 47.49
+          - - 43.59
+            - 53.67
+          - - 44.41
+            - 52.85
+        - - - 94.41
+            - 46.64
+          - - 93.59
+            - 47.49
+          - - 93.59
+            - 53.67
+          - - 94.41
+            - 52.85
+        body: 'east facade, 1.9 m² (21 ft²) of glass. heat through it a year, per m² of glass: 932 kWh/m² (295 kBtu/ft²) with single glass; 430 (136) with double glass (set 2), 54% less.'
+      - label: atrium / stair, window 1
+        shapes:
+        - - - 33.48
+            - 53.34
+          - - 29.37
+            - 57.57
+          - - 30.29
+            - 58.54
+          - - 30.29
+            - 65.17
+          - - 33.48
+            - 61.87
+        - - - 83.48
+            - 53.34
+          - - 79.37
+            - 57.57
+          - - 80.29
+            - 58.54
+          - - 80.29
+            - 65.17
+          - - 83.48
+            - 61.87
+        body: 'east facade, 13.4 m² (144 ft²) of glass. heat through it a year, per m² of glass: 697 kWh/m² (221 kBtu/ft²) with single glass; 320 (101) with acoustic double glass (set 1), 54% less.'
+      - label: guest bathroom, ground floor
+        shapes:
+        - - - 40.02
+            - 48.54
+          - - 39.86
+            - 48.71
+          - - 39.86
+            - 54.96
+          - - 40.02
+            - 54.8
+        - - - 90.02
+            - 48.54
+          - - 89.86
+            - 48.71
+          - - 89.86
+            - 54.96
+          - - 90.02
+            - 54.8
+        body: 'east facade, 2.7 m² (29 ft²) of glass. heat through it a year, per m² of glass: 669 kWh/m² (212 kBtu/ft²) with single glass. the mix keeps single glass here.'
+      - label: master bathroom
+        shapes:
+        - - - 16.67
+            - 54.89
+          - - 16.67
+            - 61.5
+          - - 19.79
+            - 64.7
+          - - 19.79
+            - 58.11
+        - - - 66.67
+            - 54.89
+          - - 66.67
+            - 61.5
+          - - 69.79
+            - 64.7
+          - - 69.79
+            - 58.11
+        body: 'south facade, 7.8 m² (83 ft²) of glass. heat through it a year, per m² of glass: 309 kWh/m² (98 kBtu/ft²) with single glass; 151 (48) with acoustic double glass (set 1), 51% less.'
+      - label: master closet
+        shapes:
+        - - - 6.51
+            - 44.45
+          - - 6.51
+            - 51.04
+          - - 8.81
+            - 53.41
+          - - 8.81
+            - 46.8
+        - - - 56.51
+            - 44.45
+          - - 56.51
+            - 51.04
+          - - 58.81
+            - 53.41
+          - - 58.81
+            - 46.8
+        body: 'south facade, 5.7 m² (62 ft²) of glass. heat through it a year, per m² of glass: 330 kWh/m² (105 kBtu/ft²) with single glass; 158 (50) with acoustic double glass (set 1), 52% less.'
+      - label: master bedroom
+        shapes:
+        - - - 9.86
+            - 47.89
+          - - 9.86
+            - 54.49
+          - - 14.54
+            - 59.31
+          - - 14.54
+            - 52.7
+        - - - 59.86
+            - 47.89
+          - - 59.86
+            - 54.49
+          - - 64.54
+            - 59.31
+          - - 64.54
+            - 52.7
+        body: 'south facade, 11.6 m² (125 ft²) of glass. heat through it a year, per m² of glass: 328 kWh/m² (104 kBtu/ft²) with single glass; 158 (50) with acoustic double glass (set 1), 52% less.'
+      - label: atrium / stair, window 2
+        shapes:
+        - - - 33.46
+            - 45.44
+          - - 28.97
+            - 50.07
+          - - 28.97
+            - 57.17
+          - - 33.46
+            - 52.56
+        - - - 83.46
+            - 45.44
+          - - 78.97
+            - 50.07
+          - - 78.97
+            - 57.17
+          - - 83.46
+            - 52.56
+        body: 'east facade, 14.5 m² (156 ft²) of glass. heat through it a year, per m² of glass: 712 kWh/m² (226 kBtu/ft²) with single glass; 326 (103) with acoustic double glass (set 1), 54% less.'
+      - label: bathroom, first floor
+        shapes:
+        - - - 38.46
+            - 43.63
+          - - 37.53
+            - 44.59
+          - - 37.53
+            - 49.23
+          - - 38.46
+            - 48.26
+        - - - 88.46
+            - 43.63
+          - - 87.53
+            - 44.59
+          - - 87.53
+            - 49.23
+          - - 88.46
+            - 48.26
+        body: 'east facade, 1.7 m² (18 ft²) of glass. heat through it a year, per m² of glass: 903 kWh/m² (286 kBtu/ft²) with single glass; 425 (135) with double glass (set 2), 53% less.'
+      - label: gym, window 1
+        shapes:
+        - - - 17.01
+            - 48.0
+          - - 17.01
+            - 53.83
+          - - 20.82
+            - 57.74
+          - - 20.82
+            - 51.93
+        - - - 67.01
+            - 48.0
+          - - 67.01
+            - 53.83
+          - - 70.82
+            - 57.74
+          - - 70.82
+            - 51.93
+        body: 'south facade, 13.0 m² (140 ft²) of glass. heat through it a year, per m² of glass: 176 kWh/m² (56 kBtu/ft²) with single glass; 104 (33) with double glass (set 2), 41% less.'
+      - label: gym, window 2
+        shapes:
+        - - - 24.03
+            - 49.2
+          - - 21.98
+            - 51.29
+          - - 21.98
+            - 58.68
+          - - 24.03
+            - 56.56
+        - - - 74.03
+            - 49.2
+          - - 71.98
+            - 51.29
+          - - 71.98
+            - 58.68
+          - - 74.03
+            - 56.56
+        body: 'east facade, 5.7 m² (61 ft²) of glass. heat through it a year, per m² of glass: 661 kWh/m² (210 kBtu/ft²) with single glass; 325 (103) with double glass (set 2), 51% less.'
+      - label: den and hall, top floor
+        shapes:
+        - - - 7.25
+            - 37.96
+          - - 7.25
+            - 43.79
+          - - 15.07
+            - 51.84
+          - - 15.07
+            - 46.0
+        - - - 57.25
+            - 37.96
+          - - 57.25
+            - 43.79
+          - - 65.07
+            - 51.84
+          - - 65.07
+            - 46.0
+        body: 'south facade, 21.7 m² (233 ft²) of glass. heat through it a year, per m² of glass: 264 kWh/m² (84 kBtu/ft²) with single glass; 131 (41) with double glass (set 2), 51% less.'
+      - label: gym bathroom
+        shapes:
+        - - - 33.87
+            - 38.43
+          - - 32.57
+            - 39.77
+          - - 32.57
+            - 44.36
+          - - 33.87
+            - 43.02
+        - - - 83.87
+            - 38.43
+          - - 82.57
+            - 39.77
+          - - 82.57
+            - 44.36
+          - - 83.87
+            - 43.02
+        body: 'east facade, 2.3 m² (25 ft²) of glass. heat through it a year, per m² of glass: 859 kWh/m² (272 kBtu/ft²) with single glass; 417 (132) with double glass (set 2), 51% less.'
+      - label: gym, window 3
+        shapes:
+        - - - 32.04
+            - 40.32
+          - - 28.93
+            - 43.51
+          - - 28.97
+            - 43.56
+          - - 28.97
+            - 48.07
+          - - 32.04
+            - 44.9
+        - - - 82.04
+            - 40.32
+          - - 78.93
+            - 43.51
+          - - 78.97
+            - 43.56
+          - - 78.97
+            - 48.07
+          - - 82.04
+            - 44.9
+        body: 'east facade, 6.9 m² (74 ft²) of glass. heat through it a year, per m² of glass: 635 kWh/m² (201 kBtu/ft²) with single glass; 313 (99) with double glass (set 2), 51% less.'
+  - headline: where the heat comes in, at the back
+    image: /projects/l12-ocean-reef/261221_l12-ocean-reef_heat-back_v01.webp
+    width: 2160
+    height: 1050
+    alt: 'the impact of the glass mix on the heat through the north and west windows: the back of the house twice, single glass and the mix, each window colored by its heat per m² of glass.'
+    caption: 'the north and west windows, colored the same way. they take 19.2 MWh a year with single glass and 12.1 with the mix (65.5 and 41.3 MBtu), much less than the front: the north glass gets little direct sun. the mix halves the heat through the north bedroom windows and keeps single glass in the kitchen, laundry and service rooms to the west, so the west saves least.'
+    numbers:
+    - value: 19.2 to 12.1
+      unit: MWh
+      label: a year through the north and west glass
+    interactive:
+      type: hotspots
+      spots:
+      - label: living / dining
+        shapes:
+        - - - 32.73
+            - 46.15
+          - - 30.42
+            - 48.52
+          - - 30.42
+            - 54.4
+          - - 32.73
+            - 52.02
+        - - - 82.73
+            - 46.15
+          - - 80.42
+            - 48.52
+          - - 80.42
+            - 54.4
+          - - 82.73
+            - 52.02
+        body: 'west facade, 12.2 m² (131 ft²) of glass. heat through it a year, per m² of glass: 479 kWh/m² (152 kBtu/ft²) with single glass; 224 (71) with acoustic double glass (set 1), 53% less.'
+      - label: laundry
+        shapes:
+        - - - 20.49
+            - 60.42
+          - - 19.42
+            - 61.5
+          - - 19.42
+            - 64.34
+          - - 20.49
+            - 63.26
+        - - - 70.49
+            - 60.42
+          - - 69.42
+            - 61.5
+          - - 69.42
+            - 64.34
+          - - 70.49
+            - 63.26
+        body: 'west facade, 2.1 m² (23 ft²) of glass. heat through it a year, per m² of glass: 497 kWh/m² (157 kBtu/ft²) with single glass. the mix keeps single glass here.'
+      - label: service room
+        shapes:
+        - - - 19.34
+            - 63.14
+          - - 18.61
+            - 63.9
+          - - 18.61
+            - 66.74
+          - - 19.34
+            - 65.99
+        - - - 69.34
+            - 63.14
+          - - 68.61
+            - 63.9
+          - - 68.61
+            - 66.74
+          - - 69.34
+            - 65.99
+        body: 'west facade, 1.5 m² (16 ft²) of glass. heat through it a year, per m² of glass: 509 kWh/m² (161 kBtu/ft²) with single glass. the mix keeps single glass here.'
+      - label: kitchen
+        shapes:
+        - - - 26.84
+            - 55.71
+          - - 23.5
+            - 59.15
+          - - 23.49
+            - 60.49
+          - - 26.83
+            - 57.05
+        - - - 76.84
+            - 55.71
+          - - 73.5
+            - 59.15
+          - - 73.49
+            - 60.49
+          - - 76.83
+            - 57.05
+        body: 'west facade, 3.1 m² (33 ft²) of glass. heat through it a year, per m² of glass: 572 kWh/m² (181 kBtu/ft²) with single glass. the mix keeps single glass here.'
+      - label: bedroom 2
+        shapes:
+        - - - 14.75
+            - 44.92
+          - - 14.75
+            - 48.87
+          - - 16.2
+            - 50.35
+          - - 16.2
+            - 46.43
+        - - - 64.75
+            - 44.92
+          - - 64.75
+            - 48.87
+          - - 66.2
+            - 50.35
+          - - 66.2
+            - 46.43
+        body: 'north facade, 5.4 m² (58 ft²) of glass. heat through it a year, per m² of glass: 258 kWh/m² (82 kBtu/ft²) with single glass; 125 (40) with double glass (set 2), 52% less.'
+      - label: bedroom 3
+        shapes:
+        - - - 18.61
+            - 48.9
+          - - 18.61
+            - 52.85
+          - - 20.06
+            - 54.33
+          - - 20.06
+            - 50.4
+        - - - 68.61
+            - 48.9
+          - - 68.61
+            - 52.85
+          - - 70.06
+            - 54.33
+          - - 70.06
+            - 50.4
+        body: 'north facade, 5.4 m² (58 ft²) of glass. heat through it a year, per m² of glass: 258 kWh/m² (82 kBtu/ft²) with single glass; 125 (40) with double glass (set 2), 52% less.'
+      - label: bedroom 1, window 1
+        shapes:
+        - - - 11.32
+            - 41.4
+          - - 11.32
+            - 45.35
+          - - 12.77
+            - 46.83
+          - - 12.77
+            - 42.9
+        - - - 61.32
+            - 41.4
+          - - 61.32
+            - 45.35
+          - - 62.77
+            - 46.83
+          - - 62.77
+            - 42.9
+        body: 'north facade, 5.4 m² (58 ft²) of glass. heat through it a year, per m² of glass: 223 kWh/m² (71 kBtu/ft²) with single glass; 112 (35) with double glass (set 2), 50% less.'
+      - label: bedroom 1, window 2
+        shapes:
+        - - - 13.32
+            - 43.47
+          - - 13.32
+            - 47.39
+          - - 14.06
+            - 48.17
+          - - 14.06
+            - 44.22
+        - - - 63.32
+            - 43.47
+          - - 63.32
+            - 47.39
+          - - 64.06
+            - 48.17
+          - - 64.06
+            - 44.22
+        body: 'north facade, 2.8 m² (30 ft²) of glass. heat through it a year, per m² of glass: 248 kWh/m² (79 kBtu/ft²) with single glass; 123 (39) with double glass (set 2), 50% less.'
+      - label: bathroom, bedroom 3
+        shapes:
+        - - - 28.1
+            - 47.18
+          - - 27.35
+            - 47.96
+          - - 27.35
+            - 50.8
+          - - 28.1
+            - 50.02
+        - - - 78.1
+            - 47.18
+          - - 77.35
+            - 47.96
+          - - 77.35
+            - 50.8
+          - - 78.1
+            - 50.02
+        body: 'west facade, 1.5 m² (16 ft²) of glass. heat through it a year, per m² of glass: 518 kWh/m² (164 kBtu/ft²) with single glass; 243 (77) with double glass (set 2), 53% less.'
+      - label: guest room, top floor
+        shapes:
+        - - - 17.81
+            - 35.85
+          - - 17.81
+            - 40.79
+          - - 19.62
+            - 42.64
+          - - 19.62
+            - 37.71
+        - - - 67.81
+            - 35.85
+          - - 67.81
+            - 40.79
+          - - 69.62
+            - 42.64
+          - - 69.62
+            - 37.71
+        body: 'north facade, 6.2 m² (67 ft²) of glass. heat through it a year, per m² of glass: 391 kWh/m² (124 kBtu/ft²) with single glass; 194 (62) with double glass (set 2), 50% less.'
+      - label: condenser room
+        shapes:
+        - - - 29.81
+            - 37.12
+          - - 27.85
+            - 39.14
+          - - 27.85
+            - 44.41
+          - - 29.81
+            - 42.38
+        - - - 79.81
+            - 37.12
+          - - 77.85
+            - 39.14
+          - - 77.85
+            - 44.41
+          - - 79.81
+            - 42.38
+        body: 'west facade, 7.2 m² (78 ft²) of glass. heat through it a year, per m² of glass: 266 kWh/m² (84 kBtu/ft²) with single glass. the mix keeps single glass here.'
   - headline: half the heat through the glass
     image: /projects/l12-ocean-reef/261220_l12-ocean-reef_glass_v01.webp
     interactive:
