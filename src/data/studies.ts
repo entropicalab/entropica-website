@@ -48,7 +48,7 @@ export const results: Result[] = [
     numUnit: 'RT of chiller capacity (320 kW)',
     a: { l: 'glass wall', v: 620 },
     b: { l: 'shaded band', v: 529 },
-    u: ' tons',
+    u: '\u00a0RT',
     unit: 'chiller capacity, RT',
     src: 'office tower, sample study',
     ramp: 'calor',
