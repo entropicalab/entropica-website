@@ -68,6 +68,12 @@ PAGES = {
     'melbourne-house': (E / '00-Inactivos/030-AlisonVictoria/posters/web', 'melbourne-house', 3,
                         {'new': {'typology': 'residential', 'order': 23},
                          'set': {'heroImage': '/projects/melbourne-house/261221_melbourne-house_winter_v01.webp'}}),
+    # handoff 261221 (lotus hall simulation study): the 2026 rerun. name only SoBA; no client, no person
+    # (the folder name holds a person's name). brief, approach, award, hero and gallery stay
+    'lotus-hall': (E / '00-Inactivos/011-RWangKunshan/posters/web', 'lotus-hall', None,
+                   {'keep': ('lede', 'location', 'brief', 'approach'),
+                    'metric': {'value': '−24', 'unit': '%', 'label': 'less heat to cool',
+                               'note': 'simulated, 2026 rerun: leaf roof and chosen materials against a hall with no leaf roof and base materials. design by SoBA (soft build architecture).'}}),
 }
 
 NBSP = '\u00a0'
@@ -214,6 +220,7 @@ EDITS = {
     'coral-palms-house': [("'0%'", "'less than 1%'"),
                           ('the typical house would need almost all of it.',
                            'the typical house would need almost three quarters of it: three times as much.')],
+    'lotus-hall': [('status: simulated, for a private client. design by SoBA; energy studies by entrópica.', 'status: simulated in 2026. design by SoBA; energy studies by entrópica.')],
     '845-boylston': [('in winter they give back little: the loss stays almost the same.',
                       'in winter they give back little: the loss stays almost the same, and the east building loses a little more.')],
 }
