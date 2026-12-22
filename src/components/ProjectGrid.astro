@@ -12,7 +12,7 @@ import type { CollectionEntry } from 'astro:content';
 // level: the card titles are h2 under a page's h1, h3 under a section's h2 (the home page)
 // tiles: a project's close-up tile in place of its photo (home, other studies).
 // loupes: a project's loupe shows over the card on hover or focus; always, smaller, on touch screens.
-interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4; results?: boolean; portrait?: boolean; level?: 2 | 3; tiles?: boolean; loupes?: boolean; maps?: boolean }
+interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4 | 5; results?: boolean; portrait?: boolean; level?: 2 | 3; tiles?: boolean; loupes?: boolean; maps?: boolean }
 const { projects, cols = 3, results = false, portrait = false, level = 2, tiles = false, loupes = false, maps = false } = Astro.props;
 const Title = level === 3 ? 'h3' : 'h2';
 const pick = (p: CollectionEntry<'projects'>) => {
@@ -28,7 +28,7 @@ const fig = (m: { value: string; unit?: string }) =>
   m.unit ? (/^[%×]/.test(m.unit) ? `${m.value}${m.unit}` : `${m.value}\u00a0${m.unit}`) : m.value;
 ---
 
-<div class:list={['projects-grid', { four: cols === 4, portrait }]}>
+<div class:list={['projects-grid', { four: cols === 4, five: cols === 5, portrait }]}>
   {projects.map((p) => {
     const cs = p.data.comingSoon;
     const img = pick(p);
@@ -153,7 +153,12 @@ const fig = (m: { value: string; unit?: string }) =>
   .projects-grid.four .pcard-title { font-size: 20px; }
   .pcard-result { margin: var(--space-1) 0 0; font-size: 15px; line-height: 1.5; color: var(--gray-text); }
   .pcard-fig { font-family: var(--font-mono); font-weight: 400; color: var(--ink-on-paper); }
+  /* five (home, 22 dec): one row on a wide screen, then three and two, then one */
+  .projects-grid.five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4) var(--space-2); }
+  .projects-grid.five .pcard-title { font-size: 19px; }
+  .projects-grid.five .pcard-result { font-size: 14px; }
+  @media (max-width: 1199px) { .projects-grid.five { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); } }
   @media (max-width: 1023px) { .projects-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 599px) { .projects-grid, .projects-grid.four { grid-template-columns: 1fr; } }
+  @media (max-width: 599px) { .projects-grid, .projects-grid.four, .projects-grid.five { grid-template-columns: 1fr; } }
 </style>

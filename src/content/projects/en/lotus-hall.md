@@ -14,6 +14,7 @@ role: daylight studies + energy modeling + façade specification
 status: concept
 featured: false
 order: 7.5
+tile: /projects/lotus-hall/261222_lotus-hall_tile_v01.png
 heroImage: /projects/lotus-hall/01.jpg
 detail:
   src: /projects/lotus-hall/detail.webp

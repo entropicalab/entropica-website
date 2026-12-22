@@ -49,7 +49,7 @@ const locale = 'en' as const;
 // (private-bank-offices) is left out: it is the cutaway above. a study shows
 // only once it has its close-up tile: lotus hall switches on by itself when
 // its tile is set (strategy handoff 261222; no photo or ai image on a home tile).
-const MORE = ['l12-ocean-reef', 'manzil-basit', 'casa-castillo', 'new-chautauqua-institute', 'lotus-hall'];
+const MORE = ['l12-ocean-reef', 'manzil-basit', 'lotus-hall', 'casa-castillo', 'new-chautauqua-institute']; // the two amber tiles apart
 const allProjects = await getCollection('projects', ({ data }) => data.locale === 'en');
 const more = MORE.map((slug) => allProjects.find((p) => p.data.slug === slug)!).filter((p) => p && p.data.tile);
 const EMAIL = 'info@entropica-lab.com';
@@ -207,7 +207,7 @@ const capsT = (t: string) => withTerms(caps(t), seen);
   <section class="band" id="more-studies">
     <div class="site-wrap">
       <h2>other studies</h2>
-      <ProjectGrid projects={more} cols={4} results portrait tiles level={3} />
+      <ProjectGrid projects={more} cols={more.length === 5 ? 5 : 4} results portrait tiles level={3} />
       <p class="more"><a class="text-link" href="/en/projects/">more projects, and how each was set up</a></p>
     </div>
   </section>
