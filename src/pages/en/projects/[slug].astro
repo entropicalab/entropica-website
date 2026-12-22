@@ -124,7 +124,7 @@ const projectSchema = {
           <div class="proof-grid">
             {data.metric && (
               <div class="proof-num">
-                <span class="hero-number big">{data.metric.value}<span class="unit">{data.metric.unit}</span></span>
+                <span class="hero-number big">{data.metric.value}<span class="unit" data-u={data.metric.unit} data-l={String(data.metric.value).slice(-1)}>{data.metric.unit}</span></span>
               </div>
             )}
             <div class="proof-text">
@@ -362,7 +362,13 @@ const projectSchema = {
     align-items: center;
   }
   /* the one hero number: ink on an amber block (brand.css .hero-number) */
-  .proof-num .big .unit { font-size: 0.5em; margin-left: 2px; }
+  /* the unit sits next to its digits (jose, 21 dec): roboto mono gives each
+     glyph a full cell, so the side space of the last digit and the unit is
+     taken back. measured ink gap after this: about 3 px at 115 px. */
+  .proof-num .big .unit { font-size: 0.5em; margin-left: -0.1em; }
+  .proof-num .big .unit[data-u='h'] { margin-left: -0.16em; }
+  .proof-num .big .unit[data-u='×'] { margin-left: -0.2em; }
+  .proof-num .big .unit[data-l='1'] { margin-left: -0.4em; } /* a mono 1 is narrow in its cell */
   .proof-text .eyebrow { font-size: 13px; text-transform: none; font-weight: 400; margin-bottom: 14px; display: inline-block; }
   .proof-text h2 {
     font-size: clamp(22px, 2.4vw, 28px);

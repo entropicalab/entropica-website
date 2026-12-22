@@ -179,7 +179,7 @@ body .hero-number .hero-unit {
   font-size: 0.333em;
   line-height: 1.15;
   letter-spacing: 0;
-  margin-left: 0.3em;
+  margin-left: -0.1em; /* jose, 21 dec: the unit next to its digits; mono side space taken back, about a thin space left */
   vertical-align: baseline;
   text-transform: none;
 }
