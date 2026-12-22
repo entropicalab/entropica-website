@@ -127,7 +127,7 @@ study:
       wipe: true
     width: 2160
     height: 2200
-    alt: 'the impact of the six moves on every hour of the year: degrees from the comfort target in the base room (1,721 comfortable hours) and the final room (6,014), grey = comfortable.'
+    alt: 'the impact of the six moves on every hour of the year: degrees from the comfort target in the base room (1,721 comfortable hours) and the final room (6,014), gray = comfortable.'
     caption: 'each column is a day, each row an hour. the base room is too hot almost every afternoon. the final room is comfortable most of the year: +4,293 comfortable hours. summer afternoons stay warm, and winter mornings now run cold, so the openings and the water need control on cool mornings.'
     numbers:
     - value: 1,721

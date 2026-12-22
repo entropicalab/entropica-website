@@ -319,14 +319,14 @@ const capsT = (t: string) => withTerms(caps(t), seen);
 <style>
   section[id] { scroll-margin-top: 64px; }
 
-  /* section rhythm (claudia, 2026-12-21): below the dark band, white and grey
-     grounds alternate, full width; the colour change is the border. every
+  /* section rhythm (claudia, 2026-12-21): below the dark band, white and gray
+     grounds alternate, full width; the color change is the border. every
      section gets the same space above and below its content. home page only:
      the study pages keep study-page.css as it is. */
   .band { padding: var(--space-5) 0; }
   .band.dark + .band { padding-top: var(--space-5); }
   .band.panel { background: var(--gray-panel); }
-  /* a box that is grey on white turns white on a grey section */
+  /* a box that is gray on white turns white on a gray section */
   .band.panel :global(.rv-get) { background: var(--white); }
   .band.panel :global(.rv-tab:hover:not([aria-pressed="true"])) { background: var(--white); }
   .hero-clients { margin-top: var(--space-4); }

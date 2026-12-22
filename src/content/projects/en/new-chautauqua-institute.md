@@ -62,7 +62,7 @@ study:
     image: /projects/new-chautauqua-institute/261220_new-chautauqua-institute_ladder_v01.webp
     width: 2160
     height: 2200
-    alt: 'the impact of shades, glass and ventilation on comfort in one office room: four hour-by-hour strips, too-warm hours in dark red, comfortable hours in grey: 35, 52, 57 and 74%.'
+    alt: 'the impact of shades, glass and ventilation on comfort in one office room: four hour-by-hour strips, too-warm hours in dark red, comfortable hours in gray: 35, 52, 57 and 74%.'
     caption: one office room, the same weather, one change at a time. the room as built is comfortable 35% of the year. sun shades take it to 52%, better glass to 57%, and natural ventilation to 74%. shade comes first.
     numbers:
     - value: 35%

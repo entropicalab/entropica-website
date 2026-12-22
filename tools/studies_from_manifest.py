@@ -227,6 +227,9 @@ EDITS = {
 
 # every page: no defensive notes (jose, 21 dec). the exports still carry them.
 EVERY_PAGE = [
+    # US spelling (brand book language rules), for exports written before the 21 dec text rule
+    ('colour', 'color'), ('grey', 'gray'), ('centre', 'center'), ('metre', 'meter'), ('modelled', 'modeled'),
+    ('modelling', 'modeling'), ('neighbour', 'neighbor'), ('favour', 'favor'),
     (' the clients stay anonymous; the address is not given.', ''),
     (' the client stays anonymous; the towers are not named.', ''),
     (' the clients stay anonymous.', ''), (' the client stays anonymous.', ''),

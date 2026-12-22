@@ -24,7 +24,7 @@ the study lays out a new village in central europe, on an undeveloped site. the 
 the first phase houses between 100 and 200 people and leaves room to grow. the study uses 200 people for sizing. the program includes:
 
 - 70 housing units (20 townhouses and 50 co-living units).
-- seven community buildings: restaurants, café, market, school, open-air theatre, sports centre and offices.
+- seven community buildings: restaurants, café, market, school, open-air theatre, sports center and offices.
 - district infrastructure: climate control, waste, electricity, water and urban agriculture.
 
 ![resource flows: conventional development against the self-sufficient village](/blog/linz-self-sufficient-village/linz-flujos.jpg)
@@ -70,7 +70,7 @@ the study uses the climate of linz, austria, as a reference (linz airport statio
 | restaurants | 18% of meals eaten out = 800 meals per week | 3 dining rooms of 45 m² and a central kitchen of 60 m² |
 | café and coworking | none | 100 m² of café and 75 m² of coworking |
 | market with rooftop garden | 82% of meals at home, 2.5 m² per person | 550 m² |
-| sports centre | 10% of the population (20 people) × 3 m², no courts | 60 m² |
+| sports center | 10% of the population (20 people) × 3 m², no courts | 60 m² |
 | offices | 110 formal workers × 12 m² | 1,320 m² |
 
 the study counts 140 workers: the 40 adults in the families and the 100 young people in co-living. of these, 30 work informally in the co-living's café and coworking. the other 110 need an office.
@@ -83,7 +83,7 @@ the study counts 140 workers: the 40 adults in the families and the 100 young pe
 
 ![market-with-rooftop-garden sizing](/blog/linz-self-sufficient-village/linz-programa-mercado.jpg)
 
-![sports-centre sizing](/blog/linz-self-sufficient-village/linz-programa-deportes.jpg)
+![sports-center sizing](/blog/linz-self-sufficient-village/linz-programa-deportes.jpg)
 
 ## district infrastructure
 
@@ -94,7 +94,7 @@ the study counts 140 workers: the 40 adults in the families and the 100 young pe
 | controlled-environment urban agriculture | produces vegetables year-round | type 2 |
 | water plant | draws, purifies and distributes drinking water | type 1 |
 | renewable generation | solar panels, geothermal or wind, with batteries | type 1 |
-| underground data centre | telecoms and village servers | type 1 |
+| underground data center | telecoms and village servers | type 1 |
 
 ## energy and generation
 

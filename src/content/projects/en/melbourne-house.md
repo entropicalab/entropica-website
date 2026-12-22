@@ -47,57 +47,57 @@ study:
         color: '#a56d00'
         points:
         - - 0
-          - 41
+          - 41.1
         - - 1
-          - 38
+          - 37.5
         - - 2
-          - 60
+          - 60.1
         - - 3
-          - 68
+          - 68.3
         - - 4
-          - 87
+          - 87.1
         - - 5
-          - 77
+          - 77.9
         - - 6
-          - 65
+          - 65.3
         - - 7
-          - 83
+          - 83.5
         - - 8
-          - 90
+          - 90.4
         - - 9
-          - 83
+          - 83.9
         - - 10
-          - 58
+          - 58.8
         - - 11
-          - 45
+          - 45.6
       - label: in the shade
         color: '#1c1c1c'
         dash: true
         points:
         - - 0
-          - 78
+          - 77.8
         - - 1
-          - 89
+          - 89.3
         - - 2
-          - 81
+          - 80.6
         - - 3
-          - 90
+          - 89.6
         - - 4
-          - 60
+          - 60.9
         - - 5
-          - 26
+          - 26.2
         - - 6
-          - 16
+          - 15.7
         - - 7
-          - 30
+          - 30.6
         - - 8
-          - 50
+          - 49.6
         - - 9
-          - 64
+          - 64.1
         - - 10
-          - 84
+          - 83.8
         - - 11
-          - 82
+          - 82.3
       ticks:
       - x: 0
         label: jan
@@ -130,7 +130,7 @@ study:
       - 75
       - 100
       yUnit: '%'
-      decimals: 0
+      decimals: 1
       yLabel: share of 9:00–17:00 hours with no thermal stress (UTCI 9 to 26 °C, 48 to 79 °F), each month (%)
       xLabel: month
       table:
@@ -150,36 +150,36 @@ study:
         - dec
         rows:
         - - in the sun
-          - 41%
-          - 38%
-          - 60%
-          - 68%
-          - 87%
-          - 77%
-          - 65%
-          - 83%
-          - 90%
-          - 83%
-          - 58%
-          - 45%
+          - 41.1%
+          - 37.5%
+          - 60.1%
+          - 68.3%
+          - 87.1%
+          - 77.9%
+          - 65.3%
+          - 83.5%
+          - 90.4%
+          - 83.9%
+          - 58.8%
+          - 45.6%
         - - in the shade
-          - 78%
-          - 89%
-          - 81%
-          - 90%
-          - 60%
-          - 26%
-          - 16%
-          - 30%
-          - 50%
-          - 64%
-          - 84%
-          - 82%
+          - 77.8%
+          - 89.3%
+          - 80.6%
+          - 89.6%
+          - 60.9%
+          - 26.2%
+          - 15.7%
+          - 30.6%
+          - 49.6%
+          - 64.1%
+          - 83.8%
+          - 82.3%
   - headline: 21 june
     image: /projects/melbourne-house/261221_melbourne-house_winter_v01.webp
     width: 2160
     height: 2200
-    alt: 'the impact of the house on winter sun in its gardens: a plan of the lot on 21 june, coloured by hours of direct sun. the street garden and the north courtyard get 6 to 9 hours; most of the back garden gets less than 1 hour.'
+    alt: 'the impact of the house on winter sun in its gardens: a plan of the lot on 21 june, colored by hours of direct sun. the street garden and the north courtyard get 6 to 9 hours; most of the back garden gets less than 1 hour.'
     caption: 'on the shortest day the house shades its own back garden: 1.3 hours of sun on average, and 39% of it gets none. the street garden gets 8.8 hours and the courtyard on the north side 6.9, of a 9.4-hour day.'
     numbers:
     - value: '1.3'
@@ -192,7 +192,7 @@ study:
     image: /projects/melbourne-house/261221_melbourne-house_summer_v01.webp
     width: 2160
     height: 2200
-    alt: 'the impact of the season on sun in the gardens: a plan of the lot on 21 december, coloured by hours of direct sun. most of the street garden and the back garden get 9 to 15 hours; the path along the west boundary gets less.'
+    alt: 'the impact of the season on sun in the gardens: a plan of the lot on 21 december, colored by hours of direct sun. most of the street garden and the back garden get 9 to 15 hours; the path along the west boundary gets less.'
     caption: 'on the longest day the sun stands high and the back garden gets 10.6 hours, close to the street garden (11.2). the back garden is a summer garden: it needs shade in summer and gets almost no sun in winter.'
     numbers:
     - value: '10.6'

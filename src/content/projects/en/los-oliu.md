@@ -4,8 +4,8 @@ slug: los-oliu
 locale: en
 eyebrow: shading study
 story: the towers did not shade the living room. the pergola does.
-lede: 'los oliu is a row house in panamá city. its living room opens to the west, to a terrace and a pool. two towers of a nearby business centre stand to the west-northwest, and the clients expected them to shade the afternoon sun. in 2020 we checked the sun on the living-room glass. the towers shade it for less than 3% of the year, so the design added its own shade: a louvered pergola over the terrace. in 2026 we ran the study again on the design drawings.'
-description: two towers of a business centre take 8% of the sun on a west living room in panamá city. a louvered pergola takes 67%.
+lede: 'los oliu is a row house in panamá city. its living room opens to the west, to a terrace and a pool. two towers of a nearby business center stand to the west-northwest, and the clients expected them to shade the afternoon sun. in 2020 we checked the sun on the living-room glass. the towers shade it for less than 3% of the year, so the design added its own shade: a louvered pergola over the terrace. in 2026 we ran the study again on the design drawings.'
+description: two towers of a business center take 8% of the sun on a west living room in panamá city. a louvered pergola takes 67%.
 location: panamá city, panamá
 year: 2026
 typology: residential
@@ -37,7 +37,7 @@ study:
     image: /projects/los-oliu/261221_los-oliu_sky_v01.webp
     width: 2160
     height: 2200
-    alt: 'the impact of two distant towers on the sun on a west living room: the western sky seen from the glass, from south to north, with the sun paths of 21 june, 21 march and september, 21 april and august, and 21 december, and the two towers as grey shapes west-northwest, up to about 33° high.'
+    alt: 'the impact of two distant towers on the sun on a west living room: the western sky seen from the glass, from south to north, with the sun paths of 21 june, 21 march and september, 21 april and august, and 21 december, and the two towers as gray shapes west-northwest, up to about 33° high.'
     caption: 'seen from the living-room glass, the two towers cover a narrow slice of the western sky, up to about 33° above the horizon. the sun sets behind them only from late march to may and from late july to september. over the year they take 8% of the sun on the glass: 817 to 748 kWh/m² (259 to 237 kBtu/ft²).'
     numbers:
     - value: 8%
@@ -330,7 +330,7 @@ study:
   method:
   - 'status: simulated, for a private client.'
   - 'geometry: the 2020 study model (the row of houses and the two towers as boxes, 150 m and 128 m (490 and 420 ft) high, 225 to 340 m (740 to 1,110 ft) away) and the 2020 design drawings: the living room extended 4.30 m (14.1 ft) toward the garden, with glass across its width, and a louvered pergola 3.30 × 9.95 m (10.8 × 32.6 ft), underside 2.80 m (9.2 ft).'
-  - 'assumed: glass 2.6 m (8.5 ft) high (not dimensioned on the drawings); pergola louvers closed; north as in the 2020 model. the retractable canvas on the side of the terrace is not modelled.'
+  - 'assumed: glass 2.6 m (8.5 ft) high (not dimensioned on the drawings); pergola louvers closed; north as in the 2020 model. the retractable canvas on the side of the terrace is not modeled.'
   - 'sun on the glass: radiance rfluxmtx, reinhart sky of 577 patches + ground, sun and sky, no reflections, tocumen tmyx weather, 350 points on the glass. cases: no towers; towers; towers + pergola.'
   - 'terrace: a standing person (1.1 m, 3.6 ft) at 140 points under the pergola, each hour of the year. sun or shade from a ray test; mean radiant temperature in the sun from ladybug solarcal, in the shade equal to the air. utci with pythermalcomfort, weather-file wind. strong heat stress = utci above 32 °C (90 °F).'
   - 'the 2020 study (ladybug sun path and shadow study) saw the towers block the late-afternoon sun in the middle of the year. the rerun puts a number on it: the months are april and august.'

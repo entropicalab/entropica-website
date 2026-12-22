@@ -146,7 +146,7 @@ a renovation in the tropics is a rare opportunity: the envelope is already built
 mistakes are already measurable. you know exactly which façade cooks at 2pm, because the
 people working behind it have been telling you for years. new construction never has that
 information, and almost nobody uses it: most renovations change the floor, the ceiling and
-the colour, and leave the reason the air-conditioning runs flat out exactly where it was.
+the color, and leave the reason the air-conditioning runs flat out exactly where it was.
 
 the mupa number covers the permit. the design decides the rest.
 

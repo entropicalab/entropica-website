@@ -31,7 +31,7 @@ brief: |
   specifications.
 approach: |
   the masterplan is being developed against the highland micro-climate rather than a
-  generic tropical model. orientation and apertures favour the cooler night cycle and the
+  generic tropical model. orientation and apertures favor the cooler night cycle and the
   prevailing winds across the site; the cabin typology is sized to be cross-ventilated by
   default, with mechanical cooling treated as a backup rather than the design driver.
 ---

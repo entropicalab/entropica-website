@@ -499,7 +499,7 @@ study:
       change: false
       yLabel: a/c electricity of the old building (kWh/m² a year)
       categories:
-      - label: as is (grey membrane)
+      - label: as is (gray membrane)
       - label: + 50 mm insulation
         note: 41% of the saving of a full new roof
       - label: + white coating + insulation

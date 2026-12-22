@@ -37,8 +37,8 @@ arctic siting could cut energy use by half while reshaping how we think about th
 
 **further reading**
 
-- microsoft's underwater data centre experiment, project natick, free cooling at scale
-- facebook's luleå data centre in sweden, arctic siting with hydropower
+- microsoft's underwater data center experiment, project natick, free cooling at scale
+- facebook's luleå data center in sweden, arctic siting with hydropower
 - *energy efficiency of data centres*, international energy agency report
 - *arctic infrastructure futures*, arctic council policy paper
 - *energy and cooling efficiency in hyperscale data centers*, applied energy journal

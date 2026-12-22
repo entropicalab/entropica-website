@@ -105,7 +105,7 @@ study:
     image: /projects/oak-road/261218_oak-road_roof_v02.webp
     width: 2160
     height: 2200
-    alt: 'the impact of roof orientation on pv output: a generic isometric of the house with each roof plane coloured by its yearly sun.'
+    alt: 'the impact of roof orientation on pv output: a generic isometric of the house with each roof plane colored by its yearly sun.'
     caption: pv on all three roof planes makes 6,646 kWh a year. the north-north-east slope gets less sun, but without it the deep-retrofit house falls 328 kWh short of net zero.
     numbers:
     - value: '917'

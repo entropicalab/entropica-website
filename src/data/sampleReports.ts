@@ -53,7 +53,7 @@ export const sampleReports: SampleReport[] = [
       { n: 7, cap: 'model and context', alt: 'report page: an axonometric of the model, with the old roof marked in ochre' },
       { n: 8, cap: 'a/c electricity by roof option', alt: 'report page: a bar chart of a/c electricity for each roof option, from 75.5 to 69.0 kWh per m² a year' },
       { n: 9, cap: 'when the coating saves', alt: 'report page: a heatmap of the hourly a/c saving by month and hour, largest at 16:00 in the dry season' },
-      { n: 10, cap: 'insulation under a white roof', alt: 'report page: a slope chart showing that insulation helps the grey roof but makes the white roof worse' },
+      { n: 10, cap: 'insulation under a white roof', alt: 'report page: a slope chart showing that insulation helps the gray roof but makes the white roof worse' },
       { n: 12, cap: 'three other products', alt: 'report page: a table of results for a shade roof, a concrete breezeblock and low-e glass on the same building' },
     ],
     title: 'white roof coating on a bank branch: sample report · entrópica',
@@ -63,7 +63,7 @@ export const sampleReports: SampleReport[] = [
     stats: [
       { v: '−8.6%', k: 'a/c electricity, new coating', d: '75.5 to 69.0 kWh/m² a year, whole branch' },
       { v: '−6.0%', k: 'a/c electricity, aged coating', d: '75.5 to 71.0 kWh/m² a year' },
-      { v: '35.3 °C', k: 'peak roof surface', d: 'instead of 45.4 °C on the old grey roof' },
+      { v: '35.3 °C', k: 'peak roof surface', d: 'instead of 45.4 °C on the old gray roof' },
     ],
     question: 'how much does a white coating on the old roof cut the a/c electricity of the whole branch?',
     compared: 'the old roof as is, against 50 mm insulation, a white coating (new and aged) and a white coating with 50 mm insulation. a new roof over the whole old building is the reference.',

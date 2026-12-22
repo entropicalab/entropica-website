@@ -30,7 +30,7 @@ the proposal uses no air conditioning. it only changes where the openings are an
 
 in the original design, each classroom has windows on the façade and a single small outlet toward the access corridor. air comes in through the façade, but it finds no outlet of equivalent size.
 
-the vector map shows the effect. air speed rises to 2.89 m/s next to classroom 402's outlet. in the rest of the room, the air barely moves. the student sitting in the centre gets no breeze.
+the vector map shows the effect. air speed rises to 2.89 m/s next to classroom 402's outlet. in the rest of the room, the air barely moves. the student sitting in the center gets no breeze.
 
 with no air movement, the heat and humidity of panamá's climate push the classroom out of comfort for more than half of the class hours.
 
@@ -76,7 +76,7 @@ simulation software: ladybug tools, with butterfly and OpenFOAM.
 
 - hours in comfort: 47%. the rest of the time is in heat.
 - openings: façade windows and a small outlet to the corridor.
-- flow: speed rises to 1.88 m/s next to the outlet. the centre of the room is left with almost still air.
+- flow: speed rises to 1.88 m/s next to the outlet. the center of the room is left with almost still air.
 
 ### proposal
 

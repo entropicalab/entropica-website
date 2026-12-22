@@ -21,8 +21,8 @@ detail:
   src: /projects/l12-ocean-reef/detail.webp
   alt: 'ai visualization of a detail of l12 ocean reef: black louvred shutters folded open over a white volume, above the pool and the timber deck'
   caption: detail · ai visualization
-heroCaption: the approved 2023 model, coloured by the simulated sun on every surface in a year
-heroAlt: isometric line drawing of l12 ocean reef from the south-east, every surface coloured by its yearly sun, from pale on the shaded walls to deep amber on the roofs and terraces
+heroCaption: the approved 2023 model, colored by the simulated sun on every surface in a year
+heroAlt: isometric line drawing of l12 ocean reef from the south-east, every surface colored by its yearly sun, from pale on the shaded walls to deep amber on the roofs and terraces
 metric:
   value: −46
   unit: '%'
@@ -51,8 +51,8 @@ study:
     image: /projects/l12-ocean-reef/261220_l12-ocean-reef_heat_v01.webp
     width: 2160
     height: 1050
-    alt: 'the impact of the optimized glass mix on the heat through each window: two isometric drawings of the house side by side, windows coloured from light to dark red by heat per m2 of glass: single glass everywhere (73.1 MWh a year) and the optimized mix (39.8 MWh a year).'
-    caption: 'every window coloured by the heat that comes in through it in a year, per m² of glass. single glass everywhere: 73.1 MWh a year through all the glass (250 MBtu). optimized mix: 39.8 MWh (136 MBtu). the east atrium glass stays the warmest in both.'
+    alt: 'the impact of the optimized glass mix on the heat through each window: two isometric drawings of the house side by side, windows colored from light to dark red by heat per m2 of glass: single glass everywhere (73.1 MWh a year) and the optimized mix (39.8 MWh a year).'
+    caption: 'every window colored by the heat that comes in through it in a year, per m² of glass. single glass everywhere: 73.1 MWh a year through all the glass (250 MBtu). optimized mix: 39.8 MWh (136 MBtu). the east atrium glass stays the warmest in both.'
     numbers:
     - value: 73.1 to 39.8
       unit: MWh
@@ -186,7 +186,7 @@ study:
     image: /projects/l12-ocean-reef/261220_l12-ocean-reef_year_v01.webp
     width: 2160
     height: 1560
-    alt: 'the impact of the optimized glass mix on comfort in the living room without a/c: two strips of every hour of the year, coloured by degrees from the comfort target. single glass: 7,258 comfortable hours. optimized mix: 8,248.'
+    alt: 'the impact of the optimized glass mix on comfort in the living room without a/c: two strips of every hour of the year, colored by degrees from the comfort target. single glass: 7,258 comfortable hours. optimized mix: 8,248.'
     caption: without a/c, the living room is above 30 °C (86 °F) for 1,186 hours a year with single glass and 356 with the optimized mix. with single glass, 80% of those hours fall between 11:00 and 17:00.
     numbers:
     - value: 1,186 → 356
@@ -300,7 +300,7 @@ study:
       label: of quiet from the acoustic set
   method:
   - 'energyplus 24.2 through honeybee-energy 1.128, 2026 rerun of the 2023 model: 30 rooms, 806.6 m², 29 real windows (172.8 m²), the 2023 frames and celosías as fixed shades.'
-  - 'glass: supplier center-of-glass values, frames not modelled.'
+  - 'glass: supplier center-of-glass values, frames not modeled.'
   - 'family of two: living areas cooled in use, master bedroom at night; a/c at 24 °C (75 °F), cop 3.2.'
   - 'comfort: no a/c, windows open above 24 °C inside when the outside is below 32 °C, ashrae 55 adaptive, 80% limits, still air.'
   - 'heat through each window: energyplus surface window heat gain, summed over the year.'

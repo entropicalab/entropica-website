@@ -27,7 +27,7 @@ future architecture could evolve into atmospheric harvesters: structures that ca
 
 ## the design logic
 
-lightweight fabrics and porous materials can condense moisture from air, guiding droplets into storage basins. rainwater harvesting systems can be integrated into façades and roofs, while shading devices reduce evaporation. these hybrid forms turn environmental control into resource capture, making every square metre of surface a tool for resilience.
+lightweight fabrics and porous materials can condense moisture from air, guiding droplets into storage basins. rainwater harvesting systems can be integrated into façades and roofs, while shading devices reduce evaporation. these hybrid forms turn environmental control into resource capture, making every square meter of surface a tool for resilience.
 
 ## the potential impact
 

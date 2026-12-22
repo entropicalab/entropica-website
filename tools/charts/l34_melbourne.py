@@ -63,19 +63,22 @@ set_interactive('l34', 'veranda', {
 })
 
 # ------------------------------------------------------------------ melbourne · the sun is welcome in winter
-M = json.loads((Path(__file__).with_name('melbourne_climate.json')).read_text())
+# claudia's monthly values (answers 261221, 12): the same run as the caption, one decimal
+_cm = json.loads(Path('C:/Entropica/00-Inactivos/030-AlisonVictoria/sim_2026/climate_monthly.json').read_text())
+M = {'sun': _cm['in_the_sun'], 'shade': _cm['in_the_shade']}
 set_interactive('melbourne-house', 'climate', {
     'type': 'curves',
-    'series': [{'label': 'in the sun', 'color': OCRE, 'points': [[i, round(v)] for i, v in enumerate(M['sun'])]},
-               {'label': 'in the shade', 'color': INK, 'dash': True, 'points': [[i, round(v)] for i, v in enumerate(M['shade'])]}],
+    'series': [{'label': 'in the sun', 'color': OCRE, 'points': [[i, round(v, 1)] for i, v in enumerate(M['sun'])]},
+               {'label': 'in the shade', 'color': INK, 'dash': True, 'points': [[i, round(v, 1)] for i, v in enumerate(M['shade'])]}],
     'ticks': [{'x': i, 'label': m} for i, m in enumerate(MONTHS)],
-    'yTicks': [0, 25, 50, 75, 100], 'yUnit': '%', 'decimals': 0,
+    'yTicks': [0, 25, 50, 75, 100], 'yUnit': '%', 'decimals': 1,
     'yLabel': 'share of 9:00–17:00 hours with no thermal stress (UTCI 9 to 26 °C, 48 to 79 °F), each month (%)', 'xLabel': 'month',
-    'table': {'head': [''] + MONTHS, 'rows': [[lab] + [f'{v:.0f}%' for v in M[k]] for k, lab in (('sun', 'in the sun'), ('shade', 'in the shade'))]},
+    'table': {'head': [''] + MONTHS, 'rows': [[lab] + [f'{v:.1f}%' for v in M[k]] for k, lab in (('sun', 'in the sun'), ('shade', 'in the shade'))]},
 })
 
 # ------------------------------------------------------------------ melbourne · four parts of the lot
-Z = [('street garden', 9.1, 11.2), ('north courtyard', 6.9, 8.2), ('west side', 3.2, 7.6), ('back garden', 2.0, 10.6)]
+# claudia's zone means (answers 261221, 13; sim_2026/zones.json), june to august mean day and 21 december, as the page's caption rounds them
+Z = [('street garden', 9.1, 11.2), ('north courtyard', 6.9, 8.2), ('west side', 3.2, 7.6), ('back garden', 2.0, 10.6)]  # 9.13, 6.95, 3.19, 1.99 · 11.18, 8.18, 7.61, 10.64
 set_interactive('melbourne-house', 'zones', {
     'type': 'bars', 'decimals': 1, 'yUnit': 'h', 'change': False, 'yLabel': 'hours of direct sun a day, mean over each part of the lot',
     'categories': [{'label': z, **({'note': 'the biggest part of the lot: 102 m² (1,103 ft²)'} if z == 'back garden' else {})} for z, *_ in Z],

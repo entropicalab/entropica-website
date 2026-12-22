@@ -35,7 +35,7 @@ study:
     image: /projects/blue-tide/261221_blue-tide_existing_v01.webp
     width: 2160
     height: 2200
-    alt: 'the impact of closed rooms on daylight: a plan of the office floor as found, coloured by the share of 9:00–17:00 hours with 300 lx or more. the offices on the windows are at 75 to 100%; the rooms and the hall with no window, 48% of the floor, are at 0%.'
+    alt: 'the impact of closed rooms on daylight: a plan of the office floor as found, colored by the share of 9:00–17:00 hours with 300 lx or more. the offices on the windows are at 75 to 100%; the rooms and the hall with no window, 48% of the floor, are at 0%.'
     caption: 'three offices and a small room sat on the windows. the rooms and the hall behind them had no window: 48% of the floor never gets 300 lx of daylight. 51% of the floor gets 300 lx for half the hours.'
     numbers:
     - value: 48%
@@ -46,7 +46,7 @@ study:
     image: /projects/blue-tide/261221_blue-tide_designed_v01.webp
     width: 2160
     height: 2200
-    alt: 'the impact of an open plan on daylight: a plan of the designed office floor, coloured by the share of 9:00–17:00 hours with 300 lx or more. the open area is at 75 to 100%; the three small north rooms behind glass partitions fall from about 70% at the glass to below 10% in their back half.'
+    alt: 'the impact of an open plan on daylight: a plan of the designed office floor, colored by the share of 9:00–17:00 hours with 300 lx or more. the open area is at 75 to 100%; the three small north rooms behind glass partitions fall from about 70% at the glass to below 10% in their back half.'
     caption: 'the design takes the walls off the windows. 87% of the floor now gets 300 lx for half the hours. the three small rooms on the north side get light through their glass partitions, but less: their back half stays below 10% of the hours.'
     numbers:
     - value: 87%

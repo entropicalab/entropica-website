@@ -8,7 +8,7 @@ location: colón, panamá
 year: 2025
 area: '784 m²'
 typology: residential
-role: architecture + energy modelling
+role: architecture + energy modeling
 status: in design
 featured: false
 hidden: true
