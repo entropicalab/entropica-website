@@ -62,7 +62,7 @@ const countries = [...new Set(places.map((p) => p.country))];
     <path class="g-land" d={landD} data-land />
     <g data-dots>
       {dots.map((d, i) => (
-        <g class="g-dot" data-i={i} transform={`translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})`} style={d.on ? '' : 'display:none'}>
+        <g class="g-dot" data-i={i} data-lon={d.lon} data-lat={d.lat} transform={`translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})`} style={d.on ? '' : 'display:none'}>
           <circle class="g-ring" r="11" />
           <circle class="g-pt" r="5" />
         </g>
@@ -105,11 +105,8 @@ const countries = [...new Set(places.map((p) => p.country))];
     const dotEls = [...svg.querySelectorAll<SVGGElement>('.g-dot')];
     const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-city]')];
     // coordinates, same order as the server list
-    const coords: [number, number][] = [
-      [-75.17, 39.95],
-      [-103.35, 20.67], [-79.52, 8.98], [1.31, 51.13], [14.29, 48.31],
-      [36.82, -1.29], [54.38, 24.45], [103.82, 1.35], [144.96, -37.81],
-    ];
+    // each dot carries its own position, so the list above is the only list
+    const coords: [number, number][] = dotEls.map((el) => [Number(el.dataset.lon), Number(el.dataset.lat)]);
 
     const projection = geoOrthographic().scale(SIZE / 2 - 6).translate([SIZE / 2, SIZE / 2]).clipAngle(90);
     const path = geoPath(projection);
