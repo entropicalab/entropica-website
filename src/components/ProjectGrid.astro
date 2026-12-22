@@ -90,17 +90,18 @@ const fig = (m: { value: string; unit?: string }) =>
     object-fit: cover;
     display: block;
   }
-  .pcard-photo img.close-up { background: #fff; }
-  /* the loupe: a close-up of the study in a 3 px amber ring, top right of the photo */
+  .pcard-photo img.close-up { background: #fff; image-rendering: pixelated; }
+  /* the loupe: a close-up of the study in a 3 px ink ring, top right of the photo
+     (jose, 21 dec: ink, not amber). pixelated so each cell stays a sharp square */
   .loupe {
     position: absolute; top: 12px; right: 12px; z-index: 2;
-    width: min(160px, 53%); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
-    background: #fff; box-shadow: 0 0 0 3px var(--amber);
+    width: min(160px, 60%); aspect-ratio: 1; border-radius: 50%; overflow: hidden;
+    background: #fff; box-shadow: 0 0 0 3px #1c1c1c;
     opacity: 0; transform: scale(0.9);
     transition: opacity var(--duration-ui, 200ms) cubic-bezier(0.2, 0, 0, 1), transform var(--duration-ui, 200ms) cubic-bezier(0.2, 0, 0, 1);
     pointer-events: none;
   }
-  .loupe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .loupe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
   .pcard:hover .loupe, .pcard:focus-visible .loupe { opacity: 1; transform: none; }
   @media (hover: none) { .loupe { width: 96px; opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .loupe { transition: none; } }
