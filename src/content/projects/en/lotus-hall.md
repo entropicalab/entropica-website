@@ -22,7 +22,7 @@ detail:
 metric:
   value: −24
   unit: '%'
-  label: less heat to cool
+  label: less heat to cool in summer, and 1% less to heat in winter
   note: 'simulated, 2026 rerun: leaf roof and chosen materials against a hall with no leaf roof and base materials. design by SoBA (soft build architecture).'
 award:
   logo: /projects/lotus-hall/award-paris-2024.png

@@ -72,7 +72,7 @@ PAGES = {
     # (the folder name holds a person's name). brief, approach, award, hero and gallery stay
     'lotus-hall': (E / '00-Inactivos/011-RWangKunshan/posters/web', 'lotus-hall', None,
                    {'keep': ('lede', 'location', 'brief', 'approach'),
-                    'metric': {'value': '−24', 'unit': '%', 'label': 'less heat to cool',
+                    'metric': {'value': '−24', 'unit': '%', 'label': 'less heat to cool in summer, and 1% less to heat in winter',
                                'note': 'simulated, 2026 rerun: leaf roof and chosen materials against a hall with no leaf roof and base materials. design by SoBA (soft build architecture).'}}),
 }
 

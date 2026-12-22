@@ -46,10 +46,12 @@ import '../../styles/study-page.css';
 const locale = 'en' as const;
 
 // 4 · other studies under the sample report, in this order. the bank branch
-// (private-bank-offices) is left out: it is the cutaway above.
-const MORE = ['l12-ocean-reef', 'manzil-basit', 'casa-castillo', 'new-chautauqua-institute'];
+// (private-bank-offices) is left out: it is the cutaway above. a study shows
+// only once it has its close-up tile: lotus hall switches on by itself when
+// its tile is set (strategy handoff 261222; no photo or ai image on a home tile).
+const MORE = ['l12-ocean-reef', 'manzil-basit', 'casa-castillo', 'new-chautauqua-institute', 'lotus-hall'];
 const allProjects = await getCollection('projects', ({ data }) => data.locale === 'en');
-const more = MORE.map((slug) => allProjects.find((p) => p.data.slug === slug)!).filter(Boolean);
+const more = MORE.map((slug) => allProjects.find((p) => p.data.slug === slug)!).filter((p) => p && p.data.tile);
 const EMAIL = 'info@entropica-lab.com';
 
 // 2 · the same glass, two metrics (tor_cases.csv G3 / G6). check the export
