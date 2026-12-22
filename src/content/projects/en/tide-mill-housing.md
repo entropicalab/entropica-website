@@ -12,6 +12,7 @@ typology: residential
 featured: false
 order: 12
 loupe: /projects/tide-mill-housing/261221_tide-mill-housing_loupe_v01.png
+map: /projects/tide-mill-housing/261221_tide-mill-housing_loupe_v01.png
 metric:
   value: '57'
   unit: '%'

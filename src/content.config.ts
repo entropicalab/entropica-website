@@ -56,6 +56,8 @@ const projects = defineCollection({
     // home page's other studies, and a round loupe shown over the card on /en/projects/
     tile: z.string().optional(),
     loupe: z.string().optional(),
+    // the zoom-in map: on /en/projects/, in place of the image, for a study with no render (jose, 21 dec)
+    map: z.string().optional(),
     gallery: z.array(z.object({ src: z.string(), tag: z.string().optional() })).optional(),
     // award badge (image path + caption) — appears next to the metric block
     award: z
