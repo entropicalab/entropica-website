@@ -223,7 +223,8 @@ EDITS = {
     'coral-palms-house': [("'0%'", "'less than 1%'"),
                           ('the typical house would need almost all of it.',
                            'the typical house would need almost three quarters of it: three times as much.')],
-    'lotus-hall': [('status: simulated, for a private client. design by SoBA; energy studies by entrópica.', 'status: simulated in 2026. design by SoBA; energy studies by entrópica.')],
+    'lotus-hall': [(' and gave −36% heat to cool. the 2026 rerun', '. the 2026 rerun'),
+                   ('status: simulated, for a private client. design by SoBA; energy studies by entrópica.', 'status: simulated in 2026. design by SoBA; energy studies by entrópica.')],
     '845-boylston': [('in winter they give back little: the loss stays almost the same.',
                       'in winter they give back little: the loss stays almost the same, and the east building loses a little more.')],
 }

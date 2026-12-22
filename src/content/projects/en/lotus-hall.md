@@ -269,6 +269,6 @@ study:
   - 'materials: base = brick and concrete wall with 50 mm insulation board, concrete roof, clear double glass. chosen = insulated steel-frame wall (ASHRAE 90.1), insulated metal roof (ASHRAE 189.1), glass U 3.69 W/m²K, SHGC 0.25, visible transmittance 0.16.'
   - 'the chosen glass is dark: it lets in 16% of the visible light. its effect on daylight was not checked in this rerun.'
   - 'weather: shanghai hongqiao SWERA weather file (the 2020 file).'
-  - the 2020 study compared the materials with the leaf roof in both cases and gave −36% heat to cool. the 2026 rerun uses the 2024 roof and compares against a hall with no leaf roof and the base materials.
+  - the 2020 study compared the materials with the leaf roof in both cases. the 2026 rerun uses the 2024 roof and compares against a hall with no leaf roof and the base materials.
   credits: 'design: SoBA (soft build architecture). energy study: entrópica.'
 ---
