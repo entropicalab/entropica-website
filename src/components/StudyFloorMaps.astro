@@ -1,0 +1,223 @@
+---
+// point-in-time floor maps for daylight studies: pick a date and an hour, see the
+// floors side by side, with the median over each floor. hover a spot to read it.
+// data (see tools/charts/saltwood_nairobi_boylston.py): { nx, ny, cell, north (deg clockwise from up),
+//   cells[row*nx+col], floors[], dates[{key,label}], hours[], start: 'date-hour',
+//   maps{ 'date-hour': { values[floor][cell] (lx), median[floor] } } }
+import type { Locale } from '../i18n/strings';
+import { readFileSync } from 'node:fs';
+
+interface Props {
+  src: string;
+  alt: string;
+  fallback: string;
+  locale: Locale;
+}
+const { src, alt, fallback, locale } = Astro.props;
+
+const L = {
+  en: { legend: 'daylight at desk height (lx), with the weather of that hour', loading: 'loading the maps…', median: 'median over the floor', north: 'north' },
+  es: { legend: 'luz natural a la altura del escritorio (lx), con el clima de esa hora', loading: 'cargando los mapas…', median: 'mediana en la planta', north: 'norte' },
+}[locale];
+const PAL = ['#f5ead7', '#f8e0bb', '#f8d69d', '#f9bf58', '#fab21d'];
+const TICKS = ['100', '300', '1,000', '3,000'];
+const nb = (n: number) => `${n.toLocaleString('en-US')}\u00a0lx`;
+
+let d: any = null;
+try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { d = null; }
+const hh = (h: number) => `${h}:00`;
+// every map's medians as a table under the chart (brand book 2026.2: every chart has its numbers)
+const table = d && {
+  caption: `${L.median}, with the weather of that hour.`,
+  head: ['', ...d.floors],
+  rows: d.dates.flatMap((dt: any) => d.hours.map((h: number) => [`${dt.label}, ${hh(h)}`, ...d.maps[`${dt.key}-${h}`].median.map(nb)])),
+};
+---
+
+<figure class="fmaps" data-src={src} data-locale={locale} role="group" aria-label={alt}>
+  <div class="fm-bar">
+    <div class="fm-group fm-dates" role="group">
+      {d?.dates.map((dt: any) => <button type="button" data-date={dt.key} aria-pressed="false">{dt.label}</button>)}
+    </div>
+    <div class="fm-group fm-hours" role="group">
+      {d?.hours.map((h: number) => <button type="button" data-hour={h} aria-pressed="false">{hh(h)}</button>)}
+    </div>
+  </div>
+
+  <div class="fm-maps">
+    {d?.floors.map((f: string, i: number) => (
+      <div class="fm-map" data-floor={i}>
+        <div class="fm-label">{f}</div>
+        <div class="fm-plan"><canvas></canvas></div>
+        <div class="fm-median" aria-live="polite"><span class="fm-big"></span> <span class="fm-sub">{L.median}</span></div>
+      </div>
+    ))}
+    {d && (
+      <svg class="fm-north" viewBox="-14 -14 30 30" width="30" height="30" role="img" aria-label={L.north}>
+        <g transform={`rotate(${d.north})`}>
+          <circle r="11" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <path d="M0 -11 L0 6 M-4 2 L0 7 L4 2" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(180)" />
+        </g>
+        <text x="12" y="13" font-size="8" fill="currentColor">N</text>
+      </svg>
+    )}
+  </div>
+
+  <div class="fm-legend">
+    <div class="lg-title">{L.legend}</div>
+    <div class="lg-scale">{PAL.map((c) => <i style={`background:${c}`}></i>)}</div>
+    <div class="lg-ticks">{TICKS.map((t) => <span>{t}</span>)}</div>
+  </div>
+
+  <div class="fm-tip" hidden></div>
+  {table && (
+    <details class="data-toggle">
+      <summary>data</summary>
+      <table class="data-t">
+        <caption>{table.caption}</caption>
+        <thead><tr>{table.head.map((h: string, i: number) => <th scope="col">{i ? h : ''}</th>)}</tr></thead>
+        <tbody>{table.rows.map((r: string[]) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+      </table>
+    </details>
+  )}
+  <noscript><img src={fallback} alt={alt} width="2160" height="2200" style="width:100%;height:auto" /></noscript>
+</figure>
+
+<style>
+  .fmaps { margin: 0; position: relative; }
+  .fmaps :global(*) { text-transform: none; }
+  .fm-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .fm-group { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-on-paper); }
+  .fm-group button {
+    font: inherit; font-size: 13px; padding: 7px 12px; background: transparent; color: var(--mute-on-paper);
+    border: 0; border-left: 1px solid var(--line-on-paper); cursor: pointer; font-feature-settings: 'tnum' 1;
+  }
+  .fm-group button:first-child { border-left: 0; }
+  .fm-group button:hover { color: var(--ink-on-paper); }
+  .fm-group button[aria-pressed='true'] { background: var(--ink-on-paper); color: var(--paper); }
+
+  .fm-maps { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; max-width: 460px; }
+  .fm-label { font-size: 13px; color: var(--mute-on-paper); margin-bottom: 8px; }
+  .fm-plan { position: relative; cursor: crosshair; }
+  .fm-plan canvas { display: block; width: 100%; height: auto; }
+  .fm-median { margin-top: 10px; }
+  .fm-big { font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.02em; font-feature-settings: 'tnum' 1; }
+  .fm-sub { display: block; font-size: 13px; color: var(--mute-on-paper-2); }
+  .fm-north { position: absolute; right: -44px; top: 0; color: var(--ink-on-paper); }
+
+  .fm-legend { margin-top: 24px; font-size: 13px; color: var(--mute-on-paper); }
+  .lg-title { margin-bottom: 8px; }
+  .lg-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; max-width: 420px; }
+  .lg-scale i { display: block; height: 12px; }
+  .lg-ticks { display: grid; grid-template-columns: 0.5fr repeat(4, 1fr) 0.5fr; max-width: 420px; margin-top: 4px; font-size: 13px; font-feature-settings: 'tnum' 1; }
+  .lg-ticks span { text-align: center; }
+  .lg-ticks span:first-child { grid-column: 2; }
+
+  .fm-tip {
+    position: absolute; z-index: 5; pointer-events: none; background: var(--paper); border: 1px solid var(--ink-on-paper);
+    padding: 8px 10px; font-size: 13px; line-height: 1.5; white-space: nowrap;
+  }
+  .fm-tip[hidden] { display: none; }
+
+  @media (max-width: 760px) {
+    .fm-maps { gap: 16px; }
+    .fm-north { right: 0; top: -36px; }
+  }
+</style>
+
+<script>
+  import { loadStudyData } from '../scripts/study-data';
+
+  type Data = {
+    nx: number; ny: number; cells: number[]; floors: string[];
+    dates: { key: string; label: string }[]; hours: number[]; start: string;
+    maps: Record<string, { values: number[][]; median: number[] }>;
+  };
+  const PAL = ['#f5ead7', '#f8e0bb', '#f8d69d', '#f9bf58', '#fab21d'];
+  const EDGES = [100, 300, 1000, 3000];
+  const color = (v: number) => { let k = 0; while (k < EDGES.length && v >= EDGES[k]) k++; return PAL[k]; };
+  const lx = (v: number) => `${v.toLocaleString('en-US')}\u00a0lx`;
+  const HERE = { en: 'at this spot', es: 'en este punto' };
+
+  function init(fig: HTMLElement) {
+    const here = HERE[fig.dataset.locale === 'es' ? 'es' : 'en'];
+    const maps = [...fig.querySelectorAll<HTMLElement>('.fm-map')];
+    const dateBtns = [...fig.querySelectorAll<HTMLButtonElement>('.fm-dates button')];
+    const hourBtns = [...fig.querySelectorAll<HTMLButtonElement>('.fm-hours button')];
+    const tip = fig.querySelector('.fm-tip') as HTMLElement;
+    let data: Data;
+    let date = '', hour = 0;
+    let index: Int32Array; // lattice cell -> position in the values arrays, -1 outside the floor
+
+    function draw() {
+      const m = data.maps[`${date}-${hour}`];
+      maps.forEach((el, f) => {
+        const plan = el.querySelector('.fm-plan') as HTMLElement;
+        const canvas = el.querySelector('canvas') as HTMLCanvasElement;
+        const dpr = window.devicePixelRatio || 1;
+        const W = plan.clientWidth, cell = W / data.nx, H = cell * data.ny;
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); canvas.style.height = `${H}px`;
+        const c = canvas.getContext('2d')!;
+        c.scale(dpr, dpr); c.clearRect(0, 0, W, H);
+        data.cells.forEach((k, j) => {
+          c.fillStyle = color(m.values[f][j]);
+          c.fillRect((k % data.nx) * cell, Math.floor(k / data.nx) * cell, Math.ceil(cell), Math.ceil(cell));
+        });
+        // the floor's outline: every cell edge with no floor on the other side
+        c.strokeStyle = '#1c1c1c'; c.lineWidth = 1.2; c.beginPath();
+        const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < data.nx && y < data.ny && index[y * data.nx + x] >= 0;
+        data.cells.forEach((k) => {
+          const x = k % data.nx, y = Math.floor(k / data.nx), X = x * cell, Y = y * cell;
+          if (!inside(x, y - 1)) { c.moveTo(X, Y); c.lineTo(X + cell, Y); }
+          if (!inside(x, y + 1)) { c.moveTo(X, Y + cell); c.lineTo(X + cell, Y + cell); }
+          if (!inside(x - 1, y)) { c.moveTo(X, Y); c.lineTo(X, Y + cell); }
+          if (!inside(x + 1, y)) { c.moveTo(X + cell, Y); c.lineTo(X + cell, Y + cell); }
+        });
+        c.stroke();
+        (el.querySelector('.fm-big') as HTMLElement).textContent = lx(m.median[f]);
+      });
+    }
+
+    function select(d: string, h: number) {
+      date = d; hour = h;
+      dateBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.date === d)));
+      hourBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hour) === h)));
+      tip.hidden = true;
+      draw();
+    }
+
+    maps.forEach((el, f) => {
+      const plan = el.querySelector('.fm-plan') as HTMLElement;
+      plan.addEventListener('pointermove', (e) => {
+        if (!data) return;
+        const r = plan.getBoundingClientRect(), cell = r.width / data.nx;
+        const x = Math.floor((e.clientX - r.left) / cell), y = Math.floor((e.clientY - r.top) / cell);
+        const j = x >= 0 && y >= 0 && x < data.nx && y < data.ny ? index[y * data.nx + x] : -1;
+        if (j < 0) { tip.hidden = true; return; }
+        tip.textContent = `${lx(data.maps[`${date}-${hour}`].values[f][j])} ${here}`;
+        tip.hidden = false;
+        const fb = fig.getBoundingClientRect();
+        let left = e.clientX - fb.left + 14;
+        if (left + tip.offsetWidth > fb.width) left = e.clientX - fb.left - tip.offsetWidth - 14;
+        tip.style.left = `${Math.max(0, left)}px`; tip.style.top = `${e.clientY - fb.top + 14}px`;
+      });
+      plan.addEventListener('pointerleave', () => (tip.hidden = true));
+    });
+    dateBtns.forEach((b) => b.addEventListener('click', () => select(b.dataset.date!, hour)));
+    hourBtns.forEach((b) => b.addEventListener('click', () => select(date, Number(b.dataset.hour))));
+    new ResizeObserver(() => { if (data && date) draw(); }).observe(fig);
+
+    loadStudyData<Data>(fig.dataset.src!).then((json) => {
+      data = json;
+      index = new Int32Array(data.nx * data.ny).fill(-1);
+      data.cells.forEach((k, j) => (index[k] = j));
+      const [d, h] = data.start.split('-');
+      select(d, Number(h));
+    }).catch(() => {});
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); init(en.target as HTMLElement); } });
+  }, { rootMargin: '400px' });
+  document.querySelectorAll<HTMLElement>('.fmaps').forEach((f) => io.observe(f));
+</script>

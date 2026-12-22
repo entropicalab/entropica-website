@@ -64,6 +64,9 @@ study:
     - value: '653'
       unit: lx
       label: 15:00, at 64 m
+    interactive:
+      type: floormaps
+      data: /projects/nairobi-office-tower/data/day-maps.json
   - headline: too much light at the glass
     image: /projects/nairobi-office-tower/261220_nairobi-office-tower_glare_v01.webp
     width: 2160

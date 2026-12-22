@@ -75,3 +75,26 @@ set_interactive('845-boylston', 'cost', {
     'refs': [{'value': 100, 'label': 'the first proposal'}],
 })
 print('saltwood 1, nairobi 1, boylston 2 charts set')
+
+# ------------------------------------------------------------------ nairobi · the day, hour by hour: floor maps on four dates, three hours, two floors
+# grid: 0.6 m points turned to true north; on the 0.6 m lattice they fill 47 x 89 cells. the plan is drawn as the
+# 2026 poster draws it (the lattice turned 180°), so north points to the lower right, 130° clockwise from up.
+G = np.loadtxt(ROOT / '027-Kenya/sim_2026/grid_low_true.pts')[:, :2]
+th = np.radians(-140.00367); Rot = np.array([[np.cos(th), np.sin(th)], [-np.sin(th), np.cos(th)]])
+L = G @ Rot.T
+row = np.round((L[:, 0] - L[:, 0].min()) / 0.6).astype(int); col = np.round((L[:, 1] - L[:, 1].min()) / 0.6).astype(int)
+row, col = row.max() - row, col.max() - col
+NX, NY = int(col.max() + 1), int(row.max() + 1)
+assert len(set(zip(row, col))) == len(G)
+lx = lambda v: [int(round(x)) if x < 100 else int(round(x, -1)) for x in v]  # 10 lx steps above 100 lx
+DATES = [('mar', '21 mar'), ('jun', '21 jun'), ('sep', '21 sep'), ('dec', '21 dec')]
+maps = {f'{d}-{h}': {'values': [lx(PM[f'{f}_21{d}_{h}']) for f in ('low', 'high')],
+                     'median': [int(round(float(np.median(PM[f'{f}_21{d}_{h}'])))) for f in ('low', 'high')]}
+        for d, _ in DATES for h in (9, 12, 15)}
+assert maps['mar-15']['median'] == [229, 653]  # the caption's numbers
+out = Path('public/projects/nairobi-office-tower/data'); out.mkdir(parents=True, exist_ok=True)
+(out / 'day-maps.json').write_text(json.dumps({
+    'nx': NX, 'ny': NY, 'cell': 0.6, 'north': 130, 'cells': [int(r * NX + c) for r, c in zip(row, col)],
+    'floors': ['ground level', 'at 64 m'], 'dates': [{'key': d, 'label': lab} for d, lab in DATES], 'hours': [9, 12, 15],
+    'start': 'mar-15', 'maps': maps}, separators=(',', ':')), encoding='utf-8')
+set_interactive('nairobi-office-tower', 'day', {'type': 'floormaps', 'data': '/projects/nairobi-office-tower/data/day-maps.json'})

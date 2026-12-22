@@ -112,7 +112,8 @@ const projects = defineCollection({
                 // climate-heatmap / heat-heatmap: StudyHeatmap.astro (weather only; heat = utci heat stress) · lines: StudyLines.astro (points in this file)
                 // bars: StudyBars.astro · dumbbell: StudyDumbbell.astro (values in this file)
                 // curves: StudyCurves.astro (dense lines, e.g. a year of daily means) · waterfall: StudyWaterfall.astro (design steps)
-                type: z.enum(['comfort-heatmap', 'surface-heatmap', 'climate-heatmap', 'average-day', 'patio', 'sunpath', 'hotspots', 'lines', 'bars', 'dumbbell', 'heat-heatmap', 'curves', 'waterfall', 'windrose']),
+                // floormaps: StudyFloorMaps.astro (point-in-time floor maps, picked by date and hour)
+                type: z.enum(['comfort-heatmap', 'surface-heatmap', 'climate-heatmap', 'average-day', 'patio', 'sunpath', 'hotspots', 'lines', 'bars', 'dumbbell', 'heat-heatmap', 'curves', 'waterfall', 'windrose', 'floormaps']),
                 data: z.string().optional(), // json under public/ (all types but hotspots)
                 cases: z.tuple([z.string(), z.string()]).optional(), // labels for the two cases (heatmaps, average-day)
                 field: z.string().optional(), // surface-heatmap: which series, e.g. 'roof'
