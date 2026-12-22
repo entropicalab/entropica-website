@@ -63,90 +63,90 @@ study:
       - label: parasol
         shapes:
         - - - 16.0
-            - 36.83
+            - 35.55
           - - 54.67
-            - 36.83
+            - 35.55
           - - 54.67
-            - 36.36
+            - 35.08
           - - 16.0
-            - 36.36
+            - 35.08
         body: the second roof, 0.30 m above the slab roof, with a 1.00 m overhang.
       - label: slab roof
         shapes:
         - - - 16.0
-            - 38.94
+            - 37.65
           - - 54.67
-            - 38.94
+            - 37.65
           - - 54.67
-            - 38.23
+            - 36.95
           - - 16.0
-            - 38.23
+            - 36.95
         body: the slab roof of the house. under the parasol it stays in the shade.
       - label: main house
         shapes:
         - - - 28.86
-            - 51.93
+            - 50.65
           - - 48.95
-            - 51.93
+            - 50.65
           - - 48.95
-            - 38.94
+            - 37.65
           - - 28.86
-            - 38.94
+            - 37.65
         body: the rooms of the main house, cut east to west.
       - label: walls
         shapes:
         - - - 27.9
-            - 51.93
+            - 50.65
           - - 28.86
-            - 51.93
+            - 50.65
           - - 28.86
-            - 38.94
+            - 37.65
           - - 27.9
-            - 38.94
+            - 37.65
         body: cut walls, 0.20 m.
       - label: ventilated plenum
         shapes:
         - - - 20.76
-            - 54.32
+            - 53.03
           - - 88.0
-            - 54.32
+            - 53.03
           - - 88.0
-            - 52.63
+            - 51.35
           - - 20.76
-            - 52.63
+            - 51.35
         body: 'the house and the patio deck stand on 0.5 m stilts: open air between the ground and the floors.'
       - label: patio
         shapes:
         - - - 49.9
-            - 51.93
+            - 50.65
           - - 88.0
-            - 51.93
+            - 50.65
           - - 88.0
-            - 40.01
+            - 38.72
           - - 49.9
-            - 40.01
+            - 38.72
         body: '8.00 x 19.10 m under a frame with six sliding panels: four walls and two roof panels.'
       - label: air gap
         shapes:
         - - - 16.0
-            - 38.23
+            - 36.95
           - - 54.67
-            - 38.23
+            - 36.95
           - - 54.67
-            - 36.83
+            - 35.55
           - - 16.0
-            - 36.83
+            - 35.55
         body: 0.30 m of open air between the roof and the parasol. the air moves; the sun does not.
       - label: the lowest sun
         shapes:
         - - - 16.8
-            - 68.03
+            - 67.12
           - - 61.24
-            - 81.12
+            - 80.21
           - - 61.24
-            - 82.4
+            - 81.5
           - - 16.8
-            - 69.31
+            - 68.4
         body: sun lower than 16.7° above the horizon is the only direct sun that reaches the roof over the rooms.
     width: 2160
     height: 2200
