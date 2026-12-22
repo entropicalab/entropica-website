@@ -15,6 +15,10 @@ status: concept
 featured: false
 order: 7.5
 heroImage: /projects/lotus-hall/01.jpg
+detail:
+  src: /projects/lotus-hall/detail.webp
+  alt: 'ai visualization of a detail of lotus hall: fluted concrete columns that fan out into the ribs of the roof, over curved concrete walls and a timber-lined opening'
+  caption: detail · ai visualization
 metric:
   value: −24
   unit: '%'
