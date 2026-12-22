@@ -215,6 +215,9 @@ def read_md(path):
 # caption and label corrections jose approved after the export (#tasks/261221 caption questions for jose.md).
 # applied on every rebuild until the poster sources carry them.
 EDITS = {
+    # chiller money stays internal (jose, 22 dec): kW (RT) only on the site
+    'the-glass-box-trap': [(' smaller: usd 64,000–109,000 less on day one, before any bill.', ' smaller.'),
+                           ("'money: edemet mtd average price 2025 (asep), b/. 0.2167 per kWh. chiller usd 700–1,200 per RT, chiller only. glass prices: estimate ranges, not quotes.'", "''")],
     'los-oliu': [('and the glass still gets about half of what it got.',
                   'and by 17:00 the glass gets three quarters of what it got.')],
     'coral-palms-house': [("'0%'", "'less than 1%'"),
@@ -247,7 +250,8 @@ def apply_edits(node, edits):
             node = (b.strip("'") if node == a.strip("'") else node) if a.startswith("'") else node.replace(a, b)
         return node
     if isinstance(node, list):
-        return [apply_edits(x, edits) for x in node]
+        # a list item edited down to nothing is dropped (e.g. a method line taken off)
+        return [y for y in (apply_edits(x, edits) for x in node) if y != '']
     if isinstance(node, dict):
         return {k: apply_edits(v, edits) for k, v in node.items()}
     return node

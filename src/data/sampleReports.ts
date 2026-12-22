@@ -86,7 +86,7 @@ export const sampleReports: SampleReport[] = [
     dir: '/reports/glass-facade-tower',
     total: 17, size: '0.9',
     date: '2026-12-20',
-    more: 'the answer in one page, the chiller and what it costs, where each product wins, the findings, and the method and its limits.',
+    more: 'the answer in one page, the chiller size, where each product wins, the findings, and the method and its limits.',
     pages: [
       { n: 1, cap: 'the cover', alt: 'sample report cover: glass and facade options on a 30-floor office tower' },
       { n: 3, cap: 'location and climate', alt: 'report page: panamá city climate, with the air temperature for every hour of the year and the sun on each facade direction' },

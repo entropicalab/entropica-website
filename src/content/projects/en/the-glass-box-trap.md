@@ -138,7 +138,7 @@ study:
     width: 2160
     height: 2200
     alt: 'the impact of the facade on the chiller size: cooling load every hour of the year, from the highest to the lowest, for single clear, double reflective, electrochromic and the designed facade. glass box, single clear: peak 140 W/m², 2,996 kW (852 RT); glass box, double reflective (as built): peak 102 W/m², 2,180 kW (620 RT); glass box, electrochromic: peak 97 W/m², 2,078 kW (591 RT); designed facade, double selective: peak 87 W/m², 1,860 kW (529 RT).'
-    caption: 'the designed facade lowers the peak from 102 to 87 W/m². for 30 floors, the chiller is 319 kW (91 RT) smaller: usd 64,000–109,000 less on day one, before any bill. the best glass box saves 101 kW (29 RT).'
+    caption: 'the designed facade lowers the peak from 102 to 87 W/m². for 30 floors, the chiller is 319 kW (91 RT) smaller. the best glass box saves 101 kW (29 RT).'
     numbers:
     - value: −319
       unit: kW
@@ -2551,7 +2551,6 @@ study:
   - 'designed facade: 40% glass in a band, 1 m shade over each floor, insulated wall.'
   - 'energyplus 24.2 through honeybee: offices, a/c 24 °C weekdays 7:00–19:00, cop 3.2, no interior blinds. weather: panamá albrook tmyx.'
   - 'comfort at the desk: pmv (ashrae 55) with the radiant heat of the glass and the room and the sun on the body. too warm = pmv above +0.5: with the a/c at 24 °C and 53% humidity, an operative temperature above 27 °C.'
-  - 'money: edemet mtd average price 2025 (asep), b/. 0.2167 per kWh. chiller usd 700–1,200 per RT, chiller only. glass prices: estimate ranges, not quotes.'
   - daylight and glare are not in this study.
   credits: 'sample study and graphics: entrópica, 2026.'
 ---
