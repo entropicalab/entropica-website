@@ -14,6 +14,7 @@ interface Props {
   description?: string;
   locale?: Locale;
   ogImage?: string;
+  ogImageAlt?: string; // what the share image shows (default: the page title)
   noindex?: boolean;
   // bare: a standalone landing page. logo only in the header, a one-line
   // footer, no nav, no language toggle and no hreflang alternates, so the
@@ -32,6 +33,7 @@ const {
   description = 'entrópica runs energy, daylight and comfort simulation studies for design teams, consultancies and building-product manufacturers.',
   locale = detectedLocale,
   ogImage = '/entropica-og-gradient.jpg',
+  ogImageAlt,
   noindex = false,
   bare = false,
   bareDark = false,
@@ -90,7 +92,7 @@ const updatedText = locale === 'es' ? 'última actualización' : 'last updated';
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:secure_url" content={ogImageUrl} />
-    <meta property="og:image:alt" content={fullTitle} />
+    <meta property="og:image:alt" content={ogImageAlt ?? fullTitle} />
     {isDefaultOg && (
       <>
         <meta property="og:image:type" content="image/jpeg" />
