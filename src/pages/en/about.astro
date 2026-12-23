@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { LINKEDIN } from '../../data/business';
+import WorkGlobe from '../../components/WorkGlobe.astro';
 
 const locale = 'en' as const;
 
@@ -103,6 +104,25 @@ import { caps } from '../../lib/caps';
             <li>modeling building performance since 2020</li>
             <li>14 cities on five continents</li>
           </ul>
+          <!-- josé's signed note, word for word as approved (jose, 2026-12-18); moved here from the home page (2026-12-23) -->
+          <blockquote class="note">
+            <p>
+              in 2012 i nearly left architecture. a talk by the principal of a vancouver-based,
+              energy-led design firm, on energy, local communities and local materials, kept me
+              in it. my father is an energy engineer, so the resources a building takes in and
+              uses were never far from how i see a project. after an internship at the panamá green
+              building council and the environmental building design master's at penn,
+              entrópica became the way to offer that work on its own.
+            </p>
+            <p>
+              simulation is most useful while the design can still change, yet most of it is
+              still run at the end, for compliance. too many buildings are judged by their shape
+              alone, with no account of what they take to build and run, or of how they feel to
+              the people inside. every model goes through my hands, and the part i enjoy most is
+              finding how to say the answer so it means something to the people who decide.
+            </p>
+            <footer class="note-sign">josé barría, founder · lead modeler</footer>
+          </blockquote>
           <p>
             he has worked in panamá and the united states, and run studies for projects in
             asia, africa and europe. before entrópica he worked at erdy mchenry architecture
@@ -141,6 +161,16 @@ import { caps } from '../../lib/caps';
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ the cities he has modeled (the globe, from the home page, 2026-12-23) ============ -->
+  <section class="block">
+    <div class="site-wrap">
+      <div class="proof-head">
+        <h2 class="block-h">14 cities on five continents.</h2>
+      </div>
+      <div class="globe-wrap"><WorkGlobe /></div>
     </div>
   </section>
 
@@ -194,6 +224,10 @@ import { caps } from '../../lib/caps';
 </BaseLayout>
 
 <style>
+  .note { margin: 32px 0; padding: 0 0 0 20px; border-left: 2px solid var(--amber); }
+  .note p { font-size: 17px; line-height: 1.6; color: var(--ink-on-paper); margin: 0 0 14px; max-width: 60ch; }
+  .note-sign { font-size: 13px; color: var(--mute-on-paper); }
+  .globe-wrap { max-width: 720px; }
   .hero {
     padding: 96px 0 64px;
   }
