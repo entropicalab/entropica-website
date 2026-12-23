@@ -96,7 +96,7 @@ export const sampleReports: SampleReport[] = [
       { n: 8, cap: 'a/c electricity by glass', alt: 'report page: a bar chart of a/c electricity for each option, from 113.5 to 59.4 kWh per m² a year' },
       { n: 9, cap: 'where the cooling comes from', alt: 'report page: a stacked bar of the heat the a/c removes in a year, showing that less than a third comes through the glass' },
       { n: 11, cap: 'when the overhangs save', alt: 'report page: a heatmap of the hourly cooling the overhangs save, largest on dry-season afternoons' },
-      // page 12 waits for simulations: the 261223 PDF says −17.4% from less glass, facts.md row 29 −17.5%
+      // page 12 is fixed in the PDF (−17.5%, 23 dec) but stays out: the viewer is a preview, the rest goes by email (jose, 2026-12-23)
       // { n: 12, cap: 'less glass, then the overhang', alt: 'report page: a/c electricity against shade depth for a full glass wall and a 40% window band, with clear and selective glass: less glass does most of the work and the overhang finishes it' },
       { n: 13, cap: 'the desk by the glass', alt: 'report page: curves of the working hours too warm at a desk, by distance from the glass, for four options' },
     ],
