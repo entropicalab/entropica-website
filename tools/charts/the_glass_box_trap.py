@@ -21,6 +21,9 @@ LAB = {'N0': 'no glass at all', 'G1': 'single clear', 'G2': 'single tinted', 'G3
 k = lambda c: round(E[c]['kwh_m2'], 1)
 RT = lambda c: E[c]['tons'] * 10          # the whole tower, 30 floors
 KW = lambda c: RT(c) * 3.517
+# the 23 dec rerun moved single clear to 2,995 kW; facts.md row 15 has 2,996 approved (asked of simulations, 23 dec)
+PUB_KW = {'G1': 2996}
+KWP = lambda c: PUB_KW.get(c, KW(c))
 
 # 01 · no glass rescues the glass box
 ROWS = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'T1', 'T2']
@@ -58,7 +61,7 @@ set_interactive(SLUG, 'chiller', {
     'yTicks': [0, 50, 100, 150], 'yUnit': 'W/m²', 'xUnit': 'h', 'decimals': 0,
     'yLabel': 'cooling load, every hour of the year, largest first (W/m²)', 'xLabel': 'hours of the year, sorted',
     'table': {'head': ['', 'peak', 'chiller, whole tower', 'hours with cooling'],
-              'rows': [[LAB[c], f"{E[c]['peak_w_m2']:.0f} W/m²", f'{KW(c):,.0f} kW ({RT(c):.0f} RT)', f'{int((srt[c] > 0.5).sum()):,} h'] for c, *_ in CH]},
+              'rows': [[LAB[c], f"{E[c]['peak_w_m2']:.0f} W/m²", f'{KWP(c):,.0f} kW ({RT(c):.0f} RT)', f'{int((srt[c] > 0.5).sum()):,} h'] for c, *_ in CH]},
 })
 
 # 04 · a shade works on a window, not on a glass wall
@@ -66,9 +69,11 @@ XS = [0, 0.5, 1.0, 1.5]
 set_interactive(SLUG, 'shade', {
     'type': 'curves',
     'series': [{'label': 'glass wall, single tinted', 'color': OTHER, 'points': [[x, k(c)] for x, c in zip(XS, ['G2', 'S2_05', 'S2_10', 'S2_15'])]},
-               {'label': 'glass wall, selective', 'color': INK, 'points': [[x, k(c)] for x, c in zip(XS, ['G4', 'S4_05', 'S4_10', 'S4_15'])]}],
-    'refs': [{'value': k('T2'), 'label': f"window band, selective, 1 m shade: {k('T2')}"},
-             {'value': k('T1'), 'label': f"window band, clear, 1 m shade: {k('T1')}"}],
+               {'label': 'glass wall, selective', 'color': INK, 'points': [[x, k(c)] for x, c in zip(XS, ['G4', 'S4_05', 'S4_10', 'S4_15'])]},
+               # the window band was run at 1 m only (published rows): two points, not lines across every depth (strategy, 23 dec).
+               # the band at every depth (simulations' csv of 23 dec) waits for facts.md rows 27 to 31
+               {'label': 'window band, clear (1 m only)', 'color': AMBER, 'marker': True, 'points': [[1.0, k('T1')]]},
+               {'label': 'window band, selective (1 m only)', 'color': MAREJADA, 'marker': True, 'points': [[1.0, k('T2')]]}],
     'ticks': [{'x': x, 'label': f'{x:.1f} m' if x == 1.5 else f'{x:g}'} for x in XS],
     'yTicks': [40, 60, 80, 100], 'yUnit': 'kWh/m²', 'xUnit': 'm', 'decimals': 1,
     'yLabel': 'a/c electricity (kWh/m² a year)', 'xLabel': 'depth of the shade',

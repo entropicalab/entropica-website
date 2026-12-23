@@ -7,7 +7,7 @@
 // colors: each series may name a brand color; otherwise ink, amber, grey.
 import type { Locale } from '../i18n/strings';
 
-interface Series { label: string; color?: string; dash?: boolean; points: [number, number][] }
+interface Series { label: string; color?: string; dash?: boolean; marker?: boolean; points: [number, number][] } // marker: points only, always shown
 interface Props {
   series: Series[];
   xLabel: string;
@@ -32,7 +32,7 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
   data-series={JSON.stringify(ser)} data-xunit={xUnit} data-yunit={yUnit} data-xticks={JSON.stringify(xTicks ?? [])}
   data-yticks={JSON.stringify(yTicks ?? [])} data-refs={JSON.stringify(refs)} data-dec={decimals} data-xfmt={xFmt}>
   <div class="scurves-legend">
-    {ser.map((s) => <span><i style={`background:${s.color}`} class={s.dash ? 'dash' : ''}></i>{s.label}</span>)}
+    {ser.map((s) => <span><i style={`background:${s.color}`} class={s.marker ? 'mark' : s.dash ? 'dash' : ''}></i>{s.label}</span>)}
   </div>
   <div class="scurves-ylabel">{yLabel}</div>
   <div class="scurves-plot"></div>
@@ -53,6 +53,7 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
   .scurves-legend > span { display: inline-block; } /* not flex: a capitalised unit inside the label would become its own item */
   .scurves-legend > span > i { display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; }
   .scurves-legend i { width: 18px; height: 3px; }
+  .scurves-legend i.mark { width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
   .scurves-legend i.dash { -webkit-mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 9px); mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 9px); }
   .scurves-ylabel, .scurves-xlabel { font-size: 13px; color: var(--mute-on-paper-2); }
   .scurves-ylabel { margin-bottom: 6px; }
@@ -89,7 +90,7 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
   const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
   const MLEN = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
   const dayName = (d: number) => { let m = 0; while (m < 11 && d >= MLEN[m]) { d -= MLEN[m]; m++; } return `${Math.floor(d) + 1} ${MON[m]}`; };
-  type S = { label: string; color: string; dash?: boolean; points: [number, number][] };
+  type S = { label: string; color: string; dash?: boolean; marker?: boolean; points: [number, number][] };
   document.querySelectorAll<HTMLElement>('.scurves').forEach((fig) => {
     const series = JSON.parse(fig.dataset.series!) as S[];
     const xticks = JSON.parse(fig.dataset.xticks!) as { x: number; label: string }[];
@@ -129,6 +130,7 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
         svg.appendChild(el('line', { class: 'ref', x1: pl, x2: W - pr, y1: Y(r.value), y2: Y(r.value) }));
       });
       series.forEach((s) => {
+        if (s.marker) { s.points.forEach((p) => svg.appendChild(el('circle', { cx: X(p[0]), cy: Y(p[1]), r: 5, fill: s.color, stroke: '#fff', 'stroke-width': 1.5 }))); return; }
         const a: Record<string, string | number> = { class: 'line', d: s.points.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(''), stroke: s.color };
         if (s.dash) a['stroke-dasharray'] = '6 4';
         svg.appendChild(el('path', a));
@@ -145,9 +147,11 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
         const r = box.getBoundingClientRect();
         const x = Math.min(x1, Math.max(x0, x0 + ((clientX - r.left - pl) / (W - pl - pr)) * (x1 - x0)));
         const pts = series.map((s) => at(s, x));
-        cross.setAttribute('x1', String(X(pts[0][0]))); cross.setAttribute('x2', String(X(pts[0][0]))); cross.setAttribute('visibility', 'visible');
-        pts.forEach((p, i) => { dots[i].setAttribute('cx', String(X(p[0]))); dots[i].setAttribute('cy', String(Y(p[1]))); dots[i].setAttribute('visibility', 'visible'); });
-        tip.textContent = [xName(pts[0][0]), ...series.map((s, i) => `${s.label}: ${nf(pts[i][1])}${unit(yu)}`)].join('\n');
+        const sx = pts[series.findIndex((s) => !s.marker)][0]; // the x the lines snap to; a marker shows only at its own x
+        const on = series.map((s, i) => !s.marker || Math.abs(pts[i][0] - sx) < 1e-9);
+        cross.setAttribute('x1', String(X(sx))); cross.setAttribute('x2', String(X(sx))); cross.setAttribute('visibility', 'visible');
+        pts.forEach((p, i) => { dots[i].setAttribute('cx', String(X(p[0]))); dots[i].setAttribute('cy', String(Y(p[1]))); dots[i].setAttribute('visibility', on[i] ? 'visible' : 'hidden'); });
+        tip.textContent = [xName(sx), ...series.flatMap((s, i) => (on[i] ? [`${s.label}: ${nf(pts[i][1])}${unit(yu)}`] : []))].join('\n');
         tip.hidden = false;
         const fb = fig.getBoundingClientRect();
         tip.style.left = `${Math.max(0, Math.min(clientX - fb.left + 14, fb.width - tip.offsetWidth))}px`;
@@ -162,7 +166,7 @@ const ser = series.map((s, i) => ({ ...s, color: s.color ?? COLORS[i % COLORS.le
       box.replaceChildren(svg);
       // each label goes right, or left when a line runs through it there; then a paper box behind it
       const yAt = (sr: S, x: number) => {
-        const p = sr.points; if (x < p[0][0] || x > p[p.length - 1][0]) return null;
+        const p = sr.points; if (sr.marker || x < p[0][0] || x > p[p.length - 1][0]) return null;
         for (let i = 1; i < p.length; i++) if (x <= p[i][0]) { const f = (x - p[i - 1][0]) / ((p[i][0] - p[i - 1][0]) || 1); return p[i - 1][1] + f * (p[i][1] - p[i - 1][1]); }
         return null;
       };

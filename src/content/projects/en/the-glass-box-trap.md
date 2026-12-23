@@ -138,7 +138,7 @@ study:
     width: 2160
     height: 2200
     alt: 'the impact of the facade on the chiller size: cooling load every hour of the year, from the highest to the lowest, for single clear, double reflective, electrochromic and the designed facade. glass box, single clear: peak 140 W/m², 2,996 kW (852 RT); glass box, double reflective (as built): peak 102 W/m², 2,180 kW (620 RT); glass box, electrochromic: peak 97 W/m², 2,078 kW (591 RT); designed facade, double selective: peak 87 W/m², 1,860 kW (529 RT).'
-    caption: 'the designed facade lowers the peak from 102 to 87 W/m². for 30 floors, the chiller is 319 kW (91 RT) smaller. the best glass box saves 101 kW (29 RT).'
+    caption: the designed facade lowers the peak from 102 to 87 W/m². for 30 floors, the chiller is 319 kW (91 RT) smaller. the best glass box saves 101 kW (29 RT).
     numbers:
     - value: −319
       unit: kW
@@ -2235,11 +2235,18 @@ study:
           - 73.2
         - - 1.5
           - 70.9
-      refs:
-      - value: 59.4
-        label: 'window band, selective, 1 m shade: 59.4'
-      - value: 70.4
-        label: 'window band, clear, 1 m shade: 70.4'
+      - label: window band, clear (1 m only)
+        color: '#fab31e'
+        marker: true
+        points:
+        - - 1.0
+          - 70.4
+      - label: window band, selective (1 m only)
+        color: '#0a5763'
+        marker: true
+        points:
+        - - 1.0
+          - 59.4
       ticks:
       - x: 0
         label: '0'

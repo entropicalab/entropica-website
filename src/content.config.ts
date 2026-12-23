@@ -132,7 +132,7 @@ const projects = defineCollection({
                     })
                   )
                   .optional(), // hotspots
-                series: z.array(z.object({ label: z.string(), color: z.string().optional(), dash: z.boolean().optional(), points: z.array(z.tuple([z.number(), z.number()])) })).optional(), // lines, curves
+                series: z.array(z.object({ label: z.string(), color: z.string().optional(), dash: z.boolean().optional(), marker: z.boolean().optional(), points: z.array(z.tuple([z.number(), z.number()])) })).optional(), // lines, curves (curves: marker = points only, no line)
                 xLabel: z.string().optional(),
                 yLabel: z.string().optional(),
                 xUnit: z.string().optional(),
