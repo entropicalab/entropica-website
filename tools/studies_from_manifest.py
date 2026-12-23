@@ -52,7 +52,7 @@ PAGES = {
                              {'new': {'typology': 'commercial', 'order': 19}}),
     # a case study, not a paid project: served under resources (jose, 2026-12-20)
     'the-glass-box-trap': (E / '00-Inactivos/047-ElTornillo/posters/web', 'the-glass-box-trap', 0,
-                           {'new': {'typology': 'commercial', 'order': 99}, 'resource': True}),
+                           {'new': {'typology': 'commercial', 'order': 0}, 'resource': True}),  # first on /en/projects/ (jose, 2026-12-23)
     'tide-mill-housing': (E / '00-Inactivos/014-TideMill/posters/web', 'tide-mill-housing', 0,
                           {'new': {'typology': 'residential', 'order': 20}}),
     # coming soon until 2026-12-21; their placeholder pages keep the detail photo and order

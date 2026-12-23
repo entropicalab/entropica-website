@@ -7,9 +7,11 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ProjectGrid from '../../../components/ProjectGrid.astro';
 import { getCollection } from 'astro:content';
+import { QUESTIONS, STUDY_QUESTIONS } from '../../../data/studyQuestions';
 
 const locale = 'en' as const;
-const studies = (await getCollection('projects', ({ data }) => data.locale === locale && !data.hidden && !data.resource && (!!data.study || data.studySoon)))
+// the filter: one button per question, with its count (jose, 2026-12-23). ?q=<key> opens on it
+const studies = (await getCollection('projects', ({ data }) => data.locale === locale && !data.hidden && (!!data.study || data.studySoon)))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
@@ -29,11 +31,31 @@ const studies = (await getCollection('projects', ({ data }) => data.locale === l
 
   <section class="projects-section">
     <div class="site-wrap">
-      <ProjectGrid projects={studies} portrait loupes maps />
+      <div class="qfilter" role="group" aria-label="show the studies that answer one question">
+        <button type="button" data-q="" aria-pressed="true">all <span>{studies.length}</span></button>
+        {QUESTIONS.map((q) => <button type="button" data-q={q.key} aria-pressed="false">{q.label} <span>{studies.filter((s) => STUDY_QUESTIONS[s.data.slug]?.includes(q.key)).length}</span></button>)}
+      </div>
+      <ProjectGrid projects={studies} questions={STUDY_QUESTIONS} portrait loupes maps results />
       <p class="after">need a study like these? <a href="/en/contact/">send a project</a></p>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.qfilter');
+  if (bar) {
+    const btns = [...bar.querySelectorAll<HTMLButtonElement>('button')];
+    const cards = [...document.querySelectorAll<HTMLElement>('.projects-section .pcard')];
+    const show = (q: string) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.q === q)));
+      cards.forEach((c) => { c.hidden = !!q && !(c.dataset.q ?? '').split(' ').includes(q); });
+      const u = new URL(location.href); if (q) u.searchParams.set('q', q); else u.searchParams.delete('q'); history.replaceState(null, '', u);
+    };
+    btns.forEach((b) => b.addEventListener('click', () => show(b.dataset.q ?? '')));
+    const q0 = new URLSearchParams(location.search).get('q') ?? '';
+    if (btns.some((b) => b.dataset.q === q0)) show(q0);
+  }
+</script>
 
 <style>
   .hero { padding: 96px 0 64px; }
@@ -41,6 +63,13 @@ const studies = (await getCollection('projects', ({ data }) => data.locale === l
   .hero-h { font-size: clamp(36px, 4vw, 48px); line-height: 1.1; margin: 0 0 28px; font-weight: 300; max-width: 24ch; text-wrap: balance; }
   .hero-lede { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.6; color: var(--mute-on-paper); max-width: 60ch; margin: 0; font-weight: 300; }
   .projects-section { padding: 24px 0 96px; }
+  .qfilter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+  .qfilter button { font: inherit; font-size: 14px; padding: 8px 14px; min-height: 40px; background: transparent; color: var(--mute-on-paper); border: 1px solid var(--line-on-paper); cursor: pointer; }
+  .qfilter button span { font-family: var(--font-mono); font-size: 12px; margin-left: 4px; color: var(--mute-on-paper-2); }
+  .qfilter button:hover { color: var(--ink-on-paper); }
+  .qfilter button[aria-pressed='true'] { background: var(--ink-on-paper); color: var(--paper); border-color: var(--ink-on-paper); }
+  .qfilter button[aria-pressed='true'] span { color: var(--paper); }
+  .projects-section :global(.pcard[hidden]) { display: none; }
   .after { margin: 48px 0 0; font-size: 15px; color: var(--mute-on-paper); }
   .after a { color: var(--ink-on-paper); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
   .after a:hover { color: var(--ink-on-paper); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 4px; }

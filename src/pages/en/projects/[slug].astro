@@ -12,7 +12,7 @@ const locale = 'en' as const;
 const t = tr(locale);
 
 export async function getStaticPaths() {
-  const all = await getCollection('projects', ({ data }) => data.locale === 'en' && !data.comingSoon && !data.hidden && !data.resource);
+  const all = await getCollection('projects', ({ data }) => data.locale === 'en' && !data.comingSoon && !data.hidden); // resource studies too: the glass box moved here (jose, 2026-12-23)
   return all.map((entry) => ({
     params: { slug: entry.data.slug },
     props: { entry },

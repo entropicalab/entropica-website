@@ -12,7 +12,7 @@ resource: true
 date: '2026-12-20'
 typology: commercial
 featured: false
-order: 99
+order: 0
 metric:
   value: −11
   unit: '%'

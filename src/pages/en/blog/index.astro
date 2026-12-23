@@ -15,7 +15,7 @@ const posts: Item[] = [
     img: post.data.heroImage, tag: post.data.categories?.[0] ?? 'resources', date: post.data.date, topic: getTopic(post.data.categories),
   })),
   ...studies.map((s) => ({
-    title: s.data.title, summary: s.data.description ?? s.data.lede, href: localized(`/blog/${s.data.slug}`, locale),
+    title: s.data.title, summary: s.data.description ?? s.data.lede, href: `/en/projects/${s.data.slug}/`,
     img: s.data.study?.panels[0]?.image, contain: true, tag: 'case study', date: s.data.date ?? new Date(0), topic: 'case-studies',
   })),
 ].sort((a, b) => b.date.getTime() - a.date.getTime());

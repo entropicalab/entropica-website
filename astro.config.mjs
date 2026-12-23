@@ -30,6 +30,8 @@ export default defineConfig({
     // archive/spanish-site-2026-11-23. nothing was deleted.
     '/': '/en/',
     '/en/services': '/en/',
+    // the sample study moved from resources to projects (jose, 2026-12-23)
+    '/en/blog/the-glass-box-trap': '/en/projects/the-glass-box-trap/',
     '/services': '/en/',
     '/about': '/en/about/',
     '/contact': '/en/contact/',

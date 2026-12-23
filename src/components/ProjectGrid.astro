@@ -12,8 +12,8 @@ import type { CollectionEntry } from 'astro:content';
 // level: the card titles are h2 under a page's h1, h3 under a section's h2 (the home page)
 // tiles: a project's close-up tile in place of its photo (home, other studies).
 // loupes: a project's loupe shows over the card on hover or focus; always, smaller, on touch screens.
-interface Props { projects: CollectionEntry<'projects'>[]; cols?: 3 | 4 | 5; results?: boolean; portrait?: boolean; level?: 2 | 3; tiles?: boolean; loupes?: boolean; maps?: boolean }
-const { projects, cols = 3, results = false, portrait = false, level = 2, tiles = false, loupes = false, maps = false } = Astro.props;
+interface Props { projects: CollectionEntry<'projects'>[]; questions?: Record<string, string[]>; cols?: 3 | 4 | 5; results?: boolean; portrait?: boolean; level?: 2 | 3; tiles?: boolean; loupes?: boolean; maps?: boolean }
+const { projects, questions, cols = 3, results = false, portrait = false, level = 2, tiles = false, loupes = false, maps = false } = Astro.props;
 const Title = level === 3 ? 'h3' : 'h2';
 const pick = (p: CollectionEntry<'projects'>) => {
   if (tiles && p.data.tile) return { src: p.data.tile, fit: 'cover', tile: true };
@@ -56,7 +56,7 @@ const fig = (m: { value: string; unit?: string }) =>
     return cs ? (
       <div class="pcard pcard--soon">{inner}</div>
     ) : (
-      <a class="pcard" href={`/en/projects/${p.data.slug}/`}>{inner}</a>
+      <a class="pcard" href={`/en/projects/${p.data.slug}/`} data-q={questions ? (questions[p.data.slug] ?? []).join(' ') : undefined}>{inner}</a>
     );
   })}
 </div>

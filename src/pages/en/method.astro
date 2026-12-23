@@ -19,7 +19,7 @@ const T = (t: string) => withTerms(t, seen);
 const studies = (await getCollection('projects', ({ data }) => data.locale === 'en' && !!data.study && !data.resource))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   .map((p) => ({ href: `/en/projects/${p.data.slug}/#method`, title: p.data.title, story: p.data.story }));
-studies.push({ href: '/en/blog/the-glass-box-trap/#method', title: 'the glass box trap', story: 'a sample study on an office tower' });
+studies.push({ href: '/en/projects/the-glass-box-trap/#method', title: 'the glass box trap', story: 'a sample study on an office tower' });
 
 // the inputs: what goes into every model, and where it comes from
 const inputs = [

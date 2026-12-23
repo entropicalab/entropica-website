@@ -158,6 +158,7 @@ body .eyebrow.proof {
 }
 .site-header .nav-panel a:hover, .site-header .nav-panel a:focus-visible { background: var(--sand, #f3f3f3); outline: none; }
 .site-header .nav-panel .nav-all a { color: var(--mute-on-paper); border-top: 1px solid var(--line-on-paper); margin-top: 6px; padding-top: 12px; }
+.site-header .nav-panel .nav-gap a { border-top: 1px solid var(--line-on-paper); margin-top: 6px; padding-top: 12px; }
 @media (hover: hover) {
   .site-header .nav-item.has-panel:hover .nav-panel { visibility: visible; opacity: 1; transform: none; transition: opacity 0.15s, transform 0.15s; }
   .site-header .nav-item.has-panel:hover .nav-chev { transform: translateY(1px) rotate(225deg); }
