@@ -31,10 +31,10 @@ export interface Result {
 export const results: Result[] = [
   {
     cat: 'glazing',
-    say: 'the as-built double reflective glass needs 816 kW (232 RT) less chiller capacity on a 30-floor tower than single clear (reference).',
-    num: '−816',
+    say: 'the as-built double reflective glass needs 815 kW (232 RT) less chiller capacity on a 30-floor tower than single clear (reference).',
+    num: '−815',
     numUnit: 'kW of chiller capacity (232 RT)',
-    a: { l: 'single clear (reference)', v: 2996 },
+    a: { l: 'single clear (reference)', v: 2995 },
     b: { l: 'double reflective (as built)', v: 2180 },
     u: ' kW',
     unit: 'chiller capacity, kW',

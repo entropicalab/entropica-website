@@ -21,8 +21,8 @@ LAB = {'N0': 'no glass at all', 'G1': 'single clear', 'G2': 'single tinted', 'G3
 k = lambda c: round(E[c]['kwh_m2'], 1)
 RT = lambda c: E[c]['tons'] * 10          # the whole tower, 30 floors
 KW = lambda c: RT(c) * 3.517
-# the 23 dec rerun moved single clear to 2,995 kW; facts.md row 15 has 2,996 approved (asked of simulations, 23 dec)
-PUB_KW = {'G1': 2996}
+# 2,995 kW stands (simulations, 23 dec; facts.md row 15): the old 2,996 rounded the RT first
+PUB_KW = {}
 KWP = lambda c: PUB_KW.get(c, KW(c))
 
 # 01 · no glass rescues the glass box

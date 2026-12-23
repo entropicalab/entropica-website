@@ -2188,7 +2188,7 @@ study:
         rows:
         - - single clear
           - 140 W/m²
-          - 2,996 kW (852 RT)
+          - 2,995 kW (852 RT)
           - 6,196 h
         - - double reflective (as built)
           - 102 W/m²
