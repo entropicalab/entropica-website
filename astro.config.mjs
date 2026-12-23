@@ -30,6 +30,9 @@ export default defineConfig({
     // archive/spanish-site-2026-11-23. nothing was deleted.
     '/': '/en/',
     '/en/services': '/en/',
+    // no sample report is browsable on the site: a preview on the home page, the PDF by email (jose, 2026-12-23)
+    '/en/sample-reports/glass-and-facade-office-tower': '/en/#sample-report',
+    '/en/sample-reports/white-roof-coating': '/en/#sample-report',
     // the sample study moved from resources to projects (jose, 2026-12-23)
     '/en/blog/the-glass-box-trap': '/en/projects/the-glass-box-trap/',
     '/services': '/en/',

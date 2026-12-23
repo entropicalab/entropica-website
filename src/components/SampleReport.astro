@@ -20,7 +20,7 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkoerobb';
 const EMAIL = 'info@entropica-lab.com';
 
 // the reports, their preview pages and summaries: src/data/sampleReports.ts.
-// `only` shows one report without the toggle (the summary pages).
+// `only` shows one report without the toggle (it served the summary pages, gone since 2026-12-23).
 import { sampleReports } from '../data/sampleReports';
 interface Props { only?: string; page?: string }
 const { only, page = 'home' } = Astro.props;
@@ -68,7 +68,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
           <span class="rv-count" data-count aria-live="polite">1 / {r.pages.length + 1}</span>
           <button class="rv-btn" type="button" data-next aria-label="next page">→</button>
         </div>
-        {!only && <a class="rv-sum" href={`/en/sample-reports/${r.slug}/`}>the findings in one page →</a>}
       </div>
     </div>
   ))}

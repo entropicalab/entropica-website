@@ -1,6 +1,7 @@
-// the two sample reports (jose, 2026-12-09). one source for the home page
-// viewer (SampleReport.astro) and the short summary pages
-// (/en/sample-reports/<slug>/).
+// the two sample reports (jose, 2026-12-09). the source for the home page viewer
+// (SampleReport.astro). the summary pages (/en/sample-reports/<slug>/) are gone
+// (jose, 2026-12-23): a preview on the home page, the rest by email. the summary
+// fields below (title … limits) are no longer shown; kept as the reports' one-page text.
 //
 // every number comes from the PDFs in C:\Entropica\#marketing\sample report\
 // (sources.md and sources-tower.md list the file behind each one). the
