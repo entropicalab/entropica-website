@@ -130,6 +130,7 @@ const projects = defineCollection({
                       shapes: z.array(z.array(z.tuple([z.number(), z.number()]))), // polygons, % of the image
                       body: z.string(),
                       model: z.string().optional(), // how the element was modelled, when it matters
+                      group: z.string().optional(), // which copy of the drawing (as found, as designed…), when it shows the same parts more than once
                     })
                   )
                   .optional(), // hotspots

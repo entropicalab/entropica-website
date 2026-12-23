@@ -287,6 +287,84 @@ study:
     numbers:
     - value: −71%
       label: of the sun on the glass behind the louvers
+    interactive:
+      type: hotspots
+      spots:
+      - label: floor 1
+        shapes:
+        - - - 42.09
+            - 71.1
+          - - 20.75
+            - 69.6
+          - - 11.78
+            - 72.35
+          - - 11.78
+            - 70.75
+          - - 20.75
+            - 63.4
+          - - 42.09
+            - 67.42
+        body: 'sun on the glass behind the louvers: 62 kWh/m² a year (20 kBtu/ft²), against 208 with no louvers (−70%). 7 louvers on this floor, 0.30 m (1 ft) deep, about every 0.57 m (1.9 ft); opaque rings in the model (the 2017 file has no material).'
+      - label: floor 2
+        shapes:
+        - - - 42.09
+            - 67.42
+          - - 20.75
+            - 63.4
+          - - 11.78
+            - 70.75
+          - - 11.78
+            - 69.14
+          - - 20.75
+            - 57.21
+          - - 42.09
+            - 63.75
+        body: 'sun on the glass behind the louvers: 69 kWh/m² a year (22 kBtu/ft²), against 271 with no louvers (−74%). 7 louvers on this floor, 0.30 m (1 ft) deep, about every 0.57 m (1.9 ft); opaque rings in the model (the 2017 file has no material).'
+      - label: floor 3
+        shapes:
+        - - - 42.09
+            - 63.75
+          - - 20.75
+            - 57.21
+          - - 11.78
+            - 69.14
+          - - 11.78
+            - 67.54
+          - - 20.75
+            - 51.01
+          - - 42.09
+            - 60.07
+        body: 'sun on the glass behind the louvers: 104 kWh/m² a year (33 kBtu/ft²), against 361 with no louvers (−71%). 10 louvers on this floor, 0.30 m (1 ft) deep, about every 0.40 m (1.3 ft); opaque rings in the model (the 2017 file has no material).'
+      - label: floor 4
+        shapes:
+        - - - 42.09
+            - 60.07
+          - - 20.75
+            - 51.01
+          - - 11.78
+            - 67.54
+          - - 11.78
+            - 65.93
+          - - 20.75
+            - 44.82
+          - - 42.09
+            - 56.39
+        body: 'sun on the glass behind the louvers: 152 kWh/m² a year (48 kBtu/ft²), against 503 with no louvers (−70%). 11 louvers on this floor, 0.30 m (1 ft) deep, about every 0.36 m (1.2 ft); opaque rings in the model (the 2017 file has no material).'
+      - label: floor 5
+        shapes:
+        - - - 42.09
+            - 56.39
+          - - 20.75
+            - 44.82
+          - - 11.78
+            - 65.93
+          - - 11.78
+            - 64.33
+          - - 20.75
+            - 38.63
+          - - 42.09
+            - 52.71
+        body: 'sun on the glass behind the louvers: 183 kWh/m² a year (58 kBtu/ft²), against 603 with no louvers (−70%). 14 louvers on this floor, 0.30 m (1 ft) deep, about every 0.29 m (0.9 ft); opaque rings in the model (the 2017 file has no material).'
   method:
   - 'climate: singapore iwec weather file (changi, 1.37° n). utci in the shade with mean radiant temperature equal to air temperature.'
   - 'office room ladder: the archived 2017 energyplus room (7 × 12 × 4 m, south glass, free-running), rerun in energyplus 9.1 for all 8,760 hours; adaptive comfort (ashrae 55, 90%), still air. the 2017 boards used the weather-file wind indoors and one june week, so they read differently. better glass: ashrae 189.1 zone 1 values (assumed).'

@@ -296,6 +296,87 @@ study:
       label: 'panels: four sliding walls, two sliding roof panels'
     - value: '64'
       label: 'settings: 2 positions per panel'
+    interactive:
+      type: hotspots
+      spots:
+      - label: e1, sliding wall
+        shapes:
+        - - - 59.09
+            - 70.97
+          - - 41.93
+            - 61.24
+          - - 41.93
+            - 54.85
+          - - 59.09
+            - 64.57
+        body: 'sliding wall on the line of the pool house north wall, 4.00 × 2.63 m (13.1 × 8.6 ft). it slides 4.00 m (13.1 ft): at 0 it closes the covered south bay next to the house; at 1 it stacks on the pool house north wall. daytime sun on the patio, mean of the 32 settings with e1 at each position: 522 kWh/m² at 0, 535 at 1. the 2020 file gives no material: the sun study takes the panel as opaque.'
+      - label: e2, sliding wall
+        shapes:
+        - - - 72.93
+            - 63.13
+          - - 55.77
+            - 53.4
+          - - 55.77
+            - 47.0
+          - - 72.93
+            - 56.73
+        body: 'sliding wall across the middle of the patio, 4.00 × 2.63 m (13.1 × 8.6 ft). it slides 4.00 m (13.1 ft): at 0 it is against the house; at 1 it is in the outer half of the patio. daytime sun on the patio, mean of the 32 settings with e2 at each position: 528 kWh/m² at 0, 529 at 1. the 2020 file gives no material: the sun study takes the panel as opaque.'
+      - label: e3, sliding wall
+        shapes:
+        - - - 78.83
+            - 59.78
+          - - 70.25
+            - 54.92
+          - - 61.67
+            - 50.05
+          - - 61.67
+            - 43.65
+          - - 78.83
+            - 53.39
+        body: 'sliding wall across the north half of the patio, 4.00 × 2.63 m (13.1 × 8.6 ft). it slides 4.00 m (13.1 ft): at 0 it is against the house; at 1 it is in the outer half of the patio. daytime sun on the patio, mean of the 32 settings with e3 at each position: 531 kWh/m² at 0, 526 at 1. the 2020 file gives no material: the sun study takes the panel as opaque.'
+      - label: e4, sliding wall
+        shapes:
+        - - - 83.12
+            - 57.35
+          - - 74.54
+            - 52.49
+          - - 65.96
+            - 47.62
+          - - 65.96
+            - 41.22
+          - - 83.12
+            - 50.95
+        body: 'sliding wall at the north bay, 4.00 × 2.63 m (13.1 × 8.6 ft). it slides 4.00 m (13.1 ft): at 0 it is against the house; at 1 it stacks on the fixed wall of the north store. daytime sun on the patio, mean of the 32 settings with e4 at each position: 523 kWh/m² at 0, 534 at 1. the 2020 file gives no material: the sun study takes the panel as opaque.'
+      - label: e5, roof panel
+        shapes:
+        - - - 45.79
+            - 72.11
+          - - 37.21
+            - 67.25
+          - - 28.63
+            - 62.39
+          - - 41.93
+            - 54.85
+          - - 50.51
+            - 59.71
+          - - 59.09
+            - 64.57
+        body: 'sliding roof panel over the south bay, at 5.70 m (18.7 ft), 4.00 × 6.20 m (13.1 × 20.3 ft). it slides 4.00 m (13.1 ft): at 0 it covers the patio next to the house; at 1 it sits on the pool house roof. daytime sun on the patio, mean of the 32 settings with e5 at each position: 459 kWh/m² at 0, 598 at 1. the 2020 file gives no material: the sun study takes the panel as opaque.'
+      - label: e6, roof panel
+        shapes:
+        - - - 59.09
+            - 64.57
+          - - 50.51
+            - 59.71
+          - - 41.93
+            - 54.85
+          - - 55.77
+            - 47.0
+          - - 64.35
+            - 51.86
+          - - 72.93
+            - 56.73
+        body: 'sliding roof panel over the middle bay, at 5.70 m (18.7 ft), 4.00 × 6.45 m (13.1 × 21.2 ft). it slides 4.00 m (13.1 ft): at 0 it covers the patio next to the house; at 1 it is in the outer half of the patio. daytime sun on the patio, mean of the 32 settings with e6 at each position: 549 kWh/m² at 0, 508 at 1. the 2020 file gives no material: the sun study takes the panel as opaque.'
   - headline: all 64 settings, ranked by sun
     image: /projects/casa-castillo/261220_casa-castillo_settings_v01.webp
     interactive:

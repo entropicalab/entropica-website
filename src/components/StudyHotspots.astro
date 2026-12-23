@@ -11,6 +11,7 @@ interface Spot {
   shapes: [number, number][][];
   body: string;
   model?: string;
+  group?: string; // the copy of the drawing it sits on, when the drawing shows the same parts more than once
 }
 interface Props {
   image: string;
@@ -27,6 +28,10 @@ const L = {
   es: { hint: 'pasa el cursor o toca una parte del dibujo', model: 'en el modelo' },
 }[locale];
 const pts = (p: [number, number][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
+// buttons: the regions with no group first, then one row per group, in order of first use (jose, 2026-12-23)
+const idx = spots.map((s, i) => ({ s, i }));
+const loose = idx.filter(({ s }) => !s.group);
+const groups = [...new Set(spots.map((s) => s.group).filter(Boolean))] as string[];
 ---
 
 <figure class="hspot">
@@ -38,13 +43,19 @@ const pts = (p: [number, number][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
   </div>
   <div class="hspot-side">
     <div class="hspot-list" role="group">
-      {spots.map((s, i) => <button type="button" data-i={i} aria-pressed="false">{s.label}</button>)}
+      {loose.length > 0 && <div class="hspot-row">{loose.map(({ s, i }) => <button type="button" data-i={i} aria-pressed="false">{s.label}</button>)}</div>}
+      {groups.map((g) => (
+        <div class="hspot-row">
+          <span class="hspot-g">{g}</span>
+          {idx.filter(({ s }) => s.group === g).map(({ s, i }) => <button type="button" data-i={i} aria-pressed="false">{s.label}</button>)}
+        </div>
+      ))}
     </div>
     <div class="hspot-card" aria-live="polite">
       <p class="hspot-hint">{L.hint}</p>
       {spots.map((s, i) => (
         <div class="hspot-detail" data-i={i} hidden>
-          <div class="hspot-title">{s.label}</div>
+          <div class="hspot-title">{s.label}{s.group && <span class="hspot-sub">{s.group}</span>}</div>
           <p>{s.body}</p>
           {s.model && <p class="hspot-model"><span>{L.model}:</span> {s.model}</p>}
         </div>
@@ -63,7 +74,10 @@ const pts = (p: [number, number][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
   .hspot-draw polygon.on { fill: rgba(250, 179, 30, 0.28); stroke: var(--amber); stroke-width: 2; }
   .hspot-draw:hover polygon:not(.on) { stroke: rgba(28, 28, 28, 0.18); stroke-width: 1; stroke-dasharray: 3 3; }
 
-  .hspot-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .hspot-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .hspot-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .hspot-g { flex-basis: 100%; font-size: 12px; color: var(--mute-on-paper-2); }
+  .hspot-sub { display: block; font-size: 13px; color: var(--mute-on-paper); margin-top: 2px; }
   .hspot-list button {
     font: inherit; font-size: 13px; padding: 6px 10px; background: transparent; color: var(--mute-on-paper);
     border: 1px solid var(--line-on-paper); cursor: pointer;

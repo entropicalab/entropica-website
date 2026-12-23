@@ -337,6 +337,231 @@ study:
     numbers:
     - value: 49%
       label: 'of the daytime hours: best 500 m², l-form'
+    interactive:
+      type: hotspots
+      spots:
+      - label: bar
+        shapes:
+        - - - 33.19
+            - 56.08
+          - - 33.19
+            - 53.01
+          - - 7.19
+            - 53.01
+          - - 7.19
+            - 56.08
+        body: '48 rooms on 2 floors, 2,400 m² (25,800 ft²). heating 19.0 kWh/m² a year. the garden around it: 41% of the daytime hours comfortable on average, against 37% in an open field.'
+      - label: best 500 m² of garden, bar
+        shapes:
+        - - - 15.96
+            - 57.42
+          - - 9.33
+            - 57.42
+          - - 9.33
+            - 57.04
+          - - 8.55
+            - 57.04
+          - - 8.55
+            - 56.65
+          - - 7.77
+            - 56.65
+          - - 7.77
+            - 56.26
+          - - 32.34
+            - 56.26
+          - - 32.34
+            - 56.65
+          - - 31.95
+            - 56.65
+          - - 31.95
+            - 57.04
+          - - 31.17
+            - 57.04
+          - - 31.17
+            - 57.42
+          - - 24.15
+            - 57.42
+          - - 24.15
+            - 57.8
+          - - 23.76
+            - 57.8
+          - - 23.76
+            - 57.42
+          - - 22.59
+            - 57.42
+          - - 22.59
+            - 58.56
+          - - 22.98
+            - 58.56
+          - - 22.98
+            - 58.18
+          - - 23.37
+            - 58.18
+          - - 23.37
+            - 58.56
+          - - 25.31
+            - 58.56
+          - - 25.31
+            - 57.8
+          - - 25.71
+            - 57.8
+          - - 25.71
+            - 58.95
+          - - 14.79
+            - 58.95
+          - - 14.79
+            - 58.56
+          - - 22.2
+            - 58.56
+          - - 22.2
+            - 57.42
+          - - 21.81
+            - 57.42
+          - - 21.81
+            - 57.8
+          - - 21.42
+            - 57.8
+          - - 21.42
+            - 57.42
+          - - 19.86
+            - 57.42
+          - - 19.86
+            - 58.19
+          - - 19.08
+            - 58.19
+          - - 19.08
+            - 57.42
+          - - 18.3
+            - 57.42
+          - - 18.3
+            - 57.8
+          - - 17.91
+            - 57.8
+          - - 17.91
+            - 57.42
+          - - 16.35
+            - 57.42
+          - - 16.35
+            - 57.8
+          - - 15.96
+            - 57.8
+        body: 'the 500 m² (5,400 ft²) of garden with the most comfortable daytime hours: 44% of them on average (2 pieces; the largest is outlined).'
+      - label: l-form, open to the south-east
+        shapes:
+        - - - 45.84
+            - 61.69
+          - - 42.72
+            - 61.69
+          - - 42.72
+            - 50.46
+          - - 42.72
+            - 47.4
+          - - 45.84
+            - 47.4
+          - - 57.28
+            - 47.4
+          - - 57.28
+            - 50.46
+          - - 45.84
+            - 50.46
+        body: '48 rooms on 2 floors, 2,400 m² (25,800 ft²). heating 20.2 kWh/m² a year. the garden around it: 42% of the daytime hours comfortable on average, against 37% in an open field.'
+      - label: best 500 m² of garden, l-form
+        shapes:
+        - - - 46.81
+            - 55.76
+          - - 46.81
+            - 54.61
+          - - 46.03
+            - 54.61
+          - - 46.03
+            - 50.78
+          - - 54.23
+            - 50.78
+          - - 54.23
+            - 51.17
+          - - 53.84
+            - 51.17
+          - - 53.84
+            - 53.46
+          - - 53.45
+            - 53.46
+          - - 53.45
+            - 53.85
+          - - 53.06
+            - 53.85
+          - - 53.06
+            - 54.23
+          - - 49.55
+            - 54.23
+          - - 49.55
+            - 56.91
+          - - 47.98
+            - 56.91
+          - - 47.98
+            - 56.53
+          - - 47.59
+            - 56.53
+          - - 47.59
+            - 55.76
+        body: 'the 500 m² (5,400 ft²) of garden with the most comfortable daytime hours: 49% of them on average.'
+      - label: courtyard
+        shapes:
+        - - - 75.0
+            - 59.27
+          - - 75.0
+            - 49.82
+          - - 84.62
+            - 49.82
+          - - 84.62
+            - 59.27
+        body: '48 rooms on 2 floors, 2,400 m² (25,800 ft²). heating 20.2 kWh/m² a year. the garden around it: 41% of the daytime hours comfortable on average, against 37% in an open field.'
+      - label: best 500 m² of garden, courtyard
+        shapes:
+        - - - 77.54
+            - 60.61
+          - - 75.98
+            - 60.61
+          - - 75.98
+            - 60.23
+          - - 75.59
+            - 60.23
+          - - 75.59
+            - 59.85
+          - - 75.2
+            - 59.85
+          - - 75.2
+            - 59.45
+          - - 83.78
+            - 59.45
+          - - 83.78
+            - 59.85
+          - - 83.39
+            - 59.85
+          - - 83.39
+            - 60.61
+          - - 81.83
+            - 60.61
+          - - 81.83
+            - 60.99
+          - - 81.44
+            - 60.99
+          - - 81.44
+            - 61.38
+          - - 80.27
+            - 61.38
+          - - 80.27
+            - 60.99
+          - - 79.1
+            - 60.99
+          - - 79.1
+            - 61.38
+          - - 78.32
+            - 61.38
+          - - 78.32
+            - 60.99
+          - - 77.54
+            - 60.99
+        body: 'the 500 m² (5,400 ft²) of garden with the most comfortable daytime hours: 45% of them on average (5 pieces; the largest is outlined).'
   - headline: the heating hardly changes
     image: /projects/tide-mill-housing/261220_tide-mill-housing_heating_v01.webp
     width: 2160

@@ -56,6 +56,201 @@ study:
       label: of the year's hours (234 h)
     - value: 5%
       label: of the daylight hours
+    interactive:
+      type: hotspots
+      spots:
+      - label: shadow, 15 april, 17:00
+        shapes:
+        - - - 74.38
+            - 68.95
+          - - 61.23
+            - 67.23
+          - - 58.53
+            - 66.87
+          - - 27.78
+            - 60.64
+          - - 28.78
+            - 58.81
+          - - 35.22
+            - 58.51
+          - - 39.73
+            - 59.1
+          - - 75.76
+            - 66.41
+        body: the towers' shadow on 15 april at 17:00, with the sun 21° above the horizon, from 277° (west). that day the shadow is on part of the living-room glass from 16:07 to 18:26.
+      - label: the taller tower
+        shapes:
+        - - - 38.35
+            - 61.64
+          - - 33.84
+            - 61.05
+          - - 33.84
+            - 48.64
+          - - 35.22
+            - 46.1
+          - - 39.73
+            - 46.7
+          - - 39.73
+            - 59.1
+        body: 150 m (492 ft) high, 48 × 55 m in plan, as a box from the 2020 model. 225 m (738 ft) from the living-room glass, to the west (280°).
+      - label: the lower tower
+        shapes:
+        - - - 30.49
+            - 60.99
+          - - 27.78
+            - 60.64
+          - - 27.78
+            - 50.05
+          - - 28.78
+            - 48.22
+          - - 31.48
+            - 48.58
+          - - 31.48
+            - 59.16
+        body: 128 m (420 ft) high, 29 × 40 m in plan, as a box from the 2020 model. 306 m (1,004 ft) from the living-room glass, to the west (275°).
+      - label: the house, its glass and pergola
+        shapes:
+        - - - 61.75
+            - 65.91
+          - - 61.71
+            - 65.97
+          - - 61.67
+            - 66.02
+          - - 61.62
+            - 66.07
+          - - 61.57
+            - 66.12
+          - - 61.51
+            - 66.16
+          - - 61.45
+            - 66.19
+          - - 61.39
+            - 66.22
+          - - 61.33
+            - 66.24
+          - - 61.26
+            - 66.25
+          - - 61.19
+            - 66.26
+          - - 61.12
+            - 66.26
+          - - 61.06
+            - 66.26
+          - - 58.85
+            - 65.97
+          - - 58.79
+            - 65.95
+          - - 58.72
+            - 65.94
+          - - 58.66
+            - 65.91
+          - - 58.6
+            - 65.89
+          - - 58.55
+            - 65.85
+          - - 58.5
+            - 65.81
+          - - 58.45
+            - 65.77
+          - - 58.41
+            - 65.72
+          - - 58.37
+            - 65.67
+          - - 58.33
+            - 65.61
+          - - 58.31
+            - 65.55
+          - - 58.29
+            - 65.5
+          - - 58.27
+            - 65.43
+          - - 58.26
+            - 65.37
+          - - 58.26
+            - 65.3
+          - - 58.26
+            - 64.78
+          - - 58.26
+            - 64.71
+          - - 58.27
+            - 64.65
+          - - 58.29
+            - 64.58
+          - - 58.31
+            - 64.52
+          - - 58.34
+            - 64.46
+          - - 58.57
+            - 64.04
+          - - 58.61
+            - 63.98
+          - - 58.65
+            - 63.92
+          - - 58.69
+            - 63.87
+          - - 58.75
+            - 63.83
+          - - 58.8
+            - 63.79
+          - - 58.86
+            - 63.76
+          - - 58.92
+            - 63.73
+          - - 58.99
+            - 63.71
+          - - 59.06
+            - 63.69
+          - - 59.12
+            - 63.69
+          - - 59.19
+            - 63.68
+          - - 59.26
+            - 63.69
+          - - 61.47
+            - 63.98
+          - - 61.53
+            - 63.99
+          - - 61.59
+            - 64.01
+          - - 61.65
+            - 64.03
+          - - 61.71
+            - 64.06
+          - - 61.77
+            - 64.1
+          - - 61.82
+            - 64.14
+          - - 61.87
+            - 64.18
+          - - 61.91
+            - 64.23
+          - - 61.95
+            - 64.28
+          - - 61.98
+            - 64.33
+          - - 62.01
+            - 64.39
+          - - 62.03
+            - 64.45
+          - - 62.05
+            - 64.51
+          - - 62.06
+            - 64.58
+          - - 62.06
+            - 64.64
+          - - 62.06
+            - 65.17
+          - - 62.06
+            - 65.24
+          - - 62.05
+            - 65.3
+          - - 62.03
+            - 65.37
+          - - 62.0
+            - 65.43
+          - - 61.98
+            - 65.49
+        body: 'the living room grows 4.30 m (14.1 ft) toward the garden, with full-width glass to the terrace (2.55 m (8.4 ft) high, assumed). over the terrace, a louvered pergola 3.30 × 9.95 m (10.8 × 32.6 ft), underside at 2.80 m (9.2 ft), modeled with the louvers closed. sun on the glass a year: 817 kWh/m² with no towers, 748 with the towers (−8%), 246 with the pergola too (−70%).'
   - headline: month by month
     image: /projects/los-oliu/261221_los-oliu_months_v01.webp
     width: 2160

@@ -42,6 +42,161 @@ study:
       label: of the floor never gets 300 lx
     - value: 51%
       label: sDA
+    interactive:
+      type: hotspots
+      spots:
+      - label: hall
+        shapes:
+        - - - 47.89
+            - 30.81
+          - - 47.89
+            - 43.85
+          - - 48.2
+            - 43.85
+          - - 48.2
+            - 44.15
+          - - 67.02
+            - 44.15
+          - - 67.02
+            - 55.44
+          - - 54.91
+            - 55.44
+          - - 54.91
+            - 49.54
+          - - 54.28
+            - 49.54
+          - - 54.28
+            - 53.52
+          - - 21.72
+            - 53.52
+          - - 21.72
+            - 44.15
+          - - 43.0
+            - 44.15
+          - - 43.0
+            - 43.85
+          - - 43.31
+            - 43.85
+          - - 43.31
+            - 30.81
+        body: '19 m² (205 ft²). 0% of its floor gets 300 lx for half the hours (9:00–17:00). no window; solid walls all round, 3.5 m (11.5 ft) high. the 2018 model gives the walls no material: light gray, reflectance 0.5.'
+      - label: room with no window
+        shapes:
+        - - - 42.69
+            - 30.81
+          - - 42.69
+            - 43.55
+          - - 10.95
+            - 43.55
+          - - 10.95
+            - 30.81
+        body: '15 m² (164 ft²). 0% of its floor gets 300 lx for half the hours (9:00–17:00). no window; solid walls all round. the 2018 model gives the walls no material: light gray, reflectance 0.5.'
+      - label: corner office
+        shapes:
+        - - - 14.38
+            - 71.04
+          - - 14.38
+            - 70.75
+          - - 10.95
+            - 70.75
+          - - 10.95
+            - 65.8
+          - - 10.64
+            - 65.8
+          - - 10.64
+            - 60.9
+          - - 10.95
+            - 60.9
+          - - 10.95
+            - 54.14
+          - - 27.55
+            - 54.14
+          - - 27.55
+            - 70.75
+          - - 24.16
+            - 70.75
+          - - 24.16
+            - 71.04
+        body: '11 m² (114 ft²). 100% of its floor gets 300 lx for half the hours (9:00–17:00). on the SSE and WSW windows; solid walls to the hall. the 2018 model gives the walls no material: light gray, reflectance 0.5.'
+      - label: middle office
+        shapes:
+        - - - 30.92
+            - 71.04
+          - - 30.92
+            - 70.75
+          - - 28.18
+            - 70.75
+          - - 28.18
+            - 54.14
+          - - 42.17
+            - 54.14
+          - - 42.17
+            - 55.36
+          - - 42.48
+            - 55.36
+          - - 42.48
+            - 55.66
+          - - 44.04
+            - 55.66
+          - - 44.04
+            - 55.36
+          - - 44.35
+            - 55.36
+          - - 44.35
+            - 54.14
+          - - 48.26
+            - 54.14
+          - - 48.26
+            - 70.75
+          - - 40.69
+            - 70.75
+          - - 40.69
+            - 71.04
+        body: '13 m² (135 ft²). 99% of its floor gets 300 lx for half the hours (9:00–17:00). on the SSE windows; solid walls to the hall and the next offices. the 2018 model gives the walls no material: light gray, reflectance 0.5.'
+      - label: east office
+        shapes:
+        - - - 51.71
+            - 71.04
+          - - 51.71
+            - 70.75
+          - - 48.88
+            - 70.75
+          - - 48.88
+            - 54.14
+          - - 54.28
+            - 54.14
+          - - 54.28
+            - 55.74
+          - - 54.59
+            - 55.74
+          - - 54.59
+            - 56.05
+          - - 67.02
+            - 56.05
+          - - 67.02
+            - 70.75
+          - - 61.48
+            - 70.75
+          - - 61.48
+            - 71.04
+        body: '11 m² (114 ft²). 100% of its floor gets 300 lx for half the hours (9:00–17:00). on the SSE windows; solid walls to the hall. the 2018 model gives the walls no material: light gray, reflectance 0.5.'
+      - label: small room
+        shapes:
+        - - - 10.64
+            - 43.85
+          - - 10.64
+            - 44.15
+          - - 21.09
+            - 44.15
+          - - 21.09
+            - 53.52
+          - - 10.95
+            - 53.52
+          - - 10.95
+            - 48.55
+          - - 10.64
+            - 48.55
+        body: '4 m² (39 ft²). 100% of its floor gets 300 lx for half the hours (9:00–17:00). on a WSW window; solid walls. the 2018 model gives the walls no material: light gray, reflectance 0.5.'
   - headline: the open plan
     image: /projects/blue-tide/261221_blue-tide_designed_v01.webp
     width: 2160
@@ -51,6 +206,99 @@ study:
     numbers:
     - value: 87%
       label: sDA (as found 51%)
+    interactive:
+      type: hotspots
+      spots:
+      - label: open area
+        shapes:
+        - - - 14.38
+            - 71.04
+          - - 14.38
+            - 70.75
+          - - 10.95
+            - 70.75
+          - - 10.95
+            - 65.8
+          - - 10.64
+            - 65.8
+          - - 10.64
+            - 60.9
+          - - 10.95
+            - 60.9
+          - - 10.95
+            - 48.85
+          - - 26.44
+            - 48.84
+          - - 26.44
+            - 48.54
+          - - 26.75
+            - 48.54
+          - - 26.75
+            - 44.15
+          - - 67.02
+            - 44.15
+          - - 67.02
+            - 70.75
+          - - 61.48
+            - 70.75
+          - - 61.48
+            - 71.04
+          - - 51.71
+            - 71.04
+          - - 51.71
+            - 70.75
+          - - 40.69
+            - 70.75
+          - - 40.69
+            - 71.04
+          - - 30.92
+            - 71.04
+          - - 30.92
+            - 70.75
+          - - 24.16
+            - 70.75
+          - - 24.16
+            - 71.04
+        body: '54 m² (579 ft²). 100% of its floor gets 300 lx for half the hours (9:00–17:00). no walls on the windows: the SSE and WSW glass lights the whole floor.'
+      - label: north-west room
+        shapes:
+        - - - 10.64
+            - 43.85
+          - - 10.95
+            - 43.85
+          - - 10.95
+            - 30.81
+          - - 26.12
+            - 30.81
+          - - 26.13
+            - 48.23
+          - - 10.64
+            - 48.24
+          - - 10.64
+            - 48.55
+        body: '10 m² (108 ft²). 96% of its floor gets 300 lx for half the hours (9:00–17:00). on a WSW window; glass partitions to the open area. the partitions: clear glass, visible transmittance 0.88 (typical), solid band from 2.5 m (8.2 ft) to the ceiling.'
+      - label: north room, west
+        shapes:
+        - - - 26.75
+            - 30.81
+          - - 36.52
+            - 30.81
+          - - 36.52
+            - 43.54
+          - - 26.75
+            - 43.54
+        body: '5 m² (50 ft²). 18% of its floor gets 300 lx for half the hours (9:00–17:00). no window; glass partitions to the open area. the partitions: clear glass, visible transmittance 0.88 (typical), solid band from 2.5 m (8.2 ft) to the ceiling.'
+      - label: north room, east
+        shapes:
+        - - - 47.89
+            - 30.81
+          - - 47.89
+            - 43.54
+          - - 37.14
+            - 43.54
+          - - 37.14
+            - 30.81
+        body: '5 m² (55 ft²). 13% of its floor gets 300 lx for half the hours (9:00–17:00). no window; glass partitions to the open area. the partitions: clear glass, visible transmittance 0.88 (typical), solid band from 2.5 m (8.2 ft) to the ceiling.'
   - headline: the hours
     image: /projects/blue-tide/261221_blue-tide_hours_v01.webp
     width: 2160
