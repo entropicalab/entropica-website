@@ -1,0 +1,398 @@
+---
+// DRAFT (jose, 2026-12-23): a local preview of a shorter home page. NOT linked, noindex, not committed.
+// the real home is src/pages/en/index.astro and is unchanged.
+// /en/ · the front door and the one page that sells entrópica: energy
+// simulation studies for design teams, consultancies and building-product
+// manufacturers. /en/modeling-support/ and /en/specification-studies/ forward
+// here.
+//
+// 2026-12-01 consolidation (jose): eight sections, one idea each, proof
+// before explanation. each section has one visual and about 40 words of body
+// text. an idea is said once: the price line lives in the hero strip and the
+// close; the steps live in "how it works" only; "you send / you receive" lives
+// in the offer only. hero → same glass → cutaway → sample report → who it's
+// for (four blocks; manufacturers #manufacturers) → how it works (the four
+// steps, the checks, what we model) → who leads → offer + start.
+//
+// brand book 2026.2 (jose, 2026-12-16): white ground, one ink band (the same
+// glass), one hero number (−815 kW on amber, in TowerSheet), no eyebrows, text
+// visible on load, roboto light for words and roboto mono for numbers.
+//
+// hard rules: never saint-gobain, certainteed, sageglass, "a global glazing
+// manufacturer", medford, john wayne, orange county, nevada, collin college,
+// vyana, or any project done for a manufacturer; no "trusted by". no title
+// 24, EDGE or BREEAM. no payback figures. LEED and code compliance: "can do,
+// none delivered for a client yet", never as past work. never "engineering",
+// "signed off" or a guarantee for our own work. voice (#tasks/261124): the
+// process speaks as entrópica or "we"; josé is named only with his
+// credentials; never "our team", "our modelers" or a headcount. lowercase,
+// short, no em dashes; acronyms in capitals. numbers only from
+// src/data/studies.ts and the study exports. models never leave entrópica.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClientBand from '../../components/ClientBand.astro';
+import TowerSheet from '../../components/TowerSheet.astro';
+import ProductCutaway from '../../components/ProductCutaway.astro';
+import SampleReport from '../../components/SampleReport.astro';
+import IntakeFlow from '../../components/IntakeFlow.astro';
+import PriceLine from '../../components/PriceLine.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import ProcessLine from '../../components/ProcessLine.astro';
+import { getCollection } from 'astro:content';
+import { SCALING, COMFORT } from '../../data/studies';
+import { business } from '../../data/business';
+import { scope, checks } from '../../data/method';
+import { withTerms } from '../../data/glossary';
+import '../../styles/study-page.css';
+
+const locale = 'en' as const;
+
+// 4 · other studies under the sample report, in this order. the bank branch
+// (private-bank-offices) is left out: it is the cutaway above. a study shows
+// only once it has its close-up tile: lotus hall switches on by itself when
+// its tile is set (strategy handoff 261222; no photo or ai image on a home tile).
+// no two tiles of the same kind side by side (jose, 22 dec). all five are hour-by-day grids;
+// three show comfort (°C from the target: manzil basit, l12, casa castillo, teal and clay) and
+// two show sun on the glass (W/m²: lotus hall, new chautauqua, amber). so: comfort, sun, comfort, sun, comfort.
+const MORE = ['manzil-basit', 'lotus-hall', 'l12-ocean-reef', 'new-chautauqua-institute', 'casa-castillo'];
+const allProjects = await getCollection('projects', ({ data }) => data.locale === 'en');
+const more = MORE.map((slug) => allProjects.find((p) => p.data.slug === slug)!).filter((p) => p && p.data.tile);
+const EMAIL = 'info@entropica-lab.com';
+
+// 2 · the same glass, two metrics (tor_cases.csv G3 / G6). check the export
+// before changing a value.
+const metrics = [
+  { k: 'cooling electricity', unit: 'per m² of floor area, a year', u: '\u00a0kWh/m²·yr', ua: '(22.6\u00a0kBtu/ft²·yr)', ub: '(21.2\u00a0kBtu/ft²·yr)', a: 71.4, b: 66.8, change: '−6.5%', whole: 'of cooling electricity' },
+  { k: 'overheated working hours, 1 m from the glass', unit: 'share of working hours', u: '%', a: 29.4, b: 17.5, change: '−40%', whole: 'of overheated hours' },
+];
+
+// 5 · who it's for: four short blocks, an h3 and two lines each (brand book
+// 2026.2). manufacturers are the fourth block; their link presets the form.
+// each lane: who, what we do for them, and one result as a big number.
+// the numbers are the ones already on this page and its studies:
+// tor_cases.csv desk_1m_too_warm_pct G3 29.4 → T2 2.2; casa castillo 3,441 → 3,891
+// comfortable hours; the bank branch white coating (coating below); the price line.
+const lanes = [
+  { who: 'energy consultancies', t: 'overflow and white-label modeling, in your templates and under your QA rules.',
+    n: '5', u: 'days', l: 'typical turnaround: annual energy and peak load for three envelope options on one building.',
+    link: { href: '#start', l: 'send a project' } },
+  { who: 'facade consultants', t: 'glass, shading and solar studies, traced to peak cooling and comfort at the desk.',
+    n: '29% → 2%', l: 'of working hours too warm at the desks by the glass, sample tower, as built against a redesigned facade.',
+    link: { href: '#sample-report', l: 'see the sample study' } },
+  { who: 'architecture firms', t: 'massing, window-to-wall ratio, daylight and comfort, while the design can still change.',
+    n: '+450', u: 'h', l: 'comfortable hours a year with no a/c, from a second, ventilated roof at casa castillo, los santos.',
+    link: { href: '/en/projects/casa-castillo/', l: 'see the study' } },
+];
+
+// 5 · the manufacturers card: the white coating from the bank branch study
+// (sample report slide 8, opb_summary.csv per_m2). cooling bars use calor.
+const coating = { a: 75.5, b: 69.0, change: '−8.6%' };
+
+// 6 · what a study can model (shared with /en/method/): src/data/method.ts
+
+// 6 · the four steps, a plain numbered list. NDA and the call stay.
+const steps = [
+  { b: 'you send', t: 'the drawings you have, the question and the deadline.' },
+  { b: 'fixed quote', t: 'in one business day. NDA first, if you need one.' },
+  { b: 'we model and check', t: 'geometry, zones and schedules, every output checked against the physics.' },
+  { b: 'you receive', t: 'results in your format, typically in 5 business days, and a call on the model.' },
+];
+
+// 6 · how every study is checked (shared with /en/method/): src/data/method.ts
+
+// 8 · the offer, beside the form. from USD 1,000 for every study (jose,
+// 2026-11-30); quotes per job; never publish an hourly rate. the block of
+// studies has no public price.
+const offer = [
+  { h: 'one study', rows: ['one building, one question, up to three options', 'results spreadsheet, charts and a method note', 'typically 5 business days', 'from USD 1,000'] },
+  { h: 'a block of studies', rows: ['several projects, scoped together', 'the same, per project, in your format', 'agreed per project', 'a fixed fee per block'] },
+];
+
+const ACR = /\b(LEED|QA|NDA|PMV|ASHRAE|UTCI|CFD|sDA|ASE)\b/g;
+const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
+// glossary tooltips on the first use of each term (src/data/glossary.ts)
+const seen = new Set<string>();
+const capsT = (t: string) => withTerms(caps(t), seen);
+---
+
+<BaseLayout
+  title="energy simulation studies for design teams and manufacturers · entrópica"
+  description="energy, daylight and comfort studies on your actual building, for consultancies, architects and building-product manufacturers. built and checked by a person. from USD 1,000. fixed quote in one business day."
+  locale={locale}
+  noindex
+  ogImage="/og-home.jpg"
+  ogImageAlt="a close-up of the manzil basit study, abu dhabi: the final room hour by hour, mid-february to late march. gray is comfortable, teal cooler than the comfort target, clay warmer."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(business('https://entropica-lab.com/en/'))} />
+  <!-- motion (brand book 2026.2): text is visible on load; only the bars
+       draw. set before paint, only without reduced motion; the class comes
+       off after 3 s if the motion script never runs. -->
+  <script is:inline>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('motion'); }, 3000);
+    }
+  </script>
+
+  <div class="draft-flag">draft of a shorter home page, local only. the live home is <a href="/en/">/en/</a>.</div>
+  <!-- 1 · hero: headline, one line, one button, the tower and its number -->
+  <section class="hero" id="hero">
+    <div class="site-wrap hero-grid">
+      <div class="hero-copy">
+        <h1>an unchecked number is a liability.</h1>
+        <p class="lede">
+          entrópica runs the energy, daylight, comfort and facade studies your team has
+          no time for, in your report format and under your name if you want it.
+        </p>
+        <div class="ctas">
+          <a class="btn" href="#start">send a project</a>
+          <a class="text-link" href="#sample-report">see a sample report</a>
+        </div>
+        <!-- the trust line. a client credential goes in front of it only
+             after written clearance. -->
+        <p class="trust">
+          led by josé barría, <span class="caps-in">M.EBD</span>, university of pennsylvania.
+          modeling building performance since <span class="num">2020</span>.
+          white-label and <span class="caps-in">NDA</span> on request.
+        </p>
+      </div>
+      <TowerSheet />
+    </div>
+    <div class="site-wrap hero-clients"><ClientBand /></div>
+  </section>
+
+  <!-- 2 · who it's for, moved up from 5: a visitor knows at once if this is for them -->
+  <section class="band panel" id="who">
+    <div class="site-wrap">
+      <!-- the heading and four lanes on the left, the nairobi close-up beside them (jose, 2026-12-21) -->
+      <div class="who">
+        <h2 class="who-h">what design teams and product manufacturers get from a study</h2>
+        <figure class="who-fig">
+          <a href="/en/projects/nairobi-office-tower/">
+            <img src="/projects/nairobi-office-tower/261221_nairobi-office-tower_anchor_v01.png" width="1200" height="1200" loading="lazy"
+              alt="daylight on the ground floor of the nairobi office tower: amber along the glass, where there is enough; pale in the deep middle of the floor" />
+          </a>
+          <figcaption><a href="/en/projects/nairobi-office-tower/">daylight on the ground floor, office tower, nairobi →</a></figcaption>
+        </figure>
+        <ul class="lanes">
+          {lanes.map((l) => (
+            <li>
+              <h3>{l.who}</h3>
+              <p set:html={caps(l.t)} />
+              <p class="lane-n">{l.n}{l.u && <span class="lane-u">{l.u}</span>}</p>
+              <p class="lane-l">{l.l}</p>
+              <a class="text-link" href={l.link.href}>{l.link.l}</a>
+            </li>
+          ))}
+          <li id="manufacturers">
+            <h3>product manufacturers</h3>
+            <p>your product against the usual alternative, on your client’s building.</p>
+            <p class="lane-n">{coating.change}</p>
+            <p class="lane-l">a/c electricity of a bank branch, with a white roof coating.</p>
+            <a class="text-link" href="#start" data-intake-need="product">start a product study</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · the one ink band: the same glass, measured two ways -->
+  <section class="band dark" id="judgment">
+    <div class="site-wrap">
+      <h2>the same glass, measured two ways.</h2>
+      <p class="why-p">
+        half the job is finding the metric that shows what a design choice is
+        worth. here is one glazing comparison from the sample tower, measured two ways:
+      </p>
+      <div class="metrics" data-reveal data-bars>
+        {metrics.map((m, i) => (
+          <div class="metric" style={`--bd:${i * 0.6}s`}>
+            <div class="m-change">{m.change}<span class="m-whole">{m.whole}</span></div>
+            <div class="m-k">{m.k}</div>
+            <div class="pair">
+              <div class="brow calor"><span class="bl">double reflective (as built)</span><span class="btrack"><i style="width:100%"></i></span><span class="bv">{m.a}{m.u}{m.ua && <span class="bv-us">{m.ua}</span>}</span></div>
+              <div class="brow calor b"><span class="bl">electrochromic</span><span class="btrack"><i style={`width:${(m.b / m.a) * 100}%`}></i></span><span class="bv">{m.b}{m.u}{m.ub && <span class="bv-us">{m.ub}</span>}</span></div>
+            </div>
+            <div class="m-unit">{m.unit}</div>
+          </div>
+        ))}
+      </div>
+      <p class="dark-p">
+        on energy alone, this glass looks like a <span class="num">6.5%</span> upgrade, easy to cut. at the
+        desks next to it, overheated hours drop by <span class="num">40%</span>. that is the number the design
+        team takes to the owner when the glass comes up in value engineering.
+      </p>
+      <p class="dark-fine">sample study: a 30-floor office tower in a hot-humid climate, energyplus, 8,760 hours. {SCALING}</p>
+      <p class="dark-fine">{COMFORT}</p>
+    </div>
+  </section>
+
+  <!-- 3 · one study, up close: the bank branch cutaway -->
+  <section class="band" id="cutaway">
+    <div class="site-wrap">
+      <h2>a bank branch in chitré, four envelope decisions, and what each one changed</h2>
+      <p class="lede">for each one: the question the design team asks, the number, and when the number holds.</p>
+      <ProductCutaway />
+    </div>
+  </section>
+
+  <!-- 4 · the sample report: swipe, then the PDF by email -->
+  <section class="band panel" id="sample-report">
+    <div class="site-wrap">
+      <h2>a report your team can put its name on.</h2>
+      <p class="lede">two full studies: a white roof coating on the bank branch above, and glass and facade options on the office tower at the top of the page. pick one and swipe through its pages.</p>
+      <SampleReport />
+    </div>
+  </section>
+
+  <!-- 4b · other studies, a section of its own -->
+  <section class="band" id="more-studies">
+    <div class="site-wrap">
+      <h2>other studies</h2>
+      <ProjectGrid projects={more} cols={more.length === 5 ? 5 : 4} results portrait tiles level={3} />
+      <p class="more"><a class="text-link" href="/en/projects/">more projects, and how each was set up</a></p>
+    </div>
+  </section>
+
+  <!-- 6 · how it works, compact: the steps and the checks as a line. the checks list and "what a study can model"
+       are on /en/method/ already (same data, src/data/method.ts). who leads: a strip; the note and the globe go to /en/about/ -->
+  <section class="band panel" id="how">
+    <div class="site-wrap">
+      <h2>how a study runs, and how every number is checked</h2>
+      <ProcessLine steps={steps.map((s) => ({ b: s.b, t: caps(s.t) }))} gates={checks.map((c) => c.b)} />
+      <p class="flow-note">
+        no energyplus file, <span class="caps-in">BIM</span> model or long questionnaire needed:
+        send whatever is already in your inbox. we work from panamá on <span class="caps-in">UTC−5</span> all year.
+        <a class="text-link" href="/en/method/">the checks, and what a study can model</a>
+      </p>
+      <div class="lead-strip">
+        <img src="/jose.jpg" alt="josé barría" width="1500" height="1500" loading="lazy" />
+        <div>
+          <p class="lead-name"><b>josé barría</b>, founder · lead modeler. every model goes through his hands.</p>
+          <ul class="lead-facts">
+            <li><b class="caps">M.EBD</b> university of pennsylvania, 2017</li>
+            <li><b>2020</b> modeling building performance since</li>
+            <li><b>14</b> cities across 5 continents</li>
+          </ul>
+          <a class="text-link" href="/en/about/">his note, and the cities he has modeled</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · the offer and the form -->
+  <section class="band close" id="start">
+    <div class="site-wrap">
+      <div class="close-grid">
+        <div id="offer">
+          <h2>send the project, or just the question.</h2>
+          <PriceLine class="close-sub" />
+          <div class="offer" aria-label="the offer">
+            {offer.map((o) => (
+              <div class="offer-card">
+                <h3>{o.h}</h3>
+                <ul>{o.rows.map((r) => <li set:html={r.replace(/USD/, '<span class="caps-in">USD</span>')} />)}</ul>
+              </div>
+            ))}
+          </div>
+          <p class="offer-terms">both: white-label and <span class="caps-in">NDA</span> on request.</p>
+          <ul class="direct">
+            <li><a class="text-link" href="/en/faq/">common questions</a></li>
+            <li><a class="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          </ul>
+        </div>
+
+        <IntakeFlow page="home" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../../scripts/home-motion';
+  import '../../scripts/terms';
+</script>
+
+<style>
+  section[id] { scroll-margin-top: 64px; }
+
+  /* section rhythm (claudia, 2026-12-21): below the dark band, white and gray
+     grounds alternate, full width; the color change is the border. every
+     section gets the same space above and below its content. home page only:
+     the study pages keep study-page.css as it is. */
+  .band { padding: var(--space-5) 0; }
+  .band.dark + .band { padding-top: var(--space-5); }
+  .band.panel { background: var(--gray-panel); }
+  /* a box that is gray on white turns white on a gray section */
+  .band.panel :global(.rv-get) { background: var(--white); }
+  .band.panel :global(.rv-tab:hover:not([aria-pressed="true"])) { background: var(--white); }
+  .hero-clients { margin-top: var(--space-4); }
+  :global(.caps-in) { text-transform: none; }
+  .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: var(--space-4); }
+  .trust { margin: 0; max-width: 52ch; font-size: 15px; line-height: 1.6; color: var(--gray-text); }
+
+  .more { margin: var(--space-4) 0 0; }
+
+  /* 5 · who it's for: four blocks, no borders */
+  .who { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: 'head fig' 'lanes fig'; grid-template-rows: auto 1fr; column-gap: var(--space-5); align-items: start; }
+  .who-h { grid-area: head; margin: 0 0 var(--space-3); }
+  .who-fig { grid-area: fig; margin: 0; position: sticky; top: 96px; }
+  .who-fig img { display: block; width: 100%; height: auto; background: #fff; image-rendering: pixelated; }
+  .who-fig figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 13px; line-height: 1.5; }
+  .who-fig figcaption a { color: var(--gray-text); text-decoration: none; }
+  .who-fig figcaption a:hover { color: var(--ink-on-paper); }
+  .lanes { grid-area: lanes; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-4); }
+  .lanes li { border-top: 1px solid var(--ink-on-paper); padding-top: var(--space-2); display: flex; flex-direction: column; }
+  .lanes h3 { margin: 0 0 var(--space-1); }
+  .lanes p { margin: 0 0 var(--space-2); font-size: 17px; line-height: 1.55; color: var(--ink-on-paper); }
+  .lanes .lane-n { margin: var(--space-1) 0 4px; font-size: clamp(40px, 3.6vw, 52px); font-weight: 300; letter-spacing: -0.04em; line-height: 1; }
+  .lanes .lane-u { margin-left: 0.2em; font-size: 0.5em; letter-spacing: 0; }
+  .lanes .lane-l { font-size: 14px; line-height: 1.5; color: var(--gray-text); margin-bottom: var(--space-2); }
+  .lanes .text-link { margin-top: auto; align-self: flex-start; }
+
+  /* 6 · how it works */
+  .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); }
+  .sub { margin: var(--space-4) 0 var(--space-2); }
+  .sub.first { margin-top: 0; }
+  .checks li { color: var(--gray-text); }
+  .checks b { color: var(--ink-on-paper); }
+  .how-grid { margin-top: var(--space-4); }
+  .flow-note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--gray-text); }
+  .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); font-size: 17px; line-height: 1.6; }
+  .scope { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .scope div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--space-2); }
+  .scope dt { color: var(--ink-on-paper); }
+  .scope dd { margin: 0; color: var(--ink-on-paper); }
+  .scope .source { display: block; }
+  .leed { margin: var(--space-3) 0 0; max-width: 70ch; }
+
+  /* 8 · offer beside the form: two short blocks */
+  .offer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+  .offer-card h3 { margin: 0 0 var(--space-1); }
+  .offer-card ul { list-style: none; margin: 0; padding: 0; }
+  .offer-card li { font-size: 15px; line-height: 1.5; color: var(--gray-text); }
+  .offer-card li + li { margin-top: 6px; }
+  .offer-card li:last-child { color: var(--ink-on-paper); margin-top: var(--space-1); }
+  .offer-terms { margin: var(--space-3) 0 0; font-size: 15px; color: var(--gray-text); }
+  #start .direct { margin-top: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); }
+
+  @media (max-width: 1100px) {
+    .who { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'fig' 'lanes'; }
+    .who-fig { position: static; max-width: 520px; margin-bottom: var(--space-4); }
+    .how-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  }
+  @media (max-width: 720px) { section[id] { scroll-margin-top: 72px; } }
+  @media (max-width: 600px) {
+    .band, .band.dark + .band { padding: 64px 0; }
+    .lanes, .offer { grid-template-columns: minmax(0, 1fr); }
+    .scope div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  }
+  .draft-flag { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: #fab31e; color: #1c1c1c; font-size: 13px; padding: 6px 16px; text-align: center; }
+  .draft-flag a { color: inherit; text-decoration: underline; }
+  #how .flow-note { margin-top: var(--space-3); max-width: 70ch; }
+  .lead-strip { display: flex; gap: 24px; align-items: center; margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line-on-paper); }
+  .lead-strip img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; flex-shrink: 0; }
+  .lead-name { margin: 0 0 8px; font-size: 17px; }
+  .lead-name b { font-weight: 400; }
+  .lead-facts { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px; color: var(--mute-on-paper); }
+  .lead-facts b { font-family: var(--font-mono); font-weight: 400; color: var(--ink-on-paper); margin-right: 6px; }
+</style>
