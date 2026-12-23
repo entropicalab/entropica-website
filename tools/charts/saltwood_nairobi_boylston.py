@@ -87,14 +87,46 @@ row, col = row.max() - row, col.max() - col
 NX, NY = int(col.max() + 1), int(row.max() + 1)
 assert len(set(zip(row, col))) == len(G)
 lx = lambda v: [int(round(x)) if x < 100 else int(round(x, -1)) for x in v]  # 10 lx steps above 100 lx
-DATES = [('mar', '21 mar'), ('jun', '21 jun'), ('sep', '21 sep'), ('dec', '21 dec')]
-maps = {f'{d}-{h}': {'values': [lx(PM[f'{f}_21{d}_{h}']) for f in ('low', 'high')],
-                     'median': [int(round(float(np.median(PM[f'{f}_21{d}_{h}'])))) for f in ('low', 'high')]}
-        for d, _ in DATES for h in (9, 12, 15)}
-assert maps['mar-15']['median'] == [229, 653]  # the caption's numbers
+pct = lambda v: [int(round(100 * x)) for x in v]
+nb = lambda n: f'{n:,}\u00a0lx'
+FLOORS = ['ground level', 'at 64 m']
+base = {'nx': NX, 'ny': NY, 'north': 130, 'cells': [int(r * NX + c) for r, c in zip(row, col)], 'floors': FLOORS}
 out = Path('public/projects/nairobi-office-tower/data'); out.mkdir(parents=True, exist_ok=True)
-(out / 'day-maps.json').write_text(json.dumps({
-    'nx': NX, 'ny': NY, 'cell': 0.6, 'north': 130, 'cells': [int(r * NX + c) for r, c in zip(row, col)],
-    'floors': ['ground level', 'at 64 m'], 'dates': [{'key': d, 'label': lab} for d, lab in DATES], 'hours': [9, 12, 15],
-    'start': 'mar-15', 'maps': maps}, separators=(',', ':')), encoding='utf-8')
+
+# the day, hour by hour: four dates x three hours, the median under each floor
+DATES = [('mar', '21 mar'), ('jun', '21 jun'), ('sep', '21 sep'), ('dec', '21 dec')]
+LXS = {'title': 'daylight at desk height (lx), with the weather of that hour', 'edges': [100, 300, 1000, 3000],
+       'colors': ['#f5ead7', '#f8e0bb', '#f8d69d', '#f9bf58', '#fab21d'], 'ticks': ['100', '300', '1,000', '3,000'], 'tip': '{v}\u00a0lx at this spot'}
+maps, rows = {}, []
+for d, dl in DATES:
+    for h in (9, 12, 15):
+        med = [int(round(float(np.median(PM[f'{f}_21{d}_{h}'])))) for f in ('low', 'high')]
+        maps[f'{d}|{h}'] = {'scale': 'lx', 'values': [lx(PM[f'{f}_21{d}_{h}']) for f in ('low', 'high')], 'stat': [nb(m) for m in med], 'statLabel': 'median over the floor'}
+        rows.append([f'{dl}, {h}:00'] + [nb(m) for m in med])
+assert maps['mar|15']['stat'] == [nb(229), nb(653)]  # the caption's numbers
+(out / 'day-maps.json').write_text(json.dumps({**base,
+    'axes': [{'key': 'date', 'options': [{'key': d, 'label': l} for d, l in DATES]}, {'key': 'hour', 'options': [{'key': str(h), 'label': f'{h}:00'} for h in (9, 12, 15)]}],
+    'start': {'date': 'mar', 'hour': '15'}, 'scales': {'lx': LXS}, 'maps': maps,
+    'table': {'caption': 'median over the floor, with the weather of that hour.', 'head': [''] + FLOORS, 'rows': rows}}, separators=(',', ':')), encoding='utf-8')
 set_interactive('nairobi-office-tower', 'day', {'type': 'floormaps', 'data': '/projects/nairobi-office-tower/data/day-maps.json'})
+
+# a year of daylight: enough daylight (300 lx), and too much (3,000 lx)
+sda = [round(100 * NR[f]['sDA']) for f in ('low', 'high')]; glare = [round(100 * NR[f]['area_any_3000_250h']) for f in ('low', 'high')]
+assert sda == [48, 60]  # the caption's numbers
+(out / 'year-maps.json').write_text(json.dumps({**base,
+    'axes': [{'key': 'measure', 'options': [{'key': 'enough', 'label': 'enough daylight'}, {'key': 'too', 'label': 'too much'}]}],
+    'start': {'measure': 'enough'},
+    'scales': {
+        'enough': {'title': 'share of the office hours with 300 lx or more (%)', 'edges': [25, 50, 75],
+                   'colors': ['#f5ead7', '#f8d69d', '#f9bf58', '#fab21d'], 'ticks': ['25', '50', '75'], 'tip': '300\u00a0lx or more for {v}% of the office hours'},
+        'too': {'title': 'share of the office hours above 3,000 lx (%); 7% is 250 hours', 'edges': [2, 7, 15, 30],
+                'colors': ['#f3efea', '#fde4d4', '#f6c0a8', '#ea957a', '#d36b56'], 'ticks': ['2', '7', '15', '30'], 'tip': 'above 3,000\u00a0lx for {v}% of the office hours'}},
+    'maps': {'enough': {'scale': 'enough', 'values': [pct(PM[f'{f}_f300']) for f in ('low', 'high')], 'stat': [f'{v}%' for v in sda],
+                        'statLabel': 'of the floor with 300 lx for half the office hours (sDA)'},
+             'too': {'scale': 'too', 'values': [pct(PM[f'{f}_f3k']) for f in ('low', 'high')], 'stat': [f'{v}%' for v in glare],
+                     'statLabel': 'of the floor above 3,000 lx for 250 hours or more'}},
+    'table': {'caption': 'share of the floor; office hours 8:00–18:00 every day (3,650 h).', 'head': [''] + FLOORS,
+              'rows': [['300 lx for half the office hours (sDA)'] + [f'{v}%' for v in sda],
+                       ['above 3,000 lx for 250 h or more'] + [f'{v}%' for v in glare],
+                       ['median daylight over the year'] + [nb(int(round(NR[f]['median_lx']))) for f in ('low', 'high')]]}}, separators=(',', ':')), encoding='utf-8')
+set_interactive('nairobi-office-tower', 'year', {'type': 'floormaps', 'data': '/projects/nairobi-office-tower/data/year-maps.json'})

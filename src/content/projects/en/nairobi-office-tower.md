@@ -51,6 +51,9 @@ study:
       label: 'sda: ground level'
     - value: 60%
       label: sda at 64 m
+    interactive:
+      type: floormaps
+      data: /projects/nairobi-office-tower/data/year-maps.json
   - headline: the day, hour by hour
     image: /projects/nairobi-office-tower/261220_nairobi-office-tower_day_v01.webp
     width: 2160

@@ -1,9 +1,13 @@
 ---
-// point-in-time floor maps for daylight studies: pick a date and an hour, see the
-// floors side by side, with the median over each floor. hover a spot to read it.
-// data (see tools/charts/saltwood_nairobi_boylston.py): { nx, ny, cell, north (deg clockwise from up),
-//   cells[row*nx+col], floors[], dates[{key,label}], hours[], start: 'date-hour',
-//   maps{ 'date-hour': { values[floor][cell] (lx), median[floor] } } }
+// floor maps for daylight studies: one or two rows of buttons pick the view (a date and
+// an hour, or a measure), the floors sit side by side with one number under each,
+// and a hover reads the spot. each view names its color scale.
+// data (see tools/charts/saltwood_nairobi_boylston.py):
+//   { nx, ny, north (deg clockwise from up), cells[row*nx+col], floors[],
+//     axes[{ key, options[{ key, label }] }], start{ axisKey: optionKey },
+//     scales{ id: { title, edges[], colors[], ticks[], tip: '{v} …' } },
+//     maps{ 'opt|opt': { scale, values[floor][cell], stat[floor], statLabel } },
+//     table{ caption, head[], rows[][] } }
 import type { Locale } from '../i18n/strings';
 import { readFileSync } from 'node:fs';
 
@@ -13,35 +17,19 @@ interface Props {
   fallback: string;
   locale: Locale;
 }
-const { src, alt, fallback, locale } = Astro.props;
-
-const L = {
-  en: { legend: 'daylight at desk height (lx), with the weather of that hour', loading: 'loading the maps…', median: 'median over the floor', north: 'north' },
-  es: { legend: 'luz natural a la altura del escritorio (lx), con el clima de esa hora', loading: 'cargando los mapas…', median: 'mediana en la planta', north: 'norte' },
-}[locale];
-const PAL = ['#f5ead7', '#f8e0bb', '#f8d69d', '#f9bf58', '#fab21d'];
-const TICKS = ['100', '300', '1,000', '3,000'];
-const nb = (n: number) => `${n.toLocaleString('en-US')}\u00a0lx`;
+const { src, alt, fallback } = Astro.props;
 
 let d: any = null;
 try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { d = null; }
-const hh = (h: number) => `${h}:00`;
-// every map's medians as a table under the chart (brand book 2026.2: every chart has its numbers)
-const table = d && {
-  caption: `${L.median}, with the weather of that hour.`,
-  head: ['', ...d.floors],
-  rows: d.dates.flatMap((dt: any) => d.hours.map((h: number) => [`${dt.label}, ${hh(h)}`, ...d.maps[`${dt.key}-${h}`].median.map(nb)])),
-};
 ---
 
-<figure class="fmaps" data-src={src} data-locale={locale} role="group" aria-label={alt}>
+<figure class="fmaps" data-src={src} role="group" aria-label={alt}>
   <div class="fm-bar">
-    <div class="fm-group fm-dates" role="group">
-      {d?.dates.map((dt: any) => <button type="button" data-date={dt.key} aria-pressed="false">{dt.label}</button>)}
-    </div>
-    <div class="fm-group fm-hours" role="group">
-      {d?.hours.map((h: number) => <button type="button" data-hour={h} aria-pressed="false">{hh(h)}</button>)}
-    </div>
+    {d?.axes.map((ax: any) => (
+      <div class="fm-group" role="group" data-axis={ax.key}>
+        {ax.options.map((o: any) => <button type="button" data-opt={o.key} aria-pressed="false">{o.label}</button>)}
+      </div>
+    ))}
   </div>
 
   <div class="fm-maps">
@@ -49,11 +37,11 @@ const table = d && {
       <div class="fm-map" data-floor={i}>
         <div class="fm-label">{f}</div>
         <div class="fm-plan"><canvas></canvas></div>
-        <div class="fm-median" aria-live="polite"><span class="fm-big"></span> <span class="fm-sub">{L.median}</span></div>
+        <div class="fm-median" aria-live="polite"><span class="fm-big"></span> <span class="fm-sub"></span></div>
       </div>
     ))}
     {d && (
-      <svg class="fm-north" viewBox="-14 -14 30 30" width="30" height="30" role="img" aria-label={L.north}>
+      <svg class="fm-north" viewBox="-14 -14 30 30" width="30" height="30" role="img" aria-label="north">
         <g transform={`rotate(${d.north})`}>
           <circle r="11" fill="none" stroke="currentColor" stroke-width="1.2" />
           <path d="M0 -11 L0 6 M-4 2 L0 7 L4 2" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(180)" />
@@ -64,19 +52,19 @@ const table = d && {
   </div>
 
   <div class="fm-legend">
-    <div class="lg-title">{L.legend}</div>
-    <div class="lg-scale">{PAL.map((c) => <i style={`background:${c}`}></i>)}</div>
-    <div class="lg-ticks">{TICKS.map((t) => <span>{t}</span>)}</div>
+    <div class="lg-title"></div>
+    <div class="lg-scale"></div>
+    <div class="lg-ticks"></div>
   </div>
 
   <div class="fm-tip" hidden></div>
-  {table && (
+  {d?.table && (
     <details class="data-toggle">
       <summary>data</summary>
       <table class="data-t">
-        <caption>{table.caption}</caption>
-        <thead><tr>{table.head.map((h: string, i: number) => <th scope="col">{i ? h : ''}</th>)}</tr></thead>
-        <tbody>{table.rows.map((r: string[]) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+        <caption>{d.table.caption}</caption>
+        <thead><tr>{d.table.head.map((h: string) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{d.table.rows.map((r: string[]) => <tr><th scope="row">{r[0]}</th>{r.slice(1).map((v) => <td>{v}</td>)}</tr>)}</tbody>
       </table>
     </details>
   )}
@@ -106,12 +94,12 @@ const table = d && {
   .fm-north { position: absolute; right: -44px; top: 0; color: var(--ink-on-paper); }
 
   .fm-legend { margin-top: 24px; font-size: 13px; color: var(--mute-on-paper); }
-  .lg-title { margin-bottom: 8px; }
-  .lg-scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; max-width: 420px; }
-  .lg-scale i { display: block; height: 12px; }
-  .lg-ticks { display: grid; grid-template-columns: 0.5fr repeat(4, 1fr) 0.5fr; max-width: 420px; margin-top: 4px; font-size: 13px; font-feature-settings: 'tnum' 1; }
-  .lg-ticks span { text-align: center; }
-  .lg-ticks span:first-child { grid-column: 2; }
+  .fm-legend :global(.lg-title) { margin-bottom: 8px; }
+  .fm-legend :global(.lg-scale) { display: grid; gap: 2px; max-width: 420px; }
+  .fm-legend :global(.lg-scale i) { display: block; height: 12px; }
+  .fm-legend :global(.lg-ticks) { display: grid; max-width: 420px; margin-top: 4px; font-size: 13px; font-feature-settings: 'tnum' 1; }
+  .fm-legend :global(.lg-ticks span) { text-align: center; }
+  .fm-legend :global(.lg-ticks span:first-child) { grid-column: 2; }
 
   .fm-tip {
     position: absolute; z-index: 5; pointer-events: none; background: var(--paper); border: 1px solid var(--ink-on-paper);
@@ -128,29 +116,44 @@ const table = d && {
 <script>
   import { loadStudyData } from '../scripts/study-data';
 
+  type Scale = { title: string; edges: number[]; colors: string[]; ticks: string[]; tip: string };
   type Data = {
     nx: number; ny: number; cells: number[]; floors: string[];
-    dates: { key: string; label: string }[]; hours: number[]; start: string;
-    maps: Record<string, { values: number[][]; median: number[] }>;
+    axes: { key: string; options: { key: string; label: string }[] }[];
+    start: Record<string, string>; scales: Record<string, Scale>;
+    maps: Record<string, { scale: string; values: number[][]; stat: string[]; statLabel: string }>;
   };
-  const PAL = ['#f5ead7', '#f8e0bb', '#f8d69d', '#f9bf58', '#fab21d'];
-  const EDGES = [100, 300, 1000, 3000];
-  const color = (v: number) => { let k = 0; while (k < EDGES.length && v >= EDGES[k]) k++; return PAL[k]; };
-  const lx = (v: number) => `${v.toLocaleString('en-US')}\u00a0lx`;
-  const HERE = { en: 'at this spot', es: 'en este punto' };
+  const num = (v: number) => v.toLocaleString('en-US');
 
   function init(fig: HTMLElement) {
-    const here = HERE[fig.dataset.locale === 'es' ? 'es' : 'en'];
     const maps = [...fig.querySelectorAll<HTMLElement>('.fm-map')];
-    const dateBtns = [...fig.querySelectorAll<HTMLButtonElement>('.fm-dates button')];
-    const hourBtns = [...fig.querySelectorAll<HTMLButtonElement>('.fm-hours button')];
+    const groups = [...fig.querySelectorAll<HTMLElement>('.fm-group')];
     const tip = fig.querySelector('.fm-tip') as HTMLElement;
+    const lgTitle = fig.querySelector('.lg-title') as HTMLElement;
+    const lgScale = fig.querySelector('.lg-scale') as HTMLElement;
+    const lgTicks = fig.querySelector('.lg-ticks') as HTMLElement;
     let data: Data;
-    let date = '', hour = 0;
+    const sel: Record<string, string> = {};
     let index: Int32Array; // lattice cell -> position in the values arrays, -1 outside the floor
+    let shownScale = '';
+
+    const current = () => data.maps[data.axes.map((a) => sel[a.key]).join('|')];
+    const colorOf = (s: Scale, v: number) => { let k = 0; while (k < s.edges.length && v >= s.edges[k]) k++; return s.colors[k]; };
+
+    function legend(id: string) {
+      if (id === shownScale) return;
+      shownScale = id;
+      const s = data.scales[id], n = s.colors.length;
+      lgTitle.textContent = s.title;
+      lgScale.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+      lgScale.replaceChildren(...s.colors.map((c) => { const i = document.createElement('i'); i.style.background = c; return i; }));
+      lgTicks.style.gridTemplateColumns = `0.5fr repeat(${n - 1}, 1fr) 0.5fr`;
+      lgTicks.replaceChildren(...s.ticks.map((t) => { const sp = document.createElement('span'); sp.textContent = t; return sp; }));
+    }
 
     function draw() {
-      const m = data.maps[`${date}-${hour}`];
+      const m = current(), s = data.scales[m.scale];
+      legend(m.scale);
       maps.forEach((el, f) => {
         const plan = el.querySelector('.fm-plan') as HTMLElement;
         const canvas = el.querySelector('canvas') as HTMLCanvasElement;
@@ -160,7 +163,7 @@ const table = d && {
         const c = canvas.getContext('2d')!;
         c.scale(dpr, dpr); c.clearRect(0, 0, W, H);
         data.cells.forEach((k, j) => {
-          c.fillStyle = color(m.values[f][j]);
+          c.fillStyle = colorOf(s, m.values[f][j]);
           c.fillRect((k % data.nx) * cell, Math.floor(k / data.nx) * cell, Math.ceil(cell), Math.ceil(cell));
         });
         // the floor's outline: every cell edge with no floor on the other side
@@ -174,14 +177,14 @@ const table = d && {
           if (!inside(x + 1, y)) { c.moveTo(X + cell, Y); c.lineTo(X + cell, Y + cell); }
         });
         c.stroke();
-        (el.querySelector('.fm-big') as HTMLElement).textContent = lx(m.median[f]);
+        (el.querySelector('.fm-big') as HTMLElement).textContent = m.stat[f];
+        (el.querySelector('.fm-sub') as HTMLElement).textContent = m.statLabel;
       });
     }
 
-    function select(d: string, h: number) {
-      date = d; hour = h;
-      dateBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.date === d)));
-      hourBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.hour) === h)));
+    function select(axis: string, opt: string) {
+      sel[axis] = opt;
+      groups.forEach((g) => g.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(sel[g.dataset.axis!] === b.dataset.opt))));
       tip.hidden = true;
       draw();
     }
@@ -194,7 +197,8 @@ const table = d && {
         const x = Math.floor((e.clientX - r.left) / cell), y = Math.floor((e.clientY - r.top) / cell);
         const j = x >= 0 && y >= 0 && x < data.nx && y < data.ny ? index[y * data.nx + x] : -1;
         if (j < 0) { tip.hidden = true; return; }
-        tip.textContent = `${lx(data.maps[`${date}-${hour}`].values[f][j])} ${here}`;
+        const m = current();
+        tip.textContent = data.scales[m.scale].tip.replace('{v}', num(m.values[f][j]));
         tip.hidden = false;
         const fb = fig.getBoundingClientRect();
         let left = e.clientX - fb.left + 14;
@@ -203,16 +207,15 @@ const table = d && {
       });
       plan.addEventListener('pointerleave', () => (tip.hidden = true));
     });
-    dateBtns.forEach((b) => b.addEventListener('click', () => select(b.dataset.date!, hour)));
-    hourBtns.forEach((b) => b.addEventListener('click', () => select(date, Number(b.dataset.hour))));
-    new ResizeObserver(() => { if (data && date) draw(); }).observe(fig);
+    groups.forEach((g) => g.querySelectorAll<HTMLButtonElement>('button').forEach((b) => b.addEventListener('click', () => select(g.dataset.axis!, b.dataset.opt!))));
+    new ResizeObserver(() => { if (data && shownScale) draw(); }).observe(fig);
 
     loadStudyData<Data>(fig.dataset.src!).then((json) => {
       data = json;
       index = new Int32Array(data.nx * data.ny).fill(-1);
       data.cells.forEach((k, j) => (index[k] = j));
-      const [d, h] = data.start.split('-');
-      select(d, Number(h));
+      Object.assign(sel, data.start);
+      select(data.axes[0].key, sel[data.axes[0].key]);
     }).catch(() => {});
   }
 
