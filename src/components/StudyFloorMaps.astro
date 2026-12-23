@@ -7,7 +7,8 @@
 //     axes[{ key, options[{ key, label }] }], start{ axisKey: optionKey },
 //     scales{ id: { title, edges[], colors[], ticks[], tip: '{v} …' } },
 //     maps{ 'opt|opt': { scale, values[floor][cell], stat[floor], statLabel } },
-//     table{ caption, head[], rows[][] } }
+//     table{ caption, head[], rows[][] },
+//     lines[floor]? (transparent plan linework over each floor), linesPad? (cells of margin round the lattice) }
 import type { Locale } from '../i18n/strings';
 import { readFileSync } from 'node:fs';
 
@@ -36,7 +37,13 @@ try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { d = null;
     {d?.floors.map((f: string, i: number) => (
       <div class="fm-map" data-floor={i}>
         <div class="fm-label">{f}</div>
-        <div class="fm-plan"><canvas></canvas></div>
+        <div class="fm-plan">
+          <canvas></canvas>
+          {d.lines?.[i] && (
+            <img class="fm-lines" src={d.lines[i]} alt="" aria-hidden="true" loading="lazy"
+              style={`left:${-100 * (d.linesPad ?? 0) / d.nx}%;top:${-100 * (d.linesPad ?? 0) / d.ny}%;width:${100 * (d.nx + 2 * (d.linesPad ?? 0)) / d.nx}%;height:${100 * (d.ny + 2 * (d.linesPad ?? 0)) / d.ny}%`} />
+          )}
+        </div>
         <div class="fm-median" aria-live="polite"><span class="fm-big"></span> <span class="fm-sub"></span></div>
       </div>
     ))}
@@ -88,6 +95,7 @@ try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { d = null;
   .fm-label { font-size: 13px; color: var(--mute-on-paper); margin-bottom: 8px; }
   .fm-plan { position: relative; cursor: crosshair; }
   .fm-plan canvas { display: block; width: 100%; height: auto; }
+  .fm-lines { position: absolute; max-width: none; pointer-events: none; }
   .fm-median { margin-top: 10px; }
   .fm-big { font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.02em; font-feature-settings: 'tnum' 1; }
   .fm-sub { display: block; font-size: 13px; color: var(--mute-on-paper-2); }
@@ -118,7 +126,7 @@ try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { d = null;
 
   type Scale = { title: string; edges: number[]; colors: string[]; ticks: string[]; tip: string };
   type Data = {
-    nx: number; ny: number; cells: number[]; floors: string[];
+    nx: number; ny: number; cells: number[]; floors: string[]; lines?: string[]; linesPad?: number;
     axes: { key: string; options: { key: string; label: string }[] }[];
     start: Record<string, string>; scales: Record<string, Scale>;
     maps: Record<string, { scale: string; values: number[][]; stat: string[]; statLabel: string }>;
@@ -166,7 +174,8 @@ try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { d = null;
           c.fillStyle = colorOf(s, m.values[f][j]);
           c.fillRect((k % data.nx) * cell, Math.floor(k / data.nx) * cell, Math.ceil(cell), Math.ceil(cell));
         });
-        // the floor's outline: every cell edge with no floor on the other side
+        // the floor's outline: every cell edge with no floor on the other side (the linework draws it when there is one)
+        if (!data.lines) {
         c.strokeStyle = '#1c1c1c'; c.lineWidth = 1.2; c.beginPath();
         const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < data.nx && y < data.ny && index[y * data.nx + x] >= 0;
         data.cells.forEach((k) => {
@@ -177,6 +186,7 @@ try { d = JSON.parse(readFileSync(`public${src}`, 'utf-8')); } catch { d = null;
           if (!inside(x + 1, y)) { c.moveTo(X + cell, Y); c.lineTo(X + cell, Y + cell); }
         });
         c.stroke();
+        }
         (el.querySelector('.fm-big') as HTMLElement).textContent = m.stat[f];
         (el.querySelector('.fm-sub') as HTMLElement).textContent = m.statLabel;
       });

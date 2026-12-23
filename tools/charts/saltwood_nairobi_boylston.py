@@ -99,7 +99,25 @@ lx = lambda v: [int(round(x)) if x < 100 else int(round(x, -1)) for x in v]  # 1
 pct = lambda v: [int(round(100 * x)) for x in v]
 nb = lambda n: f'{n:,}\u00a0lx'
 FLOORS = ['ground level', 'at 64 m']
-base = {'nx': NX, 'ny': NY, 'north': 130, 'cells': [int(r * NX + c) for r, c in zip(row, col)], 'floors': FLOORS}
+# the plan's linework over each floor (simulations, 261223 plan-lines, box in its json): the png covers the lattice plus
+# one spare cell on each side. the web copy thickens the lines first so the partitions still read at about 4.5 px a cell
+# (24 px a cell in the export). both floors have the same plate (jose, 2026-12-23)
+from PIL import Image, ImageFilter
+SRC = Path('C:/Entropica/00-Inactivos/027-Kenya/posters/web')
+box = json.loads((SRC / '261223_nairobi-office-tower_plan-lines_v01.json').read_text(encoding='utf-8'))
+assert (box['nx'], box['ny'], box['pad_cells']) == (NX, NY, 1)
+lines = []
+for fl in FLOORS:
+    name = box['images'][fl]
+    im = Image.open(SRC / name).convert('RGBA')
+    r, g, b_, a = im.split()
+    a = a.filter(ImageFilter.MaxFilter(5))
+    im = Image.merge('RGBA', (r.filter(ImageFilter.MinFilter(5)), g.filter(ImageFilter.MinFilter(5)), b_.filter(ImageFilter.MinFilter(5)), a))
+    im = im.resize((im.width // 2, im.height // 2), Image.LANCZOS)
+    web = Path('public/projects/nairobi-office-tower') / name.replace('.png', '.webp')
+    im.save(web, 'WEBP', lossless=True)
+    lines.append('/projects/nairobi-office-tower/' + web.name)
+base = {'nx': NX, 'ny': NY, 'north': 130, 'cells': [int(r * NX + c) for r, c in zip(row, col)], 'floors': FLOORS, 'lines': lines, 'linesPad': 1}
 out = Path('public/projects/nairobi-office-tower/data'); out.mkdir(parents=True, exist_ok=True)
 
 # the day, hour by hour: four dates x three hours, the median under each floor
