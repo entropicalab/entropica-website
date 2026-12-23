@@ -9,6 +9,7 @@ import StudyHeatmap from './StudyHeatmap.astro';
 import StudyAverageDay from './StudyAverageDay.astro';
 import StudyPatio from './StudyPatio.astro';
 import StudyCurves from './StudyCurves.astro';
+import StudySky from './StudySky.astro';
 import StudyWaterfall from './StudyWaterfall.astro';
 import StudyWindRose from './StudyWindRose.astro';
 import StudySunpath from './StudySunpath.astro';
@@ -113,6 +114,8 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
             <StudySunpath src={p.interactive.data ?? ''} alt={p.alt} fallback={p.image} locale={locale} />
           ) : p.interactive.type === 'shadow-section' && p.interactive.section ? (
             <StudyShadowSection {...p.interactive.section} alt={p.alt} locale={locale} />
+          ) : p.interactive.type === 'sky' ? (
+            <StudySky src={p.interactive.data ?? ''} alt={p.alt} fallback={p.image} locale={locale} />
           ) : p.interactive.type === 'floormaps' ? (
             <StudyFloorMaps src={p.interactive.data ?? ''} alt={p.alt} fallback={p.image} locale={locale} />
           ) : p.interactive.type === 'patio' ? (

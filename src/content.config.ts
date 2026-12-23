@@ -115,7 +115,8 @@ const projects = defineCollection({
                 // curves: StudyCurves.astro (dense lines, e.g. a year of daily means) · waterfall: StudyWaterfall.astro (design steps)
                 // shadow-section: StudyShadowSection.astro (roof height against shadow length; spec in 'section')
                 // floormaps: StudyFloorMaps.astro (point-in-time floor maps, picked by date and hour)
-                type: z.enum(['comfort-heatmap', 'surface-heatmap', 'climate-heatmap', 'average-day', 'patio', 'sunpath', 'hotspots', 'lines', 'bars', 'dumbbell', 'heat-heatmap', 'curves', 'waterfall', 'windrose', 'floormaps', 'shadow-section']),
+                // sky: StudySky.astro (a window's sky: obstructions, the sun path on any day, shadow minutes)
+                type: z.enum(['comfort-heatmap', 'surface-heatmap', 'climate-heatmap', 'average-day', 'patio', 'sunpath', 'hotspots', 'lines', 'bars', 'dumbbell', 'heat-heatmap', 'curves', 'waterfall', 'windrose', 'floormaps', 'shadow-section', 'sky']),
                 section: z.object({ sun: z.number(), when: z.string(), width: z.number(), heights: z.array(z.object({ label: z.string(), h: z.number() })), start: z.number(), min: z.number(), max: z.number(), zones: z.array(z.object({ label: z.string(), from: z.number(), to: z.number(), h: z.number().optional() })) }).optional(),
                 data: z.string().optional(), // json under public/ (all types but hotspots)
                 cases: z.tuple([z.string(), z.string()]).optional(), // labels for the two cases (heatmaps, average-day)

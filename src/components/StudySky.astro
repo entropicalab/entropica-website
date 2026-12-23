@@ -1,0 +1,150 @@
+---
+// a live sky seen from one window: the outline of the obstructions (az, alt), the sun path on any day of the year
+// (NOAA formulas, standard time), and the minutes the obstruction's shadow is on the glass that day.
+// data json: lat, lon, tz, towers[[az, alt]...], shadow{'mm-dd': [first, last] minute}, share[12] (% of the sun taken, by month).
+import type { Locale } from '../i18n/strings';
+
+interface Props { src: string; alt: string; fallback?: string; locale: Locale }
+const { src, alt } = Astro.props;
+const PRESETS = [['21 mar', 79], ['15 apr', 104], ['21 jun', 171], ['15 aug', 226], ['21 dec', 354]] as const;
+---
+
+<figure class="ssky" data-src={src} role="group" aria-label={alt}>
+  <div class="sk-bar">
+    <div class="sk-group" role="group" aria-label="a day of the year">
+      {PRESETS.map(([l, d]) => <button type="button" data-d={d} aria-pressed="false">{l}</button>)}
+    </div>
+    <label class="sk-slider">
+      <span class="sk-date">15 apr</span>
+      <input type="range" min="0" max="364" step="1" value="104" aria-label="day of the year" />
+    </label>
+  </div>
+  <div class="sk-stat" aria-live="polite">
+    <span class="sk-big"></span>
+    <span class="sk-sub"></span>
+  </div>
+  <svg class="sk-draw" role="img" aria-label={alt}></svg>
+  <div class="sk-note">the western sky seen from the middle of the living-room glass, up to 60° above the horizon. towers as boxes from the 2020 model. the shadow times count any part of the glass.</div>
+</figure>
+
+<style>
+  .ssky { margin: 0; }
+  .ssky :global(*) { text-transform: none; }
+  .sk-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 20px; }
+  .sk-group { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-on-paper); }
+  .sk-group button {
+    font: inherit; font-size: 13px; padding: 7px 12px; background: transparent; color: var(--mute-on-paper);
+    border: 0; border-left: 1px solid var(--line-on-paper); cursor: pointer;
+  }
+  .sk-group button:first-child { border-left: 0; }
+  .sk-group button:hover { color: var(--ink-on-paper); }
+  .sk-group button[aria-pressed='true'] { background: var(--ink-on-paper); color: var(--paper); }
+  .sk-slider { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mute-on-paper); }
+  .sk-date { min-width: 4.5em; font-feature-settings: 'tnum' 1; }
+  .sk-slider input { width: 200px; accent-color: var(--ink-on-paper); }
+  .sk-stat { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; min-height: 64px; }
+  .sk-big { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; font-feature-settings: 'tnum' 1; }
+  .sk-sub { font-size: 13px; color: var(--mute-on-paper); max-width: 64ch; }
+  .sk-draw { display: block; width: 100%; height: auto; overflow: visible; }
+  .sk-draw :global(text) { fill: var(--mute-on-paper); font-feature-settings: 'tnum' 1; }
+  .sk-note { font-size: 13px; color: var(--mute-on-paper-2); margin-top: 12px; }
+</style>
+
+<script>
+  import { loadStudyData } from '../scripts/study-data';
+  type Data = { lat: number; lon: number; tz: number; towers: [number, number][][]; shadow: Record<string, [number, number]>; share: number[] };
+  const NS = 'http://www.w3.org/2000/svg';
+  const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  const MONTH_NAME = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  const DIRS: [number, string][] = [[225, 'sw'], [247.5, 'wsw'], [270, 'w'], [292.5, 'wnw'], [315, 'nw']];
+  const A0 = 225, A1 = 315; // every sunset of the year falls between 246° and 294°
+  const R = Math.PI / 180;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const hm = (m: number) => `${Math.floor(m / 60)}:${pad(Math.round(m % 60))}`;
+  const dateOf = (doy: number) => { const d = new Date(Date.UTC(2026, 0, 1 + doy)); return { m: d.getUTCMonth(), d: d.getUTCDate() }; };
+
+  function el(tag: string, attrs: Record<string, string | number>, text?: string) {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  // NOAA general solar position; doy from 0, minutes of local standard time
+  function sun(D: Data, doy: number, min: number) {
+    const g = (2 * Math.PI / 365) * (doy + (min / 60 - 12) / 24);
+    const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const ha = ((min + eq + 4 * D.lon - 60 * D.tz) / 4 - 180) * R, la = D.lat * R;
+    const alt = Math.asin(Math.sin(la) * Math.sin(dec) + Math.cos(la) * Math.cos(dec) * Math.cos(ha)) / R;
+    const az = (Math.atan2(Math.sin(ha), Math.cos(ha) * Math.sin(la) - Math.tan(dec) * Math.cos(la)) / R + 180 + 360) % 360;
+    return { az, alt };
+  }
+  // the afternoon path (noon to sunset), one point a minute
+  function path(D: Data, doy: number) {
+    const pts: { t: number; az: number; alt: number }[] = [];
+    for (let t = 720; t <= 1260; t++) { const s = sun(D, doy, t); if (s.alt < -0.833) break; pts.push({ t, ...s }); }
+    return pts;
+  }
+  const dirName = (az: number) => ['s', 'ssw', 'sw', 'wsw', 'w', 'wnw', 'nw', 'nnw', 'n'][Math.round((az - 180) / 22.5)] ?? '';
+
+  function init(fig: HTMLElement, D: Data) {
+    const svg = fig.querySelector('svg') as SVGSVGElement;
+    const input = fig.querySelector('input') as HTMLInputElement;
+    const btns = [...fig.querySelectorAll<HTMLButtonElement>('.sk-group button')];
+    const big = fig.querySelector('.sk-big')!, sub = fig.querySelector('.sk-sub')!, dlab = fig.querySelector('.sk-date')!;
+    const ref = [171, 354].map((d) => ({ d, p: path(D, d) }));
+
+    function draw() {
+      const doy = Number(input.value), { m, d } = dateOf(doy), key = `${pad(m + 1)}-${pad(d)}`;
+      const sh = D.shadow[key], P = path(D, doy), set = P[P.length - 1];
+      dlab.textContent = `${d} ${MON[m]}`;
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.d) === doy)));
+      big.textContent = sh ? `${hm(sh[0])} to ${hm(sh[1])}: the towers' shadow on the glass` : 'no shadow from the towers on the glass';
+      sub.textContent = `the sun sets at ${hm(set.t)}, ${dirName(set.az)} (${Math.round(set.az)}°). ` +
+        (sh ? `the shadow stays ${Math.round(sh[1] - sh[0])} min, on at least part of the glass. ` : 'the sun sets clear of the towers. ') +
+        `over ${MONTH_NAME[m]}, the towers take ${D.share[m]}% of the sun on the glass.`;
+
+      const W = 760, H = 380, pl = 34, pr = 12, pt = 12, pb = 30;
+      const fs = 12 * W / Math.max(320, svg.clientWidth || W);
+      const X = (az: number) => pl + ((az - A0) / (A1 - A0)) * (W - pl - pr);
+      const TOP = 60; // the towers reach 33°: the sky above 60° only holds the noon sun
+      const Y = (alt: number) => pt + (1 - Math.max(0, alt) / TOP) * (H - pt - pb);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.replaceChildren();
+      [0, 15, 30, 45, 60].forEach((a) => {
+        svg.appendChild(el('line', { x1: pl, x2: W - pr, y1: Y(a), y2: Y(a), stroke: 'var(--line-on-paper)', 'stroke-width': 1 }));
+        svg.appendChild(el('text', { x: pl - 6, y: Y(a) + fs * 0.35, 'text-anchor': 'end', 'font-size': fs }, a === 60 ? '60°' : String(a)));
+      });
+      DIRS.forEach(([a, l]) => svg.appendChild(el('text', { x: X(a), y: H - 8, 'text-anchor': 'middle', 'font-size': fs }, l)));
+      D.towers.forEach((t) => svg.appendChild(el('polygon', { points: t.map(([a, h]) => `${X(a).toFixed(1)},${Y(h).toFixed(1)}`).join(' '), fill: '#8a8a8a' })));
+      const left = Math.min(...D.towers.flat().map((p) => p[0]));
+      svg.appendChild(el('text', { x: X(left) - 8, y: Y(12), 'text-anchor': 'end', 'font-size': fs }, 'the two towers'));
+      const line = (p: { az: number; alt: number }[]) => p.filter((q) => q.az >= A0 && q.az <= A1 && q.alt <= TOP).map((q, i) => `${i ? 'L' : 'M'}${X(q.az).toFixed(1)},${Y(q.alt).toFixed(1)}`).join('');
+      ref.forEach(({ d: rd, p }) => {
+        svg.appendChild(el('path', { d: line(p), fill: 'none', stroke: '#c4c4c4', 'stroke-width': 1.5 }));
+        const e = p[p.length - 1];
+        svg.appendChild(el('text', { x: X(e.az), y: Y(0) - fs * 0.5, 'text-anchor': rd === 171 ? 'start' : 'end', 'font-size': fs * 0.92, dx: rd === 171 ? 4 : -4 }, rd === 171 ? '21 jun' : '21 dec'));
+      });
+      svg.appendChild(el('path', { d: line(P), fill: 'none', stroke: 'var(--ink-on-paper)', 'stroke-width': 2.5 }));
+      if (sh) svg.appendChild(el('path', { d: line(P.filter((q) => q.t >= sh[0] && q.t <= sh[1])), fill: 'none', stroke: '#fab31e', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+      P.filter((q) => q.t % 60 === 0 && q.alt <= TOP && q.az >= A0 && q.az <= A1).forEach((q) => {
+        svg.appendChild(el('circle', { cx: X(q.az), cy: Y(q.alt), r: 4, fill: 'var(--ink-on-paper)' }));
+        svg.appendChild(el('text', { x: X(q.az) + 8, y: Y(q.alt) + fs * 0.35, 'font-size': fs, stroke: 'var(--paper)', 'stroke-width': fs * 0.35, 'paint-order': 'stroke' }, `${q.t / 60}:00`));
+      });
+    }
+    input.addEventListener('input', draw);
+    btns.forEach((b) => b.addEventListener('click', () => { input.value = b.dataset.d!; draw(); }));
+    new ResizeObserver(() => requestAnimationFrame(draw)).observe(svg);
+    draw();
+  }
+
+  document.querySelectorAll<HTMLElement>('.ssky').forEach((fig) => {
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      loadStudyData<Data>(fig.dataset.src!).then((D) => init(fig, D));
+    }, { rootMargin: '400px' });
+    io.observe(fig);
+  });
+</script>

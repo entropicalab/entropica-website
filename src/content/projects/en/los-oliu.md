@@ -42,6 +42,9 @@ study:
     numbers:
     - value: 8%
       label: of the sun on the glass taken by the towers
+    interactive:
+      type: sky
+      data: /projects/los-oliu/data/sky.json
   - headline: when the shadow comes
     image: /projects/los-oliu/261221_los-oliu_shadow_v01.webp
     width: 2160
