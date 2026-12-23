@@ -141,9 +141,9 @@ study:
       label: winter sun through the glass
     interactive:
       drawing:
-        image: /projects/lotus-hall/261222_lotus-hall_roof-drawing_v01.webp
-        width: 2160
-        height: 1700
+        image: /projects/lotus-hall/261223_lotus-hall_roof-drawing_v02.webp
+        width: 1080
+        height: 702
         alt: 'the impact of the leaf roof on the sun through the glass: an axon of the 2024 leaf roof over the hall, with height lines every 1 m and the 2020 walls dashed, where the roof reaches past the glass.'
       type: bars
       decimals: 0
