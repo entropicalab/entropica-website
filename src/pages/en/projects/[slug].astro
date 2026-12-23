@@ -238,7 +238,7 @@ const projectSchema = {
               <div class="strat-row">
                 <div class="ix">{String(i + 1).padStart(2, '0')}</div>
                 <div class="lbl">{s.label}</div>
-                <div class="body">{s.body}</div>
+                <div class="body">{s.body}{s.note && <span class="strat-note"> {s.note}</span>}</div>
               </div>
             ))}
           </div>
@@ -394,6 +394,7 @@ const projectSchema = {
     .proof-grid { grid-template-columns: 1fr; gap: 24px; }
   }
 
+  .strat-note { color: var(--mute-on-paper-2); }
   .cs-narrative, .cs-cutaway, .cs-gallery, .cs-strategies, .cs-closing { padding: var(--space-5) 0 0; border-top: 0; }
   @media (max-width: 720px) { .cs-narrative, .cs-cutaway, .cs-gallery, .cs-strategies, .cs-closing, .cs-cta { padding-top: 64px; } }
   .cut-h { font-size: 40px; line-height: 1.2; margin: 0 0 var(--space-4); font-weight: 300; max-width: 26ch; text-wrap: balance; }

@@ -77,6 +77,7 @@ const projects = defineCollection({
           label: z.string(),
           body: z.string(),
           delta: z.string().optional(), // e.g. "-12%"
+          note: z.string().optional(), // gray, after the body, e.g. "(design; not simulated)"
         })
       )
       .optional(),

@@ -74,6 +74,10 @@ PAGES = {
                    {'keep': ('lede', 'location', 'brief', 'approach'),
                     'metric': {'value': '24', 'unit': '%', 'label': 'less heat to remove in summer, 1% less to add in winter',
                                'note': 'simulated, 2026 rerun: leaf roof and chosen materials against a hall with no leaf roof and base materials. design by SoBA (soft build architecture).'}}),
+    # handoff 261222 (las vaquitas offices study): the architecture page keeps its lede, brief, approach and the
+    # strategies (strategy's lines of 23 dec). never the client
+    'las-vaquitas-offices': (E / '00-Inactivos/075-LasVaquitas/posters/web', 'las-vaquitas-offices', 0,
+                             {'keep': ('lede', 'location', 'brief', 'approach')}),
 }
 
 NBSP = '\u00a0'
@@ -225,6 +229,8 @@ EDITS = {
                            'the typical house would need almost three quarters of it: three times as much.')],
     'lotus-hall': [(' and gave −36% heat to cool. the 2026 rerun', '. the 2026 rerun'),
                    ('status: simulated, for a private client. design by SoBA; energy studies by entrópica.', 'status: simulated in 2026. design by SoBA; energy studies by entrópica.')],
+    # facts.md has no row yet for these two (website-strategy handoff 261223, point 5)
+    'las-vaquitas-offices': [(' (74 as drawn, 78 in the existing box)', ' (74 as drawn)'), (' (72% as drawn, 66% in the box)', ' (66% in the existing box)')],
     '845-boylston': [('in winter they give back little: the loss stays almost the same.',
                       'in winter they give back little: the loss stays almost the same, and the east building loses a little more.')],
 }
