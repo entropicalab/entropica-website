@@ -78,6 +78,10 @@ PAGES = {
     # strategies (strategy's lines of 23 dec). never the client
     'las-vaquitas-offices': (E / '00-Inactivos/075-LasVaquitas/posters/web', 'las-vaquitas-offices', 0,
                              {'keep': ('lede', 'location', 'brief', 'approach')}),
+    # handoff 261222 (santa maría office plaza study): energy only, no money; never the developer (the folder holds its initials).
+    # card: −9% a/c, green glass made double (strategy, 23 dec). rows 62, 63, 108 to 110 open until jose sees the page
+    'santa-maria-office-plaza': (E / '00-Inactivos/024-GRStMaria/posters/web', 'santa-maria-office-plaza', 1,
+                                 {'new': {'typology': 'commercial', 'order': 24}}),
 }
 
 NBSP = '\u00a0'
@@ -238,6 +242,11 @@ EDITS = {
     'lotus-hall': [(' and gave −36% heat to cool. the 2026 rerun', '. the 2026 rerun'),
                    ('status: simulated, for a private client. design by SoBA; energy studies by entrópica.', 'status: simulated in 2026. design by SoBA; energy studies by entrópica.')],
     # facts.md has no row yet for these two (website-strategy handoff 261223, point 5)
+    'santa-maria-office-plaza': [(' no cost figures: the 2022 payback is told in words only.', ' energy only: no cost figures.'),
+                                 ('(u 5.7, shgc 0.51)', '(U-value 5.7 W/m²K, SHGC 0.51)'), ('(u 5.7, shgc 0.42)', '(U-value 5.7, SHGC 0.42)'),
+                                 ('(u 2.8, shgc 0.30)', '(U-value 2.8, SHGC 0.30)'), ('(u 2.8, shgc 0.39)', '(U-value 2.8, SHGC 0.39)'),
+                                 ('from 25 to 49 m,', 'from 25 to 49 m (82 to 161 ft),'), ('five parking levels of 5 m.', 'five parking levels of 5 m (16 ft).'),
+                                 ('cooling to 24 °C on', 'cooling to 24 °C (75 °F) on')],
     'las-vaquitas-offices': [(' (74 as drawn, 78 in the existing box)', ' (74 as drawn)'), (' (72% as drawn, 66% in the box)', ' (66% in the existing box)')],
     '845-boylston': [('in winter they give back little: the loss stays almost the same.',
                       'in winter they give back little: the loss stays almost the same, and the east building loses a little more.')],
