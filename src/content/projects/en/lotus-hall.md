@@ -139,6 +139,33 @@ study:
       label: heat to remove
     - value: −27%
       label: winter sun through the glass
+    interactive:
+      drawing:
+        image: /projects/lotus-hall/261222_lotus-hall_roof-drawing_v01.webp
+        width: 2160
+        height: 1700
+        alt: 'the impact of the leaf roof on the sun through the glass: an axon of the 2024 leaf roof over the hall, with height lines every 1 m and the 2020 walls dashed, where the roof reaches past the glass.'
+      type: bars
+      decimals: 0
+      yUnit: MWh
+      change: false
+      yLabel: sun through all the glass in three months (MWh), base materials
+      categories:
+      - label: summer (jun to aug)
+        note: the roof keeps 25% out
+      - label: winter (dec to feb)
+        note: the roof keeps 27% out
+      bars:
+      - label: no leaf roof
+        color: '#8a8a8a'
+        values:
+        - 255
+        - 176
+      - label: leaf roof
+        color: '#1c1c1c'
+        values:
+        - 190
+        - 128
   - headline: 'the materials: they work in both seasons'
     image: /projects/lotus-hall/261221_lotus-hall_materials_v01.webp
     width: 2160

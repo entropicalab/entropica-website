@@ -1,6 +1,6 @@
 """lotus hall: the interactive charts, built from claudia's 2026 rerun.
 the same series as posters/src_261221/lotus26_panels.py; values from sim_2026/results.json.
-the roof panel (the leaf roof drawing) stays an image.
+the roof panel: the leaf roof drawing (graphs assistant, 22 dec) beside live bars of the sun through the glass.
   python tools/charts/lotus_hall.py   (run from the website folder)"""
 import json, sys
 from pathlib import Path
@@ -45,4 +45,21 @@ set_interactive(SLUG, 'year', {
              {'label': 'heat to add, bare hall', 'color': OTHER_LIGHT, 'values': [r1(v) for v in a['heating_monthly_mwh']]},
              {'label': 'heat to add, leaf roof + proposed materials', 'color': HEAT, 'values': [r1(v) for v in z['heating_monthly_mwh']]}],
 })
-print('lotus hall: 3 charts set (the roof stays a drawing)')
+print("lotus hall: 4 charts set (the roof: drawing beside bars)")
+
+# 02 · the leaf roof: the sun through all the glass in summer (jun to aug) and winter (dec to feb), bare hall, with and without the roof
+# (graphs assistant's README 261222_lotus-hall_roof-drawing: window_solar_monthly_mwh, months 5-7 and 11, 0, 1)
+SEASON = {'summer': (5, 6, 7), 'winter': (11, 0, 1)}
+sun = {k: {s: sum(C[k]['window_solar_monthly_mwh'][i] for i in m) for s, m in SEASON.items()} for k in ('base_noroof', 'base_roof')}
+cut = {s: round(100 * (1 - sun['base_roof'][s] / sun['base_noroof'][s])) for s in SEASON}
+assert cut == {'summer': 25, 'winter': 27}  # facts.md, approved (Jose, 22 dec)
+set_interactive(SLUG, 'roof', {
+    'drawing': {'image': '/projects/lotus-hall/261222_lotus-hall_roof-drawing_v01.webp', 'width': 2160, 'height': 1700,
+                'alt': 'the impact of the leaf roof on the sun through the glass: an axon of the 2024 leaf roof over the hall, with height lines every 1 m and the 2020 walls dashed, where the roof reaches past the glass.'},
+    'type': 'bars', 'decimals': 0, 'yUnit': 'MWh', 'change': False,
+    'yLabel': 'sun through all the glass in three months (MWh), base materials',
+    'categories': [{'label': 'summer (jun to aug)', 'note': f"the roof keeps {cut['summer']}% out"},
+                   {'label': 'winter (dec to feb)', 'note': f"the roof keeps {cut['winter']}% out"}],
+    'bars': [{'label': 'no leaf roof', 'color': OTHER, 'values': [round(sun['base_noroof'][s]) for s in SEASON]},
+             {'label': 'leaf roof', 'color': INK, 'values': [round(sun['base_roof'][s]) for s in SEASON]}],
+})
