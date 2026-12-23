@@ -117,6 +117,76 @@ study:
     - value: '713'
       unit: kWh/m²
       label: 'of sun: north-north-east slope'
+    interactive:
+      type: hotspots
+      spots:
+      - label: south-south-west slope
+        shapes:
+        - - - 62.39
+            - 55.05
+          - - 53.4
+            - 49.67
+          - - 44.79
+            - 44.51
+          - - 38.88
+            - 40.97
+          - - 46.21
+            - 32.24
+          - - 52.12
+            - 35.77
+          - - 60.74
+            - 40.93
+          - - 63.06
+            - 42.32
+        body: faces 199°, tilted 34°. 19 m² (209 ft²) of PV give 2,995 kWh a year, 45% of the 6,646 kWh of the whole roof.
+      - label: front hip
+        shapes:
+        - - - 66.19
+            - 43.68
+          - - 66.19
+            - 43.68
+          - - 71.37
+            - 50.99
+          - - 62.39
+            - 55.05
+          - - 63.06
+            - 42.32
+          - - 66.19
+            - 43.68
+        body: faces 109°, tilted 33°. 8 m² (89 ft²) of PV give 1,245 kWh a year, 19% of the 6,646 kWh of the whole roof.
+      - label: north-north-east slope
+        shapes:
+        - - - 66.19
+            - 43.68
+          - - 66.19
+            - 43.68
+          - - 63.06
+            - 42.32
+          - - 60.74
+            - 40.93
+          - - 52.12
+            - 35.77
+          - - 46.21
+            - 32.24
+          - - 48.64
+            - 32.93
+          - - 53.55
+            - 34.34
+          - - 59.46
+            - 37.87
+          - - 65.56
+            - 41.53
+          - - 71.0
+            - 44.78
+          - - 65.31
+            - 43.15
+          - - 65.31
+            - 43.15
+          - - 71.0
+            - 44.78
+          - - 77.06
+            - 48.41
+        body: faces 19°, tilted 34°. 20 m² (216 ft²) of PV give 2,406 kWh a year, 36% of the 6,646 kWh of the whole roof.
   - headline: fabric first
     image: /projects/oak-road/261218_oak-road_fabric_v01.webp
     width: 2160
