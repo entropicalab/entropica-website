@@ -12,7 +12,7 @@ typology: residential
 featured: false
 order: 14
 loupe: /projects/saltwood-house/261221_saltwood-house_loupe_v01.png
-map: /projects/saltwood-house/261221_saltwood-house_loupe_v01.png
+map: /projects/saltwood-house/261221_saltwood-house_tile_v01.png
 metric:
   value: '95'
   unit: '%'

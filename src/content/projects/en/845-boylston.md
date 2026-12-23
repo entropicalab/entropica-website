@@ -12,7 +12,7 @@ typology: residential
 featured: false
 order: 9
 loupe: /projects/845-boylston/261221_845-boylston_loupe_v01.png
-map: /projects/845-boylston/261221_845-boylston_loupe_v01.png
+map: /projects/845-boylston/261221_845-boylston_tile_v01.png
 metric:
   value: −1.5
   unit: h

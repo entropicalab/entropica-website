@@ -12,7 +12,7 @@ typology: residential
 featured: false
 order: 2
 loupe: /projects/oak-road/261221_oak-road_loupe_v01.png
-map: /projects/oak-road/261221_oak-road_loupe_v01.png
+map: /projects/oak-road/261221_oak-road_tile_v01.png
 metric:
   value: −63
   unit: '%'
