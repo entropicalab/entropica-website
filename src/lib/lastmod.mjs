@@ -56,5 +56,8 @@ export function pathToFile(pathname) {
 
 /** last-modified Date for a given URL pathname */
 export function lastmodForPath(pathname) {
-  return gitLastmod(pathToFile(pathname));
+  const file = pathToFile(pathname);
+  // the home page is built from its sections and their data: it changes when they do (jose, 2026-12-23)
+  if (file.endsWith('pages/en/index.astro')) return gitLastmod(`${file}" "src/components" "src/data`);
+  return gitLastmod(file);
 }
