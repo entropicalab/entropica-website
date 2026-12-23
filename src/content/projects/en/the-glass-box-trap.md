@@ -2201,20 +2201,21 @@ study:
           - 87 W/m²
           - 1,860 kW (529 RT)
           - 3,166 h
-  - headline: a shade works on a window, not on a glass wall
+  - headline: less glass does most of the work; the overhang finishes it
     image: /projects/the-glass-box-trap/261220_the-glass-box-trap_shade_v01.webp
     width: 2160
     height: 2200
-    alt: 'the impact of shade depth on a/c electricity: lines for a glass wall with single tinted and with selective glass, shade 0 to 1.5 m, and two points for the window band. tinted: 99.3 to 86.4; selective: 77.6 to 70.9; window band clear 70.4, selective 59.4 kWh/m².'
-    caption: over a glass wall from slab to slab, a 1.5 m shade cuts the a/c by 13%. put the same selective glass in a 40% band under 1 m of shade and the cut is 23%.
+    alt: 'the impact of shade depth on a/c electricity: four lines, shade 0 to 1.5 m, for a glass wall with single tinted glass (99.3 to 86.4 kWh/m²) and with selective glass (77.6 to 70.9), and a 40% window band with clear glass (81.9 to 67.5) and with selective glass (64.0 to 58.1).'
+    caption: on a glass wall, a 1.5 m shade cuts the a/c by 13%; on a window band with clear glass, by 18%. with selective glass, cutting the glass to a 40% band does most of the work (77.6 → 64.0 kWh/m² a year) and a 1 m overhang finishes it (to 59.4).
     numbers:
-    - value: −13%
-      label: 1.5 m shade on a glass wall
+    - value: −17.5%
+      label: less glass (selective, 40% band, no shade)
     interactive:
       type: curves
       series:
       - label: glass wall, single tinted
         color: '#8a8a8a'
+        dash: true
         points:
         - - 0
           - 99.3
@@ -2235,18 +2236,29 @@ study:
           - 73.2
         - - 1.5
           - 70.9
-      - label: window band, clear (1 m only)
+      - label: window band, clear
         color: '#fab31e'
-        marker: true
+        dash: true
         points:
+        - - 0
+          - 81.9
+        - - 0.5
+          - 75.4
         - - 1.0
           - 70.4
-      - label: window band, selective (1 m only)
+        - - 1.5
+          - 67.5
+      - label: window band, selective
         color: '#0a5763'
-        marker: true
         points:
+        - - 0
+          - 64.0
+        - - 0.5
+          - 61.4
         - - 1.0
           - 59.4
+        - - 1.5
+          - 58.1
       ticks:
       - x: 0
         label: '0'
@@ -2271,22 +2283,29 @@ study:
         - shade depth
         - glass wall, single tinted
         - glass wall, selective
+        - window band, clear
+        - window band, selective
         rows:
         - - 0 m
           - 99.3 kWh/m²
           - 77.6 kWh/m²
+          - 81.9 kWh/m²
+          - 64.0 kWh/m²
         - - 0.5 m
           - 95.1 kWh/m²
           - 75.4 kWh/m²
+          - 75.4 kWh/m²
+          - 61.4 kWh/m²
         - - 1 m
           - 90.8 kWh/m²
           - 73.2 kWh/m²
+          - 70.4 kWh/m²
+          - 59.4 kWh/m²
         - - 1.5 m
           - 86.4 kWh/m²
           - 70.9 kWh/m²
-        - - window band, 1 m
-          - 70.4 kWh/m² (clear)
-          - 59.4 kWh/m² (selective)
+          - 67.5 kWh/m²
+          - 58.1 kWh/m²
   - headline: the desk by the glass
     image: /projects/the-glass-box-trap/261220_the-glass-box-trap_desk_v01.webp
     width: 2160

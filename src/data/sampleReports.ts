@@ -95,7 +95,8 @@ export const sampleReports: SampleReport[] = [
       { n: 8, cap: 'a/c electricity by glass', alt: 'report page: a bar chart of a/c electricity for each option, from 113.5 to 59.4 kWh per m² a year' },
       { n: 9, cap: 'where the cooling comes from', alt: 'report page: a stacked bar of the heat the a/c removes in a year, showing that less than a third comes through the glass' },
       { n: 11, cap: 'when the overhangs save', alt: 'report page: a heatmap of the hourly cooling the overhangs save, largest on dry-season afternoons' },
-      { n: 12, cap: 'window or glass wall', alt: 'report page: a chart showing that an overhang works on a window band, not on a full glass wall' },
+      // page 12 waits for simulations: the 261223 PDF says −17.4% from less glass, facts.md row 29 −17.5%
+      // { n: 12, cap: 'less glass, then the overhang', alt: 'report page: a/c electricity against shade depth for a full glass wall and a 40% window band, with clear and selective glass: less glass does most of the work and the overhang finishes it' },
       { n: 13, cap: 'the desk by the glass', alt: 'report page: curves of the working hours too warm at a desk, by distance from the glass, for four options' },
     ],
     title: 'glass and facade options on a 30-floor office tower: sample report · entrópica',
@@ -113,7 +114,7 @@ export const sampleReports: SampleReport[] = [
       'better glass alone, on the same glass box, cuts the a/c by 6.5% at best (electrochromic).',
       'the facade with overhangs and selective glass cuts it by 16.9% against the tower as built, and by 11.1% against the best glass box.',
       'less than a third of the cooling comes through the glass. people, computers, lights and humid outdoor air make the rest.',
-      'an overhang works on a window, not on a glass wall: a 1.5 m shade over a full-height glass wall cuts the a/c by 13.0%; selective glass in a window band under a 1 m overhang, by 23.5%.',
+      'less glass does most of the work: selective glass in a 40% band cuts the a/c by 17.5% before any shade; a 1 m overhang adds 7.2% more.',
       'at a desk 1 m from the glass, better glass does win: too warm 29.4% of working hours as built, 17.5% with electrochromic, 2.2% with overhangs and selective glass.',
     ],
     method: 'energyplus 24.2 through honeybee-energy, ladybug tools and pythermalcomfort. three typical floors stand for 30. a/c at 24 °C (75 °F), weekdays 7:00–19:00, COP 3.2. weather: panamá city, one typical year (TMYx).',

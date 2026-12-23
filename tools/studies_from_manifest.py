@@ -221,7 +221,15 @@ def read_md(path):
 EDITS = {
     # chiller money stays internal (jose, 22 dec): kW (RT) only on the site
     'the-glass-box-trap': [(' smaller: usd 64,000–109,000 less on day one, before any bill.', ' smaller.'),
-                           ("'money: edemet mtd average price 2025 (asep), b/. 0.2167 per kWh. chiller usd 700–1,200 per RT, chiller only. glass prices: estimate ranges, not quotes.'", "''")],
+                           ("'money: edemet mtd average price 2025 (asep), b/. 0.2167 per kWh. chiller usd 700–1,200 per RT, chiller only. glass prices: estimate ranges, not quotes.'", "''"),
+                           # overhang panel: strategy's lines, approved 23 dec (facts.md rows 27 to 31)
+                           ("'a shade works on a window, not on a glass wall'", "'less glass does most of the work; the overhang finishes it'"),
+                           ("'the impact of shade depth on a/c electricity: lines for a glass wall with single tinted and with selective glass, shade 0 to 1.5 m, and two points for the window band. tinted: 99.3 to 86.4; selective: 77.6 to 70.9; window band clear 70.4, selective 59.4 kWh/m².'",
+                            "'the impact of shade depth on a/c electricity: four lines, shade 0 to 1.5 m, for a glass wall with single tinted glass (99.3 to 86.4 kWh/m²) and with selective glass (77.6 to 70.9), and a 40% window band with clear glass (81.9 to 67.5) and with selective glass (64.0 to 58.1).'"),
+                           ("'over a glass wall from slab to slab, a 1.5 m shade cuts the a/c by 13%. put the same selective glass in a 40% band under 1 m of shade and the cut is 23%.'",
+                            "'on a glass wall, a 1.5 m shade cuts the a/c by 13%; on a window band with clear glass, by 18%. with selective glass, cutting the glass to a 40% band does most of the work (77.6 → 64.0 kWh/m² a year) and a 1 m overhang finishes it (to 59.4).'"),
+                           ("'1.5 m shade on a glass wall'", "'less glass (selective, 40% band, no shade)'"),
+                           ("'−13%'", "'−17.5%'")],
     'los-oliu': [('and the glass still gets about half of what it got.',
                   'and by 17:00 the glass gets three quarters of what it got.')],
     'coral-palms-house': [("'0%'", "'less than 1%'"),

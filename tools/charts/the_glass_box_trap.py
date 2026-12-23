@@ -64,22 +64,21 @@ set_interactive(SLUG, 'chiller', {
               'rows': [[LAB[c], f"{E[c]['peak_w_m2']:.0f} W/m²", f'{KWP(c):,.0f} kW ({RT(c):.0f} RT)', f'{int((srt[c] > 0.5).sum()):,} h'] for c, *_ in CH]},
 })
 
-# 04 · a shade works on a window, not on a glass wall
+# 04 · less glass does most of the work; the overhang finishes it (facts.md rows 27 to 31, approved 23 dec)
 XS = [0, 0.5, 1.0, 1.5]
+GW2, GW4 = ['G2', 'S2_05', 'S2_10', 'S2_15'], ['G4', 'S4_05', 'S4_10', 'S4_15']
+WB1, WB2 = ['T1_00', 'T1_05', 'T1', 'T1_15'], ['T2_00', 'T2_05', 'T2', 'T2_15']
+assert [k(c) for c in WB2] == [64.0, 61.4, 59.4, 58.1] and [k(c) for c in WB1] == [81.9, 75.4, 70.4, 67.5], 'facts.md rows 27, 28'
+CASES = [('glass wall, single tinted', OTHER, True, GW2), ('glass wall, selective', INK, False, GW4),
+         ('window band, clear', AMBER, True, WB1), ('window band, selective', MAREJADA, False, WB2)]
 set_interactive(SLUG, 'shade', {
     'type': 'curves',
-    'series': [{'label': 'glass wall, single tinted', 'color': OTHER, 'points': [[x, k(c)] for x, c in zip(XS, ['G2', 'S2_05', 'S2_10', 'S2_15'])]},
-               {'label': 'glass wall, selective', 'color': INK, 'points': [[x, k(c)] for x, c in zip(XS, ['G4', 'S4_05', 'S4_10', 'S4_15'])]},
-               # the window band was run at 1 m only (published rows): two points, not lines across every depth (strategy, 23 dec).
-               # the band at every depth (simulations' csv of 23 dec) waits for facts.md rows 27 to 31
-               {'label': 'window band, clear (1 m only)', 'color': AMBER, 'marker': True, 'points': [[1.0, k('T1')]]},
-               {'label': 'window band, selective (1 m only)', 'color': MAREJADA, 'marker': True, 'points': [[1.0, k('T2')]]}],
+    'series': [{'label': lab, 'color': col, **({'dash': True} if dash else {}), 'points': [[x, k(c)] for x, c in zip(XS, cs)]} for lab, col, dash, cs in CASES],
     'ticks': [{'x': x, 'label': f'{x:.1f} m' if x == 1.5 else f'{x:g}'} for x in XS],
     'yTicks': [40, 60, 80, 100], 'yUnit': 'kWh/m²', 'xUnit': 'm', 'decimals': 1,
     'yLabel': 'a/c electricity (kWh/m² a year)', 'xLabel': 'depth of the shade',
-    'table': {'head': ['shade depth', 'glass wall, single tinted', 'glass wall, selective'],
-              'rows': [[f'{x:g} m', f'{k(a)} kWh/m²', f'{k(b)} kWh/m²'] for x, a, b in zip(XS, ['G2', 'S2_05', 'S2_10', 'S2_15'], ['G4', 'S4_05', 'S4_10', 'S4_15'])]
-                      + [['window band, 1 m', f"{k('T1')} kWh/m² (clear)", f"{k('T2')} kWh/m² (selective)"]]},
+    'table': {'head': ['shade depth'] + [lab for lab, *_ in CASES],
+              'rows': [[f'{x:g} m'] + [f'{k(cs[i])} kWh/m²' for *_, cs in CASES] for i, x in enumerate(XS)]},
 })
 
 # 05 · the desk by the glass
