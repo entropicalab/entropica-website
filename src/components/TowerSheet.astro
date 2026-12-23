@@ -94,14 +94,6 @@ const data = floors.map(({ f }) => ({
   interior: SIMULATED.includes(f) ? [+floorRows.find((r) => +r.floor === f && r.zone === 'interior' && r.case === 'G3')!.ac_kwh_m2_yr, +floorRows.find((r) => +r.floor === f && r.zone === 'interior' && r.case === 'T2')!.ac_kwh_m2_yr] : null,
 }));
 
-// the static table under the "data" toggle: the simulated floors, side by side
-const COMPASS_S = ['n', 'nne', 'ne', 'ene', 'e', 'ese', 'se', 'sse', 's', 'ssw', 'sw', 'wsw', 'w', 'wnw', 'nw', 'nnw'];
-const dirOf = (a: number) => COMPASS_S[Math.round((((a % 360) + 360) % 360) / 22.5) % 16];
-const n0 = (v: number | null) => (v === null ? '' : Math.round(v).toLocaleString('en-US'));
-const tableRows = data.filter((d) => d.interior).flatMap((d) => [
-  ...d.sides.map((s) => ({ f: d.f, side: `${s[0]} (${dirOf(s[1] as number)})`, sun: [n0(s[2] as number), n0(s[3] as number)], warm: [s[6] === null ? '' : `${(s[6] as number).toFixed(1)}%`, s[7] === null ? '' : `${(s[7] as number).toFixed(1)}%`], ac: [n0(s[4] as number), n0(s[5] as number)] })),
-  { f: d.f, side: 'interior', sun: ['', ''], warm: ['', ''], ac: [n0(d.interior![0]), n0(d.interior![1])] },
-]);
 
 const top = -(FLOORS * STEP) - HALF * 1.0;
 const W = HALF * 1.5;
@@ -159,16 +151,7 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
         </div>
     </div>
   </div>
-  <details class="data-toggle">
-    <summary>data</summary>
-    <table class="data-t">
-      <caption>the three simulated floors, by side. as built = double reflective glass box; overhangs = 40% glass, 1 m overhangs, selective glass. sun and a/c in kWh/m² a year (1 kWh/m² = 0.317 kBtu/ft²); desk too warm = share of working hours 1 m from the glass.</caption>
-      <thead><tr><th scope="col">floor</th><th scope="col">side</th><th scope="col">sun, as built</th><th scope="col">sun, overhangs</th><th scope="col">desk too warm, as built</th><th scope="col">desk too warm, overhangs</th><th scope="col">a/c, as built</th><th scope="col">a/c, overhangs</th></tr></thead>
-      <tbody>
-        {tableRows.map((r) => <tr><td>{r.f}</td><th scope="row">{r.side}</th><td>{r.sun[0]}</td><td>{r.sun[1]}</td><td>{r.warm[0]}</td><td>{r.warm[1]}</td><td>{r.ac[0]}</td><td>{r.ac[1]}</td></tr>)}
-      </tbody>
-    </table>
-  </details>
+  <a class="tw-more" href="/en/blog/the-glass-box-trap/">every floor and side, in the study →</a>
   <figcaption class="source tw-source">sample study · radiance · energyplus 24.2 · 8,760 hours · sun on all 30 floors, a/c on floors 10, 14 and 17</figcaption>
 </figure>
 
@@ -286,6 +269,7 @@ const gradient = `linear-gradient(90deg, ${RAMP.join(', ')})`;
   .tw-right { container-type: inline-size; }
   .tw-num { font-size: min(clamp(96px, 8.4vw, 120px), calc((100cqw - 20px) / 2.82)) !important; }
   .tw-say { text-transform: none; font-size: 17px; line-height: 1.6; margin: 16px 0 20px; color: var(--ink-on-paper); }
+  .tw-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; font-size: 15px; color: inherit; text-decoration: underline; text-underline-offset: 4px; }
   .tw-source { display: block; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--gray-line); }
   .tw-left { min-width: 0; }
   .tw-controls { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
