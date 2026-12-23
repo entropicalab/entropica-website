@@ -33,8 +33,9 @@ export default defineConfig({
     // no sample report is browsable on the site: a preview on the home page, the PDF by email (jose, 2026-12-23)
     '/en/sample-reports/glass-and-facade-office-tower': '/en/#sample-report',
     '/en/sample-reports/white-roof-coating': '/en/#sample-report',
-    // the sample study moved from resources to projects (jose, 2026-12-23)
-    '/en/blog/the-glass-box-trap': '/en/projects/the-glass-box-trap/',
+    // the glass box trap is off the site (jose, 2026-12-23): it was the tower report in full
+    '/en/blog/the-glass-box-trap': '/en/#sample-report',
+    '/en/projects/the-glass-box-trap': '/en/#sample-report',
     '/services': '/en/',
     '/about': '/en/about/',
     '/contact': '/en/contact/',

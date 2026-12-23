@@ -13,6 +13,7 @@ date: '2026-12-20'
 typology: commercial
 featured: false
 order: 0
+hidden: true
 metric:
   value: −11
   unit: '%'

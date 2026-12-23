@@ -15,11 +15,10 @@ const locale = 'en' as const;
 const seen = new Set<string>();
 const T = (t: string) => withTerms(t, seen);
 
-// every published study, newest page order first, the case study last
-const studies = (await getCollection('projects', ({ data }) => data.locale === 'en' && !!data.study && !data.resource))
+// every published study, in page order
+const studies = (await getCollection('projects', ({ data }) => data.locale === 'en' && !!data.study && !data.resource && !data.hidden))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
   .map((p) => ({ href: `/en/projects/${p.data.slug}/#method`, title: p.data.title, story: p.data.story }));
-studies.push({ href: '/en/projects/the-glass-box-trap/#method', title: 'the glass box trap', story: 'a sample study on an office tower' });
 
 // the inputs: what goes into every model, and where it comes from
 const inputs = [

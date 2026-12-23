@@ -11,7 +11,6 @@ export const QUESTIONS = [
 export type QuestionKey = (typeof QUESTIONS)[number]['key'];
 
 export const STUDY_QUESTIONS: Record<string, QuestionKey[]> = {
-  'the-glass-box-trap': ['glass', 'energy', 'comfort'],
   'l34': ['daylight', 'sun'],
   'oak-road': ['energy'],
   'casa-castillo': ['comfort'],

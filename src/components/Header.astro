@@ -17,12 +17,11 @@ const t = tr('en');
 // "projects" or "resources" opens a panel with what is inside: the projects
 // and the posts, built from the collections, so new ones show up on their own.
 // the projects panel gives ways in, not 19 names (jose, 2026-12-23): the questions (the filter on
-// /en/projects/), the sample study and the sample reports (a preview on the home page; the PDF by email only)
+// /en/projects/), and the sample reports (a preview on the home page; the PDF by email only)
 const studyCount = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !!data.study)).map((p) => p.data.slug);
 const projects = [
   ...QUESTIONS.map((q) => ({ label: `${q.label} (${studyCount.filter((s) => STUDY_QUESTIONS[s]?.includes(q.key)).length})`, href: `/en/projects/?q=${q.key}` })),
-  { label: 'sample study: the glass box trap', href: '/en/projects/the-glass-box-trap/', gap: true },
-  { label: 'sample reports: preview, and the full PDF by email', href: '/en/#sample-report' },
+  { label: 'sample reports: preview, and the full PDF by email', href: '/en/#sample-report', gap: true },
 ];
 // case studies that are not paid projects (projects collection, resource: true)
 // sit with the posts, newest first
