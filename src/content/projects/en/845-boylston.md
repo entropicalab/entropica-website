@@ -124,6 +124,28 @@ study:
     - value: '67'
       unit: m
       label: 'of shadow (218 ft): behind a 21 m roof'
+    interactive:
+      type: shadow-section
+      section:
+        sun: 17.51
+        when: 9:30 on 21 december
+        width: 12
+        start: 21
+        min: 6
+        max: 24
+        heights:
+        - label: setbacks, 18.5 m
+          h: 18.5
+        - label: first proposal, 21 m
+          h: 21
+        zones:
+        - label: garden
+          from: 22
+          to: 34
+        - label: house
+          from: 34
+          to: 46
+          h: 4.35
   - headline: what the setbacks cost and give
     image: /projects/845-boylston/261218_845-boylston_cost_v01.webp
     width: 2160

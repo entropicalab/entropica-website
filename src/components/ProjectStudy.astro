@@ -17,6 +17,7 @@ import StudyLines from './StudyLines.astro';
 import StudyBars from './StudyBars.astro';
 import StudyDumbbell from './StudyDumbbell.astro';
 import StudyFloorMaps from './StudyFloorMaps.astro';
+import StudyShadowSection from './StudyShadowSection.astro';
 
 interface Props {
   study: NonNullable<CollectionEntry<'projects'>['data']['study']>;
@@ -110,6 +111,8 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
             <StudyHotspots image={p.image} width={p.width} height={p.height} alt={p.alt} spots={p.interactive.spots ?? []} locale={locale} />
           ) : p.interactive.type === 'sunpath' ? (
             <StudySunpath src={p.interactive.data ?? ''} alt={p.alt} fallback={p.image} locale={locale} />
+          ) : p.interactive.type === 'shadow-section' && p.interactive.section ? (
+            <StudyShadowSection {...p.interactive.section} alt={p.alt} locale={locale} />
           ) : p.interactive.type === 'floormaps' ? (
             <StudyFloorMaps src={p.interactive.data ?? ''} alt={p.alt} fallback={p.image} locale={locale} />
           ) : p.interactive.type === 'patio' ? (

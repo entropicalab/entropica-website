@@ -76,6 +76,15 @@ set_interactive('845-boylston', 'cost', {
 })
 print('saltwood 1, nairobi 1, boylston 2 charts set')
 
+# ------------------------------------------------------------------ boylston · why winter is different: a live section
+# the 2026 section drawing (posters/src/boy_panels.py section()): the building 12 m deep along the ray, the garden 22 to 34 m
+# from its face, the northwest house 34 to 46 m and 4.35 m high. the sun at 9:30 on 21 december, boston logan: 17.51°
+# (noaa formula; the drawing's ladybug sun gives the same 67 m / 218 ft and 59 m / 192 ft)
+set_interactive('845-boylston', 'section', {'type': 'shadow-section', 'section': {
+    'sun': 17.51, 'when': '9:30 on 21 december', 'width': 12, 'start': 21, 'min': 6, 'max': 24,
+    'heights': [{'label': 'setbacks, 18.5 m', 'h': 18.5}, {'label': 'first proposal, 21 m', 'h': 21}],
+    'zones': [{'label': 'garden', 'from': 22, 'to': 34}, {'label': 'house', 'from': 34, 'to': 46, 'h': 4.35}]}})
+
 # ------------------------------------------------------------------ nairobi · the day, hour by hour: floor maps on four dates, three hours, two floors
 # grid: 0.6 m points turned to true north; on the 0.6 m lattice they fill 47 x 89 cells. the plan is drawn as the
 # 2026 poster draws it (the lattice turned 180°), so north points to the lower right, 130° clockwise from up.

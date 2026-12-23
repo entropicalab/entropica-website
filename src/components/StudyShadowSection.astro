@@ -1,0 +1,141 @@
+---
+// a live section along the sun ray: pick a roof height (presets or a slider) and see
+// how far its shadow reaches over the ground behind it. shadow = height / tan(sun height).
+// spec in the content file: sun (deg), when (label), width (m, the building in section),
+// heights[{label, h}], start (h), min, max, zones[{label, from, to, h?}] (m from the building face).
+import type { Locale } from '../i18n/strings';
+
+interface Zone { label: string; from: number; to: number; h?: number }
+interface Props {
+  sun: number;
+  when: string;
+  width: number;
+  heights: { label: string; h: number }[];
+  start: number;
+  min: number;
+  max: number;
+  zones: Zone[];
+  alt: string;
+  locale: Locale;
+}
+const { sun, when, width, heights, start, min, max, zones, alt } = Astro.props;
+const spec = JSON.stringify({ sun, width, zones, min, max });
+---
+
+<figure class="ssec" data-spec={spec} role="group" aria-label={alt}>
+  <div class="ss-bar">
+    <div class="ss-group" role="group">
+      {heights.map((p) => <button type="button" data-h={p.h} aria-pressed="false">{p.label}</button>)}
+    </div>
+    <label class="ss-slider">
+      <span>roof height</span>
+      <input type="range" min={min} max={max} step="0.5" value={start} />
+    </label>
+  </div>
+  <div class="ss-stat" aria-live="polite">
+    <span class="ss-big"></span>
+    <span class="ss-sub"></span>
+  </div>
+  <svg class="ss-draw" role="img" aria-label={alt}></svg>
+  <div class="ss-note">section along the sun ray, {when}: the sun is {sun.toFixed(1)}° high. drawn without trees.</div>
+</figure>
+
+<style>
+  .ssec { margin: 0; }
+  .ssec :global(*) { text-transform: none; }
+  .ss-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 20px; }
+  .ss-group { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-on-paper); }
+  .ss-group button {
+    font: inherit; font-size: 13px; padding: 7px 12px; background: transparent; color: var(--mute-on-paper);
+    border: 0; border-left: 1px solid var(--line-on-paper); cursor: pointer;
+  }
+  .ss-group button:first-child { border-left: 0; }
+  .ss-group button:hover { color: var(--ink-on-paper); }
+  .ss-group button[aria-pressed='true'] { background: var(--ink-on-paper); color: var(--paper); }
+  .ss-slider { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mute-on-paper); }
+  .ss-slider input { width: 180px; accent-color: var(--ink-on-paper); }
+  .ss-stat { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; min-height: 64px; }
+  .ss-big { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; font-feature-settings: 'tnum' 1; }
+  .ss-sub { font-size: 13px; color: var(--mute-on-paper); max-width: 60ch; }
+  .ss-draw { display: block; width: 100%; height: auto; overflow: visible; }
+  .ss-draw :global(text) { fill: var(--mute-on-paper); font-feature-settings: 'tnum' 1; }
+  .ss-note { font-size: 13px; color: var(--mute-on-paper-2); margin-top: 12px; }
+</style>
+
+<script>
+  type Spec = { sun: number; width: number; min: number; max: number; zones: { label: string; from: number; to: number; h?: number }[] };
+  const NS = 'http://www.w3.org/2000/svg';
+  const ft = (m: number) => Math.round(m * 3.28084);
+  const m1 = (m: number) => (Number.isInteger(m) ? String(m) : m.toFixed(1));
+
+  function el(tag: string, attrs: Record<string, string | number>, text?: string) {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v));
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function init(fig: HTMLElement) {
+    const s: Spec = JSON.parse(fig.dataset.spec!);
+    const svg = fig.querySelector('svg') as SVGSVGElement;
+    const range = fig.querySelector('input') as HTMLInputElement;
+    const btns = [...fig.querySelectorAll<HTMLButtonElement>('.ss-group button')];
+    const big = fig.querySelector('.ss-big') as HTMLElement;
+    const sub = fig.querySelector('.ss-sub') as HTMLElement;
+    const t = Math.tan((s.sun * Math.PI) / 180);
+    const far = Math.max(s.max / t, ...s.zones.map((z) => z.to)) + 4; // metres shown behind the building
+    const X0 = s.width + 2; // building from x=2 to X0; 1 svg unit = 1 m
+    const W = X0 + far + 2, H = s.max + 6;
+    svg.setAttribute('viewBox', `0 ${-H} ${W} ${H + 9}`);
+    const k = 1; // stroke scale in metres
+    const Y = (m: number) => -m;
+
+    let cur = 0;
+    function draw(h: number) {
+      cur = h;
+      const L = h / t;
+      const fs = (12 * W) / (svg.clientWidth || 800), sm = fs * 0.9; // 12 px labels at any width, in metres
+      svg.setAttribute('viewBox', `0 ${-H} ${W} ${H + 5 * fs}`);
+      svg.replaceChildren();
+      // zones (the garden band, the house)
+      s.zones.forEach((z) => {
+        const x = X0 + z.from, w = z.to - z.from;
+        if (z.h) svg.append(el('rect', { x, y: Y(z.h), width: w, height: z.h, fill: '#e4e4e4', stroke: '#8a8a8a', 'stroke-width': 0.12 * k }));
+        else svg.append(el('rect', { x, y: Y(s.max + 2), width: w, height: s.max + 2, fill: '#fbf3e4' }));
+        svg.append(el('text', { x: x + w / 2, y: 1.6 * fs, 'text-anchor': 'middle', 'font-size': fs }, z.label));
+      });
+      // shadow on the ground
+      svg.append(el('rect', { x: X0, y: -0.25, width: L, height: 0.9, fill: '#1c1c1c' }));
+      // ground
+      svg.append(el('line', { x1: 0, x2: W, y1: 0, y2: 0, stroke: '#1c1c1c', 'stroke-width': 0.18 }));
+      // the building
+      svg.append(el('rect', { x: 2, y: Y(h), width: s.width, height: h, fill: '#1c1c1c' }));
+      // the sun ray over the roof edge
+      svg.append(el('line', { x1: X0 - 4 / t, y1: Y(h + 4), x2: X0 + L, y2: 0, stroke: '#fab21d', 'stroke-width': 0.3 }));
+      svg.append(el('text', { x: X0 + L, y: 1.6 * fs, 'text-anchor': 'middle', 'font-size': fs, fill: '#1c1c1c' }, `${Math.round(L)} m`));
+      // height label
+      svg.append(el('text', { x: 2 + s.width / 2, y: Y(h) - 0.6 * fs, 'text-anchor': 'middle', 'font-size': fs, fill: '#1c1c1c' }, `${m1(h)} m`));
+      // scale: 0, 10, 20 m
+      [0, 10, 20].forEach((d) => svg.append(el('text', { x: X0 + d, y: 4.2 * fs, 'text-anchor': 'middle', 'font-size': sm }, d === 20 ? '20 m' : String(d))));
+      svg.append(el('line', { x1: X0, x2: X0 + 20, y1: 3 * fs, y2: 3 * fs, stroke: '#8a8a8a', 'stroke-width': 0.15 }));
+
+      big.textContent = `${Math.round(L)}\u00a0m (${ft(L)}\u00a0ft) of shadow behind a ${m1(h)}\u00a0m roof`;
+      const [garden, house] = s.zones;
+      sub.textContent =
+        L < garden.from ? `the shadow stops ${Math.round(garden.from - L)} m short of the ${garden.label}.`
+        : L < garden.to ? `the shadow ends in the ${garden.label}, ${Math.round(L - garden.from)} m in.`
+        : !house || L < house.from ? `the shadow covers the whole ${garden.label}.`
+        : L < house.to ? `the shadow covers the ${garden.label} and reaches the ${house.label}.`
+        : `the shadow covers the ${garden.label} and the ${house.label}, and runs ${Math.round(L - house.to)} m past it.`;
+      range.value = String(h);
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.h) === h)));
+    }
+
+    new ResizeObserver(() => { if (cur) draw(cur); }).observe(svg);
+    btns.forEach((b) => b.addEventListener('click', () => draw(Number(b.dataset.h))));
+    range.addEventListener('input', () => draw(Number(range.value)));
+    draw(Number(range.value));
+  }
+
+  document.querySelectorAll<HTMLElement>('.ssec').forEach(init);
+</script>
