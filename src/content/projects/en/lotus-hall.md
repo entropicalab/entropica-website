@@ -21,9 +21,9 @@ detail:
   alt: 'ai visualization of a detail of lotus hall: fluted concrete columns that fan out into the ribs of the roof, over curved concrete walls and a timber-lined opening'
   caption: detail · ai visualization
 metric:
-  value: −24
+  value: '24'
   unit: '%'
-  label: less heat to cool in summer, and 1% less to heat in winter
+  label: less heat to remove in summer, 1% less to add in winter
   note: 'simulated, 2026 rerun: leaf roof and chosen materials against a hall with no leaf roof and base materials. design by SoBA (soft build architecture).'
 award:
   logo: /projects/lotus-hall/award-paris-2024.png
