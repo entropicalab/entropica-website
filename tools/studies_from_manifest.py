@@ -248,7 +248,9 @@ EDITS = {
                                  ('(u 2.8, shgc 0.30)', '(U-value 2.8, SHGC 0.30)'), ('(u 2.8, shgc 0.39)', '(U-value 2.8, SHGC 0.39)'),
                                  ('from 25 to 49 m,', 'from 25 to 49 m (82 to 161 ft),'), ('five parking levels of 5 m.', 'five parking levels of 5 m (16 ft).'),
                                  ('cooling to 24 °C on', 'cooling to 24 °C (75 °F) on')],
-    'las-vaquitas-offices': [(' (74 as drawn, 78 in the existing box)', ' (74 as drawn)'), (' (72% as drawn, 66% in the box)', ' (66% in the existing box)')],
+    # facts.md rows 102 and 108 (strategy, 23 dec): 72% as drawn is back; the box's 78 is context only, never beside the facades
+    'las-vaquitas-offices': [(' (74 as drawn, 78 in the existing box)', ' (74 as drawn)'), (' (72% as drawn, 66% in the box)', ' (72% as drawn, 66% in the existing box)'),
+                             ('the existing box is one floor under the roof;', 'the existing box is one floor under the roof (its a/c electricity, 78 kWh/m² a year, is context only);')],
     '845-boylston': [('in winter they give back little: the loss stays almost the same.',
                       'in winter they give back little: the loss stays almost the same, and the east building loses a little more.')],
 }

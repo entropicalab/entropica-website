@@ -49,7 +49,7 @@ study:
   - value: 66 kWh/m²
     label: 'a year: a/c electricity of the chosen facade (74 as drawn)'
   - value: 79%
-    label: useful daylight of the office hours, the most of the nine (66% in the existing box)
+    label: useful daylight of the office hours, the most of the nine (72% as drawn, 66% in the existing box)
   - value: 58%
     label: sda of the floor with enough daylight (42% with solar-control glass)
   - value: 9%
@@ -102,6 +102,6 @@ study:
   - 'glass: 12 mm clear, as drawn (u 5.6, shgc 0.78, vt 0.86); single solar-control (5.2, 0.40, 0.35); double selective low-e (1.7, 0.28, 0.62). existing box: 6 mm clear. shades: no fins (the perforated panels at the north-east corner, as drawn), vertical fins of 0.45 m (1.5 ft) and 0.90 m (3 ft) at the 1 m mullions.'
   - 'energy: energyplus 24.2, ideal loads, cooling to 24 °C on weekdays 7:00 to 19:00, a/c electricity = cooling / 3.2. office loads 0.10 people/m², lights 8 W/m², equipment 10.8 W/m². walls of plastered block, roof slab without insulation (assumed, the same in every case). tocumen tmyx weather.'
   - 'daylight: radiance 2-phase daylight coefficients, a full year, 0.75 m (2.5 ft) grid at desk height. sda 300/50% and useful daylight (100 to 2,000 lx) in office hours, 8:00 to 18:00 every day. no blinds.'
-  - per m² of office floor. the existing box is one floor under the roof; the extension has two floors, so part of its lower peak comes from the second floor, not from the facade. the nine facades compare on the same building.
+  - per m² of office floor. the existing box is one floor under the roof (its a/c electricity, 78 kWh/m² a year, is context only); the extension has two floors, so part of its lower peak comes from the second floor, not from the facade. the nine facades compare on the same building.
   credits: 'facade study: entrópica.'
 ---
