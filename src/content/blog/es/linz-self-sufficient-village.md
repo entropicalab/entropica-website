@@ -6,8 +6,8 @@ categories: ['estudios de caso', 'planificación urbana']
 tags: ['aldea autosuficiente', 'carbono negativo', 'densidad media', 'uso mixto', 'dimensionamiento']
 keywords: ['aldea autosuficiente carbono negativo', 'dimensionamiento de personas a m2 a kWh', 'densidad media uso mixto', 'planificación urbana sostenible']
 eyebrow: 'archivo 2020 · planificación'
-heroImage: /blog/linz-self-sufficient-village/linz-flujos.jpg
-summary: un ejercicio de aldea con huella de carbono negativa, dimensionada de personas a m², a kWh y a dólares. el método de dimensionamiento aplica en cualquier clima; lo que cambia en el trópico es la envolvente.
+heroImage: /blog/linz-self-sufficient-village/261223_linz-village_loop_v01.webp
+summary: un ejercicio hacia una aldea con huella de carbono negativa, dimensionada de personas a m², a kWh y a dólares. el método de dimensionamiento aplica en cualquier clima; lo que cambia en el trópico es la envolvente.
 date: 2020-08-15
 author: josé barría
 draft: false
@@ -19,7 +19,6 @@ draft: false
 
 el estudio plantea una aldea nueva en europa central, sobre un terreno sin desarrollar. el objetivo es un modelo de desarrollo con huella de carbono negativa.
 
-![ubicación del proyecto en europa central](/blog/linz-self-sufficient-village/linz-ubicacion.jpg)
 
 la primera fase aloja entre 100 y 200 personas y deja espacio para crecer. el estudio usa 200 personas para el dimensionamiento. el programa incluye:
 
@@ -27,7 +26,7 @@ la primera fase aloja entre 100 y 200 personas y deja espacio para crecer. el es
 - siete edificios comunitarios: restaurantes, café, mercado, escuela, teatro al aire libre, centro deportivo y oficinas.
 - infraestructura de distrito: climatización, residuos, electricidad, agua y agricultura urbana.
 
-![flujos de recursos: desarrollo convencional contra aldea autosuficiente](/blog/linz-self-sufficient-village/linz-flujos.jpg)
+![un pueblo toma energía, alimentos y agua de la región y envía sus residuos fuera. la aldea tiene seis sistemas de distrito: PV, una planta central de calefacción, una planta de agua, una planta de biogás, una granja urbana y un centro de datos; los residuos orgánicos vuelven a la planta de biogás y a la granja.](/blog/linz-self-sufficient-village/261223_linz-village_loop_v01.webp)
 
 en un desarrollo convencional, los recursos llegan de la región y los residuos salen de ella. en la aldea, los residuos de cada uso regresan a la producción de energía y de alimentos dentro de la misma aldea.
 
@@ -37,7 +36,7 @@ el estudio elige una construcción de densidad media y uso mixto por tres razone
 
 1. **uso del suelo.** convertir suelo verde en suelo urbano emite una parte importante del carbono global. la densidad media ocupa menos suelo.
 2. **forma compacta.** menos superficie exterior por volumen pierde menos calor en invierno.
-3. **energía solar.** en densidad media, la superficie de techo disponible para paneles está cerca de la demanda de energía. en alta densidad, la demanda supera la superficie de techo.
+3. **energía solar.** en densidad media, los techos cubren una parte real de la demanda: aquí cerca de una cuarta parte (27%), y menos en invierno, cuando la demanda es mayor. en alta densidad, la demanda supera la superficie de techo.
 
 la estrategia para los edificios es:
 
@@ -50,12 +49,12 @@ otras decisiones: pagos sin efectivo, espacio público para bicicletas sobre sup
 
 ## clima de referencia
 
-![índice UTCI, modelo de confort UTCI, trayectoria solar y rosa de vientos de linz](/blog/linz-self-sufficient-village/linz-clima.jpg)
+![cada hora del año en linz como estrés térmico UTCI: el 38% de las horas es confortable a la sombra, el 62% es frío y el estrés por calor no llega al 1%. un pequeño mapa de europa central marca linz.](/blog/linz-self-sufficient-village/261223_linz-village_climate_v01.webp)
 
 el estudio usa el clima de linz, austria, como referencia (estación del aeropuerto de linz, 110100). según el análisis UTCI:
 
 - las temperaturas y la humedad son moderadas durante el año.
-- cerca de 35% de las horas del año está en confort térmico.
+- cerca del 38% de las horas del año no tiene estrés térmico (UTCI, a la sombra).
 - la probabilidad de estrés por calor es baja o nula.
 - hay viento y sol disponibles para confort pasivo y para generar energía.
 - el clima moderado reduce el desgaste de los materiales y el costo de mantenimiento.
@@ -75,15 +74,7 @@ el estudio usa el clima de linz, austria, como referencia (estación del aeropue
 
 el estudio calcula 140 trabajadores: los 40 adultos de las familias y las 100 personas jóvenes del co-living. de estos, 30 trabajan de forma informal en el café y el coworking del co-living. los otros 110 necesitan oficina.
 
-![dimensionamiento de vivienda: townhouses y co-living](/blog/linz-self-sufficient-village/linz-programa-vivienda.jpg)
-
-![dimensionamiento de la escuela](/blog/linz-self-sufficient-village/linz-programa-escuela.jpg)
-
-![dimensionamiento de restaurantes y café](/blog/linz-self-sufficient-village/linz-programa-restaurantes.jpg)
-
-![dimensionamiento del mercado con huerto en el techo](/blog/linz-self-sufficient-village/linz-programa-mercado.jpg)
-
-![dimensionamiento del centro deportivo](/blog/linz-self-sufficient-village/linz-programa-deportes.jpg)
+![área neta por uso, a una misma escala, cada una con su regla de dimensionamiento: co-living 3,150 m², townhouses 2,600 m², oficinas 1,320 m², mercado 550 m², escuela 280 m², restaurantes 195 m², café y coworking 175 m², deportes 60 m². la vivienda es el 69% del área.](/blog/linz-self-sufficient-village/261223_linz-village_program_v01.webp)
 
 ## infraestructura de distrito
 
@@ -104,6 +95,8 @@ el estudio calcula 140 trabajadores: los 40 adultos de las familias y las 100 pe
 | comercial | 2,800 m² | 126 kWh/m²·año | 352,800 kWh |
 | **total** | **9,125 m²** | — | **1,459,675 kWh (1.46 GWh)** |
 
+![9,125 m² de área por las intensidades energéticas dan 1.46 GWh al año; el 70%, 1,022 MWh, es climatización.](/blog/linz-self-sufficient-village/261223_linz-village_energy_v01.webp)
+
 las intensidades parten de una línea base mejorada con guías de diseño de alto desempeño. la climatización representa cerca de 70% de la demanda.
 
 | sistema | capacidad | costo estimado (2020) |
@@ -115,6 +108,8 @@ las intensidades parten de una línea base mejorada con guías de diseño de alt
 | huerto en el techo | 550 m² × USD 1,320.00/m² | USD 726,000.00 |
 | planta de agua | tanques, bombas y tratamiento de lodos | USD 266,466.00 |
 
+![consumo mensual de energía de la aldea contra la producción PV: 1 MW de PV produce el 65% de la demanda del año pero el 12% de la de diciembre; los techos admiten 415 kWp, el 27% de la demanda.](/blog/linz-self-sufficient-village/261223_linz-village_roofs_v01.webp)
+
 con la opción A, la infraestructura de distrito suma cerca de USD 3.1M.
 
 ## envolventes: cuatro tipos
@@ -125,6 +120,8 @@ con la opción A, la infraestructura de distrito suma cerca de USD 3.1M.
 | 2 | agricultura urbana | ETFE sobre estructura de aluminio aislada, con aberturas operables | ETFE | — |
 | 3 | comercio y co-living | techo verde intensivo sobre lámina metálica | revestimiento metálico, espuma en aerosol, panel de yeso | PVC, doble vidrio low-E, operable |
 | 4 | townhouses | estructura de madera, poliisocianurato, teja de pizarra | estructura de madera, espuma en aerosol, panel de yeso | PVC, triple vidrio low-E, operable |
+
+![áreas de envolvente de los cuatro tipos de edificio por techo, muros, vidrio y losa: el vidrio es la mitad de los muros de las townhouses y el 40% de los muros de comercios y co-living, 3,568 m² en total.](/blog/linz-self-sufficient-village/261223_linz-village_envelopes_v01.webp)
 
 todos los tipos con losa usan concreto de alto desempeño, excepto el tipo 4, que usa entrepiso de madera.
 
@@ -146,7 +143,7 @@ el clima de linz es frío y moderado. el de panamá es cálido y húmedo todo el
 
 | decisión | en el trópico |
 |---|---|
-| densidad media y uso mixto | aplica. el argumento de uso del suelo y de techo solar es el mismo. |
+| densidad media y uso mixto | aplica. el argumento de uso del suelo es el mismo; los techos cubren parte de la energía, no toda. |
 | forma compacta para retener calor | aplica en parte. la forma compacta reduce la ganancia de calor solar, pero la planta debe ser angosta para permitir la ventilación cruzada. |
 | envolvente muy aislada y triple vidrio | no aplica como prioridad. en el trópico, la sombra y el control de la radiación solar van primero. |
 | climatización de distrito | aplica como enfriamiento de distrito, con un chiller central en lugar de calderas. |

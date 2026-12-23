@@ -6,8 +6,8 @@ categories: ['case study', 'urban planning']
 tags: ['self-sufficient village', 'carbon negative', 'medium density', 'mixed use', 'sizing']
 keywords: ['self-sufficient village carbon negative', 'sizing from people to m2 to kWh', 'medium density mixed use', 'sustainable urban planning']
 eyebrow: 'archive 2020 · planning'
-heroImage: /blog/linz-self-sufficient-village/linz-flujos.jpg
-summary: a carbon-negative village exercise, sized from people to m², to kWh and to dollars. the sizing method works in any climate; what changes in the tropics is the envelope.
+heroImage: /blog/linz-self-sufficient-village/261223_linz-village_loop_v01.webp
+summary: an exercise toward a carbon-negative village, sized from people to m², to kWh and to dollars. the sizing method works in any climate; what changes in the tropics is the envelope.
 date: 2020-08-15
 author: josé barría
 draft: false
@@ -19,7 +19,6 @@ draft: false
 
 the study lays out a new village in central europe, on an undeveloped site. the goal is a development model with a carbon-negative footprint.
 
-![project location in central europe](/blog/linz-self-sufficient-village/linz-ubicacion.jpg)
 
 the first phase houses between 100 and 200 people and leaves room to grow. the study uses 200 people for sizing. the program includes:
 
@@ -27,7 +26,7 @@ the first phase houses between 100 and 200 people and leaves room to grow. the s
 - seven community buildings: restaurants, café, market, school, open-air theatre, sports center and offices.
 - district infrastructure: climate control, waste, electricity, water and urban agriculture.
 
-![resource flows: conventional development against the self-sufficient village](/blog/linz-self-sufficient-village/linz-flujos.jpg)
+![a town takes energy, food and water from the region and sends its waste out. the village has six district systems: PV, a central heating plant, a water plant, a biogas plant, an urban farm and a data center; organic waste goes back to the biogas plant and the farm.](/blog/linz-self-sufficient-village/261223_linz-village_loop_v01.webp)
 
 in a conventional development, resources come from the region and waste leaves it. in the village, the waste from each use returns to energy and food production within the village itself.
 
@@ -37,7 +36,7 @@ the study chooses medium-density, mixed-use construction for three reasons:
 
 1. **land use.** turning green land into urban land emits a large share of global carbon. medium density takes up less land.
 2. **compact form.** less exterior surface per volume loses less heat in winter.
-3. **solar energy.** at medium density, the roof area available for panels sits close to the energy demand. at high density, demand outruns roof area.
+3. **solar energy.** at medium density, the roofs carry a real share of the demand: here about a quarter (27%), and least in winter, when demand peaks. at high density, demand outruns roof area.
 
 the strategy for the buildings is:
 
@@ -50,12 +49,12 @@ other decisions: cashless payments, public space for bikes over permeable surfac
 
 ## reference climate
 
-![UTCI index, UTCI comfort model, sun path and wind rose for linz](/blog/linz-self-sufficient-village/linz-clima.jpg)
+![every hour of the year in linz as UTCI thermal stress: 38% of the hours are comfortable in the shade, 62% are cold, heat stress is under 1%. a small map of central europe marks linz.](/blog/linz-self-sufficient-village/261223_linz-village_climate_v01.webp)
 
 the study uses the climate of linz, austria, as a reference (linz airport station, 110100). per the UTCI analysis:
 
 - temperatures and humidity are moderate across the year.
-- close to 35% of the year's hours are in thermal comfort.
+- about 38% of the year's hours have no thermal stress (UTCI, in the shade).
 - the probability of heat stress is low or nil.
 - there is wind and sun available for passive comfort and for generating energy.
 - the moderate climate reduces material wear and maintenance cost.
@@ -75,15 +74,7 @@ the study uses the climate of linz, austria, as a reference (linz airport statio
 
 the study counts 140 workers: the 40 adults in the families and the 100 young people in co-living. of these, 30 work informally in the co-living's café and coworking. the other 110 need an office.
 
-![housing sizing: townhouses and co-living](/blog/linz-self-sufficient-village/linz-programa-vivienda.jpg)
-
-![school sizing](/blog/linz-self-sufficient-village/linz-programa-escuela.jpg)
-
-![restaurant and café sizing](/blog/linz-self-sufficient-village/linz-programa-restaurantes.jpg)
-
-![market-with-rooftop-garden sizing](/blog/linz-self-sufficient-village/linz-programa-mercado.jpg)
-
-![sports-center sizing](/blog/linz-self-sufficient-village/linz-programa-deportes.jpg)
+![net floor area by use, to one scale, each with its sizing rule: co-living 3,150 m², townhouses 2,600 m², offices 1,320 m², market 550 m², school 280 m², restaurants 195 m², café and coworking 175 m², sports 60 m². housing is 69% of the floor area.](/blog/linz-self-sufficient-village/261223_linz-village_program_v01.webp)
 
 ## district infrastructure
 
@@ -104,6 +95,8 @@ the study counts 140 workers: the 40 adults in the families and the 100 young pe
 | commercial | 2,800 m² | 126 kWh/m²·year | 352,800 kWh |
 | **total** | **9,125 m²** | | **1,459,675 kWh (1.46 GWh)** |
 
+![9,125 m² of floor area times the energy intensities gives 1.46 GWh a year; 70% of it, 1,022 MWh, is climate control.](/blog/linz-self-sufficient-village/261223_linz-village_energy_v01.webp)
+
 the intensities start from a baseline improved with high-performance design guides. climate control is about 70% of the demand.
 
 | system | capacity | estimated cost (2020) |
@@ -115,6 +108,8 @@ the intensities start from a baseline improved with high-performance design guid
 | rooftop garden | 550 m² × USD 1,320.00/m² | USD 726,000.00 |
 | water plant | tanks, pumps and sludge treatment | USD 266,466.00 |
 
+![monthly energy use of the village against PV output: 1 MW of PV makes 65% of the year's demand but 12% of december's; the roofs hold 415 kWp, 27% of the demand.](/blog/linz-self-sufficient-village/261223_linz-village_roofs_v01.webp)
+
 with option A, the district infrastructure adds up to about USD 3.1M.
 
 ## envelopes: four types
@@ -125,6 +120,8 @@ with option A, the district infrastructure adds up to about USD 3.1M.
 | 2 | urban agriculture | ETFE over an insulated aluminium frame, with operable openings | ETFE | none (the ETFE lets the light in) |
 | 3 | commerce and co-living | intensive green roof over metal sheet | metal cladding, spray foam, gypsum board | PVC, double low-E glazing, operable |
 | 4 | townhouses | timber frame, polyisocyanurate, slate tile | timber frame, spray foam, gypsum board | PVC, triple low-E glazing, operable |
+
+![envelope areas of the four building types by roof, walls, glass and slab: glass is half of the townhouse walls and 40% of the walls of the shops and co-living, 3,568 m² in all.](/blog/linz-self-sufficient-village/261223_linz-village_envelopes_v01.webp)
 
 all types with a slab use high-performance concrete, except type 4, which uses a timber floor.
 
@@ -146,7 +143,7 @@ the climate of linz is cold and moderate. panamá's is hot and humid all year. s
 
 | decision | in the tropics |
 |---|---|
-| medium density and mixed use | applies. the land-use and solar-roof argument is the same. |
+| medium density and mixed use | applies. the land-use argument is the same; the roofs cover part of the energy, not all of it. |
 | compact form to retain heat | applies in part. a compact form cuts solar heat gain, but the plan has to stay narrow to allow cross ventilation. |
 | heavily insulated envelope and triple glazing | not a priority. in the tropics, shade and solar-radiation control come first. |
 | district climate control | applies as district cooling, with a central chiller instead of boilers. |
