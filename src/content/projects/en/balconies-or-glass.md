@@ -3,7 +3,6 @@ title: balconies or better glass
 slug: balconies-or-glass
 locale: en
 eyebrow: energy study
-story: better glass beats a deep balcony
 lede: 'panamá city is warm all year and all night, and the sun reaches every side of a building. balconies are part of how panamá lives, and they shade the glass. better glass does the same job with no balcony. we ran both on one simple building: 8 floors, one apartment of 150 m² (1,615 ft²) per floor, sliding doors on three sides. with clear glass and no balcony the a/c uses 94.5 kWh/m² a year. a 2 m (6.6 ft) balcony cuts that by 25%, a 3 m (10 ft) balcony by 30%. double selective low-e glass with no balcony cuts it by 34%. the two together: 44%.'
 description: in a panamá apartment, does a balcony or better glass cut the a/c more? 100 energy runs on an 8-story block, in kWh.
 location: panamá city, panamá
@@ -73,7 +72,7 @@ study:
     width: 2160
     height: 2200
     alt: 'the impact of balconies and glass types on the a/c: every option ranked by how much it cuts the a/c against clear glass with no balcony.'
-    caption: 'better glass beats a deep balcony: selective low-e glass with no balcony cuts the a/c by 34%, clear glass behind a 3 m balcony by 30%. together they cut the most.'
+    caption: 'selective low-e glass with no balcony cuts the a/c by 34%, clear glass behind a 3 m balcony by 30%. together they cut the most.'
     numbers:
     - value: 34%
       label: 'less a/c: selective glass, no balcony'
