@@ -2,6 +2,7 @@
 title: casa castillo
 slug: casa-castillo
 locale: en
+kind: client study
 eyebrow: bioclimatic study
 story: a parasol over the house
 lede: 'casa castillo is a family country house in panamá''s dry arc. this close to the equator the sun passes almost overhead, so the design puts a second roof 0.30 m above the first: a parasol. we tested the house with and without it, and all 64 ways to set the sliding panels of its patio.'

@@ -2,6 +2,7 @@
 title: 845 boylston
 slug: 845-boylston
 locale: en
+kind: client study
 eyebrow: shadow study
 story: 'new shadows on an old street: what the setbacks give back'
 lede: 845 boylston street is an empty corner lot next to a street of houses. the design team asked how much sun a new building would take from the neighbors. in 2022 we answered with shadow pictures; in 2026 we turned the pictures into hours of sun lost, neighbor by neighbor, for every hour of the year. the setbacks version gives back most of the summer loss. in winter the sun is so low that it gives back almost nothing.

@@ -2,6 +2,8 @@
 title: coral palms house
 slug: coral-palms-house
 locale: en
+kind: client study
+designed: true
 eyebrow: design + simulation
 story: 'a net zero house on the caribbean coast: insulate, lift, then seal'
 lede: 'coral palms house is a single-storey house on the caribbean coast of panamá, designed by entrópica. the brief was a net zero house. we tested the design one move at a time in an energy model: insulation, a raised floor, then the air. the surprise is the air: once the house is insulated, two thirds of the a/c work in colón is drying the air, and insulation cannot stop that.'

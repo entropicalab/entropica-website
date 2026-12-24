@@ -2,6 +2,7 @@
 title: lotus hall
 slug: lotus-hall
 locale: en
+kind: client study
 eyebrow: energy study
 story: 'a leaf roof and the right materials: one hall, two seasons'
 lede: a visitor center in kunshan, near shanghai, with a roof shaped like a lotus leaf. the roof shades the glass and lets in soft light.

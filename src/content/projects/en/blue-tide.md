@@ -2,6 +2,8 @@
 title: blue tide
 slug: blue-tide
 locale: en
+kind: client study
+designed: true
 eyebrow: daylight study
 story: 'closed rooms or an open plan: daylight on one office floor'
 lede: 'blue tide is an office floor in panamá city, 77 m² (829 ft²), with five windows: three to the sse and two to the wsw. as found, closed offices sat on the windows, and the rooms behind them had no window at all. the design opens the plan and keeps three small rooms behind glass partitions. we mapped the daylight of both in 2018 and ran them again in 2026 with more light bounces. the windows did not change. the walls did.'

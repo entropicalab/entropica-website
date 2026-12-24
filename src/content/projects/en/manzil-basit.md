@@ -2,6 +2,7 @@
 title: manzil basit
 slug: manzil-basit
 locale: en
+kind: client study
 eyebrow: passive strategy study
 story: what cools a room in the desert
 lede: 'before any design, we tested one 6 × 9 × 3 m room against six passive strategies, one after the other, in the hot desert climate of abu dhabi. with no air-conditioning, the room went from 19.65% to 68.65% comfortable hours a year: 3.5 times more. air and water did 67% of that gain. blocking the sun did 33%.'

@@ -15,6 +15,15 @@ import type { CollectionEntry } from 'astro:content';
 interface Props { projects: CollectionEntry<'projects'>[]; questions?: Record<string, string[]>; cols?: 3 | 4 | 5; results?: boolean; portrait?: boolean; level?: 2 | 3; tiles?: boolean; loupes?: boolean; maps?: boolean; metricFor?: Record<string, { value: string; unit?: string; label: string }> }
 const { projects, questions, cols = 3, results = false, portrait = false, level = 2, tiles = false, loupes = false, maps = false, metricFor = {} } = Astro.props;
 // metricFor: a card's result in place of its page metric (the home page shows santa maría's other finding)
+// the card's tags: the label, 'design + simulation' when entrópica also designed it, then the study tag,
+// each once (l34's study tag is 'design + simulation'; the bank's 'competition' repeats its label)
+const tagsOf = (p: CollectionEntry<'projects'>) => {
+  const out: string[] = [];
+  for (const t of [p.data.kind, p.data.designed ? 'design + simulation' : undefined, p.data.eyebrow]) {
+    if (t && !out.some((o) => o.startsWith(t) || t.startsWith(o))) out.push(t);
+  }
+  return out;
+};
 const metricOf = (p: CollectionEntry<'projects'>) => metricFor[p.data.slug] ?? p.data.metric;
 const Title = level === 3 ? 'h3' : 'h2';
 const pick = (p: CollectionEntry<'projects'>) => {
@@ -48,7 +57,7 @@ const fig = (m: { value: string; unit?: string }) =>
         </div>
         <div class="pcard-meta">
           <Title class="pcard-title">{p.data.title}</Title>
-          <div class="pcard-loc">{p.data.kind ? `${p.data.kind} · ` : ''}{p.data.eyebrow ? `${p.data.eyebrow} · ` : ''}{p.data.location}</div>
+          <div class="pcard-loc">{tagsOf(p).map((t) => `${t} · `).join('')}{p.data.location}</div>
           {results && metricOf(p) && (
             <p class="pcard-result"><span class="pcard-fig">{fig(metricOf(p)!)}</span> {metricOf(p)!.label}</p>
           )}

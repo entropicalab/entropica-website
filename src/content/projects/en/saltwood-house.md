@@ -2,6 +2,7 @@
 title: saltwood house
 slug: saltwood-house
 locale: en
+kind: client study
 eyebrow: daylight study
 story: 'a privacy screen and three rooflights: daylight in a kent house'
 lede: 'saltwood house is a two-storey house on the kent coast, 3.8 m (12 ft) from its neighbor. the client asked for a privacy screen at the edge of the upper balcony: obscured glass and wooden louvers that block the view into the neighbor''s windows. in 2021 we mapped the daylight room by room; in 2026 we joined the rooms into one model and asked two questions. what does the screen cost the rooms behind it? and what do the three rooflights give? the screen costs little. the rooflights carry the upper floor.'

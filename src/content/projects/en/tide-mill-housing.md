@@ -2,6 +2,7 @@
 title: tide mill housing
 slug: tide-mill-housing
 locale: en
+kind: client study
 eyebrow: climate-led concept
 story: 'a windy coast: three forms for a retirement home'
 lede: 'tide mill housing is a concept for a retirement home of 48 rooms on 2 floors, on the coast between newhaven and seaford. the climate is mild: −2.1 °C at the coldest and 24.8 °C at the warmest. the wind is the problem: it blows above 5 m/s (11 mph) in 55% of the hours, and 57% of the strong winds come from south to west. for people who spend much of the day at home, the garden counts. we tested three forms of the same size against the wind and the sun. the l-form, open to the south-east, gives the most comfortable garden; the heating of the three forms is within 6%.'

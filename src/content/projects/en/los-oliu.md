@@ -2,6 +2,8 @@
 title: los oliu
 slug: los-oliu
 locale: en
+kind: client study
+designed: true
 eyebrow: shading study
 story: the towers did not shade the living room. the pergola does.
 lede: 'los oliu is a row house in panamá city. its living room opens to the west, to a terrace and a pool. two towers of a nearby business center stand to the west-northwest, and the clients expected them to shade the afternoon sun. in 2020 we checked the sun on the living-room glass. the towers shade it for less than 3% of the year, so the design added its own shade: a louvered pergola over the terrace. in 2026 we ran the study again on the design drawings.'

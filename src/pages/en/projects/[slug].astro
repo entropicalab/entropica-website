@@ -70,7 +70,7 @@ const projectSchema = {
           <>
             <a href={localized('/projects', locale)}>← all projects</a>
             <span class="sep">·</span>
-            <span class="muted">{data.kind ?? 'project'}</span>
+            <span class="muted">{data.kind ?? 'project'}{data.designed ? ' · design + simulation' : ''}</span>
           </>
         )}
       </div>

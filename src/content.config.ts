@@ -178,7 +178,9 @@ const projects = defineCollection({
     // a study that is a lab note, not a project (a generic building, an idea): lives in lab notes (/en/blog/<slug>/, one page each), not in the project lists
     resource: z.boolean().default(false),
     // one label on every project card and page (jose, 2026-12-24): an own study is never worded as client work
-    kind: z.enum(['client study', 'own study', 'academic']).optional(),
+    kind: z.enum(['client study', 'own study', 'academic', 'competition entry']).optional(),
+    // a project entrópica also designed: 'design + simulation' after the label (strategy, from jose, 24 dec)
+    designed: z.boolean().optional(),
     date: z.coerce.date().optional(),
     hidden: z.boolean().default(false), // temporarily pull a project from the site
 

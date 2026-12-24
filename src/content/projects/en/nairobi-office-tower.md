@@ -2,6 +2,7 @@
 title: nairobi office tower
 slug: nairobi-office-tower
 locale: en
+kind: client study
 eyebrow: daylight study
 story: 'the same office floor, low and high: what the neighbors take'
 lede: nairobi office tower is a tower of about 120 m (390 ft). its office floor at ground level stands between four towers of 61, 32, 14 and 10 m (200, 103, 44 and 34 ft). in 2022 we mapped the daylight of that floor at 12 moments of the year; in 2026 we ran a full year, and put the same floor at 64 m, above all the neighbors. high up, the median daylight doubles, from 274 to 538 lx. the light comes at the perimeter, with more glare at the glass; the middle of the floor stays dark at both heights.

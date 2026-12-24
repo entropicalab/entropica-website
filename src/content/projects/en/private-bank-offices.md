@@ -2,6 +2,7 @@
 title: private bank offices
 slug: private-bank-offices
 locale: en
+kind: competition entry
 eyebrow: competition
 story: shade first, then glass
 lede: 'chitré is in the arco seco, the driest part of panamá. in the sun, most daytime hours bring strong heat stress; in the shade, almost none. the 2021 design adds a glass block in front of an old bank branch, under one large roof, behind a breezeblock skin. in 2026 we rebuilt the model and tested each move: the roof, the walk to the door, the glass, the daylight, the old roof and the energy of the whole branch.'

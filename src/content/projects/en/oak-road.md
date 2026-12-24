@@ -2,6 +2,7 @@
 title: oak road
 slug: oak-road
 locale: en
+kind: client study
 eyebrow: renewables study
 story: net zero on a uk roof, and the winter a battery cannot cover
 lede: 'oak road is a detached brick house near manchester. the owners asked what rooftop pv could do. we rebuilt the 2022 energy model, added a heat pump, and tested three envelopes against the whole roof of pv. the roof makes the house net zero only after a deep retrofit, and even then the grid carries it through the winter: a battery moves energy from day to night, not from summer to winter.'
