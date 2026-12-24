@@ -7,6 +7,7 @@ import ColorMap from '../../../components/ColorMap.astro';
 import ProductCutaway from '../../../components/ProductCutaway.astro';
 import HouseLens from '../../../components/HouseLens.astro';
 import { caps } from '../../../lib/caps';
+import PriceLine from '../../../components/PriceLine.astro';
 
 const locale = 'en' as const;
 const t = tr(locale);
@@ -184,11 +185,8 @@ const projectSchema = {
       </section>
     )}
 
-    <!-- simulation study (key numbers, annotated graphics, method) -->
-    {data.study && <ProjectStudy study={studyWithFigure} locale={locale} />}
-
-    <!-- the bank-branch cutaway moved here from the home page (2026-11-24,
-         home page copy doc): it is this building. copy unchanged. -->
+    <!-- the bank-branch cutaway, from the home page (2026-11-24; near the top since 2026-12-24, strategy
+         handoff: the home no longer shows it). copy unchanged. -->
     {data.slug === 'private-bank-offices' && (
       <section class="cs-cutaway">
         <div class="site-wrap">
@@ -197,6 +195,9 @@ const projectSchema = {
         </div>
       </section>
     )}
+
+    <!-- simulation study (key numbers, annotated graphics, method) -->
+    {data.study && <ProjectStudy study={studyWithFigure} locale={locale} />}
 
     <!-- l12: the lens over the house (claudia's lens pack, 2026-12-11) -->
     {data.slug === 'l12-ocean-reef' && (
@@ -260,16 +261,31 @@ const projectSchema = {
       <Content />
     </div>
 
-    <!-- next CTA -->
-    <section class="cs-cta">
-      <div class="site-wrap">
-        <a class="btn ghost" href={localized('/projects', locale)}>← all projects</a>
-        <a class="btn amber" href={localized('/contact', locale)}>
-          {t('cta.contact')}
-          <span class="arrow-tail" aria-hidden="true"></span>
-        </a>
-      </div>
-    </section>
+    <!-- closing block on every study page (jose, 2026-12-24): a similar question first, the sample report second -->
+    {data.study ? (
+      <section class="cs-ask">
+        <div class="site-wrap">
+          <h2 class="ask-h">a similar question on your building?</h2>
+          <p class="ask-p">send the drawings you have and the question.</p>
+          <PriceLine class="ask-price" />
+          <div class="ask-row">
+            <a class="btn amber" href="/en/#start">send a project <span class="arrow-tail" aria-hidden="true"></span></a>
+            <a class="text-link ask-sample" href="/en/#sample-report">or get a sample report</a>
+          </div>
+          <a class="ask-all" href={localized('/projects', locale)}>← all projects</a>
+        </div>
+      </section>
+    ) : (
+      <section class="cs-cta">
+        <div class="site-wrap">
+          <a class="btn ghost" href={localized('/projects', locale)}>← all projects</a>
+          <a class="btn amber" href={localized('/contact', locale)}>
+            {t('cta.contact')}
+            <span class="arrow-tail" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+    )}
   </article>
 
   <!-- lightbox overlay -->
@@ -492,6 +508,14 @@ const projectSchema = {
     justify-content: space-between;
     flex-wrap: wrap;
   }
+
+  .cs-ask { margin-top: var(--space-5); padding: var(--space-5) 0; background: var(--gray-panel); }
+  .ask-h { font-size: clamp(26px, 3vw, 36px); font-weight: 300; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .ask-p { font-size: 17px; margin: 0 0 4px; color: var(--ink-on-paper); }
+  .ask-price { font-size: 17px; margin: 0 0 28px; color: var(--mute-on-paper); }
+  .ask-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .ask-sample { font-size: 14px; }
+  .ask-all { display: inline-block; margin-top: 40px; font-size: 13px; color: var(--mute-on-paper); }
 
   /* lightbox */
   #lb { position: fixed; inset: 0; background: rgba(10,9,8,0.93); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 16px; z-index: 9999; padding: 24px; }
