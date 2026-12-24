@@ -26,7 +26,7 @@ entrópica works remotely from panamá city, on UTC−5 all year (new york time 
 1. the client sends the drawings they have, the question and the deadline. no energyplus file, BIM model or long questionnaire is needed.
 2. entrópica replies with a fixed quote in one business day. NDA first, on request.
 3. entrópica builds the geometry, zones and schedules, runs the simulations and checks every output against the physics.
-4. the client receives results in their format (results spreadsheet, charts, method note, the result in one sentence), typically in 5 business days. the models stay with entrópica; the client reviews them on a call.
+4. the client receives a PDF report: the answer on one page, charts with the insight written next to each, and the method and its limits, typically in 5 business days. the models stay with entrópica; the client reviews them on a call.
 
 every study names its starting point, writes its inputs down, checks loads and temperatures against what the building can physically do, and gets a last review by the lead modeler before delivery.
 
