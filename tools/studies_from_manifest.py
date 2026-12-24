@@ -52,8 +52,9 @@ PAGES = {
                              {'new': {'typology': 'commercial', 'order': 19}}),
     # a case study, not a paid project: served under resources (jose, 2026-12-20)
     'the-glass-box-trap': (E / '00-Inactivos/047-ElTornillo/posters/web', 'the-glass-box-trap', 0,
-                           {'new': {'typology': 'commercial', 'order': 0}, 'resource': True, 'set': {'hidden': True}}),
-    # off the site (jose, 2026-12-23): it was the tower sample report in full. the report is previewed on the home page, the PDF by email
+                           {'new': {'typology': 'commercial', 'order': 0}, 'set': {'kind': 'own study', 'report': 'tower'}}),
+    # off the site 2026-12-23 (it was the tower sample report in full); back in projects 2026-12-24 as a prompt for the report:
+    # the first panel and the method, then the report preview and its email form (jose). 'report' in the md does that
     # a lab note with a study: a generic block, not a real building (strategy, 24 dec). /en/blog/balconies-or-glass/
     'balconies-or-glass': (E / '054-BalconiesGlass/posters/web', 'balconies-or-glass', 0,
                            {'new': {'typology': 'residential', 'order': 0}, 'resource': True,

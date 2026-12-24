@@ -181,6 +181,9 @@ const projects = defineCollection({
     kind: z.enum(['client study', 'own study', 'academic', 'competition entry']).optional(),
     // a project entrópica also designed: 'design + simulation' after the label (strategy, from jose, 24 dec)
     designed: z.boolean().optional(),
+    // the page is a prompt for this sample report: the first panel and the method, then the report preview
+    // and its email form, not the whole study (the glass box trap, jose 2026-12-24)
+    report: z.enum(['bank', 'tower']).optional(),
     date: z.coerce.date().optional(),
     hidden: z.boolean().default(false), // temporarily pull a project from the site
 

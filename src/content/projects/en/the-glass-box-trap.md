@@ -3,18 +3,17 @@ title: the glass box trap
 slug: the-glass-box-trap
 locale: en
 kind: own study
+report: tower
 eyebrow: sample study
 story: the glass box trap
 lede: 'glass towers in the tropics answer the heat with better glass. we took a well-known twisted glass tower in panamá city and tested that answer: six glass types on the tower as it is, against the same tower with a designed facade.'
 description: in an all-glass office tower in panamá, the best glass cuts the a/c by 7%. a designed facade with less glass and shade cuts it by 17%.
 location: panamá city, panamá
 year: 2026
-resource: true
 date: '2026-12-20'
 typology: commercial
 featured: false
 order: 0
-hidden: true
 metric:
   value: −11
   unit: '%'

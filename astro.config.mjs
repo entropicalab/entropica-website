@@ -34,8 +34,7 @@ export default defineConfig({
     '/en/sample-reports/glass-and-facade-office-tower': '/en/#sample-report',
     '/en/sample-reports/white-roof-coating': '/en/#sample-report',
     // the glass box trap is off the site (jose, 2026-12-23): it was the tower report in full
-    '/en/blog/the-glass-box-trap': '/en/#sample-report',
-    '/en/projects/the-glass-box-trap': '/en/#sample-report',
+    '/en/blog/the-glass-box-trap': '/en/projects/the-glass-box-trap/',
     '/services': '/en/',
     '/about': '/en/about/',
     '/contact': '/en/contact/',

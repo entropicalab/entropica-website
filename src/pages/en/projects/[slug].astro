@@ -8,6 +8,8 @@ import ProductCutaway from '../../../components/ProductCutaway.astro';
 import HouseLens from '../../../components/HouseLens.astro';
 import { caps } from '../../../lib/caps';
 import PriceLine from '../../../components/PriceLine.astro';
+import SampleReport from '../../../components/SampleReport.astro';
+import { sampleReports } from '../../../data/sampleReports';
 
 const locale = 'en' as const;
 const t = tr(locale);
@@ -27,6 +29,8 @@ const { Content } = await render(entry);
 const briefParas = (data.brief ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 const approachParas = (data.approach ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 // the detail close-up sits beside the key numbers on a study page
+// a prompt for a sample report: one panel and the method here, the rest in the report (jose, 2026-12-24)
+const report = data.report ? sampleReports.find((r) => r.key === data.report) : undefined;
 const studyWithFigure = data.study && {
   ...data.study,
   figure: data.study.figure ?? (data.detail ? { src: data.detail.src, alt: data.detail.alt, tag: data.detail.caption } : undefined),
@@ -197,7 +201,17 @@ const projectSchema = {
     )}
 
     <!-- simulation study (key numbers, annotated graphics, method) -->
-    {data.study && <ProjectStudy study={studyWithFigure} locale={locale} />}
+    {data.study && <ProjectStudy study={report ? { ...studyWithFigure!, panels: studyWithFigure!.panels.slice(0, 1) } : studyWithFigure} locale={locale} />}
+
+    {report && (
+      <section class="cs-report" id="sample-report">
+        <div class="site-wrap">
+          <h2>the whole study is a {report.total}-page report.</h2>
+          <p class="lede">every glass, the shade and the comfort at the desk, floor by floor, with the method and its limits. preview it here; we send the PDF to your inbox.</p>
+          <SampleReport only={report.key} page={`project:${data.slug}`} />
+        </div>
+      </section>
+    )}
 
     <!-- l12: the lens over the house (claudia's lens pack, 2026-12-11) -->
     {data.slug === 'l12-ocean-reef' && (
@@ -509,6 +523,9 @@ const projectSchema = {
     flex-wrap: wrap;
   }
 
+  .cs-report { padding: var(--space-5) 0 0; }
+  .cs-report h2 { margin: 0 0 var(--space-1); }
+  .cs-report .lede { margin: 0 0 var(--space-3); max-width: 60ch; }
   .cs-ask { margin-top: var(--space-5); padding: var(--space-5) 0; background: var(--gray-panel); }
   .ask-h { font-size: clamp(26px, 3vw, 36px); font-weight: 300; margin: 0 0 16px; letter-spacing: -0.01em; }
   .ask-p { font-size: 17px; margin: 0 0 4px; color: var(--ink-on-paper); }
