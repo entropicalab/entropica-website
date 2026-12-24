@@ -34,7 +34,7 @@ study:
     width: 2160
     height: 2200
     alt: 'the impact of glass type and facade design on a/c electricity: bar chart, six glass types on the glass tower and two designed facades. glass box, single clear: 113.5; glass box, single tinted: 99.3; glass box, double reflective (as built): 71.4; glass box, double selective low-e: 77.6; glass box, triple selective: 78.7; glass box, electrochromic: 66.8; designed facade, double clear: 70.4; designed facade, double selective: 59.4 kWh/m² a year. with no glass at all: 52.8.'
-    caption: 'from single clear glass to double reflective, the a/c drops from 114 to 71 kWh/m² a year. after that, the glass barely matters: selective low-e uses 78, triple 79, electrochromic 67. the designed facade with selective glass uses 59; with plain clear glass, 70.'
+    caption: 'from single clear glass to double reflective, the a/c drops from 114 to 71 kWh/m² a year. after that, the glass barely matters: selective low-e uses 78, triple 79, electrochromic 67. the designed facade with selective glass uses 59; with plain clear glass, 70: the same a/c as the tower as built, with nearly twice the daylight (40% of the wall at 78% light, against 99% at 17%).'
     numbers:
     - value: 71.4 → 59.4
       unit: kWh/m²
@@ -54,6 +54,7 @@ study:
       - label: triple selective
       - label: electro-chromic
       - label: designed, clear
+        sub: same a/c as built, nearly twice the daylight
       - label: designed, selective
       bars:
       - label: a/c electricity

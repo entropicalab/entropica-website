@@ -30,7 +30,7 @@ ROWS = ['G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'T1', 'T2']
 SHORT = {'G3': 'double reflective', 'G4': 'double selective', 'G6': 'electro-chromic', 'T1': 'designed, clear', 'T2': 'designed, selective'}
 set_interactive(SLUG, 'ladder', {
     'type': 'bars', 'decimals': 1, 'yUnit': 'kWh/m²', 'yLabel': 'a/c electricity (kWh/m² a year)', 'change': False,
-    'categories': [{'label': SHORT.get(c, LAB[c]), **({'sub': 'as built'} if c == 'G3' else {})} for c in ROWS],
+    'categories': [{'label': SHORT.get(c, LAB[c]), **({'sub': 'as built'} if c == 'G3' else {'sub': 'same a/c as built, nearly twice the daylight'} if c == 'T1' else {})} for c in ROWS],
     'bars': [{'label': 'a/c electricity', 'values': [k(c) for c in ROWS],
               'colors': [AMBER if c == 'T2' else INK if c == 'G3' else OTHER for c in ROWS]}],
     'refs': [{'value': k('N0'), 'label': f"no glass at all: {k('N0')}"}],
