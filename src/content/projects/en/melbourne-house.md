@@ -2,6 +2,7 @@
 title: melbourne house
 slug: melbourne-house
 locale: en
+kind: client study
 eyebrow: sun study
 story: 'before the redesign: where the winter sun falls on a melbourne lot'
 lede: 'the clients wanted to rearrange their house around sun, comfort and light. before any design, we mapped the existing conditions: where the sun falls on the lot in winter and in summer, and what that sun is worth to a person outdoors. in melbourne the sun is to the north, and low in winter. on this lot the street is to the north, so the sunny garden is the front one. in 2026 we ran the 2022 study again on the same model.'

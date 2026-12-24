@@ -11,7 +11,7 @@ import { QUESTIONS, STUDY_QUESTIONS } from '../../../data/studyQuestions';
 
 const locale = 'en' as const;
 // the filter: one button per question, with its count (jose, 2026-12-23). ?q=<key> opens on it
-const studies = (await getCollection('projects', ({ data }) => data.locale === locale && !data.hidden && (!!data.study || data.studySoon)))
+const studies = (await getCollection('projects', ({ data }) => data.locale === locale && !data.hidden && !data.resource && (!!data.study || data.studySoon)))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 

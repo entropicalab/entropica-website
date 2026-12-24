@@ -55,6 +55,8 @@ const projects = defineCollection({
     // close-ups cut from the study graphics (handoff 261221 zoom-ins): a square tile for the
     // home page's other studies, and a round loupe shown over the card on /en/projects/
     tile: z.string().optional(),
+    // the card and link-preview image when it is not the first panel (a lab note's message chart)
+    cardImage: z.string().optional(),
     loupe: z.string().optional(),
     // the zoom-in map: on /en/projects/, in place of the image, for a study with no render (jose, 21 dec)
     map: z.string().optional(),
@@ -173,8 +175,10 @@ const projects = defineCollection({
     comingSoon: z.boolean().default(false),
     // a study whose graphs are in progress: a hatched 'coming soon' card on /en/projects/
     studySoon: z.boolean().default(false),
-    // a case study that is not a paid project: lives under resources (/en/blog/<slug>/), not in the project lists
+    // a study that is a lab note, not a project (a generic building, an idea): lives in lab notes (/en/blog/<slug>/, one page each), not in the project lists
     resource: z.boolean().default(false),
+    // one label on every project card and page (jose, 2026-12-24): an own study is never worded as client work
+    kind: z.enum(['client study', 'own study', 'academic']).optional(),
     date: z.coerce.date().optional(),
     hidden: z.boolean().default(false), // temporarily pull a project from the site
 

@@ -46,7 +46,7 @@ const fig = (m: { value: string; unit?: string }) =>
         </div>
         <div class="pcard-meta">
           <Title class="pcard-title">{p.data.title}</Title>
-          <div class="pcard-loc">{p.data.eyebrow ? `${p.data.eyebrow} · ` : ''}{p.data.location}</div>
+          <div class="pcard-loc">{p.data.kind ? `${p.data.kind} · ` : ''}{p.data.eyebrow ? `${p.data.eyebrow} · ` : ''}{p.data.location}</div>
           {results && p.data.metric && (
             <p class="pcard-result"><span class="pcard-fig">{fig(p.data.metric)}</span> {p.data.metric.label}</p>
           )}

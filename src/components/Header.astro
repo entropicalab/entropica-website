@@ -14,19 +14,19 @@ const t = tr('en');
 
 // 2026-12-02 (jose): the logo is the way home (no "studies" item, no home
 // panel); "work" is called "projects". hovering, focusing or tapping
-// "projects" or "resources" opens a panel with what is inside: the projects
+// "projects" or "lab notes" opens a panel with what is inside: the projects
 // and the posts, built from the collections, so new ones show up on their own.
 // the projects panel gives ways in, not 19 names (jose, 2026-12-23): the questions (the filter on
 // /en/projects/), and the sample reports (a preview on the home page; the PDF by email only)
-const studyCount = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !!data.study)).map((p) => p.data.slug);
+const studyCount = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !data.resource && !!data.study)).map((p) => p.data.slug);
 const projects = [
   ...QUESTIONS.map((q) => ({ label: `${q.label} (${studyCount.filter((s) => STUDY_QUESTIONS[s]?.includes(q.key)).length})`, href: `/en/projects/?q=${q.key}` })),
   { label: 'sample reports: preview, and the full PDF by email', href: '/en/#sample-report', gap: true },
 ];
-// case studies that are not paid projects (projects collection, resource: true)
+// lab notes with a study (projects collection, resource: true)
 // sit with the posts, newest first
 const resourceStudies = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && data.resource))
-  .map((p) => ({ date: p.data.date ?? new Date(0), label: p.data.title, href: `/en/projects/${p.data.slug}/` }));
+  .map((p) => ({ date: p.data.date ?? new Date(0), label: p.data.title, href: `/en/blog/${p.data.slug}/` }));
 const posts = [
   ...(await getCollection('blog', ({ data }) => data.locale === 'en' && !data.draft))
     .map((p) => ({ date: p.data.date, label: p.data.title.replace(/\.$/, ''), href: `/en/blog/${p.data.slug}/` })),

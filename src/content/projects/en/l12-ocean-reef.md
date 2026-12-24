@@ -2,6 +2,7 @@
 title: l12 ocean reef
 slug: l12-ocean-reef
 locale: en
+kind: client study
 eyebrow: glass study
 story: buy the glass for the heat, the acoustic glass for the quiet
 lede: 'l12 ocean reef is a 3-level house in panamá with 173 m² (1,860 ft²) of glass. the glass supplier proposed three sets: single clear glass, double selective glass, and the same double glass with an acoustic layer. we simulated the house with each one, window by window. double glass cuts the heat that comes in through the glass by 46%. the a/c electricity drops by about a tenth, because walls, roof and people still add heat. where the glass faces matters as much as which glass it is: the east atrium takes more than a quarter of all the heat through the glass. the acoustic glass gives the same heat result: it buys quiet, not energy.'

@@ -12,11 +12,11 @@ type Item = { title: string; summary: string; href: string; img?: string; contai
 const posts: Item[] = [
   ...all.map((post) => ({
     title: post.data.title, summary: post.data.summary, href: localized(`/blog/${post.data.slug}`, locale),
-    img: post.data.heroImage, tag: post.data.categories?.[0] ?? 'resources', date: post.data.date, topic: getTopic(post.data.categories),
+    img: post.data.heroImage, tag: post.data.categories?.[0] ?? 'lab note', date: post.data.date, topic: getTopic(post.data.categories),
   })),
   ...studies.map((s) => ({
-    title: s.data.title, summary: s.data.description ?? s.data.lede, href: `/en/projects/${s.data.slug}/`,
-    img: s.data.study?.panels[0]?.image, contain: true, tag: 'case study', date: s.data.date ?? new Date(0), topic: 'case-studies',
+    title: s.data.title, summary: s.data.description ?? s.data.lede, href: `/en/blog/${s.data.slug}/`,
+    img: s.data.cardImage ?? s.data.study?.panels[0]?.image, contain: true, tag: 'case study', date: s.data.date ?? new Date(0), topic: 'case-studies',
   })),
 ].sort((a, b) => b.date.getTime() - a.date.getTime());
 const fmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -31,15 +31,16 @@ function getTopic(categories: string[] = []): string {
 ---
 
 <BaseLayout
-  title="resources · entrópica · building-performance modeling"
-  description="studies, methods and the building physics behind them, in plain language. case studies, guides and climate futures from entrópica."
+  title="lab notes · entrópica · an energy lab for architecture"
+  description="ideas, methods and arguments from the lab. some include simulations; the studies themselves are under projects."
   locale={locale}
 >
   <section class="hero">
     <div class="site-wrap">
-      <h1 class="hero-h">notes on building performance.</h1>
+      <h1 class="hero-h">lab notes.</h1>
       <p class="hero-lede">
-        studies, methods and the physics behind them, in plain language.
+        ideas, methods and arguments from the lab. some include simulations;
+        the studies themselves are under <a class="inline-link" href="/en/projects/">projects</a>.
       </p>
       <div class="topics-line">
         <span class="topics-label">our topics:</span>
@@ -49,7 +50,7 @@ function getTopic(categories: string[] = []): string {
   </section>
 
   <!-- the panamá tool cards were removed 2026-11-23 (rev 2, B4): the tools stay live, noindex. -->
-  <section class="resources-section">
+  <section class="notes-section">
     <div class="site-wrap">
       <div class="filter-bar" role="group" aria-label="filter by topic">
         <button class="filter-btn active" data-topic="all">all</button>
@@ -120,7 +121,7 @@ function getTopic(categories: string[] = []): string {
   .tool-card:hover .tool-card-cta { color: var(--ink-on-paper); text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 3px; text-underline-offset: 4px; }
   @media (max-width: 700px) { .tool-card { flex-direction: column; align-items: flex-start; gap: 20px; } }
 
-  .resources-section { padding: 24px 0 96px; }
+  .notes-section { padding: 24px 0 96px; }
 
   .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
   .filter-btn { background: none; border: 1px solid var(--line-on-paper); color: var(--mute-on-paper); font-family: inherit; font-size: 13px; text-transform: none; font-weight: 400; padding: 8px 16px; cursor: pointer; transition: all 0.15s; }

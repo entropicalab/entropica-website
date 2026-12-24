@@ -14,7 +14,7 @@ export const t = {
     'nav.work': 'projects',
     'nav.services': 'services',
     'nav.about': 'about',
-    'nav.journal': 'resources',
+    'nav.journal': 'lab notes',
     'nav.method': 'method',
     'nav.faq': 'faq',
     'nav.contact': 'contact',

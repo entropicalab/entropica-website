@@ -2,6 +2,7 @@
 title: las vaquitas offices
 slug: las-vaquitas-offices
 locale: en
+kind: client study
 eyebrow: facade study
 story: 'nine facades on the same offices: glass and fins against cooling and daylight'
 lede: the facade of a 1,600 m² office building in domingo díaz. we compared glass and shading with simulations and recommended one.

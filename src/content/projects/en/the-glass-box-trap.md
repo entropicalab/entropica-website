@@ -2,6 +2,7 @@
 title: the glass box trap
 slug: the-glass-box-trap
 locale: en
+kind: own study
 eyebrow: sample study
 story: the glass box trap
 lede: 'glass towers in the tropics answer the heat with better glass. we took a well-known twisted glass tower in panamá city and tested that answer: six glass types on the tower as it is, against the same tower with a designed facade.'

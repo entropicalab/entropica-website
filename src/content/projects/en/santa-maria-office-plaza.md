@@ -2,6 +2,7 @@
 title: santa maría office plaza
 slug: santa-maria-office-plaza
 locale: en
+kind: client study
 eyebrow: glass study
 story: 'double glass is not always better: four curtain walls on the same offices'
 lede: 'the offices are six floors of curtain wall, glass on 95% of every wall, on a parking podium. the question in 2022 was simple: is double glass worth it? we compared four glasses on the same building. double green glass cuts the a/c by 9% and the cooling peak by 18%. double black glass uses 5% more a/c than single black: its solar heat gain barely drops, and the second pane keeps in the heat that single glass lets out at night. in the tropics the number that counts is the solar heat gain coefficient, not the number of panes.'

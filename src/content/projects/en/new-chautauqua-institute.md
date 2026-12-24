@@ -2,6 +2,7 @@
 title: new chautauqua institute
 slug: new-chautauqua-institute
 locale: en
+kind: academic
 eyebrow: academic work
 story: a facade that reads the city's shadow
 lede: 'the new chautauqua institute is a 2017 studio project for a research and residence building on a car-park site in central singapore, by josé barría, bhakti kothari and neeharika siram. this page follows one idea from an early version of the design: a cage of horizontal louvers that tightens as the building rises out of its neighbors'' shade. in 2026 the archived models were rerun and every number here was recomputed.'
