@@ -254,7 +254,7 @@ EDITS = {
                                  ('cooling to 24 °C on', 'cooling to 24 °C (75 °F) on')],
     # facts.md rows 102 and 108 (strategy, 23 dec): 72% as drawn is back; the box's 78 is context only, never beside the facades
     'balconies-or-glass': [('-storey', '-story'), ('8 storeys', '8 stories'),  # us spelling
-                           ("'balconies or better glass: what cools a panamá apartment'", "'balconies or better glass'")],  # no line under the title until strategy words it (simulations, urgent, 24 dec)
+                           ("'balconies or better glass: what cools a panamá apartment'", "'on the a/c, a deep balcony matches good glass'")],  # strategy, 24 dec: the bal_05 headline under the title until Jose words the page headline
     'las-vaquitas-offices': [(' (74 as drawn, 78 in the existing box)', ' (74 as drawn)'), (' (72% as drawn, 66% in the box)', ' (72% as drawn, 66% in the existing box)'),
                              ('the existing box is one floor under the roof;', 'the existing box is one floor under the roof (its a/c electricity, 78 kWh/m² a year, is context only);')],
     '845-boylston': [('in winter they give back little: the loss stays almost the same.',
