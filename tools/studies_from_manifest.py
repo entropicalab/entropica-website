@@ -54,6 +54,10 @@ PAGES = {
     'the-glass-box-trap': (E / '00-Inactivos/047-ElTornillo/posters/web', 'the-glass-box-trap', 0,
                            {'new': {'typology': 'commercial', 'order': 0}, 'resource': True, 'set': {'hidden': True}}),
     # off the site (jose, 2026-12-23): it was the tower sample report in full. the report is previewed on the home page, the PDF by email
+    # a lab note with a study: a generic block, not a real building (strategy, 24 dec). /en/blog/balconies-or-glass/
+    'balconies-or-glass': (E / '054-BalconiesGlass/posters/web', 'balconies-or-glass', 0,
+                           {'new': {'typology': 'residential', 'order': 0}, 'resource': True,
+                            'set': {'kind': 'own study', 'cardImage': '/projects/balconies-or-glass/261223_balconies-or-glass_options_v01.webp'}}),
     'tide-mill-housing': (E / '00-Inactivos/014-TideMill/posters/web', 'tide-mill-housing', 0,
                           {'new': {'typology': 'residential', 'order': 20}}),
     # coming soon until 2026-12-21; their placeholder pages keep the detail photo and order
@@ -249,6 +253,8 @@ EDITS = {
                                  ('from 25 to 49 m,', 'from 25 to 49 m (82 to 161 ft),'), ('five parking levels of 5 m.', 'five parking levels of 5 m (16 ft).'),
                                  ('cooling to 24 °C on', 'cooling to 24 °C (75 °F) on')],
     # facts.md rows 102 and 108 (strategy, 23 dec): 72% as drawn is back; the box's 78 is context only, never beside the facades
+    'balconies-or-glass': [('-storey', '-story'), ('8 storeys', '8 stories'),  # us spelling
+                           ("'balconies or better glass: what cools a panamá apartment'", "'better glass beats a deep balcony'")],  # the title says the rest (facts.md headline)
     'las-vaquitas-offices': [(' (74 as drawn, 78 in the existing box)', ' (74 as drawn)'), (' (72% as drawn, 66% in the box)', ' (72% as drawn, 66% in the existing box)'),
                              ('the existing box is one floor under the roof;', 'the existing box is one floor under the roof (its a/c electricity, 78 kWh/m² a year, is context only);')],
     '845-boylston': [('in winter they give back little: the loss stays almost the same.',

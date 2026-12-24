@@ -1,0 +1,9 @@
+---
+// balconies or better glass: an own study on a generic block, so a lab note, not a project
+// (strategy handoff 261224, decisions.md 24 dec). same page as a project study, built from the
+// projects collection entry (resource: true).
+import { getEntry } from 'astro:content';
+import ProjectPage from '../projects/[slug].astro';
+const entry = await getEntry('projects', 'en/balconies-or-glass');
+---
+<ProjectPage entry={entry} />
