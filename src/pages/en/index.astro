@@ -66,17 +66,22 @@ const EMAIL = 'info@entropica-lab.com';
 const serve = [
   { id: 'manufacturers', who: 'product manufacturers', hit: 'prove it on their building.',
     t: 'your product against the usual alternative, on your client’s actual project. your rep walks in with a number, not a brochure.',
-    n: '−40%', l: 'overheated hours at the desk with electrochromic glass. energy alone said −6.5%.',
-    src: { l: 'sample tower', href: '#sample-report' },
+    n: '−40', pc: '%', l: 'overheated hours at the desk with electrochromic glass.',
+    bars: { aria: 'electrochromic glass against the as-built glass: cooling electricity −6.5%, overheated hours at the desk −40%',
+      rows: [{ k: 'cooling electricity', v: '−6.5%', w: 16.25, c: 'var(--data-other, #8a8a8a)' }, { k: 'overheated hours at the desk', v: '−40%', w: 100, c: 'var(--hue-barro, #923719)' }] },
+    cap: 'energy alone said −6.5%.', src: { l: 'sample tower', href: '#sample-report' },
     link: { href: '#start', l: 'start a product study', need: 'product' } },
   { who: 'design firms', hit: 'know before it’s built.',
     t: 'glass, shade, massing and daylight, tested while the drawings can still change.',
-    n: '−57%', l: 'sun on the sea glass, from the veranda as drawn.',
-    src: { l: 'l34, panamá', href: '/en/projects/l34/' },
+    n: '−57', pc: '%', l: 'sun on the sea glass, from the veranda as drawn.',
+    bars: { aria: 'sun on the sea glass of floor +300: 806 kWh/m² a year, 344 kWh/m² with the veranda as drawn',
+      rows: [{ k: 'sun on the sea glass', v: '806 kWh/m²', w: 100, c: 'var(--data-other, #8a8a8a)' }, { k: 'with the veranda as drawn', v: '344 kWh/m²', w: 42.7, c: 'var(--hue-ocre, #a56d00)' }] },
+    cap: 'a year, floor +300.', src: { l: 'l34, panamá', href: '/en/projects/l34/' },
     link: { href: '#start', l: 'send a project' } },
   { who: 'energy consultancies', hit: 'more projects than modelers?',
     t: 'overflow modeling in your templates, under your QA rules, under your name if you want it.',
     n: '5', u: 'days', l: 'typical turnaround: annual energy and peak load for three envelope options.',
+    days: true,
     link: { href: '#start', l: 'send a project' } },
 ];
 
@@ -84,10 +89,10 @@ const serve = [
 
 // 6 · the four steps, a plain numbered list. NDA and the call stay.
 const steps = [
-  { b: 'you send', t: 'the drawings you have, the question and the deadline.' },
-  { b: 'fixed quote', t: 'in one business day. NDA first, if you need one.' },
-  { b: 'we model and check', t: 'geometry, zones and schedules, every output checked against the physics.' },
-  { b: 'you receive', t: 'a PDF report, typically in 5 business days, and a call on the model.' },
+  { b: 'you send', t: 'the drawings and the question.' },
+  { b: 'fixed quote', t: 'in one business day.' },
+  { b: 'we model and check', t: 'geometry, zones and schedules.' },
+  { b: 'the PDF report', t: 'the answer on one page, typically in 5 business days, and a call on the model.' },
 ];
 
 // 6 · how every study is checked (shared with /en/method/): src/data/method.ts
@@ -95,10 +100,6 @@ const steps = [
 // 8 · the offer, beside the form. from USD 1,000 for every study (jose,
 // 2026-11-30); quotes per job; never publish an hourly rate. the block of
 // studies has no public price.
-const offer = [
-  { h: 'one study', rows: ['one building, one question, up to three options', 'a PDF report: the answer on one page, charts with the insight written next to each, and the method and its limits', 'typically 5 business days', 'from USD 1,000'] },
-  { h: 'a block of studies', rows: ['several projects, scoped together', 'the same report, per project', 'agreed per project', 'a fixed fee per block'] },
-];
 
 const ACR = /\b(LEED|QA|NDA|PMV|ASHRAE|UTCI|CFD|sDA|ASE)\b/g;
 const caps = (t: string) => t.replace(ACR, '<span class="caps-in">$1</span>');
@@ -162,18 +163,40 @@ const capsT = (t: string) => withTerms(caps(t), seen);
     <div class="site-wrap">
       <h2>who we serve.</h2>
       <p class="lede serve-sub">one lab, three kinds of client, the same checked numbers.</p>
-      <ul class="lanes serve">
+      <div class="serve">
         {serve.map((l) => (
-          <li id={l.id}>
-            <p class="lane-k">{l.who}</p>
-            <h3>{l.hit}</h3>
-            <p set:html={caps(l.t)} />
-            <p class="lane-n">{l.n}{l.u && <span class="lane-u">{l.u}</span>}</p>
-            <p class="lane-l">{l.l}{l.src && <> · <a href={l.src.href}>{l.src.l}</a></>}</p>
-            <a class="text-link" href={l.link.href} data-intake-need={l.link.need}>{l.link.l}</a>
-          </li>
+          <article class="serve-card" id={l.id}>
+            <div class="serve-proof">
+              <p class="serve-fig">{l.n}{l.pc && <span class="serve-u">{l.pc}</span>}{l.u && <span class="serve-u"> {l.u}</span>}</p>
+              <p class="serve-figl">{l.l}</p>
+              {l.bars && (
+                <div class="serve-bars" role="img" aria-label={l.bars.aria}>
+                  {l.bars.rows.map((r) => (
+                    <div class="sb"><div class="sb-t"><span>{r.k}</span><span class="sb-v">{r.v}</span></div><div class="sb-r"><i style={`width:${r.w}%;background:${r.c}`}></i></div></div>
+                  ))}
+                </div>
+              )}
+              {l.days && (
+                <div role="img" aria-label="a typical study: the drawings on day 0, the fixed quote on day 1, the report on day 5">
+                  <div class="serve-days">{[0, 1, 2, 3, 4, 5].map((d) => <div class:list={{ on: d === 0 || d === 1 || d === 5 }}></div>)}</div>
+                  <div class="serve-dlab">{[0, 1, 2, 3, 4, 5].map((d) => <span>{d}</span>)}</div>
+                </div>
+              )}
+              {l.cap ? (
+                <p class="serve-cap">{l.cap} · <a href={l.src!.href}>{l.src!.l}</a></p>
+              ) : l.days && (
+                <p class="serve-cap">day 0 the drawings · day 1 the fixed quote · day 5 the report</p>
+              )}
+            </div>
+            <div class="serve-body">
+              <h3>{l.who}</h3>
+              <p class="serve-hit">{l.hit}</p>
+              <p set:html={caps(l.t)} />
+              <a class="text-link serve-go" href={l.link.href} data-intake-need={l.link.need}>{l.link.l}</a>
+            </div>
+          </article>
         ))}
-      </ul>
+      </div>
       <p class="serve-close">every result comes as a graphic you can read in one look, with the insight written next to it, not a page of jargon.</p>
     </div>
   </section>
@@ -187,38 +210,40 @@ const capsT = (t: string) => withTerms(caps(t), seen);
     </div>
   </section>
 
-  <!-- 4 · how a study runs: the process line, the price, josé -->
+  <!-- 4 · how a study runs: the process line on white, then the price and josé side by side (brand layout, 24 dec) -->
   <section class="band panel" id="how">
     <div class="site-wrap">
-      <h2>how a study runs, and how every number is checked</h2>
-      <ProcessLine steps={steps.map((s) => ({ b: s.b, t: caps(s.t) }))} gates={checks.map((c) => c.b)} />
+      <h2>how a study runs.</h2>
+      <div class="how-proc">
+        <ProcessLine steps={steps.map((s) => ({ b: s.b, t: caps(s.t) }))} gates={checks.map((c) => c.b)} />
+      </div>
       <p class="flow-note">
         no energyplus file, <span class="caps-in">BIM</span> model or long questionnaire needed:
         send whatever is already in your inbox. we work from panamá on <span class="caps-in">UTC−5</span> all year.
         <a class="text-link" href="/en/method/">the checks, and what a study can model</a>
       </p>
-      <div id="offer" class="how-offer">
-        <PriceLine class="close-sub" />
-        <div class="offer" aria-label="the offer">
-          {offer.map((o) => (
-            <div class="offer-card">
-              <h3>{o.h}</h3>
-              <ul>{o.rows.map((r) => <li set:html={r.replace(/USD/, '<span class="caps-in">USD</span>').replace(/PDF/, '<span class="caps-in">PDF</span>')} />)}</ul>
-            </div>
-          ))}
+      <div class="how-grid4" id="offer">
+        <div class="how-price">
+          <div class="pbox">
+            <h3>one study</h3>
+            <p class="pbox-fig"><span class="pbox-from">from</span> <span class="pbox-usd">USD</span> 1,000</p>
+            <p>fixed quote in one business day. typically 5 business days.</p>
+            <a class="btn pbox-go" href="#start">send a project</a>
+          </div>
+          <div class="pbox">
+            <h3>a block of studies</h3>
+            <p>several projects, scoped together. the same report, per project, for a fixed fee per block.</p>
+            <a class="text-link pbox-go" href="#start">ask for a block</a>
+          </div>
+          <p class="deliv">every study comes as a <span class="caps-in">PDF</span> report: the answer on one page, charts with the insight written next to each, and the method and its limits. white-label and <span class="caps-in">NDA</span> on request.</p>
         </div>
-        <p class="offer-terms">both: white-label and <span class="caps-in">NDA</span> on request.</p>
-      </div>
-      <div class="lead-strip">
-        <img src="/jose.jpg" alt="josé barría" width="1500" height="1500" loading="lazy" />
-        <div>
-          <p class="lead-name"><b>josé barría</b>, founder · lead modeler. every model goes through his hands.</p>
-          <ul class="lead-facts">
-            <li><b class="caps">M.EBD</b> university of pennsylvania, 2017</li>
-            <li><b>2020</b> modeling building performance since</li>
-            <li><b>14</b> cities across 5 continents</li>
-          </ul>
-          <a class="text-link" href="/en/about/">his note, and the cities he has modeled</a>
+        <div class="jose-box">
+          <img src="/jose.jpg" alt="josé barría" width="1500" height="1500" loading="lazy" />
+          <div>
+            <blockquote>“every model goes through my hands.”</blockquote>
+            <p class="jose-cap">josé barría · founder · lead modeler · <span class="caps-in">M.EBD</span>, university of pennsylvania</p>
+            <a class="text-link" href="/en/about/">his note, and the cities he has modeled</a>
+          </div>
         </div>
       </div>
     </div>
@@ -332,19 +357,59 @@ const capsT = (t: string) => withTerms(caps(t), seen);
     .scope div { grid-template-columns: minmax(0, 1fr); gap: 0; }
   }
   #how .flow-note { margin-top: var(--space-3); max-width: 70ch; }
+  /* 2 · who we serve (brand layout, 24 dec): white cards on gray, each opens with its proof */
   .serve-sub { margin: 0 0 var(--space-4); }
-  .lanes.serve { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lanes .lane-k { font-size: 13px; color: var(--gray-text); margin: 0 0 6px; }
-  .lanes .lane-l a { color: var(--gray-text); text-decoration: underline; text-underline-offset: 3px; }
-  .serve-close { margin: var(--space-4) 0 0; max-width: 62ch; font-size: 17px; line-height: 1.55; color: var(--ink-on-paper); }
-  .how-offer { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line-on-paper); }
-  @media (max-width: 900px) { .lanes.serve { grid-template-columns: minmax(0, 1fr); } }
+  .serve { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .serve-card { background: var(--white); display: flex; flex-direction: column; }
+  .serve-proof { padding: 24px 24px 20px; border-bottom: 1px solid var(--line-on-paper); }
+  .serve-fig { font-family: var(--font-mono); font-weight: 400; font-size: 56px; line-height: 1; white-space: nowrap; margin: 0; color: var(--ink-on-paper); }
+  .serve-u { font-size: 28px; }
+  .serve-figl { font-size: 15px; line-height: 1.4; margin: 8px 0 18px; color: var(--ink-on-paper); }
+  .serve-bars { display: grid; gap: 10px; margin: 0 0 14px; }
+  .sb { display: grid; gap: 4px; }
+  .sb-t { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 1.3; color: var(--ink-on-paper); }
+  .sb-v { font-family: var(--font-mono); font-weight: 400; }
+  .sb-r { height: 12px; background: var(--line-on-paper); position: relative; }
+  .sb-r i { position: absolute; left: 0; top: 0; bottom: 0; }
+  .serve-days { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 0 0 6px; }
+  .serve-days div { height: 28px; background: var(--line-on-paper); }
+  .serve-days div.on { background: var(--ink-on-paper); }
+  .serve-dlab { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; font-family: var(--font-mono); font-size: 12px; color: var(--gray-text); margin-bottom: 6px; }
+  .serve-cap { margin: 0; font-size: 13px; line-height: 1.5; color: var(--gray-text); }
+  .serve-cap a { font-family: var(--font-mono); color: var(--gray-text); text-decoration: underline; text-underline-offset: 3px; }
+  .serve-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .serve-body h3 { margin: 0; font-size: 22px; color: var(--gray-text); }
+  .serve-body .serve-hit { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 300; color: var(--ink-on-paper); }
+  .serve-body p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-on-paper); }
+  .serve-go { margin-top: auto; padding-top: 8px; align-self: flex-start; }
+  .serve-close { margin: var(--space-4) 0 0; max-width: 62ch; font-size: 19px; line-height: 1.55; color: var(--ink-on-paper); }
+  /* 4 · how a study runs (brand layout, 24 dec) */
+  .how-proc { background: var(--white); padding: 24px; margin-top: var(--space-3); }
+  #how .flow-note { margin-top: var(--space-2); }
+  .how-grid4 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-3); }
+  .how-price { grid-column: span 7; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); align-content: start; }
+  .pbox { background: var(--white); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .pbox h3 { margin: 0; }
+  .pbox p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-on-paper); }
+  .pbox .pbox-fig { font-family: var(--font-mono); font-weight: 400; font-size: 40px; line-height: 1.1; }
+  .pbox-from { font-family: var(--font-sans, Roboto); font-weight: 300; font-size: 20px; }
+  .pbox-usd { font-size: 20px; text-transform: none; }
+  .pbox-go { align-self: flex-start; margin-top: auto; }
+  .deliv { grid-column: 1 / -1; margin: 0; padding-top: 16px; border-top: 1px solid var(--line-on-paper); font-size: 17px; line-height: 1.55; color: var(--ink-on-paper); }
+  .jose-box { grid-column: span 5; background: var(--white); padding: 24px; display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: start; align-self: start; }
+  .jose-box img { width: 140px; height: 175px; object-fit: cover; display: block; }
+  .jose-box blockquote { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 300; color: var(--ink-on-paper); }
+  .jose-cap { margin: 12px 0 12px; font-size: 13px; line-height: 1.5; color: var(--gray-text); }
+  @media (max-width: 900px) {
+    .serve { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+    .how-grid4 { grid-template-columns: minmax(0, 1fr); }
+    .how-price, .jose-box { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .serve-fig { font-size: 48px; } .serve-u { font-size: 24px; } .serve-body .serve-hit { font-size: 26px; }
+    .how-price { grid-template-columns: minmax(0, 1fr); }
+    .jose-box { grid-template-columns: 96px 1fr; } .jose-box img { width: 96px; height: 120px; } .jose-box blockquote { font-size: 20px; }
+  }
   .t-mob { display: none; }
   @media (max-width: 600px) { .t-desk { display: none; } .t-mob { display: block; } .hero-copy .ctas { margin-bottom: 0; } }
-  .lead-strip { display: flex; gap: 24px; align-items: center; margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line-on-paper); }
-  .lead-strip img { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; flex-shrink: 0; }
-  .lead-name { margin: 0 0 8px; font-size: 17px; }
-  .lead-name b { font-weight: 400; }
-  .lead-facts { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px; color: var(--mute-on-paper); }
-  .lead-facts b { font-family: var(--font-mono); font-weight: 400; color: var(--ink-on-paper); margin-right: 6px; }
 </style>
