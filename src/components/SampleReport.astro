@@ -1,5 +1,5 @@
 ---
-// the sample reports: pick one of two studies, swipe through its pages, then
+// the sample reports: pick one of three studies, swipe through its pages, then
 // get the whole PDF by leaving a work email (jose, 2026-11-30; the second
 // report and the toggle, 2026-12-09).
 //
@@ -40,6 +40,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   {reports.map((r, ri) => (
     <div class="rv-one" data-rv data-key={r.key} data-total={r.total} data-size={r.size} hidden={ri > 0}>
+      {r.note && <p class="rv-note">{r.note}</p>}
       <div class="rv-track" data-track tabindex="0" role="region" aria-label={`sample report pages, ${r.tab}, ${r.sub}. swipe, scroll or use the arrow keys.`}>
         {r.pages.map((p, i) => (
           <figure class="rv-page">
@@ -256,6 +257,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .rv-one[hidden] { display: none; }
   .rv-pick { display: inline-flex; flex-wrap: wrap; gap: 0; margin-bottom: 20px; border: 1px solid var(--line-on-paper-2); }
   .rv-pick[hidden] { display: none; }
+  .rv-note { margin: 0 0 14px; max-width: 62ch; font-size: 14px; line-height: 1.45; color: var(--mute-on-paper); }
   .rv-tab {
     display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 11px 18px; min-height: 44px;
     font: inherit; text-align: left; background: transparent; color: var(--ink-on-paper); border: 0; cursor: pointer;

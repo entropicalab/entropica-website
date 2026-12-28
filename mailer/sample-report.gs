@@ -34,6 +34,15 @@ const REPORTS = {
     subject: 'the entrópica sample report: glass and facade',
     intro: 'here is the sample report you asked for: six glass types and a facade with overhangs, tested on a 30-floor office tower. 17 pages, attached.',
   },
+  // jose: upload '261228 entrópica sample report - office tower, ASHRAE 90.1
+  // appendix G.pdf' to drive, paste its id here, and deploy a new version.
+  // until then this key gets no email (see doPost), never the bank report.
+  appendixg: {
+    fileId: '',
+    fileName: 'entropica sample report - office tower, ASHRAE 90.1 appendix G.pdf',
+    subject: 'the entrópica sample report: ASHRAE 90.1 appendix G',
+    intro: 'here is the sample report you asked for: a sample ASHRAE 90.1-2019 appendix G model of a generic 15-floor office tower in panamá (sample · own study, not a client project). 13 pages, attached.',
+  },
 };
 
 const NOTIFY = 'info@entropica-lab.com'; // who hears about each send
@@ -71,6 +80,7 @@ function doPost(e) {
   const email = String(p.email || '').trim().toLowerCase();
   const key = REPORTS[p.report] ? p.report : 'bank';
   const r = REPORTS[key];
+  if (!r.fileId) return reply_(false, 'no file'); // the form then shows the write-to-us line
 
   if (p._gotcha) return reply_(true); // a bot filled the hidden field
   if (email.length > 200 || !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(email)) return reply_(false, 'email');
@@ -120,6 +130,9 @@ function testSendBank() {
 }
 function testSendTower() {
   Logger.log(doPost({ parameter: { email: NOTIFY, report: 'tower', page: 'test' } }).getContent());
+}
+function testSendAppendixG() {
+  Logger.log(doPost({ parameter: { email: NOTIFY, report: 'appendixg', page: 'test' } }).getContent());
 }
 
 // ---- follow-up ---------------------------------------------------------
