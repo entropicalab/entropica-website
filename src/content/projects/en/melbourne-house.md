@@ -45,7 +45,7 @@ study:
       type: curves
       series:
       - label: in the sun
-        color: '#a56d00'
+        color: '#fab31e'
         points:
         - - 0
           - 41.1
@@ -535,7 +535,7 @@ study:
         note: 'the biggest part of the lot: 102 m² (1,103 ft²)'
       bars:
       - label: winter, june to august, mean day
-        color: '#a56d00'
+        color: '#fab31e'
         values:
         - 9.1
         - 6.9

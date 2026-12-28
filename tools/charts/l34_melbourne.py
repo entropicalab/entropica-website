@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from set_interactive import set_interactive
 
-INK, OTHER, AMBER, BARRO, OCRE = '#1c1c1c', '#8a8a8a', '#fab31e', '#923719', '#a56d00'
+INK, OTHER, AMBER, BARRO, OCRE = '#1c1c1c', '#8a8a8a', '#fab31e', '#923719', '#fab31e'  # ocre #a56d00 banned (jose, 2026-12-28): amber
 S = Path('C:/Entropica/015-RAD/sim_2026')
 J = lambda p: json.loads((S / p).read_text(encoding='utf-8'))
 MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']

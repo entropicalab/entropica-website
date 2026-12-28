@@ -75,7 +75,7 @@ const serve = [
     t: 'glass, shade, massing and daylight, tested while the drawings can still change.',
     n: '−57', pc: '%', l: 'sun on the sea glass, from the veranda as drawn.',
     bars: { aria: 'sun on the sea glass of floor +300: 806 kWh/m² a year, 344 kWh/m² with the veranda as drawn',
-      rows: [{ k: 'sun on the sea glass', v: '806 kWh/m²', w: 100, c: 'var(--data-other, #8a8a8a)' }, { k: 'with the veranda as drawn', v: '344 kWh/m²', w: 42.7, c: 'var(--hue-ocre, #a56d00)' }] },
+      rows: [{ k: 'sun on the sea glass', v: '806 kWh/m²', w: 100, c: 'var(--data-other, #8a8a8a)' }, { k: 'with the veranda as drawn', v: '344 kWh/m²', w: 42.7, c: 'var(--amber, #fab31e)' }] },
     cap: 'a year, floor +300.', src: { l: 'l34, panamá', href: '/en/projects/l34/' },
     link: { href: '#start', l: 'send a project' } },
   { who: 'energy consultancies', hit: 'more projects than modelers?',
@@ -167,6 +167,7 @@ const capsT = (t: string) => withTerms(caps(t), seen);
         {serve.map((l) => (
           <article class="serve-card" id={l.id}>
             <div class="serve-proof">
+              <h3 class="serve-who">{l.who}</h3>
               <p class="serve-fig">{l.n}{l.pc && <span class="serve-u">{l.pc}</span>}{l.u && <span class="serve-u"> {l.u}</span>}</p>
               <p class="serve-figl">{l.l}</p>
               {l.bars && (
@@ -189,7 +190,6 @@ const capsT = (t: string) => withTerms(caps(t), seen);
               )}
             </div>
             <div class="serve-body">
-              <h3>{l.who}</h3>
               <p class="serve-hit">{l.hit}</p>
               <p set:html={caps(l.t)} />
               <a class="text-link serve-go" href={l.link.href} data-intake-need={l.link.need}>{l.link.l}</a>
@@ -378,7 +378,8 @@ const capsT = (t: string) => withTerms(caps(t), seen);
   .serve-cap { margin: 0; font-size: 13px; line-height: 1.5; color: var(--gray-text); }
   .serve-cap a { font-family: var(--font-mono); color: var(--gray-text); text-decoration: underline; text-underline-offset: 3px; }
   .serve-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-  .serve-body h3 { margin: 0; font-size: 22px; color: var(--gray-text); }
+  /* the answer to 'who we serve' first, then the proof (jose, 28 dec) */
+  .serve-proof .serve-who { margin: 0 0 var(--space-2); font-size: 22px; line-height: 1.2; color: var(--ink-on-paper); }
   .serve-body .serve-hit { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 300; color: var(--ink-on-paper); }
   .serve-body p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-on-paper); }
   .serve-go { margin-top: auto; padding-top: 8px; align-self: flex-start; }
