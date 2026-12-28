@@ -31,7 +31,7 @@ study:
     label: the winter sun on the street side, against the back garden (june to august)
   panels:
   - headline: the sun is welcome in winter
-    image: /projects/melbourne-house/261221_melbourne-house_climate_v01.webp
+    image: /projects/melbourne-house/261228_melbourne-house_climate_v02.webp
     width: 2160
     height: 2200
     alt: 'the impact of sun and shade on outdoor comfort in melbourne: two lines of the share of 9:00–17:00 hours with no thermal stress, by month, in the sun and in the shade. june to august: 76% in the sun, 24% in the shade. december to february: 42% and 83%.'
@@ -513,7 +513,7 @@ study:
             - 80.03
         body: 10.6 hours of sun on 21 december, on average over the 102 m² (1,103 ft²); every part of it gets some sun.
   - headline: four parts of the lot
-    image: /projects/melbourne-house/261221_melbourne-house_zones_v01.webp
+    image: /projects/melbourne-house/261228_melbourne-house_zones_v02.webp
     width: 2160
     height: 2200
     alt: 'the impact of position on the lot on sun hours: bars of hours of direct sun a day in winter and on 21 december for four parts of the lot. street garden: 9.1 and 11.2 h; north courtyard: 6.9 and 8.2 h; west side: 3.2 and 7.6 h; back garden: 2.0 and 10.6 h.'

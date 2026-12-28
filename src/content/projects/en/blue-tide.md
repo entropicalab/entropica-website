@@ -302,7 +302,7 @@ study:
             - 30.81
         body: '5 m² (55 ft²). 13% of its floor gets 300 lx for half the hours (9:00–17:00). no window; glass partitions to the open area. the partitions: clear glass, visible transmittance 0.88 (typical), solid band from 2.5 m (8.2 ft) to the ceiling.'
   - headline: the hours
-    image: /projects/blue-tide/261221_blue-tide_hours_v01.webp
+    image: /projects/blue-tide/261228_blue-tide_hours_v02.webp
     width: 2160
     height: 2200
     alt: 'the impact of the open plan on daylight hours: stacked bars of 9:00–17:00 hours below 100 lx, 100 to 2,000 lx and above 2,000 lx. as found: 48%, 37%, 15%. open plan: 1%, 83%, 16%.'

@@ -342,7 +342,7 @@ study:
         - 23
         - 28
   - headline: the pergola
-    image: /projects/los-oliu/261221_los-oliu_pergola_v01.webp
+    image: /projects/los-oliu/261228_los-oliu_pergola_v02.webp
     width: 2160
     height: 2200
     alt: 'the impact of a louvered pergola on the sun on a west living room: two lines of the sun on the glass in each hour of the day, the year''s sum, with and without the pergola, and a section of the pergola, 3.30 m deep, 2.80 m high, with the 24° sun angle to the middle of the glass.'
