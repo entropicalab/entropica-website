@@ -17,6 +17,10 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
+// a hero that is also a figure in the text is not shown twice: the 16:10 frame
+// crops a diagram, and the figure below shows it whole (jose, 2026-12-28: linz).
+// heroImage stays the card and share image.
+const showHero = !!data.heroImage && !(entry.body ?? '').includes(`(${data.heroImage})`);
 
 const fmt = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -52,7 +56,7 @@ const articleSchema = {
         <p class="post-lede">{data.summary}</p>
       </header>
 
-      {data.heroImage && (
+      {showHero && (
         <figure class="post-hero">
           <img src={data.heroImage} alt={data.title} loading="eager" />
         </figure>
