@@ -70,7 +70,7 @@ export const results: Result[] = [
     cat: 'louvers and shading',
     say: 'fixed louvers cut the yearly solar radiation reaching the glass by 71%.',
     num: '−71%',
-    numUnit: 'solar radiation on the glass, per year',
+    numUnit: 'solar radiation on the glass, a year',
     a: { l: 'no louvers', v: 389 },
     b: { l: 'louvers', v: 114 },
     u: ' kWh/m²',

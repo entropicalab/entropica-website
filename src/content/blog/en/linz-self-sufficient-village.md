@@ -1,5 +1,5 @@
 ---
-title: 'linz self sufficient village: from m² to kWh to dollars'
+title: 'linz village, an exercise: from m² to kWh to dollars'
 slug: linz-self-sufficient-village
 locale: en
 categories: ['case study', 'urban planning']
