@@ -126,7 +126,7 @@ export const sampleReports: SampleReport[] = [
   {
     // the sample ASHRAE 90.1 appendix G model (strategy, 28 dec: 'a third sample
     // report, appendix G'). numbers and wording: facts.md, 'sample appendix G model'
-    // (approved; v4 numbers, 28 dec). always 'sample · own study'. never certified, approved,
+    // (approved; v5 numbers, 29 dec: a baseline correction, never a better design). always 'sample · own study'. never certified, approved,
     // compliant or LEED-reviewed. not a project card, not a lab note.
     // source: C:\Entropica\056-AppendixG-sample\report\ (13 pages). page 9 (energy cost),
     // 4, 5, 11 and the close stay in the PDF.
@@ -134,19 +134,19 @@ export const sampleReports: SampleReport[] = [
     slug: 'appendix-g-office-tower',
     tab: 'office tower',
     sub: 'ASHRAE 90.1 appendix G',
-    note: 'sample · own study. a sample ASHRAE 90.1-2019 appendix G model: a generic 15-floor office tower in panamá, PCI 0.606 against a target of 0.633, with its PRM forms, mandatory-provisions checklist and model files.',
+    note: 'sample · own study. a sample ASHRAE 90.1-2019 appendix G model: a generic 15-floor office tower in panamá, PCI 0.565 against a target of 0.626, with its PRM forms, mandatory-provisions checklist and model files.',
     dir: '/reports/appendix-g-tower',
     total: 13, size: '0.4',
     date: '2026-12-28',
     more: 'the climate, the building, the energy cost and the PCI, and what the tools did and what was set by hand. the PRM forms, the checklist and the model files on request.',
     pages: [
-      { n: 1, cap: 'the cover', alt: 'sample report cover: a sample ASHRAE 90.1-2019 appendix G model of a 15-floor office tower, PCI 0.606 against a target of 0.633' },
-      { n: 2, cap: 'the answer', alt: 'report page: the proposed design meets the target with a margin of 4.3%: PCI 0.606, energy cost −39.4% against the baseline building, EUI 76.9 kWh per m² a year, 50.2 unmet load hours' },
+      { n: 1, cap: 'the cover', alt: 'sample report cover: a sample ASHRAE 90.1-2019 appendix G model of a 15-floor office tower, PCI 0.565 against a target of 0.626' },
+      { n: 2, cap: 'the answer', alt: 'report page: the proposed design meets the target with a margin of 9.8%: PCI 0.565, energy cost −43.5% against the baseline building, EUI 76.9 kWh per m² a year, 50.2 unmet load hours' },
       { n: 3, cap: 'what appendix G asks', alt: 'report page: the proposed design against the baseline building built with the rules of table G3.1, and how the performance cost index is worked out' },
       { n: 6, cap: 'inputs: envelope and lighting', alt: 'report page: a table of walls, roof, glass and lighting power in the proposed design and the baseline building' },
       { n: 7, cap: 'inputs: HVAC and plant', alt: 'report page: a table of the air system, chillers, pumps and controls in the proposed design and the baseline building (system 8)' },
-      { n: 8, cap: 'where the energy goes', alt: 'report page: a bar chart of the energy by end use, 1,120.6 against 1,847.6 MWh a year; lighting, chillers, pumps and fans make the difference' },
-      { n: 10, cap: 'three measures, two reviews', alt: 'report page: the first design missed the target at PCI 0.639; LED lighting, full-depth daylight dimming and variable primary chilled-water flow took it under, and two reviews tightened the inputs and the baseline: 0.606 against 0.633' },
+      { n: 8, cap: 'where the energy goes', alt: 'report page: a bar chart of the energy by end use, 1,120.6 against 1,985.0 MWh a year; lighting, chillers, pumps and fans make the difference' },
+      { n: 10, cap: 'three measures, then the corrections', alt: 'report page: the first design missed the target at PCI 0.639; LED lighting, full-depth daylight dimming and variable primary chilled-water flow took it under, two reviews tightened the inputs and the baseline, and a second baseline chiller (ASHRAE interpretation IC 90.1-2019-3) brought it to 0.565 against 0.626' },
       { n: 12, cap: 'method and limits', alt: 'report page: the status (a sample, not reviewed by a rating authority and not submitted), what is not included, and the model simplifications' },
     ],
   },
