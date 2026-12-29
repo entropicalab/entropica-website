@@ -13,7 +13,7 @@ year: 2026
 typology: commercial
 featured: false
 order: 13
-loupe: /projects/blue-tide/261221_blue-tide_loupe_v01.png
+loupe: /projects/blue-tide/261229_blue-tide_loupe_v02.png
 detail:
   src: /projects/blue-tide/detail.webp
   alt: 'ai visualization of an office in blue tide: white desks, black mesh chairs and tall plants by glass partitions, under a dark teal wall'

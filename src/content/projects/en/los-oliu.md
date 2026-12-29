@@ -13,7 +13,7 @@ year: 2026
 typology: residential
 featured: false
 order: 8
-loupe: /projects/los-oliu/261221_los-oliu_loupe_v01.png
+loupe: /projects/los-oliu/261229_los-oliu_loupe_v02.png
 detail:
   src: /projects/los-oliu/detail.webp
   alt: 'ai visualization of a detail of los oliu: a black steel and timber pergola over a deck beside the pool'

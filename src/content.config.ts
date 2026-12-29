@@ -58,6 +58,8 @@ const projects = defineCollection({
     // the card and link-preview image when it is not the first panel (a lab note's message chart)
     cardImage: z.string().optional(),
     loupe: z.string().optional(),
+    // a line about the loupe's cells, shown as its tooltip (e.g. cells from outside the study; brand close-ups.md)
+    loupeNote: z.string().optional(),
     // the zoom-in map: on /en/projects/, in place of the image, for a study with no render (jose, 21 dec)
     map: z.string().optional(),
     gallery: z.array(z.object({ src: z.string(), tag: z.string().optional() })).optional(),

@@ -15,7 +15,8 @@ role: architecture + simulation
 status: competition entry
 featured: true
 order: 6
-loupe: /projects/private-bank-offices/261221_private-bank-offices_loupe_v01.png
+loupe: /projects/private-bank-offices/261229_private-bank-offices_loupe_v02.png
+loupeNote: 'the study ran 6:00–18:00; the night rows (1:00–5:00) show shade UTCI from the same weather file.'
 heroImage: /projects/private-bank-offices/01.jpg
 detail:
   src: /projects/private-bank-offices/detail.webp
