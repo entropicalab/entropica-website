@@ -38,7 +38,7 @@ const REPORTS = {
   // appendix G.pdf' to drive, paste its id here, and deploy a new version.
   // until then this key gets no email (see doPost), never the bank report.
   appendixg: {
-    fileId: '',
+    fileId: '1KL86VDhkMtEbaSPN16DhpCHyTRQD1ueW',
     fileName: 'entropica sample report - office tower, ASHRAE 90.1 appendix G.pdf',
     subject: 'the entrópica sample report: ASHRAE 90.1 appendix G',
     intro: 'here is the sample report you asked for: a sample ASHRAE 90.1-2019 appendix G model of a generic 15-floor office tower in panamá (sample · own study, not a client project). 13 pages, attached.',
