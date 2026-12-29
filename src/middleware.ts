@@ -13,6 +13,8 @@ const FORMS = [
   'NNE', 'ENE', 'ESE', 'SSE', 'SSW', 'WSW', 'WNW', 'NNW', 'Part L',
   // the appendix G sample (strategy, 2026-12-28)
   'appendix G', 'PCI', 'PRM',
+  // okinawa (2026-12-29)
+  'LEDs', 'LED', 'PAR', 'JGMY',
   // from the graphs assistant's text rule (answers 261221, 15; jose, 2026-12-21)
   'MRT', 'ACH50', 'ACH', 'MVHR', 'ICF', 'BS EN', 'DHW', 'ERV', 'ASHP',
 ];
