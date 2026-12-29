@@ -21,7 +21,7 @@ const t = tr('en');
 const studyCount = (await getCollection('projects', ({ data }) => data.locale === 'en' && !data.hidden && !data.resource && !!data.study)).map((p) => p.data.slug);
 const projects = [
   ...QUESTIONS.map((q) => ({ label: `${q.label} (${studyCount.filter((s) => STUDY_QUESTIONS[s]?.includes(q.key)).length})`, href: `/en/projects/?q=${q.key}` })),
-  { label: 'sample reports: preview, and the full PDF by email', href: '/en/#sample-report', gap: true },
+  { label: 'sample reports (preview)', href: '/en/#sample-report', gap: true },
 ];
 // lab notes with a study (projects collection, resource: true)
 // sit with the posts, newest first
