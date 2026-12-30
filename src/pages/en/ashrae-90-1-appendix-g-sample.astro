@@ -1,0 +1,58 @@
+---
+// the sample ASHRAE 90.1 appendix G model, on its own page for search
+// (strategy, 29 dec: "ashrae 90.1 appendix g", about 50 searches a month in
+// the US; jose, 30 dec: a small page). the same preview and email form as the
+// home tab: the PDF goes by email only. numbers and wording: facts.md,
+// 'sample appendix G model' (v5, approved 29 dec). always "sample · own study".
+// never certified, approved, compliant or LEED-reviewed; never client work.
+// the larger margin since v4 is a baseline correction, never a better design.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SampleReport from '../../components/SampleReport.astro';
+import { sampleReports } from '../../data/sampleReports';
+
+const locale = 'en' as const;
+const r = sampleReports.find((x) => x.key === 'appendixg')!;
+const description = 'a sample ASHRAE 90.1-2019 appendix G model by entrópica (sample · own study): a generic 15-floor office tower in panamá, PCI 0.565 against a target of 0.626, with its PRM forms, mandatory-provisions checklist and model files.';
+---
+
+<BaseLayout
+  title="ASHRAE 90.1 Appendix G sample model · entrópica"
+  description={description}
+  locale={locale}
+  ogImage={`${r.dir}/p01-1600.webp`}
+>
+  <article class="ag">
+    <div class="site-wrap">
+      <div class="crumb">
+        <a href="/en/#sample-report">← sample reports</a>
+        <span class="sep">·</span>
+        <span class="muted">sample · own study</span>
+      </div>
+      <h1 class="ag-h1">ASHRAE 90.1 appendix G: a sample model.</h1>
+      <p class="ag-lede">
+        a generic 15-floor office tower in panamá, modeled with the performance rating method of ASHRAE 90.1-2019:
+        PCI 0.565 against a target of 0.626. the report comes with its PRM forms, the mandatory-provisions checklist
+        and the model files. it is a sample and our own study, not a client project, and it was not reviewed by a
+        rating authority.
+      </p>
+      <p class="ag-note">preview {r.pages.length} of its {r.total} pages here; we send the PDF to your inbox.</p>
+      <SampleReport only="appendixg" page="appendix-g-sample" />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .ag { padding: 24px 0 var(--space-5); }
+  .crumb { padding: 8px 0 24px; font-size: 13px; color: var(--mute-on-paper); display: flex; gap: 12px; align-items: center; }
+  .crumb a { color: var(--mute-on-paper); border-bottom: 1px solid transparent; }
+  .crumb a:hover { color: var(--ink-on-paper); border-bottom: 3px solid var(--amber); }
+  .crumb .sep { color: var(--mute-on-paper-2); }
+  .crumb .muted { color: var(--mute-on-paper-2); }
+  .ag-h1 { font-size: 48px; line-height: 1.1; margin: 0 0 var(--space-3); font-weight: 300; max-width: 22ch; text-wrap: balance; }
+  .ag-lede { font-size: 17px; line-height: 1.6; color: var(--mute-on-paper); max-width: 64ch; margin: 0 0 16px; font-weight: 300; }
+  .ag-note { font-size: 14px; color: var(--mute-on-paper); margin: 0 0 var(--space-3); }
+  .ag-h1 :global(.caps-in) { white-space: nowrap; }
+  /* the lede above already says what the tab line says */
+  .ag :global(.rv-note) { display: none; }
+  @media (max-width: 760px) { .ag-h1 { font-size: 34px; } }
+</style>

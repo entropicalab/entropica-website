@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: 'can you do LEED or code compliance models?',
-    a: 'yes. we have delivered daylight studies (sDA and ASE) for clients. we also build energy models to ASHRAE 90.1 Appendix G, but we haven’t delivered one for a client yet, so we agree the rules and your review steps with you before we quote. a sample model is available.',
+    a: 'yes. we have delivered daylight studies (sDA and ASE) for clients. we also build energy models to ASHRAE 90.1 Appendix G, but we haven’t delivered one for a client yet, so we agree the rules and your review steps with you before we quote. <a href="/en/ashrae-90-1-appendix-g-sample/">a sample model is available</a>.',
   },
   {
     q: 'what software do you use?',
@@ -89,7 +89,7 @@ const faqSchema = {
   mainEntity: faqs.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') },
   })),
 };
 
@@ -184,6 +184,7 @@ const termsSchema = {
   .faq-content { max-width: 64ch; display: flex; flex-direction: column; gap: 12px; }
   .faq-q { font-size: clamp(19px, 2vw, 23px); line-height: 1.2; letter-spacing: -0.015em; font-weight: 300; margin: 0; text-wrap: balance; }
   .faq-q :global(.caps-in), .faq-a :global(.caps-in) { text-transform: none; }
+  .faq-a :global(a) { color: var(--ink-on-paper); border-bottom: 1px solid var(--amber); }
   .faq-a { font-size: 15px; line-height: 1.65; color: var(--mute-on-paper); font-weight: 300; margin: 0; }
   @media (max-width: 900px) { .faq-row { grid-template-columns: 1fr; gap: 12px; } }
 
