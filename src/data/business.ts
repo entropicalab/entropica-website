@@ -50,6 +50,6 @@ export function business(url: string) {
   };
 }
 
-// the one price line, word for word from the sample report (jose, 2026-11-30).
+// the price line as a sentence (jose, 2026-12-30: no longer word for word).
 // components/PriceLine.astro renders it with USD in capitals.
-export const PRICE_LINE = 'from USD 1,000. fixed quote in one business day. typically 5 business days.';
+export const PRICE_LINE = 'from USD 1,000 a study. you get a fixed quote within one business day, and the study usually takes about 5 business days.';
