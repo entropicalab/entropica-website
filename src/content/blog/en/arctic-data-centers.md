@@ -10,6 +10,7 @@ summary: what if server farms moved to the freezing north? a speculative design 
 date: 2024-09-01
 author: josé barría
 heroImage: /blog/arctic-data-centers/01.jpg
+heroPosition: 'center 80%'
 draft: false
 ---
 

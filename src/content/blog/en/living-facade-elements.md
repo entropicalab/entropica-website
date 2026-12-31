@@ -10,6 +10,7 @@ summary: a speculative design where building skins host algae instead of silicon
 date: 2024-10-08
 author: josé barría
 heroImage: /blog/living-facade-elements/01.jpg
+heroPosition: 'center 70%'
 draft: false
 ---
 

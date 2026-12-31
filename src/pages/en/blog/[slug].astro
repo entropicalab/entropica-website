@@ -58,7 +58,7 @@ const articleSchema = {
 
       {showHero && (
         <figure class="post-hero">
-          <img src={data.heroImage} alt={data.title} loading="eager" />
+          <img src={data.heroImage} alt={data.title} loading="eager" class:list={[{ contain: data.heroFit === 'contain' }]} style={data.heroPosition ? `object-position: ${data.heroPosition}` : undefined} />
         </figure>
       )}
 
@@ -115,6 +115,8 @@ const articleSchema = {
 
   .post-hero { margin: 0 0 40px; padding: 0; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper-2); border: 1px solid var(--line-on-paper); }
   .post-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* a diagram is shown whole on white, never cropped (heroFit: contain) */
+  .post-hero img.contain { object-fit: contain; background: #fff; padding: 16px; box-sizing: border-box; }
 
   /* info band, mirrors the project meta band */
   .post-band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 24px 0; margin-bottom: 56px; border-top: 1px solid var(--line-on-paper); border-bottom: 1px solid var(--line-on-paper); }
