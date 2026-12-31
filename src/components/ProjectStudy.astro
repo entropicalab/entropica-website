@@ -80,8 +80,14 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
 
 <section class="st-panels">
   <div class="site-wrap">
-    {study.panels.map((p, i) => (
-      p.interactive ? (
+    {study.panels.map((p, i) => (<>
+      {p.part && (
+        <header class="st-part">
+          <h2 class="st-part-h">{p.part.title}</h2>
+          {p.part.lede && <p class="st-part-lede">{p.part.lede}</p>}
+        </header>
+      )}
+      {p.interactive ? (
       <article class="panel wide">
         <div class="panel-head">
           <div class="panel-ix">{String(i + 1).padStart(2, '0')}</div>
@@ -164,8 +170,8 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
           )}
         </div>
       </article>
-      )
-    ))}
+      )}
+    </>))}
   </div>
 </section>
 
@@ -256,6 +262,10 @@ const fmt = (value: string, unit?: string) => (!unit ? value : unit === '%' ? `$
   .st-panels-eb { margin-bottom: 8px; }
   /* desktop: graphic left across both rows, headline + text right.
      mobile: headline, graphic, text, in reading order. */
+  /* a second part of the study (e.g. okinawa moved to sapporo): a rule, its headline and story line */
+  .st-part { border-top: 1px solid var(--line-on-paper); margin: var(--space-5) 0 var(--space-4); padding-top: var(--space-4); }
+  .st-part-h { font-size: clamp(26px, 3vw, 36px); line-height: 1.2; font-weight: 300; margin: 0 0 var(--space-2); max-width: 38ch; text-wrap: balance; }
+  .st-part-lede { font-size: 17px; line-height: 1.6; color: var(--mute-on-paper); max-width: 64ch; margin: 0; font-weight: 300; }
   .panel {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);

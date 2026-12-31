@@ -65,12 +65,15 @@ study:
       label: of the LED hours out of range
     - value: 34%
       label: of the hours the outside air is above 26 °C
-  - headline: 'we moved the same pavilion to sapporo. at best, triple glass ties with the insulated box: for stacked shelves, glass is for seeing the crop, not for saving energy.'
+  - part:
+      title: 'we moved the same pavilion to sapporo. at best, triple glass ties with the insulated box: for stacked shelves, glass is for seeing the crop, not for saving energy.'
+      lede: 'in sapporo the same pavilion needs heat most of the year. clear glass lets in a little more light, so the LEDs use 13% less, but the heating eats that saving. as built, triple glass and the opaque box come out even; with an insulated slab, as a building there would have, the box uses less and triple glass 11% more. the canvas fails outright: too cool or too humid for 87% of the growing hours.'
+    headline: in sapporo, triple glass at best ties the box
     image: /projects/okinawa-urban-farms/261229_okinawa-farm_sapporo_v01.webp
     width: 2160
     height: 2200
     alt: 'the impact of a colder climate on the enclosure: dots of electricity per m² of tray a year for five enclosures, in naha, in sapporo as built and in sapporo with an insulated slab. with the slab insulated, the opaque box uses 686 kWh, triple low-e glass 760, solar-control glass 743, clear glass 833 and canvas with a/c 1,271: triple glass uses 11% more than the box. as built, triple glass 798 and the box 811 tie.'
-    caption: 'in sapporo the same pavilion needs heat most of the year. clear glass lets in a little more light, so the LEDs use 13% less, but the heating eats that saving. as built, triple glass and the opaque box come out even; with an insulated slab, as a building there would have, the box uses less and triple glass 11% more. the canvas fails outright: too cool or too humid for 87% of the growing hours.'
+    caption: 'with the slab insulated, as a building in sapporo would be, the opaque box uses 686 kWh per m² of tray a year and triple low-e glass 760: 11% more. with the pavilion as built, with no slab insulation, they tie (798 against 811, −1.5%, inside the model uncertainty). clear glass uses the most of the glass options, and canvas with a/c far more.'
     numbers:
     - value: +11%
       label: triple glass against the box, slab insulated

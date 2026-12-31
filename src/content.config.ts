@@ -98,6 +98,8 @@ const projects = defineCollection({
         figure: z.object({ src: z.string(), alt: z.string(), tag: z.string().optional() }).optional(),
         panels: z.array(
           z.object({
+            // a second part of the study starts at this panel: a break with its own headline and story line
+            part: z.object({ title: z.string(), lede: z.string().optional() }).optional(),
             headline: z.string(),
             image: z.string(), // web file (webp)
             width: z.number(),
@@ -212,6 +214,9 @@ const blog = defineCollection({
     date: z.coerce.date(),
     author: z.string().default('josé barría'),
     heroImage: z.string().optional(),
+    // how the hero fills the 16:10 frame: 'contain' shows a diagram whole; heroPosition picks what a photo's crop keeps (css object-position)
+    heroFit: z.enum(['cover', 'contain']).optional(),
+    heroPosition: z.string().optional(),
     // info band, mirrors the project meta band
     categories: z.array(z.string()).optional(),
     tags: z.array(z.string()).optional(),
