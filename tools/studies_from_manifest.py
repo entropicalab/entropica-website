@@ -211,6 +211,19 @@ def old_interactives(fm, slug):
     return out
 
 
+# exports named <date>_<slug>_<topic>_vNN carry no panel number, so the
+# interactive layer is also kept by topic (jose, 2026-12-30: a rebuild of
+# los oliu dropped its hotspots). '261221_los-oliu_pergola_v01.webp' and
+# '261228_los-oliu_pergola_v02.webp' share the topic 'los-oliu_pergola'.
+def topic(image):
+    stem = Path(image).stem
+    return re.sub(r'_v\d+$', '', re.sub(r'^\d{6}_', '', stem))
+
+
+def old_interactives_by_topic(fm):
+    return {topic(p['image']): p['interactive'] for p in (fm.get('study') or {}).get('panels', []) if p.get('interactive')}
+
+
 def hotspots_pct(path, w, h):
     d = json.loads(path.read_text(encoding='utf-8'))
     spots = []
@@ -309,6 +322,7 @@ def build(slug):
         assert new, slug
         fm, body = {}, '\n'
     olds = old_interactives(fm, slug)
+    olds_t = old_interactives_by_topic(fm)
     pub = PUBLIC / slug
     pub.mkdir(parents=True, exist_ok=True)
 
@@ -327,6 +341,8 @@ def build(slug):
         n = num(p['id'])
         if p.get('hotspots'):
             panel['interactive'] = hotspots_pct(folder / p['hotspots'], p['width'], p['height'])
+        elif topic(webp) in olds_t and n not in olds and not new:
+            panel['interactive'] = olds_t[topic(webp)]
         elif n in olds and not new:
             panel['interactive'] = olds[n]
             if n in extra.get('remap', {}):
