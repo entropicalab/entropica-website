@@ -16,6 +16,8 @@ export interface SampleReport {
   key: 'bank' | 'tower' | 'appendixg';
   // a line above the viewer (the appendix G sample must always say 'sample · own study')
   note?: string;
+  // its own page, if any: linked from the note on the home tab
+  href?: string;
   slug: string;
   tab: string;
   sub: string;
@@ -135,6 +137,7 @@ export const sampleReports: SampleReport[] = [
     tab: 'office tower',
     sub: 'ASHRAE 90.1 appendix G',
     note: 'sample · own study. a sample ASHRAE 90.1-2019 appendix G model: a generic 15-floor office tower in panamá, PCI 0.565 against a target of 0.626, with its PRM forms, mandatory-provisions checklist and model files.',
+    href: '/en/ashrae-90-1-appendix-g-sample/',
     dir: '/reports/appendix-g-tower',
     total: 13, size: '0.4',
     date: '2026-12-28',

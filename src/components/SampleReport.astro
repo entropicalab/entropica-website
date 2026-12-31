@@ -40,7 +40,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   {reports.map((r, ri) => (
     <div class="rv-one" data-rv data-key={r.key} data-total={r.total} data-size={r.size} hidden={ri > 0}>
-      {r.note && <p class="rv-note">{r.note}</p>}
+      {r.note && <p class="rv-note">{r.note}{r.href && !only && <> <a class="rv-note-link" href={r.href}>see it on its own page →</a></>}</p>}
       <div class="rv-track" data-track tabindex="0" role="region" aria-label={`sample report pages, ${r.tab}, ${r.sub}. swipe, scroll or use the arrow keys.`}>
         {r.pages.map((p, i) => (
           <figure class="rv-page">
@@ -257,6 +257,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .rv-one[hidden] { display: none; }
   .rv-pick { display: inline-flex; flex-wrap: wrap; gap: 0; margin-bottom: 20px; border: 1px solid var(--line-on-paper-2); }
   .rv-pick[hidden] { display: none; }
+  .rv-note-link { color: var(--ink-on-paper); border-bottom: 1px solid var(--amber); white-space: nowrap; }
   .rv-note { margin: 0 0 14px; max-width: 62ch; font-size: 14px; line-height: 1.45; color: var(--mute-on-paper); }
   .rv-tab {
     display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 11px 18px; min-height: 44px;
