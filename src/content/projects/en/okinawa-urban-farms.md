@@ -79,7 +79,7 @@ study:
     - value: 87%
       label: of the LED hours out of range, canvas with fans only
   - headline: the light the glass adds, the heating takes back
-    image: /projects/okinawa-urban-farms/261229_okinawa-farm_sapporo-why_v01.webp
+    image: /projects/okinawa-urban-farms/261230_okinawa-farm_sapporo-why_v02.webp
     width: 2160
     height: 2200
     alt: 'the impact of the climate on where the electricity goes: bars of LEDs, cooling and drying, and heating per m² of tray a year, pavilion as built, for the box, triple glass and clear glass in naha and in sapporo. in sapporo the box uses 507 for LEDs, 107 for cooling and 197 for heating, 811 in all; triple glass 458, 125 and 215, 798; clear glass 443, 139 and 273, 855. in naha heating is 3 to 11.'
